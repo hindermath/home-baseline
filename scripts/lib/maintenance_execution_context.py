@@ -32,6 +32,7 @@ PROTECTED_WORKSPACE_ROOTS = {
 OWNER_APPROVAL_TRUST_STATE_PENDING = "PendingOwnerApproval"
 OWNER_APPROVAL_TRUST_STATE_ACTIVE = "OwnerApproved"
 EXECUTION_CONTRACT_PATH = "scripts/config/maintenance-execution-contexts.json"
+LOCAL_APPROVAL_FIELDS = {"approvedImage", "approvalPath", "approvalSha256", "approvalBindingSha256"}
 
 
 def relative_path(value: str) -> pathlib.PurePosixPath:
@@ -119,6 +120,28 @@ def approval_binding_sha256(data: dict) -> str:
     return hashlib.sha256(
         json.dumps(bound, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
+
+
+def prepare_local_approval(canonical: pathlib.Path, candidate: pathlib.Path,
+                           home: pathlib.Path) -> dict:
+    """Return a validated approval; only the orchestrator owns the report path."""
+    evidence_root = home / ".home-baseline" / "evidence"
+    candidate = candidate.absolute()
+    if not candidate.is_relative_to(evidence_root) or candidate.resolve() != candidate or not candidate.is_file():
+        raise ExecutionContextError("Local approval contract must be a regular file under private Home Baseline evidence")
+    base = validate_contract(json.loads(canonical.read_text(encoding="utf-8")))
+    local = validate_contract(json.loads(candidate.read_text(encoding="utf-8")))
+    if {k: v for k, v in base.items() if k not in LOCAL_APPROVAL_FIELDS} != {
+        k: v for k, v in local.items() if k not in LOCAL_APPROVAL_FIELDS
+    }:
+        raise ExecutionContextError("Local approval cannot change the canonical sandbox scope or expiry")
+    approval = home.joinpath(*relative_path(local["approvalPath"]).parts)
+    if not approval.is_relative_to(evidence_root):
+        raise ExecutionContextError("Local owner evidence must remain under private Home Baseline evidence")
+    # Check evidence integrity here; the normal preflight still checks Podman,
+    # the actual image, mounts, identity and immutable source package.
+    verify_owner_approval(local, approval, local["approvedImage"], local["approvedSourceSha256"])
+    return local
 
 
 def verify_owner_approval(
@@ -387,6 +410,17 @@ def run_phase(args):
 
 
 def main():
+    if sys.argv[1:2] == ["prepare-local-approval"]:
+        local = argparse.ArgumentParser(description="Prepare bounded local sandbox approval / lokale Sandbox-Freigabe prüfen")
+        for option in ("canonical", "candidate", "home-dir"):
+            local.add_argument("--" + option, type=pathlib.Path, required=True)
+        args = local.parse_args(sys.argv[2:])
+        try:
+            print(json.dumps(prepare_local_approval(args.canonical, args.candidate, args.home_dir), sort_keys=True))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"LOCAL_APPROVAL\tBLOCKED\t{exc}", file=sys.stderr)
+            return 2
+        return 0
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--contract", type=pathlib.Path, required=True)
     parser.add_argument("--manifest", type=pathlib.Path, required=True)

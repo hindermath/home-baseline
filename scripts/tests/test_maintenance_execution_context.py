@@ -41,6 +41,47 @@ def contract():
 
 
 class ExecutionContextTests(unittest.TestCase):
+    def test_local_approval_snapshots_only_the_authorized_image_and_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            folder = root / ".home-baseline/evidence"
+            folder.mkdir(parents=True)
+            evidence = folder / "owner.md"
+            evidence.write_text("Explicit local owner decision", encoding="utf-8")
+            base = {**contract(), "approvalTrustState": "OwnerApproved"}
+            base["approvalBindingSha256"] = context.approval_binding_sha256(base)
+            local = {**base, "approvedImage": "sha256:" + "d" * 64,
+                     "approvalPath": evidence.relative_to(root).as_posix(),
+                     "approvalSha256": context.hashlib.sha256(evidence.read_bytes()).hexdigest()}
+            canonical, candidate = root / "base.json", folder / "local.json"
+            canonical.write_text(json.dumps(base))
+
+            def candidate_with(**overrides):
+                value = {**local, **overrides}
+                value["approvalBindingSha256"] = context.approval_binding_sha256(value)
+                candidate.write_text(json.dumps(value))
+                return value
+
+            verified = candidate_with()
+            checked = context.prepare_local_approval(canonical, candidate, root)
+            command = [sys.executable, str(MODULE), "prepare-local-approval", "--canonical",
+                       str(canonical), "--candidate", str(candidate), "--home-dir", str(root)]
+            accepted = subprocess.run(command, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(accepted.stdout), verified)
+            rejected = subprocess.run([*command, "--output", str(root / "not-created")],
+                                      capture_output=True, text=True, check=False)
+            self.assertEqual(rejected.returncode, 2)
+            self.assertFalse((root / "not-created").exists())
+            for field, value in {"user": "other", "expiresOn": "2099-12-30",
+                                 "approvedSourceSha256": "e" * 64, "approvedImage": "wrong",
+                                 "mounts": [{"host": "Other", "container": "/projects"}],
+                                 "approvalTrustState": "PendingOwnerApproval"}.items():
+                with self.subTest(field=field):
+                    candidate_with(**{field: value})
+                    with self.assertRaises(context.ExecutionContextError):
+                        context.prepare_local_approval(canonical, candidate, root)
+            self.assertEqual(checked, verified)
+
     @central_only
     def test_bundle_transport_finishes_all_downloads_before_import_and_closes_on_failure(self):
         targets = json.loads((MODULE.parents[2] / "scripts/config/agentic-workspace-fleet.json").read_text())["targets"]
