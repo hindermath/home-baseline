@@ -110,6 +110,10 @@
 .PARAMETER ManifestPath
     Alternative desired-state fleet manifest, primarily for isolated tests.
 
+.PARAMETER LocalApprovalContract
+    Lokale Sandbox-Freigabe unter .home-baseline/evidence, ohne Änderung der kanonischen Grenzen.
+    Local sandbox approval under .home-baseline/evidence, without changing canonical bounds.
+
 .PARAMETER HomeDir
     Alternative home directory, primarily for isolated tests or a second profile.
 
@@ -246,6 +250,7 @@ param(
     [ValidateSet('Safe', 'Deep', 'None')][string] $CleanupProfile = 'Safe',
     [switch] $ConfirmDeepCleanup,
     [string] $ManifestPath,
+    [ValidateNotNullOrEmpty()][string] $LocalApprovalContract,
     [string] $HomeDir = [Environment]::GetFolderPath('UserProfile'),
     [string] $EventStream,
     [string] $RunId,
@@ -366,6 +371,9 @@ if ($MyInvocation.InvocationName -eq '.') {
     return
 }
 
+if ($LocalApprovalContract -and ($StageBAction -or $CiGate)) {
+    throw 'Lokale Sandbox-Freigabe ist nur für Flottenwartung zulässig / local sandbox approval is only for fleet maintenance.'
+}
 if ($StageBAction) {
     # Keep this adapter below the trust boundary: native argument arrays preserve
     # metacharacters as data, and WhatIf cannot open the external write gate.
@@ -482,6 +490,7 @@ $maintenanceParameterNames = @(
     'CleanupProfile',
     'ConfirmDeepCleanup',
     'ManifestPath',
+    'LocalApprovalContract',
     'GitRetryAttempts',
     'GitTimeoutSeconds',
     'WinGetTimeoutSeconds',
@@ -558,6 +567,7 @@ if ((Test-Path -LiteralPath $homeScriptsDir -PathType Container) -and
     if ($EventStream) { $forward.EventStream = $EventStream }
     if ($requestedRunId) { $forward.RunId = $requestedRunId }
     if ($ManifestPath) { $forward.ManifestPath = $ManifestPath }
+    if ($LocalApprovalContract) { $forward.LocalApprovalContract = $LocalApprovalContract }
     if ($WhatIfPreference) { $forward.WhatIf = $true }
     $forward.HomeDir = $HomeDir
     $forward.GitRetryAttempts = $GitRetryAttempts
@@ -1774,6 +1784,15 @@ try {
         -DetailsJson (@{ mode = $maintenanceMode.FleetMode } | ConvertTo-Json -Compress)
 
     try {
+        if ($LocalApprovalContract) {
+            $contextHelper = Join-Path $sourceRoot 'scripts/lib/maintenance_execution_context.py'
+            $verifiedContract = Join-Path $reportDir "sandbox-approval-${runId}.json"
+            Invoke-HBPythonCommand -Arguments @($contextHelper, 'prepare-local-approval',
+                '--canonical', $executionContract, '--candidate', $LocalApprovalContract,
+                '--home-dir', $HomeDir, '--output', $verifiedContract)
+            if ($LASTEXITCODE -ne 0) { throw 'Lokale Sandbox-Freigabe ungültig / invalid local sandbox approval.' }
+            $executionContract = $verifiedContract
+        }
         $required = @(Invoke-HBPythonCommand -Arguments @($fleetEngine, 'execution-required', '--manifest', $ManifestPath, '--contract', $executionContract))
         if ($LASTEXITCODE -ne 0) { throw 'Invalid container execution contract.' }
         $containerExecution = ($required -join '').Trim() -eq '1'

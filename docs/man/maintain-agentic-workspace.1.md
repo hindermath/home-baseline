@@ -429,10 +429,23 @@ after-hashes; unknown or partial changes block.*
 | `--cleanup-profile safe\|deep\|none` | `-CleanupProfile Safe\|Deep\|None` | Storage-Profil; Standard Safe / Storage profile; default Safe |
 | `--confirm-deep-cleanup` | `-ConfirmDeepCleanup` | Echten Deep-Lauf zusätzlich bestätigen / Confirm an update Deep run separately |
 | `--manifest PATH` | `-ManifestPath PATH` | Alternatives Fleet-Manifest / Alternative fleet manifest |
+| `--local-approval-contract PATH` | `-LocalApprovalContract PATH` | Explizite lokale Image-Freigabe / Explicit local image approval |
 | `--home-dir PATH` | `-HomeDir PATH` | Alternatives Home fuer Tests/Profile / Alternative home for tests/profiles |
 | — | `-GitRetryAttempts N` | Begrenzte Versuche nur fuer transiente Git-Netzwerkfehler / Bounded attempts for transient Git network failures only |
 | — | `-GitTimeoutSeconds N` | Harte Grenze je Fetch-/Pull-Versuch / Hard limit per fetch/pull attempt |
 | — | `-WinGetTimeoutSeconds N` | Harte Grenze je WinGet-Unterprozess / Hard limit per WinGet subprocess |
+
+Die lokale Freigabe und ihr Owner-Nachweis liegen unter `.home-baseline/evidence`
+und werden nicht veröffentlicht. Sie können nur Image und Freigabenachweis für
+dieselbe kanonische Sandbox ersetzen. Mounts, Benutzer, Paketbindung und
+Ablaufdatum bleiben gleich. Ungültige lokale Freigaben stoppen den Lauf;
+der normale Sandbox-Preflight bleibt verbindlich.
+
+*The local approval and owner evidence stay under `.home-baseline/evidence`
+and are not published. They can replace only the image and approval evidence
+for the same canonical sandbox. Mounts, user, package binding and expiry stay
+unchanged. Invalid local approvals block the run; standard sandbox preflight
+still applies.*
 
 `--check-only` / `-CheckOnly` und Vorschau sind gegenseitig exklusiv.
 Drift-Reparatur ist nur in einem echten Lauf erlaubt. Optionale Pakete sind im
