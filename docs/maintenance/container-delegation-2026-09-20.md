@@ -186,8 +186,11 @@ Hooks, Templates, Submodule und automatische Wartung werden nicht ausgefuehrt.
 Remote-Adressen kommen nie aus den eingebundenen Zielrepositories.
 
 Alle Branch-Heads einschliesslich Release-Branches werden geladen; Tags und
-Remote-Zustand bleiben unveraendert. Ein zweiter Remote-Ref-Abgleich sowie die
-Pruefung des symbolischen Default-HEAD verhindern gemischte Snapshots. Jedes
+Remote-Zustand bleiben unveraendert. Eine gemeinsame Remote-Abfrage gleicht
+die Branch-Heads mit dem Fetch ab und prueft zugleich den symbolischen
+Default-HEAD. Voruebergehende Netzwerkfehler beim Host-Fetch oder bei dieser
+Abfrage erlauben maximal drei Versuche. Authentifizierungsfehler, abweichende
+Refs und Sandbox-Importfehler werden nicht wiederholt. Jedes
 vollstaendige Bundle bindet Run-ID, Ziel, kanonische URL, Defaultbranch,
 Ref-/Commit-Menge, UTC-Zeit und SHA-256. Der Nachweis im Wartungsbericht
 enthaelt nur Metadaten, keine Zugangsdaten oder Quelltexte.
@@ -213,7 +216,8 @@ Es erfolgt kein Reset, Stash, Branchwechsel, Commit oder Push.
 Limits: ein Bundle maximal 1 GiB, alle Bundles eines Laufs zusammen maximal
 2 GiB. Erfolgreiche temporaere Host- und Container-Artefakte werden entfernt;
 bei Fehlern bleibt der private Host-Laufordner als geschuetzte Diagnose
-erhalten (Pfad in der Fehlermeldung). Wiederholungen erzeugen neue Run-IDs;
+erhalten. Die Meldung nennt beim Download das Ziel und den fehlgeschlagenen
+Schritt, aber keine rohe Provider-Ausgabe. Neue Wartungslaeufe bekommen neue Run-IDs;
 alte Artefakte werden nicht automatisch wiederverwendet. Diagnoseordner vor
 spaeterer gezielter Bereinigung pruefen; kein globales Temp- oder Podman-Prune.
 
@@ -234,8 +238,12 @@ bare repositories without checkout, with system/user Git configuration and
 inherited Git variables disabled. Only HTTPS and the explicit host gh helper
 are used. Hooks, templates, submodules and automatic maintenance are disabled.
 No URL comes from target configuration. All branch heads, including release
-branches, are downloaded; tags and remote repositories are untouched. A
-second ref query and symbolic default HEAD check reject moving snapshots.
+branches, are downloaded; tags and remote repositories are untouched. One
+post-fetch query compares branch heads and checks the symbolic default HEAD.
+Transient network errors during the host fetch or query allow up to three
+attempts. Authentication errors, inconsistent refs and sandbox-import failures
+are not retried. Download errors identify the target and failed step without
+raw provider output.
 Complete bundles bind run, target, URL, default branch, refs, UTC time and
 SHA-256. Reports contain metadata, not credentials or source text.*
 
