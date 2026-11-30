@@ -841,9 +841,10 @@ exec > >(tee -a "$LOG_FILE") 2>&1
 
 if [ -n "$LOCAL_APPROVAL_CONTRACT" ]; then
   verified_contract="${REPORT_DIR}/sandbox-approval-${RUN_ID}.json"
-  python3 "${SOURCE_ROOT}/scripts/lib/maintenance_execution_context.py" prepare-local-approval \
+  verified_approval="$(python3 "${SOURCE_ROOT}/scripts/lib/maintenance_execution_context.py" prepare-local-approval \
     --canonical "$EXECUTION_CONTRACT" --candidate "$LOCAL_APPROVAL_CONTRACT" \
-    --home-dir "$HOME_DIR" --output "$verified_contract"
+    --home-dir "$HOME_DIR")"
+  (set -o noclobber; printf '%s\n' "$verified_approval" > "$verified_contract")
   EXECUTION_CONTRACT="$verified_contract"
   CONTAINER_EXECUTION="$(python3 "$FLEET_ENGINE" execution-required --manifest "$FLEET_MANIFEST" --contract "$EXECUTION_CONTRACT")"
 fi

@@ -53,7 +53,7 @@ class ExecutionContextTests(unittest.TestCase):
             local = {**base, "approvedImage": "sha256:" + "d" * 64,
                      "approvalPath": evidence.relative_to(root).as_posix(),
                      "approvalSha256": context.hashlib.sha256(evidence.read_bytes()).hexdigest()}
-            canonical, candidate, output = root / "base.json", folder / "local.json", root / "verified.json"
+            canonical, candidate = root / "base.json", folder / "local.json"
             canonical.write_text(json.dumps(base))
 
             def candidate_with(**overrides):
@@ -63,7 +63,15 @@ class ExecutionContextTests(unittest.TestCase):
                 return value
 
             verified = candidate_with()
-            context.prepare_local_approval(canonical, candidate, root, output)
+            checked = context.prepare_local_approval(canonical, candidate, root)
+            command = [sys.executable, str(MODULE), "prepare-local-approval", "--canonical",
+                       str(canonical), "--candidate", str(candidate), "--home-dir", str(root)]
+            accepted = subprocess.run(command, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(accepted.stdout), verified)
+            rejected = subprocess.run([*command, "--output", str(root / "not-created")],
+                                      capture_output=True, text=True, check=False)
+            self.assertEqual(rejected.returncode, 2)
+            self.assertFalse((root / "not-created").exists())
             for field, value in {"user": "other", "expiresOn": "2099-12-30",
                                  "approvedSourceSha256": "e" * 64, "approvedImage": "wrong",
                                  "mounts": [{"host": "Other", "container": "/projects"}],
@@ -71,9 +79,8 @@ class ExecutionContextTests(unittest.TestCase):
                 with self.subTest(field=field):
                     candidate_with(**{field: value})
                     with self.assertRaises(context.ExecutionContextError):
-                        context.prepare_local_approval(canonical, candidate, root, root / "rejected.json")
-                    self.assertFalse((root / "rejected.json").exists())
-            self.assertEqual(json.loads(output.read_text()), verified)
+                        context.prepare_local_approval(canonical, candidate, root)
+            self.assertEqual(checked, verified)
 
     @central_only
     def test_bundle_transport_finishes_all_downloads_before_import_and_closes_on_failure(self):

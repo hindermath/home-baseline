@@ -123,8 +123,8 @@ def approval_binding_sha256(data: dict) -> str:
 
 
 def prepare_local_approval(canonical: pathlib.Path, candidate: pathlib.Path,
-                           home: pathlib.Path, output: pathlib.Path) -> None:
-    """Validate a machine-local approval and snapshot the checked bytes for this run."""
+                           home: pathlib.Path) -> dict:
+    """Return a validated approval; only the orchestrator owns the report path."""
     evidence_root = home / ".home-baseline" / "evidence"
     candidate = candidate.absolute()
     if not candidate.is_relative_to(evidence_root) or candidate.resolve() != candidate or not candidate.is_file():
@@ -141,9 +141,7 @@ def prepare_local_approval(canonical: pathlib.Path, candidate: pathlib.Path,
     # Check evidence integrity here; the normal preflight still checks Podman,
     # the actual image, mounts, identity and immutable source package.
     verify_owner_approval(local, approval, local["approvedImage"], local["approvedSourceSha256"])
-    with os.fdopen(os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as stream:
-        json.dump(local, stream, sort_keys=True)
-        stream.write("\n")
+    return local
 
 
 def verify_owner_approval(
@@ -414,11 +412,11 @@ def run_phase(args):
 def main():
     if sys.argv[1:2] == ["prepare-local-approval"]:
         local = argparse.ArgumentParser(description="Prepare bounded local sandbox approval / lokale Sandbox-Freigabe prüfen")
-        for option in ("canonical", "candidate", "home-dir", "output"):
+        for option in ("canonical", "candidate", "home-dir"):
             local.add_argument("--" + option, type=pathlib.Path, required=True)
         args = local.parse_args(sys.argv[2:])
         try:
-            prepare_local_approval(args.canonical, args.candidate, args.home_dir, args.output)
+            print(json.dumps(prepare_local_approval(args.canonical, args.candidate, args.home_dir), sort_keys=True))
         except (OSError, ValueError, KeyError, TypeError) as exc:
             print(f"LOCAL_APPROVAL\tBLOCKED\t{exc}", file=sys.stderr)
             return 2

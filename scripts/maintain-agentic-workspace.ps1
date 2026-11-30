@@ -1787,10 +1787,15 @@ try {
         if ($LocalApprovalContract) {
             $contextHelper = Join-Path $sourceRoot 'scripts/lib/maintenance_execution_context.py'
             $verifiedContract = Join-Path $reportDir "sandbox-approval-${runId}.json"
-            Invoke-HBPythonCommand -Arguments @($contextHelper, 'prepare-local-approval',
+            $verifiedApproval = Invoke-HBPythonCommand -Arguments @($contextHelper, 'prepare-local-approval',
                 '--canonical', $executionContract, '--candidate', $LocalApprovalContract,
-                '--home-dir', $HomeDir, '--output', $verifiedContract)
+                '--home-dir', $HomeDir)
             if ($LASTEXITCODE -ne 0) { throw 'Lokale Sandbox-Freigabe ungültig / invalid local sandbox approval.' }
+            $approvalStream = [IO.File]::Open($verifiedContract, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
+            try {
+                $approvalBytes = [Text.UTF8Encoding]::new($false).GetBytes(($verifiedApproval -join "`n") + "`n")
+                $approvalStream.Write($approvalBytes, 0, $approvalBytes.Length)
+            } finally { $approvalStream.Dispose() }
             $executionContract = $verifiedContract
         }
         $required = @(Invoke-HBPythonCommand -Arguments @($fleetEngine, 'execution-required', '--manifest', $ManifestPath, '--contract', $executionContract))
