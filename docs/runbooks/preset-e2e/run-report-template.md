@@ -39,7 +39,15 @@ Für **jede Sprache** und jede der vier Positionen eine eigene Zeile anlegen. Be
 
 ## Deutsch: Preset-Abdeckung
 
-Die 14 ausgefüllten Zeilen aus dem [Abdeckungsblatt](preset-coverage-template.md) **hier vollständig einfügen**: Preset, Version/Hash, Aufruf, Wirkung, Status und wesentlicher Beleg. Keine bloßen Links in das löschbare Test-HOME. Für Negativ-Gates den getrennten Fixture-Nachweis ergänzen. Offene oder blockierte Zeilen getrennt nennen.
+Die vollständige [Abdeckungsmatrix](preset-coverage-template.md#preset-evidence-fields)
+mit Laufkontext und allen 14 Zeilen je Level-2-Sprachpfad hier einfügen.
+Gemeinsame Level-1-Kampagnenbelege einmal aufnehmen und je betroffenem
+Sprachpfad über ihre Beleg-ID referenzieren. Versions- und Funktionsnachweise
+im Bericht zusammenfassen oder dauerhaft erreichbar referenzieren, damit sie
+nach der Bereinigung des Test-HOME verständlich bleiben. Getrennte Nachweise
+für Negativ-Gates ergänzen und offene oder blockierte Zeilen ausweisen.
+Status und belegte Versionsbeziehung für Katalogeinreichungen aus dem
+[Runbook](README.md#community-submission-evidence) ableiten.
 
 ## Deutsch: Menschliche Prüfung und A11Y
 
@@ -112,7 +120,14 @@ Add a separate row for **every language** and all four positions. For uncommitte
 
 ## English: preset coverage
 
-Insert **all 14 completed rows** from the [coverage sheet](preset-coverage-template.md) here: preset, version/hash, invocation, behavior, status and key evidence. Do not rely only on links into the removable test HOME. Add separate fixture evidence for negative gates. Name open or blocked rows.
+Insert the complete [coverage matrix](preset-coverage-template.md#preset-evidence-fields)
+with its run context and all 14 rows for each Level 2 language track. Include
+shared Level 1 campaign evidence once and cite its evidence ID from each
+affected track. Summarize version and functional evidence in the report or link
+to a durable copy so it remains understandable after cleanup of the test HOME.
+Record separate evidence for negative gates and identify open or blocked rows.
+For catalog submissions, derive the status and any evidenced version relation
+using the [runbook](README.md#community-submission-evidence).
 
 ## English: human review and accessibility
 
