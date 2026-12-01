@@ -13,6 +13,7 @@ This template is **not an approved request**. Fill all required fields, check cu
 | Host-Plattform, Version, Architektur / Host platform, version, architecture | _auszufüllen / to fill_ |
 | Sprache bei A oder C / Language for A or C | _auszufüllen oder B/D: alle sechs / to fill or B/D: all six_ |
 | Level-0-Revision und Preset-Matrix-Hash / Level 0 commit and preset matrix hash | _auszufüllen / to fill_ |
+| Ablage des Installationsnachweises / Location for installation evidence | _außerhalb des Test-HOME, A/C je Lauf, B/D je Sprachpfad plus gemeinsamer Level-1-Beleg / outside the test HOME, per run for A/C, per track plus shared Level 1 evidence for B/D. [Abdeckungsmatrix / Coverage matrix](preset-coverage-template.md#preset-evidence-fields)_ |
 | Geprüftes Modell-/Runner-Profil / Checked model/runner profile | _auszufüllen / to fill_ |
 | Shell und Version / Shell and version | _Bash oder PowerShell 7; [Beispiele](shell-examples.md) / Bash or PowerShell 7; [examples](shell-examples.md#english)_ |
 | Laufzeitgrenze und Abbruchregel / Time limit and stop rule | _auszufüllen / to fill_ |

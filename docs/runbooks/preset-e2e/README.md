@@ -124,7 +124,17 @@ Gib den Einmalcode nur auf der von Codex angegebenen OpenAI-Seite in Safari ein.
 
 ## Alle 14 Presets funktional belegen
 
-Für **jedes** Preset stehen Version, Hash, konkreter Aufruf, erwartete Wirkung, Artefakt, Ergebnis und Beleg in der Abdeckungsmatrix. Bloße Installation zählt nicht als Test. Die folgende Tabelle legt die Mindestwirkung fest:
+Vor dem ersten Featurelauf die tatsächlich installierten Versionen und Hashes
+aus dem Installationsmanifest oder Preset-Lock sichern. In A und C gilt das je
+Lauf, in B und D je Sprachpfad. Für gemeinsam ausgeführte Prüfungen der
+Level-1-Kampagnensteuerung auch deren Paketstand sichern und den Beleg einmal
+erfassen. Die betroffenen Sprachpfade verweisen darauf.
+
+Jede Funktionsprüfung erhält einen Verweis auf den zugehörigen Paketstand.
+Die [Abdeckungsmatrix](preset-coverage-template.md#preset-evidence-fields)
+definiert die Pflichtfelder. Die heutige Soll-Matrix ersetzt keine fehlende
+historische Versionsbindung. Bloße Installation zählt nicht als Test.
+Die folgende Tabelle legt die Mindestwirkung fest:
 
 | Preset | Mindestnachweis im Szenarienpaket |
 |---|---|
@@ -144,6 +154,8 @@ Für **jedes** Preset stehen Version, Hash, konkreter Aufruf, erwartete Wirkung,
 | Project Statistics Governance | reproduzierbarer Statistikstand aus tatsächlichen Commits |
 
 Über A und B zusammen braucht jedes Preset mindestens einen positiven Funktionsnachweis; C und D prüfen die anwendbaren Wirkungen erneut an Web-Grenzen. Das Parallel-Preset wird in B und D geprüft und ist in A/C begründet `nicht anwendbar`. Schutz-Gates erhalten ungefährliche Negativ-Fälle in getrennten Fixtures, niemals durch Beschädigung eines aktiven Laufs. Ein offener oder blockierter Preset-Nachweis verhindert die Aussage „alle 14 bestanden“.
+
+<a id="community-submission-evidence"></a>
 
 ### Wiederverwendbarer Nachweis fuer Community-Einreichungen
 
@@ -171,7 +183,8 @@ ordnen Presets den beobachteten Nachweisen und Grenzen zu. Jeder weitere
 veroeffentlichte Szenariobericht erhaelt denselben Abschnitt. Der externe Link
 in einer GitHub-Einreichung verwendet nicht `main`, sondern den abschliessend
 geprueften Evidence-Commit. Fehlt ein passender positiver Nachweis, bleibt die
-Einreichung ehrlich bei `Partial` oder `NotCovered`; Installation, gruene CI,
+Einreichung bei `Partial` oder `NotCovered`. Ist die installierte Version unbelegt,
+keine Versionsbeziehung zuweisen. Installation, gruene CI,
 Review-Anzahlen und praktische Nutzung werden nicht zu einem Funktions-Pass
 zusammengezogen.
 
@@ -197,7 +210,8 @@ bounded E2E field evidence, and the immediate claim boundary. Evidence links
 use an exact commit or immutable tag and state version relation, platform,
 runtime, scenario, and `Positive`, `Partial`, or `NotCovered` status. Only
 `Positive` is a bounded functional result, never overall acceptance. A missing
-positive result remains explicit; installation, green CI, review counts, and
+positive result remains explicit. Leave the version relation unassigned when the
+installed version is unverified. Installation, green CI, review counts, and
 use in a repository are not combined into a functional pass.*
 
 ### Phasenübergang und Abnahme
@@ -302,7 +316,17 @@ Enter the one-time code only on the OpenAI page that Codex identifies, in Safari
 
 ## Functional evidence for all 14 presets
 
-Record version, hash, invocation, expected behavior, artifact, result and evidence for **each** preset. Installation alone does not count. Each preset needs the following minimum evidence:
+Before the first feature run, retain the versions and hashes actually
+installed from the installation manifest or preset lock. Do this once per
+run in A and C and per language track in B and D. Also retain the package
+state for shared Level 1 campaign checks and record their evidence once.
+Each affected track refers to that evidence.
+
+Link each functional check to its package state. The
+[coverage matrix](preset-coverage-template.md#preset-evidence-fields)
+defines the required fields. The current planned matrix cannot supply missing
+historical version evidence. Installation alone does not count. Each preset
+needs the following minimum evidence:
 
 | Preset | Minimum evidence in the scenario package |
 |---|---|
@@ -368,3 +392,16 @@ Before cleanup, apprentices and developers without specialist knowledge trace in
 Keep the bilingual report as **one self-contained Markdown file** outside the test HOME. Include run ID, request, platform, Level 0 and preset versions, Level 1/2 layout, feature commits or base plus verified local state, commands, separate current and historical test counts, key evidence excerpts, artifact hashes, human review, failures and evidence limits. Git statistics are not measured work time. Do not rely only on paths that cleanup will delete. A sanitized public version needs separate human review and publication.
 
 Only a **new targeted maintainer request** may remove the identified test Level 1 repository, its Level 2 repositories, test HOME and raw evidence after learner review. First secure the report and verify real home-file hashes; preserve real repositories, registries, sandbox volumes and user data. Only the report remains. It states that deleted source cannot be rechecked; a new run can be built from the versioned templates.
+
+## Dokumentationsauswirkung / Documentation impact
+
+**UpdateRequired.** DE: Die zentrale Abdeckungsmatrix definiert die
+versionsgebundenen Nachweise. Maintainer und Prüfende folgen dem Leserpfad
+vom Runbook über Auftrag und Matrix zum Laufbericht. Verantwortlich ist der
+E2E-Maintainer. Diese zweisprachigen Dokumente sind `sourceOnly`. Wiedervorlage
+bei Änderungen am Profil oder am Nachweisformat.
+
+**EN:** The central coverage matrix defines the version-bound evidence.
+Maintainers and reviewers follow the runbook, request and matrix through to
+the run report. The E2E maintainer owns these bilingual `sourceOnly` documents.
+Revisit when the profile or evidence format changes.
