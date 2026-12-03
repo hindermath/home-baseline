@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-13",
+  "updated": "2026-12-03",
   "description": "Canonical files propagated from Level-0 to existing Level-1 and Level-2 repositories.",
+  "referenceFiles": [
+    "scripts/variants/secure-casetracker-csharp/.github/workflows/maintenance-tui.yml"
+  ],
+  "caseTrackerCSharpWorkflowPredecessorSha256": "5ee1f627b4a9a1ee26d0f0932a6e8921f398f54f9a2a0016aab43edeeab88f23",
   "exceptions": [
     {
       "repositoryPath": "container-images/absdd-image-sandbox",
@@ -20,12 +24,6 @@
       "path": ".github/workflows/maintenance-tui.yml",
       "reason": "Preserve the sandbox's pinned maintenance SDK, Feature 004 execution contexts and storage-cleanup identity checks; generic Level-0 files must not weaken these boundaries.",
       "evidence": "https://github.com/hindermath/absdd-image-sandbox/blob/9ca5aec38f5005502ac2253b95d9485ac0383792/.github/workflows/maintenance-tui.yml"
-    },
-    {
-      "repositoryPath": "container-images/absdd-image-sandbox",
-      "path": "scripts/config/maintenance-execution-contexts.json",
-      "reason": "Preserve the sandbox's pinned maintenance SDK, Feature 004 execution contexts and storage-cleanup identity checks; generic Level-0 files must not weaken these boundaries.",
-      "evidence": "https://github.com/hindermath/absdd-image-sandbox/blob/9ca5aec38f5005502ac2253b95d9485ac0383792/scripts/config/maintenance-execution-contexts.json"
     },
     {
       "repositoryPath": "container-images/absdd-image-sandbox",
@@ -279,10 +277,6 @@
     },
     {
       "path": "scripts/tests/test_maintenance_git_bundle.py",
-      "executable": false
-    },
-    {
-      "path": "scripts/config/maintenance-execution-contexts.json",
       "executable": false
     },
     {

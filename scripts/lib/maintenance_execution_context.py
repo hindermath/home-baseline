@@ -313,6 +313,10 @@ def source_bindings(source: pathlib.Path, revision: str | None = None) -> dict:
     manifest = "scripts/config/agentic-toolchain-maintenance-files.json"
     package = json.loads(read_member(manifest))
     paths = {manifest, *(entry["path"] for entry in package["files"])}
+    reference_files = package.get("referenceFiles", [])
+    if not isinstance(reference_files, list) or not all(isinstance(item, str) for item in reference_files):
+        raise ExecutionContextError("Invalid maintenance package reference files")
+    paths.update(reference_files)
     paths.update({"scripts/lib/maintenance_execution_context.py",
                   "scripts/lib/maintenance_git_bundle.py",
                   "scripts/config/agentic-workspace-fleet.json",
@@ -321,6 +325,10 @@ def source_bindings(source: pathlib.Path, revision: str | None = None) -> dict:
                   "scripts/register-level2-repository.sh",
                   "scripts/propagate-agentic-toolchain-maintenance.sh",
                   "scripts/config/maintenance-execution-contexts.json"})
+    # Keep historical bindings reproducible. New manifests declare the
+    # source-only variant and bind both native propagation entry points.
+    if reference_files:
+        paths.add("scripts/propagate-agentic-toolchain-maintenance.ps1")
     bindings = {}
     # Including the approval's own package digest would create a hash cycle.
     # This is the only exclusion, even if the manifest declares the contract.

@@ -70,6 +70,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $sourceRoot = Split-Path -Parent $PSScriptRoot
+$caseTrackerWorkflow = '.github/workflows/maintenance-tui.yml'
+$caseTrackerVariant = "scripts/variants/secure-casetracker-csharp/${caseTrackerWorkflow}"
 $hardeningModule = Join-Path $sourceRoot 'scripts/lib/windows-maintenance-hardening.psm1'
 if (-not (Test-Path -LiteralPath $hardeningModule -PathType Leaf)) {
     throw "Windows-Wartungsmodul fehlt / Windows maintenance module missing: ${hardeningModule}"
@@ -107,6 +109,9 @@ $managedFiles = @()
 $seenPaths = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($entry in $manifestData.files) {
     $relativePath = [string] $entry.path
+    if ($relativePath -ieq 'scripts/config/maintenance-execution-contexts.json') {
+        throw 'Der Level-0-Ausfuehrungsvertrag wird nicht verteilt / The Level-0 execution contract is not distributable.'
+    }
     if (-not $relativePath -or [IO.Path]::IsPathRooted($relativePath) -or
         $relativePath -match '[\x00-\x1f]' -or $relativePath.Contains('\') -or
         @($relativePath.Split('/') | Where-Object { -not $_ -or $_ -in '.', '..' -or $_.StartsWith('-') }).Count -gt 0 -or
@@ -120,6 +125,7 @@ foreach ($entry in $manifestData.files) {
     $managedFiles += [pscustomobject]@{
         Path       = $relativePath
         Source     = $sourceFile
+        SourcePath = $relativePath
         Executable = [bool] $entry.executable
     }
 }
@@ -335,12 +341,39 @@ foreach ($repository in $repositories) {
     Write-Host ''
     Write-Host "-> Level $($repository.Level): ${repoPath}"
 
-    foreach ($file in $managedFiles) {
-        $null = Get-HBManagedPath -Root $sourceRoot -RelativePath $file.Path
+    $relativeRepo = [IO.Path]::GetRelativePath($HomeDir, $repoPath).Replace('\', '/')
+    $targetFiles = $managedFiles
+    $casePath = $relativeRepo -cin @('SecureCaseTrackerProjects/SecureCaseTracker-CSharp',
+                                   'secure-case-tracker-projects/SecureCaseTracker-CSharp')
+    if ($seenPaths.Contains($caseTrackerWorkflow)) {
+        $origin = @(& git -C $repoPath config --local --get-all remote.origin.url)
+        $caseOrigin = $LASTEXITCODE -eq 0 -and $origin.Count -eq 1 -and
+            $origin[0] -ceq 'https://github.com/hindermath/securecasetracker-csharp.git'
+        if ($casePath -and -not $caseOrigin) {
+            throw 'CaseTracker/C#: kanonisches origin fehlt / canonical origin mismatch'
+        }
+        if ($caseOrigin -and -not $casePath) {
+            throw 'CaseTracker/C#: kanonischer Pfad fehlt / canonical repository path mismatch'
+        }
+    }
+    if ($casePath -and $seenPaths.Contains($caseTrackerWorkflow)) {
+        $variantSource = Get-HBManagedPath -Root $sourceRoot -RelativePath $caseTrackerVariant
+        if (-not (Test-Path -LiteralPath $variantSource -PathType Leaf)) {
+            throw 'CaseTracker/C#: Paketvariante fehlt / package variant missing'
+        }
+        $targetFiles = @($managedFiles | ForEach-Object {
+            if ($_.Path -ceq $caseTrackerWorkflow) {
+                [pscustomobject]@{ Path = $_.Path; Source = $variantSource
+                    SourcePath = $caseTrackerVariant; Executable = $_.Executable }
+            } else { $_ }
+        })
+    }
+    foreach ($file in $targetFiles) {
+        $null = Get-HBManagedPath -Root $sourceRoot -RelativePath $file.SourcePath
         $null = Get-HBManagedPath -Root $repoPath -RelativePath $file.Path -AllowMissingParent
     }
 
-    $dirtyFiles = @($managedFiles | Where-Object {
+    $dirtyFiles = @($targetFiles | Where-Object {
         Test-HBManagedPathDirty -Repository $repoPath -File $_
     })
     if ($dirtyFiles.Count -gt 0) {
@@ -352,8 +385,30 @@ foreach ($repository in $repositories) {
         continue
     }
 
+    # Refuse to overwrite additional committed CaseTracker adaptations.
+    if ($casePath -and $seenPaths.Contains($caseTrackerWorkflow) -and -not $preview -and -not $CheckOnly) {
+        $targetWorkflow = Get-HBManagedPath -Root $repoPath -RelativePath $caseTrackerWorkflow -AllowMissingParent
+        if (-not (Test-HBFileMatches -Repository $repoPath -Source $variantSource -Target $targetWorkflow `
+                 -RepositoryRelativePath $caseTrackerWorkflow -Executable $false)) {
+            $expected = $manifestData.PSObject.Properties['caseTrackerCSharpWorkflowPredecessorSha256']
+            $actual = ''
+            if (Test-Path -LiteralPath $targetWorkflow -PathType Leaf) {
+                $bytes = [IO.File]::ReadAllBytes($targetWorkflow)
+                $text = [Text.Encoding]::UTF8.GetString($bytes).Replace("`r`n", "`n")
+                $stream = [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes($text))
+                try { $actual = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash.ToLowerInvariant() }
+                finally { $stream.Dispose() }
+            }
+            if ($null -eq $expected -or $actual -cne $expected.Value) {
+                Write-Warning 'CaseTracker/C#: unbekannter Workflow-Stand, keine Dateien kopiert / unknown workflow revision; no files copied'
+                $reposSkipped++
+                continue
+            }
+        }
+    }
+
     $repoDifferences = 0
-    foreach ($file in $managedFiles) {
+    foreach ($file in $targetFiles) {
         $target = Get-HBManagedPath -Root $repoPath -RelativePath $file.Path -AllowMissingParent
         if (-not (Test-HBRawFileMatches -Source $file.Source -Target $target -Executable $file.Executable)) {
             $rawDifferences++
@@ -364,8 +419,9 @@ foreach ($repository in $repositories) {
             continue
         }
 
-        $exceptionReason = Get-HBPropagationExceptionReason -Repository $repoPath `
-            -RepositoryRelativePath $file.Path
+        $exceptionReason = if ($file.SourcePath -ceq $file.Path) {
+            Get-HBPropagationExceptionReason -Repository $repoPath -RepositoryRelativePath $file.Path
+        }
         if ($null -ne $exceptionReason -and
             (Test-Path -LiteralPath $target -PathType Leaf) -and
             (Test-HBExecutableMode -Path $target -Executable $file.Executable)) {
@@ -388,7 +444,7 @@ foreach ($repository in $repositories) {
             continue
         }
         if ($PSCmdlet.ShouldProcess($target, 'Kanonische Wartungsdatei kopieren / Copy canonical maintenance file')) {
-            Copy-HBManagedFileAtomic -SourceRoot $sourceRoot -SourceRelativePath $file.Path `
+            Copy-HBManagedFileAtomic -SourceRoot $sourceRoot -SourceRelativePath $file.SourcePath `
                 -Root $repoPath -RelativePath $file.Path -CreateParent
             if (-not $IsWindows) {
                 if ($file.Executable) {
