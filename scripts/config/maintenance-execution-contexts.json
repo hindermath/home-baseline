@@ -1,10 +1,10 @@
 {
-  "approvalBindingSha256": "a6d5e1c80669b8cd19fbfef1359eebf80044aae5af5f6b9fd41382690db9db72",
-  "approvalPath": "home-baseline-source/docs/maintenance/secure-trader-owner-approval-2026-11-30.md",
-  "approvalSha256": "9f7de93b52d67abec8e590fd502b64749ffb540beefd089d04b418ec7004f13e",
+  "approvalBindingSha256": "62c5a840bf6e0a66cffc5d8eabfcc32db860a710818ae4fbf15ebd430567e4af",
+  "approvalPath": "home-baseline-source/docs/maintenance/secure-trader-owner-approval-2026-12-03.md",
+  "approvalSha256": "decf22d71ef58057697f5ebc77797e38cd98b44012f92398269841a694a282aa",
   "approvalTrustState": "OwnerApproved",
-  "approvedImage": "sha256:1fc6d2694a587477f99aa089f5dd45508b2bcc7aae91f605cfa316bdc1dc087d",
-  "approvedSourceSha256": "23726ae059dcb668df2f682e0202899aeae85da906282f298866a88b68e89822",
+  "approvedImage": "sha256:839399efcfe2a1f5cbd6d0e6167cfdffd4053b4b88c82f454e4f9d749f739d86",
+  "approvedSourceSha256": "c8f2a451125db03ba6e8346892c6dab4b9b35e5f7d85bda8693b0c2eca36bdea",
   "container": "absdd-image-sandbox_ade_1",
   "expiresOn": "2026-12-31",
   "mounts": [
@@ -23,6 +23,6 @@
   ],
   "schemaVersion": 3,
   "source": "/opt/home-baseline",
-  "sourceRevision": "b041a4734b7e2220e128ae9075af7b48fc37efca",
+  "sourceRevision": "efe7cd80a94527bc310826e3306e7296237f9a05",
   "user": "adedev"
 }
