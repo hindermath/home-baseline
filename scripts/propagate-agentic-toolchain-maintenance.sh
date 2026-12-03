@@ -8,6 +8,8 @@ SOURCE_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 HOME_DIR="$(cd -- ~ && pwd)"
 REGISTRY="${HOME_DIR}/.home-baseline/level2-repository-registry.json"
 MANIFEST="${SOURCE_ROOT}/scripts/config/agentic-toolchain-maintenance-files.json"
+CASETRACKER_WORKFLOW='.github/workflows/maintenance-tui.yml'
+CASETRACKER_VARIANT="scripts/variants/secure-casetracker-csharp/${CASETRACKER_WORKFLOW}"
 
 DRY_RUN=0
 CHECK_ONLY=0
@@ -113,6 +115,8 @@ for entry in data["files"]:
     ):
         raise SystemExit(f"Invalid managed path: {path!r}")
     parts = path.split("/")
+    if path.casefold() == "scripts/config/maintenance-execution-contexts.json":
+        raise SystemExit("The Level-0 execution contract is not a distributable project file")
     if any(part in ("", ".", "..") or part.startswith("-") for part in parts) or path in seen:
         raise SystemExit(f"Unsafe or duplicate managed path: {path!r}")
     seen.add(path)
@@ -329,7 +333,7 @@ file_mode_matches() {
 
 raw_file_matches() {
   local source_file="$1" target_file="$2" executable="$3" repo="$4" relative_path="$5"
-  sdh_assert_safe_managed_source "$SOURCE_ROOT" "$relative_path" || return 2
+  sdh_assert_safe_managed_source "$SOURCE_ROOT" "${source_file#"${SOURCE_ROOT}/"}" || return 2
   sdh_assert_safe_managed_destination "$repo" "$relative_path" || return 2
   [ -f "$target_file" ] && cmp -s -- "$source_file" "$target_file" && file_mode_matches "$target_file" "$executable"
 }
@@ -337,7 +341,7 @@ raw_file_matches() {
 file_matches() {
   local repo="$1" source_file="$2" target_file="$3" relative_path="$4" executable="$5"
   local source_hash target_hash
-  sdh_assert_safe_managed_source "$SOURCE_ROOT" "$relative_path" || return 2
+  sdh_assert_safe_managed_source "$SOURCE_ROOT" "${source_file#"${SOURCE_ROOT}/"}" || return 2
   sdh_assert_safe_managed_destination "$repo" "$relative_path" || return 2
   [ -f "$target_file" ] || return 1
   source_hash="$(git -C "$repo" hash-object --path="$relative_path" -- "$source_file" 2>/dev/null)" || return 1
@@ -348,7 +352,7 @@ file_matches() {
 managed_path_is_dirty() {
   local repo="$1" relative_path="$2" source_file="$3" executable="$4"
   local target_file="${repo}/${relative_path}"
-  sdh_assert_safe_managed_source "$SOURCE_ROOT" "$relative_path" || return 2
+  sdh_assert_safe_managed_source "$SOURCE_ROOT" "${source_file#"${SOURCE_ROOT}/"}" || return 2
   sdh_assert_safe_managed_destination "$repo" "$relative_path" || return 2
   if file_matches "$repo" "$source_file" "$target_file" "$relative_path" "$executable"; then
     return 1
@@ -362,6 +366,7 @@ managed_path_is_dirty() {
 
 process_repository() {
   local level="$1" repo="$2" index relative_path executable source_file target_file
+  local source_relative case_variant=0 origin
   local exception target_mode dirty=0 drift=0
   REPOS_TOTAL=$((REPOS_TOTAL + 1))
   echo ""
@@ -372,12 +377,34 @@ process_repository() {
     relative_path="${MANAGED_PATHS[$index]}"
     sdh_assert_safe_managed_source "$SOURCE_ROOT" "$relative_path" || return 2
     sdh_assert_safe_managed_destination "$repo" "$relative_path" || return 2
+    if [ "$relative_path" = "$CASETRACKER_WORKFLOW" ]; then
+      origin="$(git -C "$repo" config --local --get-all remote.origin.url || true)"
+      case "$repo" in
+        "${HOME_DIR%/}/SecureCaseTrackerProjects/SecureCaseTracker-CSharp"|"${HOME_DIR%/}/secure-case-tracker-projects/SecureCaseTracker-CSharp")
+          if [ "$origin" != 'https://github.com/hindermath/securecasetracker-csharp.git' ]; then
+            warn 'CaseTracker/C#: kanonisches origin fehlt / canonical origin mismatch'
+            return 2
+          fi
+          sdh_assert_safe_managed_source "$SOURCE_ROOT" "$CASETRACKER_VARIANT" || return 2
+          case_variant=1
+          ;;
+        *)
+          if [ "$origin" = 'https://github.com/hindermath/securecasetracker-csharp.git' ]; then
+            warn 'CaseTracker/C#: kanonischer Pfad fehlt / canonical repository path mismatch'
+            return 2
+          fi
+          ;;
+      esac
+    fi
   done
 
   for index in "${!MANAGED_PATHS[@]}"; do
     relative_path="${MANAGED_PATHS[$index]}"
     executable="${MANAGED_EXECUTABLE[$index]}"
     source_file="${SOURCE_ROOT}/${relative_path}"
+    if [ "$case_variant" -eq 1 ] && [ "$relative_path" = "$CASETRACKER_WORKFLOW" ]; then
+      source_file="${SOURCE_ROOT}/${CASETRACKER_VARIANT}"
+    fi
     if managed_path_is_dirty "$repo" "$relative_path" "$source_file" "$executable"; then
       warn "Lokale Aenderung an verwalteter Datei / local managed-file change: ${repo}/${relative_path}"
       dirty=1
@@ -389,10 +416,31 @@ process_repository() {
     return
   fi
 
+  # Never overwrite additional committed CaseTracker adaptations in a generic repair.
+  if [ "$case_variant" -eq 1 ] && [ "$DRY_RUN" -eq 0 ] && [ "$CHECK_ONLY" -eq 0 ] &&
+     ! file_matches "$repo" "${SOURCE_ROOT}/${CASETRACKER_VARIANT}" "${repo}/${CASETRACKER_WORKFLOW}" "$CASETRACKER_WORKFLOW" false; then
+    if ! python3 - "$MANIFEST" "${repo}/${CASETRACKER_WORKFLOW}" <<'PYEOF'
+import hashlib, json, pathlib, sys
+manifest, target = map(pathlib.Path, sys.argv[1:])
+expected = json.loads(manifest.read_text(encoding="utf-8")).get("caseTrackerCSharpWorkflowPredecessorSha256")
+if not target.is_file() or hashlib.sha256(target.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != expected:
+    raise SystemExit(1)
+PYEOF
+    then
+      warn 'CaseTracker/C#: unbekannter Workflow-Stand, keine Dateien kopiert / unknown workflow revision; no files copied'
+      REPOS_SKIPPED=$((REPOS_SKIPPED + 1))
+      return
+    fi
+  fi
+
   for index in "${!MANAGED_PATHS[@]}"; do
     relative_path="${MANAGED_PATHS[$index]}"
     executable="${MANAGED_EXECUTABLE[$index]}"
-    source_file="${SOURCE_ROOT}/${relative_path}"
+    source_relative="$relative_path"
+    if [ "$case_variant" -eq 1 ] && [ "$relative_path" = "$CASETRACKER_WORKFLOW" ]; then
+      source_relative="$CASETRACKER_VARIANT"
+    fi
+    source_file="${SOURCE_ROOT}/${source_relative}"
     target_file="${repo}/${relative_path}"
     if ! raw_file_matches "$source_file" "$target_file" "$executable" "$repo" "$relative_path"; then
       RAW_DIFFERENCES=$((RAW_DIFFERENCES + 1))
@@ -402,7 +450,8 @@ process_repository() {
       continue
     fi
     sdh_assert_safe_managed_destination "$repo" "$relative_path" || return 2
-    if [ -f "$target_file" ] &&
+    if [ "$source_relative" = "$relative_path" ] &&
+       [ -f "$target_file" ] &&
        file_mode_matches "$target_file" "$executable" &&
        git -C "$repo" ls-files --error-unmatch -- "$relative_path" >/dev/null 2>&1 &&
        exception="$(exception_reason "$repo" "$relative_path")"; then
@@ -423,7 +472,7 @@ process_repository() {
       else
         target_mode=0644
       fi
-      sdh_copy_managed_file_atomic "$SOURCE_ROOT" "$relative_path" "$repo" "$relative_path" "$target_mode"
+      sdh_copy_managed_file_atomic "$SOURCE_ROOT" "$source_relative" "$repo" "$relative_path" "$target_mode"
       echo "  [CHANGED] ${relative_path}"
     fi
   done

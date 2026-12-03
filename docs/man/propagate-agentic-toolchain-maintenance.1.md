@@ -38,6 +38,17 @@ Dateien und loescht nichts. Wenn eine verwaltete Zieldatei lokal veraendert
 oder als abweichende unversionierte Datei vorhanden ist, wird das gesamte
 Repository uebersprungen. Andere lokale Aenderungen bleiben unberuehrt.
 
+Der Level-0-Ausfuehrungsvertrag wird nicht verteilt. Bereits vorhandene
+Projektkopien bleiben unveraendert und erteilen keine Freigabe fuer eine
+Secure-Trader-Flottenwartung. Den regulaeren Lauf von der zentralen
+Level-0-Quelle starten. CaseTracker/C# erhaelt am kanonischen
+Repo-Pfad und mit passendem Origin eine gepruefte Maintenance-TUI-Variante:
+Sie behaelt `global.json`, .NET 10 und den vollstaendigen Git-Verlauf bei.
+Der Vergleich prueft die Datei gegen diese Variante; zusaetzliche Aenderungen
+zaehlen als Drift. Beim Schreiben wird nur der im Manifest per SHA-256
+gebundene Vorgaenger ersetzt. Ein unbekannter Stand sperrt das gesamte
+Ziel. Die Variante selbst ist eine gebundene Level-0-Referenz.
+
 Das Manifest darf eng begrenzte, begruendete Ausnahmen fuer ein exaktes Paar
 aus registriertem Repository-Pfad und verwaltetem Dateipfad enthalten. Eine
 Ausnahme gilt nur, wenn die abweichende Zieldatei vorhanden, Git-getrackt,
@@ -64,6 +75,16 @@ directories remain untouched. It copies only missing or different files and
 deletes nothing. If a managed target file has a local modification or exists
 as a different untracked file, the complete repository is skipped. Other local
 changes remain untouched.*
+
+*The Level-0 execution contract is not distributed. Existing project copies
+remain untouched and do not authorize Secure Trader fleet maintenance. Start
+regular maintenance from the central Level-0 source. At the canonical
+repository path and with its expected
+origin, CaseTracker/C# receives a reviewed Maintenance TUI variant retaining
+`global.json`, .NET 10 and full Git history. Comparison uses the expected
+variant; additional changes count as drift. A write replaces only the
+predecessor bound by SHA-256 in the manifest. An unknown revision blocks the
+whole target. The variant itself is a bound Level-0 reference.*
 
 *The manifest may contain narrowly scoped, justified exceptions for an exact
 pair of registered repository path and managed file path. An exception applies

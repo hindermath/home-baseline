@@ -199,7 +199,9 @@ class ExecutionContextTests(unittest.TestCase):
         with patch.object(Path, "read_bytes", changed):
             self.assertEqual(baseline, context.source_binding_sha256(context.source_bindings(source)))
         for relative in ("scripts/config/agentic-toolchain-maintenance-files.json",
-                         "scripts/lib/maintenance_container_worker.py", "scripts/lib/maintenance_execution_context.py"):
+                         "scripts/lib/maintenance_container_worker.py", "scripts/lib/maintenance_execution_context.py",
+                         "scripts/propagate-agentic-toolchain-maintenance.ps1",
+                         "scripts/variants/secure-casetracker-csharp/.github/workflows/maintenance-tui.yml"):
             altered = {**bindings, relative: "d" * 64}
             self.assertNotEqual(baseline, context.source_binding_sha256(altered))
 
