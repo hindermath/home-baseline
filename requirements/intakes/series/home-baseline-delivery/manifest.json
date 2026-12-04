@@ -7,16 +7,16 @@
   "status": "Active",
   "orderedTargets": [
     {
-      "path": "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+      "path": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
       "role": "Primary",
       "normalizedSha256": "d9e066a4f2ae58a3706495c0c60919c47fd802b353ecd6939c8b65ad1cbd7983",
-      "status": "Eligible"
+      "status": "Completed"
     },
     {
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
       "role": "OrderedMember",
       "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
-      "status": "Pending"
+      "status": "Eligible"
     },
     {
       "path": "Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md",
@@ -63,7 +63,7 @@
     {
       "path": "Lastenheft_Preset-Secure-Development-Assurance-Governance.md",
       "role": "OrderedMember",
-      "normalizedSha256": "a69ccbc6082382cfbb63ab4173e50187b435a95a88fc3e772138ba81b9700dbf",
+      "normalizedSha256": "a6fc862177faea4e2e404815fac73e73821038fe905a04019d6c3d24d180e8c8",
       "status": "Blocked"
     },
     {
@@ -206,13 +206,13 @@
     }
   ],
   "roots": [
-    "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+    "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
     "Lastenheft_CICD_Pipeline_Konfiguration.md",
     "Lastenheft_PowerShell_Cmdlets.md"
   ],
   "dependencies": [
     {
-      "from": "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+      "from": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
       "to": "Lastenheft_Secure-Development-Container-Hardening.md",
       "kind": "PreferredSerialOrder",
       "binding": false
@@ -512,12 +512,23 @@
     "specs/intake-authoring-receipts/secure-development-rl-cl-preset-gap-audit.json",
     "specs/intake-authoring-receipts/preset-secure-development-assurance-governance.json",
     "specs/intake-authoring-receipts/secure-development-baseline-3.3-synchronisierung.json",
-    "specs/intake-authoring-receipts/absdd-secure-development-assurance-adoption.json"
+    "specs/intake-authoring-receipts/absdd-secure-development-assurance-adoption.json",
+    "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+    "specs/032-linked-intake-evidence/autonomous-run-state.json",
+    "specs/032-linked-intake-evidence/retrospective.md"
   ],
   "evidenceSources": [
     "specs/025-rl-se-self-assessment/autonomous-run-gate-evidence.json",
     "specs/025-rl-se-self-assessment/pr-evidence.md",
     "specs/025-rl-se-self-assessment/retrospective.md",
     "docs/security/secure-development/2026-08-05-home-baseline-rl-se-self-assessment/assessment-summary.md"
+  ],
+  "featureEvidence": [
+    {
+      "intakePath": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+      "featurePath": "specs/032-linked-intake-evidence",
+      "proofKind": "ReviewedLegacyMapping",
+      "reviewed": true
+    }
   ]
 }

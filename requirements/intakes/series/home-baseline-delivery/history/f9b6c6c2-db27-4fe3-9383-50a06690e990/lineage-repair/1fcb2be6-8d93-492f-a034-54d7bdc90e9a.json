@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "1fcb2be6-8d93-492f-a034-54d7bdc90e9a",
+  "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.2"
+  },
+  "createdAt": "2026-08-01T23:13:54Z",
+  "operation": {
+    "operationId": "9f1a9d1c-1e28-47a3-b06a-b0a861cba0dd",
+    "type": "Update",
+    "authorityEvidence": "Explicit MergeAndSync authority requires the causal Feature-023 archive, evidence-bound Position-5 handoff, and no automatic successor start inside the closeout."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "requirements/intakes/series/home-baseline-delivery/manifest.json",
+    "normalizedSha256": "d181e6260239c33ef46203da4485ea65c259f08b2dc73e2ce1357665077c1050"
+  },
+  "supersedes": {
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8929196d-f137-4266-8853-c6a42559e224.json",
+    "receiptNormalizedSha256": "6e95088f2bbb7793c1142d1d54f48c05ad59c9daf0bc60349f8028bbd73c3c7e",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/9f1a9d1c-1e28-47a3-b06a-b0a861cba0dd/manifest.json",
+    "manifestArchiveSha256": "1f660d0c1abf7330d067093f0662320ac4688f90d0a9061b8b2e54cedd38d209"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status"
+}

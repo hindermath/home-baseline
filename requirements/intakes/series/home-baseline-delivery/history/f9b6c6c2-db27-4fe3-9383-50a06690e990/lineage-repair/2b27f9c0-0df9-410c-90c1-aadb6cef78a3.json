@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "2b27f9c0-0df9-410c-90c1-aadb6cef78a3",
+  "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.3"
+  },
+  "createdAt": "2026-09-01T17:32:50Z",
+  "operation": {
+    "operationId": "7fe67a1c-4838-41a6-8a90-229726fd89cc",
+    "type": "Update",
+    "authorityEvidence": "Current explicit $speckit-intake-repair authority; this series update is limited to propagating the repaired Position 39 target hash without changing order, role, lifecycle, roots, or dependencies."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "requirements/intakes/series/home-baseline-delivery/manifest.json",
+    "normalizedSha256": "6d179988520f93e086b4a22d522e3ad26ecee5a94091dd72c016b0066835c907"
+  },
+  "supersedes": {
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2706d68b-778c-40c2-8fc5-d411d4f9c1d3.json",
+    "receiptNormalizedSha256": "6ec1f3908cf12125b309418774a536dbfc63091fbc6a5ccbe994f89ddb752e9c",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/7fe67a1c-4838-41a6-8a90-229726fd89cc/manifest.json",
+    "manifestArchiveSha256": "49ba2884b11a98f9e426afc1674455fadcca7c8f5e4e949e49a5c56aa791801e"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status"
+}

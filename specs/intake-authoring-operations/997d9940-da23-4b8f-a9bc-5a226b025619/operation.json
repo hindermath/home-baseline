@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "997d9940-da23-4b8f-a9bc-5a226b025619",
+  "type": "Update",
+  "status": "Completed",
+  "createdAt": "2026-12-04T22:25:32Z",
+  "authorityEvidence": "Current user authorization to publish two separate PRs: Feature 030 administrative closeout and the Home Baseline series correction for Features 032 and the stale Position 15 binding. No feature execution or merge authority.",
+  "proposalPath": "specs/intake-authoring-operations/997d9940-da23-4b8f-a9bc-5a226b025619/proposal.json",
+  "proposalNormalizedSha256": "566b66bd49ee15e2037b1b326f008699c3831decdb7b8e4c94d9d3df93fea42d",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Thorsten Hindermann",
+    "approvedAt": "2026-12-04T22:25:32Z",
+    "evidence": "Current user authorization to publish two separate PRs: Feature 030 administrative closeout and the Home Baseline series correction for Features 032 and the stale Position 15 binding. No feature execution or merge authority."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/997d9940-da23-4b8f-a9bc-5a226b025619/staging",
+  "intendedTargets": [
+    "Lastenheft_Preset-Secure-Development-Assurance-Governance.md"
+  ],
+  "validatedTargets": [
+    "Lastenheft_Preset-Secure-Development-Assurance-Governance.md"
+  ],
+  "publishedTargets": [
+    "Lastenheft_Preset-Secure-Development-Assurance-Governance.md"
+  ],
+  "rollbackBoundary": "Existing intake bytes unchanged; restore previous receipt and series together if validation fails.",
+  "failure": {
+    "class": "N/A",
+    "message": "N/A"
+  },
+  "nextAction": "$speckit-intake-review Lastenheft_Preset-Secure-Development-Assurance-Governance.md"
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeUpdateProposal",
+  "target": "Lastenheft_Preset-Secure-Development-Assurance-Governance.md",
+  "intakeId": "d4ccfbee-2c51-4524-919d-48190f89d05e",
+  "authorityEvidence": "Current user authorization to publish two separate PRs: Feature 030 administrative closeout and the Home Baseline series correction for Features 032 and the stale Position 15 binding. No feature execution or merge authority.",
+  "scope": "Rebind intake and one refreshed guidance source to already merged publication and field-test notes. Preserve intake content, delivery mode and blocked lifecycle.",
+  "targetNormalizedSha256Before": "a69ccbc6082382cfbb63ab4173e50187b435a95a88fc3e772138ba81b9700dbf",
+  "targetNormalizedSha256After": "a6fc862177faea4e2e404815fac73e73821038fe905a04019d6c3d24d180e8c8",
+  "changedGuidanceSource": "docs/security/secure-development/README.md",
+  "reviewDisposition": "No active Position 15 review result found. ReadyForReview requires a fresh separate Intake Review.",
+  "archive": {
+    "receiptPath": "specs/intake-authoring-receipts/history/preset-secure-development-assurance-governance-997d9940-da23-4b8f-a9bc-5a226b025619.json",
+    "receiptNormalizedSha256": "b013b5fec12944c938a7da4070b8a87c39d2c128a654ce55b29c5d738a7f09e8",
+    "targetNormalizedSha256": "a69ccbc6082382cfbb63ab4173e50187b435a95a88fc3e772138ba81b9700dbf",
+    "archiveTargetPath": "specs/intake-authoring-archive/d4ccfbee-2c51-4524-919d-48190f89d05e/997d9940-da23-4b8f-a9bc-5a226b025619/target.md",
+    "archiveReceiptPath": "specs/intake-authoring-archive/d4ccfbee-2c51-4524-919d-48190f89d05e/997d9940-da23-4b8f-a9bc-5a226b025619/receipt.json"
+  }
+}
