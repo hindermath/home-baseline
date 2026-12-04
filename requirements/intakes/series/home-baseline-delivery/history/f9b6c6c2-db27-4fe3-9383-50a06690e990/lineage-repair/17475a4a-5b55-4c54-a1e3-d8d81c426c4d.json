@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "17475a4a-5b55-4c54-a1e3-d8d81c426c4d",
+  "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.2"
+  },
+  "createdAt": "2026-07-31T14:49:12Z",
+  "operation": {
+    "operationId": "39342082-7f04-46b2-8407-c6a9f3fb9bc6",
+    "type": "Update",
+    "authorityEvidence": "Current explicit user instruction to create the maintenance TUI and wrapper regression-hardening intake, place it before D4 as the sole declared Eligible root, retain D4 as an independent Pending root, preserve all 44 edges, and deliver through MergeAndSync with the bounded Admin-Bypass."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "requirements/intakes/series/home-baseline-delivery/manifest.json",
+    "normalizedSha256": "fbad9e035d6b0882ffc60158e122c5ae55647c36a6fe6cff85f84d65f7ca6e81"
+  },
+  "supersedes": {
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5dc6349a-8463-4548-90e7-e8cb4491fbc0.json",
+    "receiptNormalizedSha256": "169c5dff41784d09b5616f1665fd291cc8e7eea52b06672b6e2e9dbe4996a8d0",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/39342082-7f04-46b2-8407-c6a9f3fb9bc6/manifest.json",
+    "manifestArchiveSha256": "fbe5457d9b9d174665a5cf30d9173b8b35dcc0a25654d729dec061afe63510a0"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status"
+}

@@ -184,7 +184,8 @@ den terminalen Abschluss-Commit `3f17f878` abgeschlossen. Es begrenzt
 automatische GitHub-Copilot-Reviews auf acht benannte Public-Repositories und
 genau ein Lite-Review pro qualifizierendem Pull Request. Der G4-Knoten und
 seine bindende Kante zu Position 7 sind deshalb aus der aktiven Serie entfernt;
-Position 39 bleibt der einzige bevorzugte `Eligible`-Kandidat.
+Position 39 ist nach Feature 032 abgeschlossen. Position 7 ist der einzige
+bevorzugte `Eligible`-Kandidat.
 
 *G3 reduced private GitHub Actions minutes through registry-based CI profiles,
 mandatory local gates, and HEAD-bound evidence. Feature 029, PR #247, and the
@@ -193,20 +194,21 @@ completed as Feature 031 through PRs #260, #261, and #262 plus terminal
 completion commit `3f17f878`. It limits automatic Copilot review to eight named
 public repositories and one Lite review per qualifying pull request. The G4
 node and its binding edge to item 7 have therefore been removed from the active
-series; item 39 remains the sole preferred `Eligible` candidate.*
+series. Item 39 completed as Feature 032. Item 7 is the sole preferred
+`Eligible` candidate.*
 
 ```text
 G3 Actions-Budget und Stage B [abgeschlossen / completed]
 G4 Copilot-Review-Governance [abgeschlossen / completed, archiviert / archived]
-39 Verlinkte Abarbeitungsreihenfolgen [Eligible, vorgezogen / promoted]
+39 Verlinkte Abarbeitungsreihenfolgen [Completed, archiviert / archived]
   - - [PreferredSerialOrder, nicht bindend / advisory] - ->
-7 Container-Haertung [Pending]
+7 Container-Haertung [Eligible]
 ```
 
-Der `Eligible`-Status von Position 39 erteilt keine Start-, GitHub-Schreib-,
+Der `Eligible`-Status von Position 7 erteilt keine Start-, GitHub-Schreib-,
 Commit-, Push-, Merge- oder Bypass-Autoritaet.
 
-*Item 39's `Eligible` lifecycle state grants no start, GitHub-write, commit,
+*Item 7's `Eligible` lifecycle state grants no start, GitHub-write, commit,
 push, merge, or bypass authority.*
 
 ## Aktive Reihenfolge / Active Order
@@ -219,13 +221,12 @@ Manifest als bevorzugtes `Eligible` deklariert.
 37 binding or advisory dependencies. Exactly one target is
 declared as the preferred `Eligible` candidate in the manifest.*
 
-Die stabilen sichtbaren Kennungen bleiben erhalten. Position 39 wird als
-`vorgezogen / promoted` zuerst ausgefuehrt und steht deshalb auf aktivem
-Manifestplatz 1; die nachfolgenden Nummern werden nicht umbenannt.
+Die stabilen sichtbaren Kennungen bleiben erhalten. Position 39 steht als
+abgeschlossener Nachweis auf Manifestplatz 1. Position 7 folgt als bevorzugter
+Kandidat.
 
-*Stable visible identifiers remain unchanged. Item 39 is promoted for the next
-execution and therefore occupies active manifest position 1; later visible
-identifiers are not renamed.*
+*Stable visible identifiers are preserved. Item 39 occupies manifest position 1
+as completed evidence. Item 7 follows as the preferred candidate.*
 
 | Reihenfolge / Order | Lastenheft | Zweck / Purpose |
 |---:|---|---|
@@ -235,9 +236,9 @@ identifiers are not renamed.*
 | 5 (abgeschlossen / completed) | `Lastenheft_Mitgeltende-Dokumente-Spec-Kit-Verzahnung.024-mitgeltende-dokumente-verzahnung.md` | Feature 024 und PR #208 haerteten die bestehende Mapping-Oberflaeche mit deterministischem Proof fuer zwoelf Checklisten, 157 Punkte, 15 Dokumente und das Acht-plus-drei-Profil. / Feature 024 and PR #208 hardened the existing mapping surface with deterministic proof for twelve checklists, 157 points, 15 documents, and the eight-plus-three profile. |
 | 6 (abgeschlossen / completed) | `Lastenheft_RL-SE-Checklist-Selbstpruefung.025-rl-se-self-assessment.md` | Feature 025 und PR #214 lieferten je Sprachhaelfte 159 eindeutige Entscheidungen und 21 Evidence-Eintraege. Die 149 Remediation-Kandidaten bleiben getrennte Folgearbeit. / Feature 025 and PR #214 delivered 159 unique decisions and 21 evidence records per language half. The 149 remediation candidates remain separate follow-up work. |
 | G3 (abgeschlossen / completed) | `Lastenheft_Flottenweite-CI-Budget-Governance-und-Actions-Rationalisierung.029-ci-budget-governance.md` und `Lastenheft_Flottenweite-CI-Budget-Governance-Stage-B-Rollout.030-stage-b-rollout.md` | Feature 029, PR #247 sowie der Stage-B-Flottenrollout über PRs #258 und #259 lieferten die Actions-Budget-Baseline und konvergierten 48 von 48 Repositories. / Feature 029, PR #247, and the Stage B fleet rollout through PRs #258 and #259 delivered the Actions budget baseline and converged all 48 repositories. |
-| 39 (`Eligible`, vorgezogen / promoted) | `Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md` | Harmonisiert als naechster bevorzugter Intake verlinkte Intake-Dateien, typisierte Abhaengigkeiten und abgeschlossene Spec-Kit-Feature-Nachweise in sieben Herzensprojekt-Repositories. Der Status erteilt keine Implementierungs- oder Delivery-Autoritaet. / As the next preferred intake, harmonizes linked intake files, typed dependencies, and completed Spec Kit feature evidence across seven passion-project repositories. The status grants no implementation or delivery authority. |
+| 39 (`Completed`, archiviert / archived) | [Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md](specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md) | Feature 032 schloss die verlinkte Reihenfolge in sieben Herzensprojekten ab. / Feature 032 completed the linked order views across seven passion projects. |
 | G4 (abgeschlossen / completed, archiviert / archived) | `Lastenheft_Flottenweite-GitHub-Copilot-Review-Governance-und-Kostenbegrenzung.031-github-copilot-review-governance.md` | Feature 031, PRs #260 bis #262 und Abschluss-Commit `3f17f878` begrenzen automatische Copilot-Reviews auf acht Repositories und ein Lite-Review ohne Draft-/Push-Wiederholung. / Feature 031, PRs #260 through #262, and completion commit `3f17f878` limit automatic Copilot reviews to eight repositories and one Lite review without draft/push repetition. |
-| 7 (`Pending`, beratend nach Position 39 / advisory after item 39) | `Lastenheft_Secure-Development-Container-Hardening.md` | Leitet Anforderungen fuer einen sicheren Entwicklungscontainer ab. Das bindende G4-Gate ist abgeschlossen; nur die sichtbare serielle Einordnung hinter Position 39 bleibt. / Derives requirements for a secure development container. Its binding G4 gate is complete; only its visible serial position after item 39 remains. |
+| 7 (`Eligible`, beratend nach Position 39 / advisory after item 39) | `Lastenheft_Secure-Development-Container-Hardening.md` | Leitet Anforderungen fuer einen sicheren Entwicklungscontainer ab. Das bindende G4-Gate ist abgeschlossen; nur die sichtbare serielle Einordnung hinter Position 39 bleibt. / Derives requirements for a secure development container. Its binding G4 gate is complete; only its visible serial position after item 39 remains. |
 | 8 | `Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md` | Bereitet MSL-basierte Level-2-Repositories auf spaetere Sandbox-gestuetzte Secure-Development-Haertung vor, ohne diese Haertung zu starten. / Prepares MSL-based level-2 repositories for later sandbox-supported secure-development hardening without starting that hardening. |
 | 9 | `Lastenheft_CICD_Pipeline_Konfiguration.md` | Prüft und härtet die CI/CD-Basis nach der dokumentierten Governance-Logik. / Reviews and hardens the CI/CD baseline according to the documented governance logic. |
 | 10 | `Lastenheft_PowerShell_Cmdlets.md` | Prüft PowerShell-Cmdlet-Konventionen und Windows-Parität und liefert damit eine Oberfläche für die nachfolgende Dokumentation. / Reviews PowerShell cmdlet conventions and Windows parity and provides a surface for the following documentation work. |
@@ -278,7 +279,7 @@ frühere Series-Reviews hashbedingt archiviert. Der aktuelle
 Schema-1.1-Series-Review belegt den archivierten Vorstand mit 32 Zielen, drei
 Roots und 36 Abhängigkeiten. Das aktuelle Manifest umfasst nach dem
 G3-/Stage-B- und G4-Abschluss 33 Ziele, drei Roots und 37 Abhängigkeiten und deklariert
-Position 39 als einzigen bevorzugten `Eligible`-Kandidaten. Vor einem später ausdrücklich autorisierten
+Position 7 als einzigen bevorzugten `Eligible`-Kandidaten. Vor einem später ausdrücklich autorisierten
 Lauf werden zuerst `$speckit-intake-series-status` und der zum ausgewählten
 Ziel gehörende `$speckit-intake-review` ausgeführt.
 
@@ -287,7 +288,7 @@ validator separately reports every target without incomplete binding
 predecessors as computationally eligible. The schema-1.1 Series review covers
 the archived predecessor with 32 targets, three roots, and 36 dependencies.
 The current manifest contains 33 targets, three roots, and 37 dependencies
-after G3, Stage B, and G4 completion and declares item 39 as the sole preferred Eligible
+after G3, Stage B, and G4 completion and declares item 7 as the sole preferred Eligible
 candidate. Before any later
 explicitly authorized run, execute `$speckit-intake-series-status` and the
 Intake Review for the selected target.*
@@ -318,9 +319,9 @@ D5 Level-0-Architektur und Sprache [abgeschlossen / completed]
 6 RL-SE-Selbstpruefung [abgeschlossen / completed]
 G3 Actions-Budget und Stage B [abgeschlossen / completed]
 G4 Copilot-Review [abgeschlossen / completed, archiviert / archived]
-39 Verlinkte Abarbeitungsreihenfolgen [Eligible]
+39 Verlinkte Abarbeitungsreihenfolgen [Completed, archiviert / archived]
   - - [PreferredSerialOrder, nicht bindend / advisory] - ->
-7 Container-Haertung [Pending] --> 8 Level-2-Sandbox
+7 Container-Haertung [Eligible] --> 8 Level-2-Sandbox
 9 CI/CD [Root]
 10 PowerShell-Cmdlets [Root]
 
@@ -418,21 +419,19 @@ technical start prerequisites:*
 38 Level-0-Checkout und Public-Template-Erstellung [Pending]
 
 39 Verlinkte Abarbeitungsreihenfolgen und Feature-Nachweise
-   [Eligible, vorgezogen / promoted]
+   [Completed, archiviert / archived]
   - - [PreferredSerialOrder, nicht bindend / advisory] - ->
-7 Container-Haertung [Pending]
+7 Container-Haertung [Eligible]
 ```
 
-Die Positionen 7, 38 und 39 besitzen keinen unvollständigen bindenden
-Vorgänger und können vom Validator rechnerisch als unblocked erscheinen.
-Position 39 ist ausdrücklich als einziger bevorzugter `Eligible`-Kandidat
-deklariert. Dieser Status und die sichtbare Position erteilen keine Start- oder
-Delivery-Autorität; die Positionen 7 und 38 bleiben `Pending`.
+Die Positionen 7 und 38 besitzen keinen unvollständigen bindenden Vorgänger.
+Position 7 ist der einzige bevorzugte `Eligible`-Kandidat. Position 38 bleibt
+`Pending`. Position 39 ist archiviert. Ein Start oder eine Lieferung braucht
+weiterhin einen eigenen Auftrag.
 
-*Items 7, 38, and 39 have no incomplete binding predecessor and may therefore
-appear as computationally unblocked. Item 39 is the sole declared preferred
-Eligible candidate. This status and visible order grant no start or delivery
-authority; items 7 and 38 remain Pending.*
+*Items 7 and 38 have no incomplete binding predecessor. Item 7 is the sole
+preferred `Eligible` candidate. Item 38 remains `Pending` and item 39 is
+archived. Starting or delivering work still requires separate authority.*
 
 Nach dem Abschluss von Feature 025 waren die aktiven Roots `7`, `9` und `10`.
 Feature 028 und PR #243 schlossen das spaeter eingefuegte G2-Gate mit
@@ -440,13 +439,13 @@ nachgewiesenem Release und Rollout ab und stellten diese drei Roots wieder her.
 Der abgeschlossene G3-/Stage-B-Strang gab G4 zunaechst als Root frei. Die
 Umbuchung ersetzte G4 durch Position 39 als `Primary`-Root. Nach dem belegten
 G4-Abschluss bleiben Position 39 sowie die Positionen 9 und 10 die drei
-Manifest-Roots. Position 7 ist fachlich nicht mehr blockiert, bleibt aber durch
-die beratende Kante hinter Position 39 als `Pending` eingeordnet.
+Manifest-Roots. Position 39 bleibt als abgeschlossener Root erhalten. Position 7 folgt
+über die weiter beratende Kante als `Eligible`.
 Die Positionen 5 und 6 sind archiviert; ihre Bewertungsgrundlagen bleiben als
 historische Evidence erhalten. G1 und seine sechs
 `RequirementsGovernanceGate`-Kanten bleiben in der archivierten
-Schema-1.1-Review-Evidence nachweisbar. Position 39 ist als naechster serieller
-Kandidat ausgewaehlt; dieser Status startet den Lauf nicht und erteilt keine
+Schema-1.1-Review-Evidence nachweisbar. Position 7 ist als naechster serieller
+Kandidat eingetragen; dieser Status startet den Lauf nicht und erteilt keine
 Release- oder Delivery-Autoritaet. Die weiteren Roots starten nicht automatisch. Die abgeschlossenen
 Features 009 sowie 015 bis 025 sind keine aktiven Serienknoten mehr. Ihre archivierten Lastenhefte
 und Abschluesse bleiben historische Evidence fuer die weitere Reihenfolge.
@@ -472,9 +471,9 @@ G3-zu-G4-Kante und machte G4 zunaechst zum einzigen bevorzugten
 `Eligible`-Kandidaten. Die anschliessende Umbuchung verschob Position 39 an den
 Anfang der aktiven Serie und machte sie zum einzigen bevorzugten
 `Eligible`-Kandidaten. Feature 031 und die PRs #260 bis #262 schlossen G4
-danach nachweislich ab. Der aktuelle Seriennachfolger archiviert G4, entfernt
-seine bindende Kante zu Position 7 und fuehrt die beratende Kante von Position
-39 direkt zu Position 7. Diese Einordnung erteilt keine Start- oder
+danach nachweislich ab. Der damalige Seriennachfolger archivierte G4, entfernte
+seine bindende Kante zu Position 7 und führte die beratende Kante von Position
+39 zu Position 7. Nach Abschluss von 032 ist Position 7 `Eligible`. Diese Einordnung erteilt keine Start- oder
 Delivery-Autoritaet fuer einen Folgelauf.
 
 Die abgeschlossene Position 5 bleibt historische Bewertungsgrundlage fuer 6,
@@ -532,8 +531,8 @@ is archived. Item 5 completed as Feature 024 and is archived. Item 6 completed
    closeout archived completed G3 and Stage B and removed their active edge.
    The subsequent rebooking promoted item 39 as the sole preferred `Eligible`
    candidate. Feature 031 and PRs #260 through #262 then completed G4. The
-   current series successor archives G4, removes its binding edge to item 7,
-   and carries the advisory edge from item 39 directly to item 7. This status
+   earlier series successor archived G4 and kept the advisory edge from item 39
+   to item 7. After Feature 032 completed, item 7 became `Eligible`. This status
    grants no authority to start, release, or deliver any target. Item 7 and item
    10 provide binding baselines for their successors. Items 9 through 12 feed the final GSDB audit,
 so item 13 must run last.*
@@ -627,15 +626,15 @@ authorized Intake Update followed by a bounded series hash refresh.*
 
 Position 39 hält die repositoryübergreifende Idee für verlinkte
 Abarbeitungsreihenfolgen in sieben Herzensprojekten fest. Seine stabile
-sichtbare Kennung bleibt erhalten; als `vorgezogen / promoted` steht es jedoch
-auf aktivem Manifestplatz 1. Nach dem G4-Abschluss führt seine beratende Kante
+sichtbare Kennung bleibt erhalten. Der abgeschlossene Intake steht als
+Nachweis auf Manifestplatz 1. Seine beratende Kante führt
 direkt zu Position 7. TuiVision gehört zum Scope; seine
 zehn abgeschlossenen Intakes, sechs vorhandenen Abhängigkeiten und der
 getrennte `DeferredOptional`-Backlog bleiben fachlich unverändert.
 
 *Item 39 records the cross-repository linked-order-view idea for seven passion
-projects. Its stable visible identifier remains unchanged, but promotion moves
-it to active manifest position 1. After G4 completion, its advisory edge leads
+projects. Its visible identifier is preserved. Its completed intake remains
+as evidence at manifest position 1. Its advisory edge leads
 directly to item 7. TuiVision is in scope while its ten
 completed intakes, six existing dependencies, and separate DeferredOptional
 backlog retain their meaning.*
@@ -735,8 +734,8 @@ Diese Tabelle wird aus dem kanonischen Series-Manifest und ausdruecklicher Featu
 
 | Position | Status | Lastenheft/Intake | Abhängigkeiten / Dependencies | Spec-Kit-Feature |
 |---:|---|---|---|---|
-| 39 | Eligible | [Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md](Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md) | — (Root / keine direkte Abhängigkeit) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
-| 7 | Pending | [Lastenheft_Secure-Development-Container-Hardening.md](Lastenheft_Secure-Development-Container-Hardening.md) | [Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md](Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md) → current (`PreferredSerialOrder`, binding: false) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
+| 39 | Completed | [Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md](specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md) | — (Root / keine direkte Abhängigkeit) | [032-linked-intake-evidence](specs/032-linked-intake-evidence/) |
+| 7 | Eligible | [Lastenheft_Secure-Development-Container-Hardening.md](Lastenheft_Secure-Development-Container-Hardening.md) | [Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md](specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md) → current (`PreferredSerialOrder`, binding: false) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 8 | Blocked | [Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md](Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md) | [Lastenheft_Secure-Development-Container-Hardening.md](Lastenheft_Secure-Development-Container-Hardening.md) → current (`SandboxBaseline`, binding: true) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 9 | Pending | [Lastenheft_CICD_Pipeline_Konfiguration.md](Lastenheft_CICD_Pipeline_Konfiguration.md) | — (Root / keine direkte Abhängigkeit) | — (kein Spec-Kit-Feature / no Spec Kit feature) |
 | 10 | Pending | [Lastenheft_PowerShell_Cmdlets.md](Lastenheft_PowerShell_Cmdlets.md) | — (Root / keine direkte Abhängigkeit) | — (kein Spec-Kit-Feature / no Spec Kit feature) |

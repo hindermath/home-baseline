@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "8d8be7c6-6f10-4e26-9aec-896bb6352247",
+  "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.2"
+  },
+  "createdAt": "2026-07-28T23:12:52Z",
+  "operation": {
+    "operationId": "57f3e959-074b-491b-9a71-d07d6397952f",
+    "type": "Update",
+    "authorityEvidence": "Explicit current user approval to update only the position-3 intake hash while preserving all Series identities, targets, roots, dependencies, order, and statuses."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "requirements/intakes/series/home-baseline-delivery/manifest.json",
+    "normalizedSha256": "c4e40fe218984a2897b09ae420b5a4ac85668960fcc14eb9dc41006acc547075"
+  },
+  "supersedes": {
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/6e0282cd-6c58-48d0-9ecc-3ab4a2859de6.json",
+    "receiptNormalizedSha256": "923c04165d070112a1ac7a89a9e3941080be9c2fc34eaf9147160465984dc5c4",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/57f3e959-074b-491b-9a71-d07d6397952f/manifest.json",
+    "manifestArchiveSha256": "ce0eebdf1172b3d43ccf9e5e4b61d0f2f1ac77f5ada5e18b065b3f705484df45"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status"
+}

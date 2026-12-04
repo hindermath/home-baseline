@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesOperation",
+  "operationId": "f9b6c6c2-db27-4fe3-9383-50a06690e990",
+  "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+  "type": "Update",
+  "status": "Published",
+  "createdAt": "2026-12-04T22:25:32Z",
+  "authorityEvidence": "Current user authorization to publish two separate PRs: Feature 030 administrative closeout and the Home Baseline series correction for Features 032 and the stale Position 15 binding. No feature execution or merge authority.",
+  "proposalNormalizedSha256": "f4d47748c76ed46124db8c2b45d2ec832006975ec969f746f5eb1c27edd6892e",
+  "proposal": {
+    "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+    "authorityEvidence": "Current user authorization to publish two separate PRs: Feature 030 administrative closeout and the Home Baseline series correction for Features 032 and the stale Position 15 binding. No feature execution or merge authority.",
+    "differences": {
+      "targetCount": {
+        "before": 33,
+        "after": 33
+      },
+      "rootCount": {
+        "before": 3,
+        "after": 3
+      },
+      "dependencyCount": {
+        "before": 37,
+        "after": 37
+      },
+      "changedTargets": [
+        {
+          "order": 1,
+          "before": {
+            "path": "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+            "role": "Primary",
+            "normalizedSha256": "d9e066a4f2ae58a3706495c0c60919c47fd802b353ecd6939c8b65ad1cbd7983",
+            "status": "Eligible"
+          },
+          "after": {
+            "path": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+            "role": "Primary",
+            "normalizedSha256": "d9e066a4f2ae58a3706495c0c60919c47fd802b353ecd6939c8b65ad1cbd7983",
+            "status": "Completed"
+          }
+        },
+        {
+          "order": 2,
+          "before": {
+            "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+            "role": "OrderedMember",
+            "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
+            "status": "Pending"
+          },
+          "after": {
+            "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+            "role": "OrderedMember",
+            "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
+            "status": "Eligible"
+          }
+        },
+        {
+          "order": 10,
+          "before": {
+            "path": "Lastenheft_Preset-Secure-Development-Assurance-Governance.md",
+            "role": "OrderedMember",
+            "normalizedSha256": "a69ccbc6082382cfbb63ab4173e50187b435a95a88fc3e772138ba81b9700dbf",
+            "status": "Blocked"
+          },
+          "after": {
+            "path": "Lastenheft_Preset-Secure-Development-Assurance-Governance.md",
+            "role": "OrderedMember",
+            "normalizedSha256": "a6fc862177faea4e2e404815fac73e73821038fe905a04019d6c3d24d180e8c8",
+            "status": "Blocked"
+          }
+        }
+      ],
+      "rootsBefore": [
+        "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+        "Lastenheft_CICD_Pipeline_Konfiguration.md",
+        "Lastenheft_PowerShell_Cmdlets.md"
+      ],
+      "rootsAfter": [
+        "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+        "Lastenheft_CICD_Pipeline_Konfiguration.md",
+        "Lastenheft_PowerShell_Cmdlets.md"
+      ],
+      "changedDependencies": [
+        {
+          "before": {
+            "from": "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+            "to": "Lastenheft_Secure-Development-Container-Hardening.md",
+            "kind": "PreferredSerialOrder",
+            "binding": false
+          },
+          "after": {
+            "from": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+            "to": "Lastenheft_Secure-Development-Container-Hardening.md",
+            "kind": "PreferredSerialOrder",
+            "binding": false
+          }
+        }
+      ],
+      "addedEvidencePaths": [
+        "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+        "specs/032-linked-intake-evidence/autonomous-run-state.json",
+        "specs/032-linked-intake-evidence/retrospective.md"
+      ],
+      "addedFeatureEvidence": [
+        {
+          "intakePath": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+          "featurePath": "specs/032-linked-intake-evidence",
+          "proofKind": "ReviewedLegacyMapping",
+          "reviewed": true
+        }
+      ]
+    },
+    "lineageRepair": {
+      "reason": "An existing historical archive pair referenced a manifest with a different digest from the archived receipt. The exact manifest named by the receipt was recovered from Git. Original archived bytes and their original references are retained.",
+      "recoveryCommit": "7f8633b3d007fc25c36308170fcd93b766180ee6",
+      "archivedReceipt": "requirements/intakes/series/home-baseline-delivery/history/db4eb7c1-2730-47c6-9e73-ed9576d4f3cf/receipt.json",
+      "archivedReceiptSha256": "636dd1142c5db5f392fa79131d23303769424a95d0c4050af98cd2f3b93773f0",
+      "originalMismatchedManifest": "requirements/intakes/series/home-baseline-delivery/history/db4eb7c1-2730-47c6-9e73-ed9576d4f3cf/manifest.json",
+      "originalMismatchedManifestSha256": "6d5ccb3692c2808bca2d7b8efb3426997240b290f69b484e8f72c7567678dbef",
+      "recoveredManifest": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/db4eb7c1-2730-47c6-9e73-ed9576d4f3cf-manifest.json",
+      "recoveredManifestSha256": "d520a70165b62d3e48e956065550cd5686e16fa6fc41fec62be66ec5fd093ad2",
+      "originalImmediatePredecessor": {
+        "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/receipt.json",
+        "receiptNormalizedSha256": "b14e2b1bdc26f674e5d798b93ffd860f12e4c74b66014e0874fb8145e88604cf",
+        "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/manifest.json",
+        "manifestArchiveSha256": "6d179988520f93e086b4a22d522e3ad26ecee5a94091dd72c016b0066835c907"
+      },
+      "validatedImmediatePredecessor": {
+        "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2b27f9c0-0df9-410c-90c1-aadb6cef78a3.json",
+        "receiptNormalizedSha256": "0655f4adc08c216fecf69cab0720c7257aa432276a5bc0d6f8c47a35e5509235",
+        "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/manifest.json",
+        "manifestArchiveSha256": "6d179988520f93e086b4a22d522e3ad26ecee5a94091dd72c016b0066835c907"
+      },
+      "copyBoundary": "Copies retain receipt identity and original fields. Only the supersedes links were reconstructed above the authenticated historical manifest."
+    }
+  },
+  "differences": {
+    "targetCount": {
+      "before": 33,
+      "after": 33
+    },
+    "rootCount": {
+      "before": 3,
+      "after": 3
+    },
+    "dependencyCount": {
+      "before": 37,
+      "after": 37
+    },
+    "changedTargets": [
+      {
+        "order": 1,
+        "before": {
+          "path": "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+          "role": "Primary",
+          "normalizedSha256": "d9e066a4f2ae58a3706495c0c60919c47fd802b353ecd6939c8b65ad1cbd7983",
+          "status": "Eligible"
+        },
+        "after": {
+          "path": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+          "role": "Primary",
+          "normalizedSha256": "d9e066a4f2ae58a3706495c0c60919c47fd802b353ecd6939c8b65ad1cbd7983",
+          "status": "Completed"
+        }
+      },
+      {
+        "order": 2,
+        "before": {
+          "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+          "role": "OrderedMember",
+          "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
+          "status": "Pending"
+        },
+        "after": {
+          "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+          "role": "OrderedMember",
+          "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
+          "status": "Eligible"
+        }
+      },
+      {
+        "order": 10,
+        "before": {
+          "path": "Lastenheft_Preset-Secure-Development-Assurance-Governance.md",
+          "role": "OrderedMember",
+          "normalizedSha256": "a69ccbc6082382cfbb63ab4173e50187b435a95a88fc3e772138ba81b9700dbf",
+          "status": "Blocked"
+        },
+        "after": {
+          "path": "Lastenheft_Preset-Secure-Development-Assurance-Governance.md",
+          "role": "OrderedMember",
+          "normalizedSha256": "a6fc862177faea4e2e404815fac73e73821038fe905a04019d6c3d24d180e8c8",
+          "status": "Blocked"
+        }
+      }
+    ],
+    "rootsBefore": [
+      "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+      "Lastenheft_CICD_Pipeline_Konfiguration.md",
+      "Lastenheft_PowerShell_Cmdlets.md"
+    ],
+    "rootsAfter": [
+      "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+      "Lastenheft_CICD_Pipeline_Konfiguration.md",
+      "Lastenheft_PowerShell_Cmdlets.md"
+    ],
+    "changedDependencies": [
+      {
+        "before": {
+          "from": "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.md",
+          "to": "Lastenheft_Secure-Development-Container-Hardening.md",
+          "kind": "PreferredSerialOrder",
+          "binding": false
+        },
+        "after": {
+          "from": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+          "to": "Lastenheft_Secure-Development-Container-Hardening.md",
+          "kind": "PreferredSerialOrder",
+          "binding": false
+        }
+      }
+    ],
+    "addedEvidencePaths": [
+      "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+      "specs/032-linked-intake-evidence/autonomous-run-state.json",
+      "specs/032-linked-intake-evidence/retrospective.md"
+    ],
+    "addedFeatureEvidence": [
+      {
+        "intakePath": "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+        "featurePath": "specs/032-linked-intake-evidence",
+        "proofKind": "ReviewedLegacyMapping",
+        "reviewed": true
+      }
+    ]
+  },
+  "orderDocument": {
+    "path": "Lastenheft_Abarbeitungsreihenfolge.md",
+    "changed": true
+  },
+  "archive": {
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/receipt.json",
+    "receiptNormalizedSha256": "b14e2b1bdc26f674e5d798b93ffd860f12e4c74b66014e0874fb8145e88604cf",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/manifest.json",
+    "manifestArchiveSha256": "6d179988520f93e086b4a22d522e3ad26ecee5a94091dd72c016b0066835c907"
+  },
+  "preparedPaths": [
+    "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+    "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+    "requirements/intakes/series/home-baseline-delivery/manifest.json",
+    "requirements/intakes/series/home-baseline-delivery/receipt.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/manifest.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/receipt.json",
+    "requirements/intakes/series/home-baseline-delivery/operations/f9b6c6c2-db27-4fe3-9383-50a06690e990.json",
+    "Lastenheft_Abarbeitungsreihenfolge.md",
+    "specs/intake-authoring-receipts/preset-secure-development-assurance-governance.json",
+    "specs/intake-authoring-receipts/history/preset-secure-development-assurance-governance-997d9940-da23-4b8f-a9bc-5a226b025619.json",
+    "specs/intake-authoring-archive/d4ccfbee-2c51-4524-919d-48190f89d05e/997d9940-da23-4b8f-a9bc-5a226b025619/target.md",
+    "specs/intake-authoring-archive/d4ccfbee-2c51-4524-919d-48190f89d05e/997d9940-da23-4b8f-a9bc-5a226b025619/receipt.json",
+    "specs/intake-authoring-operations/997d9940-da23-4b8f-a9bc-5a226b025619/proposal.json",
+    "specs/intake-authoring-operations/997d9940-da23-4b8f-a9bc-5a226b025619/operation.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/db4eb7c1-2730-47c6-9e73-ed9576d4f3cf-manifest.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/fef62255-ef33-45cd-902e-f3539b9d63cb.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/ec5656e1-6dcc-467e-8517-9ff08f514f96.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/6e0282cd-6c58-48d0-9ecc-3ab4a2859de6.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8d8be7c6-6f10-4e26-9aec-896bb6352247.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5136c2a6-5444-424c-b3e1-16a91a3f75c2.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/e0d3f8e7-b857-49e3-8fbf-edba4d51a0e3.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/daa12fd6-41d5-4113-a225-95840a582340.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/37436acb-b6a4-4840-8f76-de3227221a92.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2aab0443-64bd-4e84-ac3f-f60af9e8adcd.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5dc6349a-8463-4548-90e7-e8cb4491fbc0.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/17475a4a-5b55-4c54-a1e3-d8d81c426c4d.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/bae30a85-fa06-4c02-9b02-567f229f8cf5.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8a91d3a2-a6c3-4a1f-8793-17b503f86612.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/ce4c6ec6-ac1f-4f22-a818-3e9f362acc24.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/7cddc420-ce3f-4b23-ad21-012184f0ee4b.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8929196d-f137-4266-8853-c6a42559e224.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/1fcb2be6-8d93-492f-a034-54d7bdc90e9a.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/285e15e0-f0be-4a68-bad9-7ceb567db0f2.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/50a0e599-7493-4d17-b886-ba7054751b72.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/1567a2ea-4c5d-471c-b696-0cd7d88d4395.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/96fd609d-82b6-4a9c-a373-ae6879fb01e7.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/fb1cecb8-7b5c-4d80-94fe-deafcb3ba2c8.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5425d791-85d2-4835-90b2-ee3ed0d86459.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/f7059d35-2853-4d9d-9643-fb0a51d3f7d0.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/f1819783-92fc-472d-8002-d84045465838.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/d7312d6e-f11f-4daf-a2b5-7adc306ba1ff.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/a734ce72-8c4f-4521-9c7e-ef340e14e53c.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/09da9600-1379-4f51-91f6-1389cc7e5015.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/33e30adf-0b76-4601-afa9-a57bcd988976.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/0ebc1594-bd8a-4bf9-9982-573204683de3.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/cfb4c17b-621c-4fbd-96e1-e07201017449.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/b1adcfe5-702b-4844-94ff-61aa261badcf.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2706d68b-778c-40c2-8fc5-d411d4f9c1d3.json",
+    "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2b27f9c0-0df9-410c-90c1-aadb6cef78a3.json"
+  ],
+  "validation": {
+    "governanceBash": "Passed: schema 2.0 Aligned",
+    "governancePowerShell": "Passed: schema 2.0 Aligned",
+    "seriesBash": "Passed: manifest and receipt; 33 targets, 3 roots, 37 dependencies; Position 7 is the only declared Eligible candidate",
+    "seriesPowerShell": "Passed: manifest and receipt; Position 7 is the only declared Eligible candidate",
+    "authoringBash": "Passed: Position 15 receipt binds current target and six sources",
+    "authoringPowerShell": "Passed: Position 15 receipt binds current target and six sources",
+    "orderProjectionBash": "Passed: Current",
+    "orderProjectionPowerShell": "Passed: Current"
+  },
+  "documentationImpact": "UpdateRequired: reconcile the archived Position 39, select Position 7, and refresh Position 15 provenance. Source only.",
+  "statisticsImpact": "Generated Profile 2 refresh for repository changes; no new feature or implementation phase counted.",
+  "publication": {
+    "status": "Published",
+    "publishedPaths": [
+      "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+      "Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
+      "requirements/intakes/series/home-baseline-delivery/manifest.json",
+      "requirements/intakes/series/home-baseline-delivery/receipt.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/manifest.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/receipt.json",
+      "requirements/intakes/series/home-baseline-delivery/operations/f9b6c6c2-db27-4fe3-9383-50a06690e990.json",
+      "Lastenheft_Abarbeitungsreihenfolge.md",
+      "specs/intake-authoring-receipts/preset-secure-development-assurance-governance.json",
+      "specs/intake-authoring-receipts/history/preset-secure-development-assurance-governance-997d9940-da23-4b8f-a9bc-5a226b025619.json",
+      "specs/intake-authoring-archive/d4ccfbee-2c51-4524-919d-48190f89d05e/997d9940-da23-4b8f-a9bc-5a226b025619/target.md",
+      "specs/intake-authoring-archive/d4ccfbee-2c51-4524-919d-48190f89d05e/997d9940-da23-4b8f-a9bc-5a226b025619/receipt.json",
+      "specs/intake-authoring-operations/997d9940-da23-4b8f-a9bc-5a226b025619/proposal.json",
+      "specs/intake-authoring-operations/997d9940-da23-4b8f-a9bc-5a226b025619/operation.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/db4eb7c1-2730-47c6-9e73-ed9576d4f3cf-manifest.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/fef62255-ef33-45cd-902e-f3539b9d63cb.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/ec5656e1-6dcc-467e-8517-9ff08f514f96.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/6e0282cd-6c58-48d0-9ecc-3ab4a2859de6.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8d8be7c6-6f10-4e26-9aec-896bb6352247.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5136c2a6-5444-424c-b3e1-16a91a3f75c2.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/e0d3f8e7-b857-49e3-8fbf-edba4d51a0e3.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/daa12fd6-41d5-4113-a225-95840a582340.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/37436acb-b6a4-4840-8f76-de3227221a92.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2aab0443-64bd-4e84-ac3f-f60af9e8adcd.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5dc6349a-8463-4548-90e7-e8cb4491fbc0.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/17475a4a-5b55-4c54-a1e3-d8d81c426c4d.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/bae30a85-fa06-4c02-9b02-567f229f8cf5.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8a91d3a2-a6c3-4a1f-8793-17b503f86612.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/ce4c6ec6-ac1f-4f22-a818-3e9f362acc24.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/7cddc420-ce3f-4b23-ad21-012184f0ee4b.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8929196d-f137-4266-8853-c6a42559e224.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/1fcb2be6-8d93-492f-a034-54d7bdc90e9a.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/285e15e0-f0be-4a68-bad9-7ceb567db0f2.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/50a0e599-7493-4d17-b886-ba7054751b72.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/1567a2ea-4c5d-471c-b696-0cd7d88d4395.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/96fd609d-82b6-4a9c-a373-ae6879fb01e7.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/fb1cecb8-7b5c-4d80-94fe-deafcb3ba2c8.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5425d791-85d2-4835-90b2-ee3ed0d86459.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/f7059d35-2853-4d9d-9643-fb0a51d3f7d0.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/f1819783-92fc-472d-8002-d84045465838.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/d7312d6e-f11f-4daf-a2b5-7adc306ba1ff.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/a734ce72-8c4f-4521-9c7e-ef340e14e53c.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/09da9600-1379-4f51-91f6-1389cc7e5015.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/33e30adf-0b76-4601-afa9-a57bcd988976.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/0ebc1594-bd8a-4bf9-9982-573204683de3.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/cfb4c17b-621c-4fbd-96e1-e07201017449.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/b1adcfe5-702b-4844-94ff-61aa261badcf.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2706d68b-778c-40c2-8fc5-d411d4f9c1d3.json",
+      "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2b27f9c0-0df9-410c-90c1-aadb6cef78a3.json"
+    ]
+  },
+  "lineageRepair": {
+    "reason": "An existing historical archive pair referenced a manifest with a different digest from the archived receipt. The exact manifest named by the receipt was recovered from Git. Original archived bytes and their original references are retained.",
+    "recoveryCommit": "7f8633b3d007fc25c36308170fcd93b766180ee6",
+    "archivedReceipt": "requirements/intakes/series/home-baseline-delivery/history/db4eb7c1-2730-47c6-9e73-ed9576d4f3cf/receipt.json",
+    "archivedReceiptSha256": "636dd1142c5db5f392fa79131d23303769424a95d0c4050af98cd2f3b93773f0",
+    "originalMismatchedManifest": "requirements/intakes/series/home-baseline-delivery/history/db4eb7c1-2730-47c6-9e73-ed9576d4f3cf/manifest.json",
+    "originalMismatchedManifestSha256": "6d5ccb3692c2808bca2d7b8efb3426997240b290f69b484e8f72c7567678dbef",
+    "recoveredManifest": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/db4eb7c1-2730-47c6-9e73-ed9576d4f3cf-manifest.json",
+    "recoveredManifestSha256": "d520a70165b62d3e48e956065550cd5686e16fa6fc41fec62be66ec5fd093ad2",
+    "originalImmediatePredecessor": {
+      "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/receipt.json",
+      "receiptNormalizedSha256": "b14e2b1bdc26f674e5d798b93ffd860f12e4c74b66014e0874fb8145e88604cf",
+      "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/manifest.json",
+      "manifestArchiveSha256": "6d179988520f93e086b4a22d522e3ad26ecee5a94091dd72c016b0066835c907"
+    },
+    "validatedImmediatePredecessor": {
+      "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2b27f9c0-0df9-410c-90c1-aadb6cef78a3.json",
+      "receiptNormalizedSha256": "0655f4adc08c216fecf69cab0720c7257aa432276a5bc0d6f8c47a35e5509235",
+      "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/manifest.json",
+      "manifestArchiveSha256": "6d179988520f93e086b4a22d522e3ad26ecee5a94091dd72c016b0066835c907"
+    },
+    "reconstructedReceipts": [
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/cb9df01b-e1bd-405a-9892-4baa74cab11b/receipt.json",
+        "originalReceiptSha256": "9b250d87ea451194a9c1825b74264d6778d472e3ccdb0a3d8c778d79cdad5cc0",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/fef62255-ef33-45cd-902e-f3539b9d63cb.json",
+        "validatedCopySha256": "296bfee8721f17f8c984a58e9ea7787cad7372e7aeb472902cdee62d7b9615b1"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/9fa390ac-5180-47ff-b784-8be94c5f922e/receipt.json",
+        "originalReceiptSha256": "dfdd440ab38ec126387459e90625c77d9a48757e99c29b82cb772738aa57c622",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/ec5656e1-6dcc-467e-8517-9ff08f514f96.json",
+        "validatedCopySha256": "d1ba0cbd7e57834f328891edae8f60ef5b8630490eefc10f7005279a7d2edc2d"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/57f3e959-074b-491b-9a71-d07d6397952f/receipt.json",
+        "originalReceiptSha256": "ce2e56037af3775a870c0e18e6378beb2d43d9d052e80fd6e460cc8dc6c842ef",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/6e0282cd-6c58-48d0-9ecc-3ab4a2859de6.json",
+        "validatedCopySha256": "923c04165d070112a1ac7a89a9e3941080be9c2fc34eaf9147160465984dc5c4"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/eba17697-5650-4d15-88e8-769c3d392d4f/receipt.json",
+        "originalReceiptSha256": "33f786dc0e66f27efa9dcc2de6189b1bada5c43a203a06282fad6b38409eed24",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8d8be7c6-6f10-4e26-9aec-896bb6352247.json",
+        "validatedCopySha256": "8cb2f5c2003c5f74b74e8ffd98c412dae6082d008a500a9ec955e51223b933aa"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/764f4606-51fb-4c9b-a6ec-8ee28e700d5e/receipt.json",
+        "originalReceiptSha256": "cded5b488f49f111a64af5528d1e0acbd5c9a2bae47a6b0f08d48bc6f197bf86",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5136c2a6-5444-424c-b3e1-16a91a3f75c2.json",
+        "validatedCopySha256": "3126216e2a540b149d128ae5c44e45a99dda5aeef416f0775398cd0dba451ac6"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/57442be4-5c21-43d4-a3cd-d46690aaa62d/receipt.json",
+        "originalReceiptSha256": "4059340c4d3192dd70e5a12dce8dbbf250209972a23e904e8f699c26fc89fba9",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/e0d3f8e7-b857-49e3-8fbf-edba4d51a0e3.json",
+        "validatedCopySha256": "a24e8122fb66b1ca0164c089fe94c2acea2f4ded9da8c6b282245a24eacdd565"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/7862b534-0dd3-4ebb-9db4-ca27135155bb/receipt.json",
+        "originalReceiptSha256": "e6bb0fbe566a73aec93ce9b2f0241e182d66a8308b5ca3eb33f7cf755e127903",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/daa12fd6-41d5-4113-a225-95840a582340.json",
+        "validatedCopySha256": "886fe15115cfab4bc088b707cdc3ce07b2ab6f06d36389213ab269406c9e71ee"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/1766ca57-302f-402f-b475-14d5cae3c30c/receipt.json",
+        "originalReceiptSha256": "eb101e84f43333da341b47c30e6fa77204cf04b1a1be38a9a5b79e59a8dd6d6d",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/37436acb-b6a4-4840-8f76-de3227221a92.json",
+        "validatedCopySha256": "c19913587b09b7e579a4125cd89e9f8634f57bd9814022a6c0bdb1c2842e70aa"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/ba5c91a5-70c7-4274-98d0-65a655867c4d/receipt.json",
+        "originalReceiptSha256": "58cfe3f6561f9f61c98a286237a419656b9c963a4b471e2040a793295bde02bc",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2aab0443-64bd-4e84-ac3f-f60af9e8adcd.json",
+        "validatedCopySha256": "c930695d7645033059503894e73abcc9837d507ea7cf20e5b10e949d754c60b5"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/39342082-7f04-46b2-8407-c6a9f3fb9bc6/receipt.json",
+        "originalReceiptSha256": "ac74d1bf0e4e3903354eb403397818dfd01960505138684b9c5ccad3f5f479e1",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5dc6349a-8463-4548-90e7-e8cb4491fbc0.json",
+        "validatedCopySha256": "169c5dff41784d09b5616f1665fd291cc8e7eea52b06672b6e2e9dbe4996a8d0"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/a1af2ba2-b5e0-4cc0-875c-8f0549a4ee0a/receipt.json",
+        "originalReceiptSha256": "08113ba07b3b1f5c82d27ff40f2f7b64e2cc2d8fe99c81a92717434a62d8a6a3",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/17475a4a-5b55-4c54-a1e3-d8d81c426c4d.json",
+        "validatedCopySha256": "14c1332ab244dd3da90fb75d9e5fbf4e4259c96f544944ff170295a88b6a2d07"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/ebcd32f9-f7d1-4d6e-be07-28e7a82177c9/receipt.json",
+        "originalReceiptSha256": "7ccf85250b15839caa480fb1f3109661cb17df7896d15292704246c9da4d998d",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/bae30a85-fa06-4c02-9b02-567f229f8cf5.json",
+        "validatedCopySha256": "5a0e9b6cad9af42ff50c1415b591cb7ce5a7671736a012feeac6417ce6387c5b"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/891f2bea-7f11-4692-84c1-82bfb5f1faf3/receipt.json",
+        "originalReceiptSha256": "13fae6a72068c1a06314771660021b3d351e647883244125695c71dc030eb9fd",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8a91d3a2-a6c3-4a1f-8793-17b503f86612.json",
+        "validatedCopySha256": "79690ec6cc1b6fc132e0bba3b8bffbba28a1b5af53e4a6b3a737ca4d4c351c65"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/d14a8efb-4cfd-473a-b409-9d5c3f71434d/receipt.json",
+        "originalReceiptSha256": "028551481424cc57a2144c14bb77f86ddc27e9b674f11644b457e1930ec25862",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/ce4c6ec6-ac1f-4f22-a818-3e9f362acc24.json",
+        "validatedCopySha256": "31abeb6a23c9bddfc1ae99e542809aade1fa0e84717343aa84de322ef752f0b9"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/ae6a259d-990f-4bf4-9cb5-8b123d835a74/receipt.json",
+        "originalReceiptSha256": "9bfdfd767a8a1ac2e0d5323c6e19775e0f59f76c8bc0a6f9295fce6d9b58039f",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/7cddc420-ce3f-4b23-ad21-012184f0ee4b.json",
+        "validatedCopySha256": "dbeb5ed468547ddc9d56d522b15217bc0375c8340f7b4d0ee1ea6e1470cb2529"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/9f1a9d1c-1e28-47a3-b06a-b0a861cba0dd/receipt.json",
+        "originalReceiptSha256": "4ded78735d0311e1bb614e4e205ac01b94c17583400e8febae813c850e841503",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/8929196d-f137-4266-8853-c6a42559e224.json",
+        "validatedCopySha256": "6e95088f2bbb7793c1142d1d54f48c05ad59c9daf0bc60349f8028bbd73c3c7e"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/62d2ced0-6e9b-47e1-aea0-ef82d2f7bd59/receipt.json",
+        "originalReceiptSha256": "5500628f24732fe35413803371fda872937330932eae91a537d2bc28711ba2fe",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/1fcb2be6-8d93-492f-a034-54d7bdc90e9a.json",
+        "validatedCopySha256": "00088e5ba6364829e4228d15323e7dbdbe9b6a548bf2d2f7ecaca19a4de3b16c"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/a8ffda5e-9a0b-4631-81aa-bb889f2a224e/receipt.json",
+        "originalReceiptSha256": "43cb935e677904673b16e874bd8ae6cf2ac9ed206796e351d0cf547fd4ce9cd6",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/285e15e0-f0be-4a68-bad9-7ceb567db0f2.json",
+        "validatedCopySha256": "652df7f0e57ee07484a254253e397e16fa00d95e72d3440e2fa2d0ed28cd29a0"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/6e099330-0fcf-4c2d-b7e4-075d05cc10be/receipt.json",
+        "originalReceiptSha256": "8e15be0501bbac58d2a104e3c5197f9f712ba9664f973aa7eccb737e6ff50b7f",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/50a0e599-7493-4d17-b886-ba7054751b72.json",
+        "validatedCopySha256": "f75b94008ac8e50179cc1097b9b0b001058d06007660f4c0328dbdff5c89cf04"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/c6820ae5-b8d7-4d53-8ca2-6c54d0d54347/receipt.json",
+        "originalReceiptSha256": "8b2be5e8e086b99c793a28cd6660c57786dbe4f26cc2e6ec09d891b20ad4cc44",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/1567a2ea-4c5d-471c-b696-0cd7d88d4395.json",
+        "validatedCopySha256": "02f28f0861fb0f75d2e6fbe935bbf6884dfb28879b5805f54caf7c6705fd734c"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/37d8c637-9c64-462a-9fbe-5ee9a4a50f6c/receipt.json",
+        "originalReceiptSha256": "428118490322bba575ce4455a0698b1d9381d0a58ad2b4d6140796434409591a",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/96fd609d-82b6-4a9c-a373-ae6879fb01e7.json",
+        "validatedCopySha256": "afea0b641926dcb66093de90d5c3c2c9a326f993c17d51088a5b2b1c88655e53"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/dac14e1f-c88f-483d-bb73-6f93aac8fe27/receipt.json",
+        "originalReceiptSha256": "ea889b6b08ea75d309c20ba0a175f8ce862ffa24923ec516c142b7f6af69dbfd",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/fb1cecb8-7b5c-4d80-94fe-deafcb3ba2c8.json",
+        "validatedCopySha256": "18f0717a0cbecc3caf1f07f9c03abbf8981d5d143564947825c9899d71d14b12"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/b6e3a616-53c7-4731-9e4e-69daad598f9e/receipt.json",
+        "originalReceiptSha256": "22cd83e375fe9fa6ea382a8e203a506139718234e652cb745a89694986827f5d",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/5425d791-85d2-4835-90b2-ee3ed0d86459.json",
+        "validatedCopySha256": "dd5324f32ea9d63cc70c6a3277acce16e071d26ac6985b75f62f45a5bde23344"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/89ea0699-68ed-4be6-8883-df8338e70cce/receipt.json",
+        "originalReceiptSha256": "a2a7eb59390ff8bbd83a00832c72aaf7d74ec569c0189b3213c8589b7590e7a1",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/f7059d35-2853-4d9d-9643-fb0a51d3f7d0.json",
+        "validatedCopySha256": "364e1c1ef2078f8ddb1c86f6e411747153bdbb94400737e1264bde08779323bf"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/37f48e72-08b5-44cf-8e5d-634ce34f0131/receipt.json",
+        "originalReceiptSha256": "4cf64645dd2f82080c7b6ebaa91f9e6a061458406648d3540389603d20bdbb63",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/f1819783-92fc-472d-8002-d84045465838.json",
+        "validatedCopySha256": "c6ceb0cb15ef05cca29f367b8e147b1e06b4802ff7d9c634c51aa7a955f4cb63"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/2eae1405-72ed-4a1e-9aaf-cb86b9dff8c6/receipt.json",
+        "originalReceiptSha256": "ff1fd5e4ae112a894612384e1c4844e27e2695e438708a8d338824102ee92a68",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/d7312d6e-f11f-4daf-a2b5-7adc306ba1ff.json",
+        "validatedCopySha256": "15d44bf6c20800a62aae8b5f9276da50a7b9c7ab516a8770b258788a0d48b4a1"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/618a6e43-f3fe-4bc9-b098-550c3fe97121/receipt.json",
+        "originalReceiptSha256": "65cd178f5f0962363229717227200534cdba8e4dd2bea3a3b1eb323cfd23ce40",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/a734ce72-8c4f-4521-9c7e-ef340e14e53c.json",
+        "validatedCopySha256": "6dd539b9f883ca6a11679eaf0640d5f9048f7541062069074079bda38cd57879"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/ee66e610-c764-43bc-90e1-f9b1256156b0/receipt.json",
+        "originalReceiptSha256": "9869e7a63d6542a2a30d0f607270374034e6005686c4bf553d086658fd2dea38",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/09da9600-1379-4f51-91f6-1389cc7e5015.json",
+        "validatedCopySha256": "941f08b1e643ed9a496a82b7249ec9762d981b0e2eae5809fc7d70cb62219bff"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/dc7d3db6-6d36-46fa-9735-04627eace646/receipt.json",
+        "originalReceiptSha256": "633a54474b1fc6ab8315ae192fce2e22b6e254a0ee0a48e80c294492e0dbe8a2",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/33e30adf-0b76-4601-afa9-a57bcd988976.json",
+        "validatedCopySha256": "c698ed5563ddab09c83375aceedc1b0065c22149e70f034b32460ffc1cd7b1ce"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/b4ff7029-1ac7-4512-b3ad-d856f18e6921/receipt.json",
+        "originalReceiptSha256": "a04b5850fefd0890dc7e289636ed4d8c59ea1b0465910eed2400f01832d600e5",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/0ebc1594-bd8a-4bf9-9982-573204683de3.json",
+        "validatedCopySha256": "dffe4292be9246b0149565007e3bbe6c8f9fa4ecee55c60beab81be2af875fd6"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/8f55bbbc-80eb-4357-b9b9-afcd4fdc2c2b/receipt.json",
+        "originalReceiptSha256": "9214be4c3d037666b1c08444100e7deaaac1e7092a2c4ea3b453e686331152fa",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/cfb4c17b-621c-4fbd-96e1-e07201017449.json",
+        "validatedCopySha256": "0362802c3cc544883e9b42eedf13d2fb15abb06653d28574642f97a55c983219"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/ec234039-51c4-480c-91bf-3f0a5835bd8b/receipt.json",
+        "originalReceiptSha256": "deabd30a9822e858fbaf8995848cf6bc41472018baa84b9920c3812827005453",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/b1adcfe5-702b-4844-94ff-61aa261badcf.json",
+        "validatedCopySha256": "19b9eecab145d09c0ceafbf182e44091b82abfb117f94ab52e3222f93519727f"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/7fe67a1c-4838-41a6-8a90-229726fd89cc/receipt.json",
+        "originalReceiptSha256": "5ba70d43d114c6cef64737efffb3a54227f0aba6ee4ae8172de1cea0acb03f0b",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2706d68b-778c-40c2-8fc5-d411d4f9c1d3.json",
+        "validatedCopySha256": "6ec1f3908cf12125b309418774a536dbfc63091fbc6a5ccbe994f89ddb752e9c"
+      },
+      {
+        "originalReceiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/receipt.json",
+        "originalReceiptSha256": "b14e2b1bdc26f674e5d798b93ffd860f12e4c74b66014e0874fb8145e88604cf",
+        "validatedCopyPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2b27f9c0-0df9-410c-90c1-aadb6cef78a3.json",
+        "validatedCopySha256": "0655f4adc08c216fecf69cab0720c7257aa432276a5bc0d6f8c47a35e5509235"
+      }
+    ],
+    "copyBoundary": "Copies retain receipt identity and original fields. Only the supersedes links were reconstructed above the authenticated historical manifest."
+  }
+}
