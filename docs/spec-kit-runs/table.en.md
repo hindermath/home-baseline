@@ -1,6 +1,6 @@
 <div lang="en">
 
-Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Method and evidence boundaries](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md)
+Public data as of: 2026-12-04T18:02:02Z; private: 2026-12-04T17:50:53Z · [Method and evidence boundaries](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md)
 
 <table aria-label="Spec Kit runs and repository estimates" lang="en">
 <caption>Spec Kit runs and repository estimates</caption>
@@ -31,7 +31,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">7</td>
-<td align="right">71.9&#215;</td>
+<td align="right">67.0&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -44,7 +44,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">69.3&#215;</td>
+<td align="right">73.7&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -57,7 +57,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">83.3&#215;</td>
+<td align="right">89.5&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -70,7 +70,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">175.3&#215;</td>
+<td align="right">162.9&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -83,7 +83,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">1</td>
-<td align="right">21.7&#215;</td>
+<td align="right">29.9&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -96,7 +96,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">5</td>
-<td align="right">43.7&#215;</td>
+<td align="right">49.3&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -109,7 +109,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">2</td>
-<td align="right">36.3&#215;</td>
+<td align="right">39.3&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -122,7 +122,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">27</td>
-<td align="right">91.7&#215;</td>
+<td align="right">93.2&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -135,7 +135,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">2</td>
-<td align="right">74.0&#215;</td>
+<td align="right">69.6&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -148,7 +148,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">2</td>
-<td align="right">181.4&#215;</td>
+<td align="right">148.2&#215;</td>
 </tr>
 <tr>
 <td></td>
@@ -161,7 +161,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>39</strong></td>
-<td align="right"><strong>66.0&#215;</strong></td>
+<td align="right"><strong>69.5&#215;</strong></td>
 </tr>
 <tr>
 <td></td>
@@ -174,7 +174,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>46</strong></td>
-<td align="right"><strong>66.9&#215;</strong></td>
+<td align="right"><strong>69.1&#215;</strong></td>
 </tr>
 <tr>
 <td></td>
@@ -187,7 +187,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right"><strong>24</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
-<td align="right"><strong>60.0&#215; (34/112 Repos)</strong></td>
+<td align="right"><strong>68.6&#215; (34/112 Repos)</strong></td>
 </tr>
 <tr>
 <td></td>
@@ -200,7 +200,7 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 <td align="right"><strong>24</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>46</strong></td>
-<td align="right"><strong>63.2&#215; (44/122 Repos)</strong></td>
+<td align="right"><strong>68.8&#215; (44/122 Repos)</strong></td>
 </tr>
 </tbody>
 </table>
@@ -208,6 +208,6 @@ Public data as of: 2026-11-07T23:02:08Z; private: 2026-11-01T08:22:54Z · [Metho
 Execution modes partition Executed only. Unreviewed private candidates: 0; excluded from counts.
 
 Repository estimate against 80 text lines/workday; × denotes a factor. Entire text stock and Git active days, including imported content and repositories without Spec Kit runs; not measured AI time savings. Totals are weighted by repository active days; N/M indicates partial coverage.
-Statistics source dates, public: 2026-11-03 to 2026-11-07; private: 2026-09-26 to 2026-11-01. Existing values retain their source dates; [calculation evidence and gaps](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md).
+Statistics source dates, public: 2026-11-23 to 2026-12-03; private: 2026-11-14 to 2026-12-04. Existing values retain their source dates; [calculation evidence and gaps](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md).
 
 </div>
