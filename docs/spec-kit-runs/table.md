@@ -1,6 +1,6 @@
 <div lang="de">
 
-Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [Methodik und Beleggrenzen](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md)
+Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [Methodik und Beleggrenzen](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md)
 
 <table aria-label="Spec-Kit-Läufe und Repository-Schätzungen" lang="de">
 <caption>Spec-Kit-Läufe und Repository-Schätzungen</caption>
@@ -31,7 +31,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">7</td>
-<td align="right">71,9&#215;</td>
+<td align="right">67,0&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -44,7 +44,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">69,3&#215;</td>
+<td align="right">73,7&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -57,7 +57,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">83,3&#215;</td>
+<td align="right">89,5&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -70,7 +70,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="right">175,3&#215;</td>
+<td align="right">162,9&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -83,7 +83,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">1</td>
-<td align="right">21,7&#215;</td>
+<td align="right">29,9&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -96,7 +96,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">5</td>
-<td align="right">43,7&#215;</td>
+<td align="right">49,3&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -109,7 +109,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">2</td>
-<td align="right">36,3&#215;</td>
+<td align="right">39,3&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -122,7 +122,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">27</td>
-<td align="right">91,7&#215;</td>
+<td align="right">93,2&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -135,7 +135,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">2</td>
-<td align="right">74,0&#215;</td>
+<td align="right">69,6&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -148,7 +148,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">2</td>
-<td align="right">181,4&#215;</td>
+<td align="right">148,2&#215;</td>
 </tr>
 <tr>
 <td></td>
@@ -161,7 +161,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>39</strong></td>
-<td align="right"><strong>66,0&#215;</strong></td>
+<td align="right"><strong>69,5&#215;</strong></td>
 </tr>
 <tr>
 <td></td>
@@ -174,7 +174,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>46</strong></td>
-<td align="right"><strong>66,9&#215;</strong></td>
+<td align="right"><strong>69,1&#215;</strong></td>
 </tr>
 <tr>
 <td></td>
@@ -187,7 +187,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right"><strong>24</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
-<td align="right"><strong>60,0&#215; (34/112 Repos)</strong></td>
+<td align="right"><strong>68,6&#215; (34/112 Repos)</strong></td>
 </tr>
 <tr>
 <td></td>
@@ -200,7 +200,7 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 <td align="right"><strong>24</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>46</strong></td>
-<td align="right"><strong>63,2&#215; (44/122 Repos)</strong></td>
+<td align="right"><strong>68,8&#215; (44/122 Repos)</strong></td>
 </tr>
 </tbody>
 </table>
@@ -208,6 +208,6 @@ Datenstand öffentlich: 2026-11-07T23:02:08Z; privat: 2026-11-01T08:22:54Z · [M
 Ausführungsarten teilen ausschließlich Ausgeführt auf. Private ungeprüfte Kandidaten: 0; nicht mitgezählt.
 
 Repo-Schätzung gegenüber 80 Textzeilen/Arbeitstag; × bedeutet Faktor. Gesamter Textbestand und Git-Aktivtage, einschließlich importierter Inhalte und Repos ohne Spec-Kit-Läufe; keine gemessene KI-Zeitersparnis. Summen sind nach Repo-Aktivtagen gewichtet; bei Lücken zeigt N/M die Abdeckung.
-Statistik-Quellstände öffentlich: 2026-11-03 bis 2026-11-07; privat: 2026-09-26 bis 2026-11-01. Vorhandene Werte behalten ihren Quellstand; [Berechnungsbelege und Lücken](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md).
+Statistik-Quellstände öffentlich: 2026-11-23 bis 2026-12-03; privat: 2026-11-14 bis 2026-12-04. Vorhandene Werte behalten ihren Quellstand; [Berechnungsbelege und Lücken](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md).
 
 </div>

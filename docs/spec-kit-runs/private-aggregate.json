@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "ruleVersion": 3,
-  "collectedAt": "2026-11-01T08:22:54Z",
+  "collectedAt": "2026-12-04T17:50:53Z",
   "started": 24,
   "executed": 24,
   "completed": 0,
@@ -15,9 +15,9 @@
     "reference": 80,
     "repositories": 112,
     "covered": 34,
-    "textLines": 4893362,
-    "activeDays": 1020,
-    "oldest": "2026-09-26",
-    "newest": "2026-11-01"
+    "textLines": 6133102,
+    "activeDays": 1118,
+    "oldest": "2026-11-14",
+    "newest": "2026-12-04"
   }
 }
