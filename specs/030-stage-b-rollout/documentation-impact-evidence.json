@@ -97,6 +97,39 @@
       "reevaluationTrigger": "Fleet, profile, authority, bypass, provider, ruleset, platform, evidence schema, distribution, audience, shared guidance or G4 boundary changes.",
       "risk": "The 48-repository delivery, regular Level-0 closeout, default-branch synchronization, and required nine-path Home Runtime sync are complete. Only the single causal governance/evidence PR and terminal read-only T191-T194 verification remain; no product, runtime, workflow, ruleset, budget-model, target-repository, G4, Copilot, account, or subscription mutation is permitted.",
       "scope": "Fleet-wide Stage-B control plane, serial repository rollout, provider governance, acceptance evidence, accessibility, security, architecture and operating documentation"
+    },
+    {
+      "audiences": [
+        "Home Baseline maintainers",
+        "Spec Kit reviewers"
+      ],
+      "canonicalSource": "specs/030-stage-b-rollout/administrative-closeout.md",
+      "changeId": "CHG030002",
+      "criticality": "Normal",
+      "decision": "UpdateRequired",
+      "distributionClass": "sourceOnly",
+      "documentClass": "ActiveSemantic",
+      "documents": [
+        "specs/030-stage-b-rollout/administrative-closeout.md",
+        "specs/030-stage-b-rollout/tasks.md",
+        "specs/030-stage-b-rollout/autonomous-run-state.json",
+        "docs/project-statistics.md"
+      ],
+      "evidence": "specs/030-stage-b-rollout/administrative-closeout.md",
+      "homeSyncRequired": false,
+      "languagePartners": [],
+      "languageStrategy": "German first with an English summary and equivalent bilingual evidence tables.",
+      "navigationImpact": "The Feature 030 task list and statistics ledger link to the administrative closeout and its evidence boundaries.",
+      "owner": "Home Baseline Maintainer",
+      "platformAndExampleProof": "Read-only Git and GitHub verification, local package hash verification and native macOS documentation and state checks; current acceptance remains open.",
+      "rationale": "The delivered rollout, local administrative closure and outstanding technical acceptance require one dated, traceable disposition.",
+      "readerPaths": [
+        "Feature 030 task list to administrative closeout",
+        "Statistics ledger to administrative closeout"
+      ],
+      "reevaluationTrigger": "A separately authorized follow-up with new evidence or a sequencing decision.",
+      "risk": "The historical provider and independent acceptance evidence remains incomplete. Administrative closure does not grant delivery or sequencing authority.",
+      "scope": "Feature 030 administrative closeout and source-only documentation"
     }
   ],
   "feature": "030-stage-b-rollout",

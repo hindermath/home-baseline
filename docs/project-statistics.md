@@ -232,6 +232,8 @@
 
 | 2026-11-12 | Barrierearme Profilstatistik / Accessible profile statistics | N/A | N/A | N/A | GeneratedUpdate: vorhandene Statistikdaten werden als benannte DE/EN-HTML-Tabelle mit Sprachmarkierungen und expliziten Zeilen-/Spaltenüberschriften erzeugt. Schema, Zahlen, Faktoren, Quellstände, private Aggregation und historische Markdown-Replays bleiben erhalten. Ein kompatibler Profilimport validiert das neue Format vor der Übernahme. / Existing frozen evidence gains accessible HTML presentation without changing counting or privacy semantics; backward-compatible profile import validates the new format. |
 
+| 2026-12-04 | Feature 030: Administrativer Abschluss / Administrative closeout | N/A | N/A | N/A | UpdateRequired: [Abschlussvermerk](../specs/030-stage-b-rollout/administrative-closeout.md). Stage-B-Lieferung über PRs #258/#259 belegt. Lauf `Blocked / Publish`, 171/194 Aufgaben abgehakt, zwölf Abnahme-Gates offen. Historische Statistikwerte bleiben erhalten. / Stage B delivery evidenced by PRs #258/#259. Run `Blocked / Publish`, 171/194 tasks checked and twelve acceptance gates open. Historical metrics retained. |
+
 ## Gesamtstand des Repositories / Repository Snapshot
 
 Stand / As of: **2026-07-19**
@@ -1869,27 +1871,27 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 793317 lines |
-| Textdateien / Text files | 3965 |
+| Textbasis / Text base | 793455 lines |
+| Textdateien / Text files | 3966 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-07..2026-12-04 |
 | Aktivtage / Active days | 149 |
-| Relevante Commits / Relevant commits | 1072 |
-| Zeilen je Aktivtag / Lines per active day | 5324.3 |
+| Relevante Commits / Relevant commits | 1073 |
+| Zeilen je Aktivtag / Lines per active day | 5325.2 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
 | Speedup vs. 80 lines/day | 66.6x |
-| Speedup vs. 100 lines/day | 53.2x |
-| Methodik / Methodology | v2; source `def343d51803` |
+| Speedup vs. 100 lines/day | 53.3x |
+| Methodik / Methodology | v2; source `0958f66c84ea` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
 Tests                           [#...................]   4.5% | 35438
-Dokumentation / Documentation   [###########.........]  55.0% | 436692
+Dokumentation / Documentation   [###########.........]  55.1% | 436797
 Skripte / Scripts               [##..................]   8.3% | 65711
-Konfiguration / Configuration   [######..............]  31.9% | 252806
+Konfiguration / Configuration   [######..............]  31.9% | 252839
 Daten und Medien / Data and media [....................]   0.0% | 0
 Sonstiger Text / Other text     [#...................]   0.0% | 356
 ```
@@ -2155,7 +2157,7 @@ Die festen Slots halten den Phasenvergleich auch bei fehlenden oder spaeter erga
 ```text
 Scale: 0..100x
 80 lines/day       [#############.......] 66.6x
-100 lines/day      [###########.........] 53.2x
+100 lines/day      [###########.........] 53.3x
 ```
 
 Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen Referenzen. Sie messen keine Arbeitszeit.
@@ -2168,7 +2170,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [###########.........] 5324.3
+Visible repository [###########.........] 5325.2
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -2194,6 +2196,6 @@ DE: Das Fenster beginnt am 2025-12-07 und endet am 2026-12-04. Es enthaelt 149 a
 | 2026-09 | 144845 |
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
-| 2026-12 | 1297 |
+| 2026-12 | 1457 |
 
 <!-- project-statistics-v2:end -->

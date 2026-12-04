@@ -6,6 +6,8 @@
 
 **Autorität / Authority**: Der Run `954ff259-ffed-44a8-883f-28742b031a9b` besitzt `MergeAndSync` und einen ausdrücklich autorisierten, eng belegten Admin-Bypass-Ausnahmeweg. Der reguläre Review-/Mergepfad bleibt Normalweg. Bypass ersetzt niemals Acceptance-, Security-, Review- oder Gate-Evidence.
 
+**Administrativer Abschluss / Administrative closeout (2026-12-04)**: Der [Abschlussvermerk](administrative-closeout.md) beendet die Fortsetzung dieses Laufs. Maßgeblich ist `Blocked / Publish`. Die Aufgabenkästchen und der historische T194-Text bilden den damaligen Stand ab. / The [closeout record](administrative-closeout.md) ends continuation of this run. The current state is `Blocked / Publish`. The checkboxes and historical T194 text retain the original record.
+
 **Evidence Root**: `.specify/runtime/autonomous-routing/954ff259-ffed-44a8-883f-28742b031a9b/stage-b/evidence/v1`
 
 **Strict format**: Jede ausführbare Aufgabe beginnt mit `- [ ] Tnnn`; `[P]` und `[USn]` folgen nur, wenn sie anwendbar sind. Jede Aufgabe nennt Voraussetzungen und einen prüfbaren Abschluss. Kein Implementierungs-, Delivery- oder Remote-Task ist vorab abgeschlossen.

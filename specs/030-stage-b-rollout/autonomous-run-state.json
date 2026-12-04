@@ -1,7 +1,7 @@
 {
   "acceptedArtifacts": [
     {
-      "path": "Lastenheft_Flottenweite-CI-Budget-Governance-Stage-B-Rollout.md",
+      "path": "Lastenheft_Flottenweite-CI-Budget-Governance-Stage-B-Rollout.030-stage-b-rollout.md",
       "sha256": "4bb7e52b8edeb24898c44d1227c7535ac5d44521585ce5811163ac60e97e72ab"
     },
     {
@@ -23,7 +23,7 @@
   ],
   "authorityRevalidationRequired": true,
   "branch": "codex/stage-b-954ff259-causal-governance-closeout",
-  "checkpointCommit": "27b02c34dcd2a73d2c811ddfe28f9d4e71e917bd",
+  "checkpointCommit": "d160b4815eade6cdbf6788a63233158582611d70",
   "closeout": {
     "defaultBranchSync": "Completed",
     "finalValidation": "Pending",
@@ -33,12 +33,12 @@
   "deliveryMode": "MergeAndSync",
   "featurePath": "specs/030-stage-b-rollout",
   "lastOperation": {
-    "kind": "StageBCloseout:T182",
+    "kind": "AdministrativeCloseout",
     "state": "Completed",
-    "summary": "Regular closeout merge/default sync and the required nine-path Home Runtime sync are causally bound. Exactly four governance/evidence paths are now the only tracked pre-rename delta."
+    "summary": "Local administrative closeout documented; technical final validation and required primary evidence remain open."
   },
   "lastPassingGate": "T182 passed: PR 258 merged at exact reviewed head 3eb943f0e16d8da1b016d298e294002f0a9c4fa8 as 27b02c34dcd2a73d2c811ddfe28f9d4e71e917bd; local and remote main are synchronized; the nine-path Home Runtime sync completed as 9f395d0dbe6ca749a3276275d80ab3169aa1ca4e; schema-2.0 causal PostMerge evidence, final Documentation Impact disposition, and the portable retrospective are generated on the one allowed causal branch.",
-  "nextExactAction": "Execute T183 causal delivery-set validation, then bind the exact four governance/evidence paths plus the content-identical intake rename before invoking the single commit-producing rename helper.",
+  "nextExactAction": "Do not resume this run. See specs/030-stage-b-rollout/administrative-closeout.md; any evidence remediation or intake-series sequencing decision requires a separately authorized follow-up.",
   "routing": {
     "fallbackPolicy": "fail-closed",
     "phases": [
@@ -398,17 +398,17 @@
   "runId": "954ff259-ffed-44a8-883f-28742b031a9b",
   "schemaVersion": "1.1",
   "stage": "Publish",
-  "status": "Active",
+  "status": "Blocked",
   "stop": {
-    "reason": "N/A",
-    "requestedAt": "N/A",
-    "safeBoundary": "N/A"
+    "reason": "Administrative closure with missing historical and independent primary evidence; T191–T194 remain Open.",
+    "requestedAt": "2026-12-04T22:10:02Z",
+    "safeBoundary": "After causal closeout PR #259 merged at d160b4815eade6cdbf6788a63233158582611d70; only the separately authorized local Feature 030 governance correction was performed."
   },
   "tasks": {
     "completed": 171,
     "path": "specs/030-stage-b-rollout/tasks.md",
-    "sha256": "0c6cc01552b08869dde4e611dde9d5c3264535de34be96868abe779d889bc455",
+    "sha256": "0e2705a7a12035912be7e58fe83aa9e57197185dd4bf1b89cdc15b5c84936ccd",
     "total": 194
   },
-  "updatedAt": "2026-08-28T18:43:02Z"
+  "updatedAt": "2026-12-04T22:10:02Z"
 }
