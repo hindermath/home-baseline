@@ -1,0 +1,12 @@
+{
+  "proposalVersion": "1.0",
+  "target": "Lastenheft_Secure-Development-Container-Hardening.md",
+  "authority": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution.",
+  "source": "Approved update of Positions 7 and 8",
+  "predecessorReceiptId": "129ae4cc-208a-4db1-8d7d-c34df69b00e6",
+  "constraints": [
+    "Preserve intake ID, series role and binding SandboxBaseline edge.",
+    "Retain earlier evidence byte-for-byte, including legacy metadata.",
+    "No current review, baseline approval, installation, Git delivery or run."
+  ]
+}

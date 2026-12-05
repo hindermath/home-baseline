@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "1c77905e-681c-4ac2-a9a8-1cd0cd232f95",
+  "type": "Update",
+  "status": "Completed",
+  "createdAt": "2026-12-05T00:13:26Z",
+  "authorityEvidence": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution.",
+  "proposalPath": "specs/intake-authoring-operations/1c77905e-681c-4ac2-a9a8-1cd0cd232f95/proposal.json",
+  "proposalNormalizedSha256": "3e030dbbb52faac97daed40a06f453ed3553504c3fe6c6f5ce93877926cb3627",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Thorsten Hindermann",
+    "approvedAt": "2026-12-05T00:13:26Z",
+    "evidence": "User approved local intake updates."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/1c77905e-681c-4ac2-a9a8-1cd0cd232f95/staging",
+  "intendedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md"
+  ],
+  "validatedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md"
+  ],
+  "publishedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md"
+  ],
+  "rollbackBoundary": "Local source only. The targets, receipts, predecessors and series material are validated together.",
+  "failure": {
+    "message": "N/A",
+    "class": "N/A"
+  },
+  "reviewEvidence": "No current review for this successor hash. Historical invalidation and review evidence are retained.",
+  "nextAction": "$speckit-intake-review Lastenheft_Secure-Development-Container-Hardening.md"
+}

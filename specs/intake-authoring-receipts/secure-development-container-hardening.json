@@ -1,31 +1,29 @@
 {
   "schemaVersion": "2.0",
   "documentType": "IntakeReceipt",
-  "receiptId": "129ae4cc-208a-4db1-8d7d-c34df69b00e6",
+  "receiptId": "7d6929f2-3d3a-4191-b8fa-3ee5c06db0d3",
   "intakeId": "5125345a-66bf-46a5-b98d-274e20e07ec3",
   "generator": {
     "preset": "intake-authoring-governance",
     "version": "0.3.1"
   },
-  "createdAt": "2026-08-29T12:19:16Z",
+  "createdAt": "2026-12-05T00:13:26Z",
   "operation": {
-    "operationId": "2f5c61c2-aac7-4bba-b7f1-d03153fc75bf",
+    "operationId": "1c77905e-681c-4ac2-a9a8-1cd0cd232f95",
     "type": "Update",
-    "authorityEvidence": "Thorsten approved the mapped Secure-Development gate handoff and instructed implementation after completed G4; GitHub Issue #263 records the bounded delivery."
+    "authorityEvidence": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution."
   },
   "status": "ReadyForReview",
   "target": {
     "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-    "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c"
+    "normalizedSha256": "16c96a3fac611733dfcad2be628a3bd3089eed495ed84feffdd4ceb055b91d68"
   },
   "sources": [
     {
-      "sourceId": "SRC001",
-      "order": 1,
       "kind": "File",
-      "label": "Byte-identical archived predecessor intake",
+      "label": "Byte-identical predecessor intake",
       "location": "Repository",
-      "path": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/2f5c61c2-aac7-4bba-b7f1-d03153fc75bf/target.md",
+      "path": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/1c77905e-681c-4ac2-a9a8-1cd0cd232f95/target.md",
       "requestedUrl": "N/A",
       "finalUrl": "N/A",
       "retrievedAt": "N/A",
@@ -36,9 +34,11 @@
       "lastModified": "N/A",
       "redirectChain": [],
       "rawSha256": "N/A",
-      "normalizedSha256": "1fcbcbae14cf1677a4eeb6d4ca7b99877bbd4365be63a5f60f04caa2b17840fd",
-      "gitBlob": "0adef4d320a0340e9d7b98f75950b531a09ee015",
-      "proofBoundary": "ArchivedSupersededTarget"
+      "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
+      "gitBlob": "N/A",
+      "proofBoundary": "ArchivedSupersededTarget",
+      "sourceId": "SRC001",
+      "order": 1
     },
     {
       "sourceId": "SRC002",
@@ -58,7 +58,7 @@
       "redirectChain": [],
       "rawSha256": "N/A",
       "normalizedSha256": "df5cc1b610edb5661eba6f148c6de88001eabd20b88f23cb3fbaba9deed490c8",
-      "gitBlob": "N/A",
+      "gitBlob": "bb7404c0c0b0e17c36c4908a8553ae76e749da32",
       "proofBoundary": "Issue263AuthorizedHandoff"
     },
     {
@@ -78,8 +78,8 @@
       "lastModified": "N/A",
       "redirectChain": [],
       "rawSha256": "N/A",
-      "normalizedSha256": "ba38b2197f21a610a692cfd7bc0597cb189a627c6a9eb05e1ca1d2944eb94f05",
-      "gitBlob": "N/A",
+      "normalizedSha256": "0748de2b61769b6c7b48a4d6b3f830b42b3a503bc702b804f9f92640183c5a3a",
+      "gitBlob": "81bcf41083488d709b3a9bf89a54b8a9c1ddd84a",
       "proofBoundary": "LocalCanonicalContract"
     },
     {
@@ -104,12 +104,10 @@
       "proofBoundary": "Issue #249; PR #250 head a8a0fb4a2597f2497972417aa940df3ad357056c; ABSDD 7adaeac18ca259726468a2fe1d1fd028b895e09c"
     },
     {
-      "sourceId": "SRC005",
-      "order": 5,
       "kind": "File",
-      "label": "Explicit invalidation of stale active review",
+      "label": "Dated Level-2 evidence and scope",
       "location": "Repository",
-      "path": "specs/intake-review-invalidations/bd1d2c54-1ede-4d39-815f-295af2a8d56a.json",
+      "path": "docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/evidence-matrix.md",
       "requestedUrl": "N/A",
       "finalUrl": "N/A",
       "retrievedAt": "N/A",
@@ -120,9 +118,32 @@
       "lastModified": "N/A",
       "redirectChain": [],
       "rawSha256": "N/A",
-      "normalizedSha256": "06c08438c71427b9684201c16719c1c5c4b0a50b481dba4aeba34670aae4d10f",
+      "normalizedSha256": "a82d50065f6699ab1685346541b39c0d4b856676b7576ea533df2ef9ae9dad59",
       "gitBlob": "N/A",
-      "proofBoundary": "ReviewInvalidation"
+      "proofBoundary": "DocumentaryEvidenceOnly",
+      "sourceId": "SRC005",
+      "order": 5
+    },
+    {
+      "kind": "File",
+      "label": "Dated image evidence record",
+      "location": "Repository",
+      "path": "docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/image-impact.json",
+      "requestedUrl": "N/A",
+      "finalUrl": "N/A",
+      "retrievedAt": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A",
+      "contentLength": "N/A",
+      "etag": "N/A",
+      "lastModified": "N/A",
+      "redirectChain": [],
+      "rawSha256": "N/A",
+      "normalizedSha256": "f9798e86c2ee2e6915d14a13c75e6ab8dfb55588f2b5e9b3c16560f43c4a6993",
+      "gitBlob": "N/A",
+      "proofBoundary": "DocumentaryEvidenceOnly",
+      "sourceId": "SRC006",
+      "order": 6
     }
   ],
   "profile": "home-baseline-lastenheft",
@@ -131,23 +152,16 @@
     {
       "id": "IAD001",
       "status": "Answered",
-      "question": "Welche lokale Authority und welche Referenzen gelten?",
-      "answer": "Issue #263 and the approved plan authorize this supersession; Issue #249 and PR #250 remain immutable references.",
-      "evidence": "Current user instruction and exact-head revalidation."
+      "question": "Welcher Umfang gilt?",
+      "answer": "Übernahme der bestehenden Sandbox für den belegten Einsatz.",
+      "evidence": "Freigegebener Plan vom 5. Dezember 2026."
     },
     {
       "id": "IAD002",
       "status": "Answered",
-      "question": "Welcher Secure-Development-Vertrag ist verbindlich?",
-      "answer": "Four gates; two-axis applicability and implementation; four outcomes; four independent decision boundaries.",
-      "evidence": "Lastenheft_Home-Baseline-ABSDD-Secure-Development-Gate-Verzahnung.md"
-    },
-    {
-      "id": "IAD003",
-      "status": "Answered",
-      "question": "Welche Reihen- und Delivery-Grenzen bleiben erhalten?",
-      "answer": "The intakeId, active target order, role, dependency graph, lifecycle status, and existing deliveryAuthority remain unchanged.",
-      "evidence": "Approved plan and active series manifest."
+      "question": "Was gilt für die Übergabe?",
+      "answer": "Position 8 bleibt bis zur bestätigten SandboxBaseline aus Position 7 gesperrt. Pflichtbelege und Entscheidung sind offen.",
+      "evidence": "docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/evidence-matrix.md"
     }
   ],
   "openDecisionIds": [],
@@ -159,15 +173,15 @@
     "autonomousInvocation": "$speckit-autonomous"
   },
   "deliveryAuthority": "LocalImplementation",
-  "authorityEvidence": "This intake supersession is authorized by the approved plan and Issue #263; later feature execution still requires its existing separate delivery authority.",
+  "authorityEvidence": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution.",
   "promptState": "Enabled",
   "provenanceMode": "Supersession",
   "supersedes": {
-    "receiptPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/2f5c61c2-aac7-4bba-b7f1-d03153fc75bf/receipt.json",
-    "receiptNormalizedSha256": "c77e2fe2bd73317b2c2ae22f98f2c1318d9b8536f5a99361fe1082f8d8062760",
-    "targetNormalizedSha256": "1fcbcbae14cf1677a4eeb6d4ca7b99877bbd4365be63a5f60f04caa2b17840fd",
-    "archiveTargetPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/2f5c61c2-aac7-4bba-b7f1-d03153fc75bf/target.md",
-    "archiveReceiptPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/2f5c61c2-aac7-4bba-b7f1-d03153fc75bf/receipt.json"
+    "receiptPath": "specs/intake-authoring-receipts/history/secure-development-container-hardening-1c77905e-681c-4ac2-a9a8-1cd0cd232f95.json",
+    "receiptNormalizedSha256": "c8ea0c39bb86f61e55832929e4e922dd5e50baa60fc361795362102b0d2f7831",
+    "targetNormalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
+    "archiveTargetPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/1c77905e-681c-4ac2-a9a8-1cd0cd232f95/target.md",
+    "archiveReceiptPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/1c77905e-681c-4ac2-a9a8-1cd0cd232f95/receipt.json"
   },
   "legacyAdoption": {
     "evidenceType": "N/A",
@@ -175,7 +189,7 @@
     "priorGitBlob": "N/A"
   },
   "updateAuthorized": true,
-  "updateAuthorityEvidence": "Thorsten: approved plan; implement after G4 completion. G4 completion and exact heads were revalidated before mutation.",
+  "updateAuthorityEvidence": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution.",
   "series": {
     "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
     "manifestPath": "requirements/intakes/series/home-baseline-delivery/manifest.json",
