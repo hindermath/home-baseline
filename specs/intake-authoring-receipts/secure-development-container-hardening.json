@@ -1,22 +1,22 @@
 {
   "schemaVersion": "2.0",
   "documentType": "IntakeReceipt",
-  "receiptId": "7d6929f2-3d3a-4191-b8fa-3ee5c06db0d3",
+  "receiptId": "845dbae9-6a2f-4420-9e41-1b8a9a6a021b",
   "intakeId": "5125345a-66bf-46a5-b98d-274e20e07ec3",
   "generator": {
     "preset": "intake-authoring-governance",
     "version": "0.3.1"
   },
-  "createdAt": "2026-12-05T00:13:26Z",
+  "createdAt": "2026-12-05T21:45:10Z",
   "operation": {
-    "operationId": "1c77905e-681c-4ac2-a9a8-1cd0cd232f95",
+    "operationId": "fe6278c0-807c-4a2e-8a07-09dfe960b387",
     "type": "Update",
-    "authorityEvidence": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution."
+    "authorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery."
   },
   "status": "ReadyForReview",
   "target": {
     "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-    "normalizedSha256": "16c96a3fac611733dfcad2be628a3bd3089eed495ed84feffdd4ceb055b91d68"
+    "normalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307"
   },
   "sources": [
     {
@@ -144,6 +144,27 @@
       "proofBoundary": "DocumentaryEvidenceOnly",
       "sourceId": "SRC006",
       "order": 6
+    },
+    {
+      "kind": "File",
+      "label": "Completed Position 5 historical assessment basis",
+      "location": "Repository",
+      "path": "Lastenheft_Mitgeltende-Dokumente-Spec-Kit-Verzahnung.024-mitgeltende-dokumente-verzahnung.md",
+      "requestedUrl": "N/A",
+      "finalUrl": "N/A",
+      "retrievedAt": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A",
+      "contentLength": "N/A",
+      "etag": "N/A",
+      "lastModified": "N/A",
+      "redirectChain": [],
+      "rawSha256": "N/A",
+      "normalizedSha256": "76da7d51940505f3176dca401e287ddfcb72f1f01fd63228aaa4a8b435f39e50",
+      "gitBlob": "N/A",
+      "proofBoundary": "HistoricalSourceNotSeriesGate",
+      "order": 7,
+      "sourceId": "SRC007"
     }
   ],
   "profile": "home-baseline-lastenheft",
@@ -173,15 +194,15 @@
     "autonomousInvocation": "$speckit-autonomous"
   },
   "deliveryAuthority": "LocalImplementation",
-  "authorityEvidence": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution.",
+  "authorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery.",
   "promptState": "Enabled",
   "provenanceMode": "Supersession",
   "supersedes": {
-    "receiptPath": "specs/intake-authoring-receipts/history/secure-development-container-hardening-1c77905e-681c-4ac2-a9a8-1cd0cd232f95.json",
-    "receiptNormalizedSha256": "c8ea0c39bb86f61e55832929e4e922dd5e50baa60fc361795362102b0d2f7831",
-    "targetNormalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
-    "archiveTargetPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/1c77905e-681c-4ac2-a9a8-1cd0cd232f95/target.md",
-    "archiveReceiptPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/1c77905e-681c-4ac2-a9a8-1cd0cd232f95/receipt.json"
+    "receiptPath": "specs/intake-authoring-receipts/history/secure-development-container-hardening-fe6278c0-807c-4a2e-8a07-09dfe960b387.json",
+    "receiptNormalizedSha256": "f85d471fb93e293ea1365e97f1ba30cd9b0868dbd0ab324937b948d86739c500",
+    "targetNormalizedSha256": "c47d8033769026b030335a5c834dd9883e850a50c7f4c8f2784ea894064e14c1",
+    "archiveTargetPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/fe6278c0-807c-4a2e-8a07-09dfe960b387/target.md",
+    "archiveReceiptPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/fe6278c0-807c-4a2e-8a07-09dfe960b387/receipt.json"
   },
   "legacyAdoption": {
     "evidenceType": "N/A",
@@ -189,7 +210,7 @@
     "priorGitBlob": "N/A"
   },
   "updateAuthorized": true,
-  "updateAuthorityEvidence": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution.",
+  "updateAuthorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery.",
   "series": {
     "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
     "manifestPath": "requirements/intakes/series/home-baseline-delivery/manifest.json",

@@ -11,16 +11,22 @@
 
 ## Ziel und Geltungsbereich / Goal and scope
 
-Die bestehende `absdd-image-sandbox` soll als technische Referenz für den
-belegten Level-2-Einsatz übernommen werden. Position 5 liefert die bindende
-Assessment Baseline (die Grundlage für die Bewertung). Position 39 ist in der
-Serie beratend verknüpft. Position 8 benötigt die bestätigte Sandbox Baseline
+Dieses Lastenheft dient ausschließlich der Entscheidung, ob die bestehende
+`absdd-image-sandbox` für den belegten Level-2-Einsatz als Referenz gilt.
+Es spezifiziert weder einen neuen Container noch eine erneute Härtung. Die
+abgeschlossene [Position 5](Lastenheft_Mitgeltende-Dokumente-Spec-Kit-Verzahnung.024-mitgeltende-dokumente-verzahnung.md) dient als
+historische Bewertungsgrundlage, nicht als bindende Serienabhängigkeit.
+Position 39 ist der einzige eingehende Serienvorgänger; seine Kante ist
+beratend. Position 8 benötigt die bestätigte Sandbox Baseline
 aus Position 7. Der aktuelle Beleg deckt einen lokalen Entwicklungsfall auf
 macOS mit Podman-VM und Linux/ARM64 ab. Die Übernahme als Baseline steht aus.
 
-*Adopt the existing `absdd-image-sandbox` as a technical reference for the
-evidenced Level-2 use. Position 5 provides the binding assessment baseline.
-Position 39 is advisory. Position 8 needs a confirmed sandbox baseline from
+*Decide only whether to adopt the existing `absdd-image-sandbox` as the
+technical reference for the evidenced Level-2 use. This intake does not
+specify a new container or repeat hardening work. Completed position 5 is
+historical assessment evidence, not a binding series dependency. Position 39
+is the only incoming series predecessor, and its edge is advisory. Position 8
+needs a confirmed sandbox baseline from
 position 7. Current evidence covers local development on macOS with a Podman VM
 and Linux/ARM64. Baseline adoption is pending.*
 
@@ -28,10 +34,11 @@ and Linux/ARM64. Baseline adoption is pending.*
 
 - Den [datierten Nachweis](docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/evidence-matrix.md)
   mit Quellcommit, Image-Identität, Plattform, Profil und Einsatzgrenze verwenden.
-  Build, Compose, Toolchain, OCI-Digest, SBOM (Software-Stückliste), Secrets
-  (Zugangsdaten), Mounts (eingebundene Pfade), Netzwerk und CI einzeln bewerten.
-  Eine lokale Image-ID und ein OCI-Registry-Digest sind getrennte Angaben.
-  Fehlende Nachweise bleiben `Open`.
+  Die neun Prüfaspekte aus der Nachweismatrix einzeln für den beantragten
+  Einsatz bewerten, ohne bestehende Prüfungen neu zu spezifizieren.
+  Eine lokale Image-ID ersetzt keinen Registry-Digest. Der Image-Build
+  ersetzt keine Projekt-Builds; diese werden in Position 8 getrennt geführt.
+  Fehlende Pflichtbelege bleiben `Open`.
 - Den [August-Stand](docs/security/secure-development/2026-08-29-home-baseline-absdd-gate-verzahnung/image-impact.json)
   als historischen Nachweis erhalten. Früher erhobene Befunde gelten jeweils für
   die dort gebundene Konfiguration. HOSK/GWDG dient als externer Vergleich.
@@ -49,8 +56,10 @@ and Linux/ARM64. Baseline adoption is pending.*
 
 *Use the dated record with the source commit, image identity, platform, profile
 and scope. Assess build, Compose, toolchain, OCI digest, SBOM, secrets, mounts,
-network and CI individually. Record a local image ID and a registry digest
-separately. Keep missing evidence Open. Preserve the August record for its
+network and CI individually without specifying existing checks again.
+A local image ID does not replace a registry digest. Track product builds
+separately in position 8; an image build does not prove them. Keep missing
+evidence Open. Preserve the August record for its
 original configuration. HOSK/GWDG is an external comparison. Apply the four
 checks, applicability and implementation axes, and runbook rules from the
 shared contract. Carry forward security applicability, container-first and
@@ -86,7 +95,7 @@ has the required evidence and a confirmed handoff.*
 ### Specify
 
 ```text
-$speckit-specify Nutze Lastenheft_Secure-Development-Container-Hardening.md als verbindliche Eingabe für Position 7. Prüfe zuerst die bindende Assessment Baseline aus Position 5. Spezifiziere die dokumentarische Übernahme der bestehenden ABS-DD-Sandbox für den belegten Einsatz. Binde den datierten Nachweis an Quellcommit, Image-Identität, Plattform und Einsatzbereich. Führe die neun Prüfaspekte einzeln, fehlende Belege als Open und technische Restarbeit unter ABS-DD 004 und bestehenden Issues. Definiere die gesondert zu bestätigende Übergabe an Position 8. Sandbox-Änderung, Rollout und Freigabe bleiben außerhalb dieses Auftrags.
+$speckit-specify Nutze Lastenheft_Secure-Development-Container-Hardening.md als verbindliche Eingabe für Position 7. Verwende den abgeschlossenen Nachweis aus Position 5 als historische Bewertungsgrundlage, nicht als Serien-Gate. Position 39 ist nur beratend verknüpft. Spezifiziere nur die begrenzte Bestätigung und Übergabe der bestehenden ABS-DD-Sandbox für den belegten Einsatz. Wiederhole keine bereits spezifizierte technische Härtung. Binde den datierten Nachweis an Quellcommit, Image-Identität, Plattform und Einsatzbereich. Führe die neun Prüfaspekte einzeln, fehlende Belege als Open und technische Restarbeit unter ABS-DD 004 und bestehenden Issues. Definiere die gesondert zu bestätigende Übergabe an Position 8. Sandbox-Änderung, Rollout und Freigabe bleiben außerhalb dieses Auftrags.
 ```
 
 <!-- spec-kit-command-id: speckit.autonomous -->
