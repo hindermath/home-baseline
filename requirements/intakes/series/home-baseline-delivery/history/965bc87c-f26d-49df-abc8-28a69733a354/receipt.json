@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "a22c369a-b290-4dc9-bf07-c48838ea859a",
+  "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.3"
+  },
+  "createdAt": "2026-12-04T22:25:32Z",
+  "operation": {
+    "operationId": "f9b6c6c2-db27-4fe3-9383-50a06690e990",
+    "type": "Update",
+    "authorityEvidence": "Current user authorization to publish two separate PRs: Feature 030 administrative closeout and the Home Baseline series correction for Features 032 and the stale Position 15 binding. No feature execution or merge authority."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "requirements/intakes/series/home-baseline-delivery/manifest.json",
+    "normalizedSha256": "d4ce9ba58b6bc8acfe3d3525fb06c301b8a6e99fbcce16e34fa49ae76f8fb22c"
+  },
+  "supersedes": {
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/lineage-repair/2b27f9c0-0df9-410c-90c1-aadb6cef78a3.json",
+    "receiptNormalizedSha256": "0655f4adc08c216fecf69cab0720c7257aa432276a5bc0d6f8c47a35e5509235",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/f9b6c6c2-db27-4fe3-9383-50a06690e990/manifest.json",
+    "manifestArchiveSha256": "6d179988520f93e086b4a22d522e3ad26ecee5a94091dd72c016b0066835c907"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status"
+}

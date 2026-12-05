@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "3eb664b6-0304-48cf-a573-3f5184c8f9c2",
+  "type": "Update",
+  "status": "Completed",
+  "createdAt": "2026-12-05T00:13:26Z",
+  "authorityEvidence": "User-approved plan on 2026-12-05 for a local update of positions 7 and 8. Separate authority is required for intake review, baseline approval, installation, delivery or execution.",
+  "proposalPath": "specs/intake-authoring-operations/3eb664b6-0304-48cf-a573-3f5184c8f9c2/proposal.json",
+  "proposalNormalizedSha256": "fcd1e4b0a796902b7c8dda037341349114d6df64ac06f0c95aa9ee32dd696d78",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Thorsten Hindermann",
+    "approvedAt": "2026-12-05T00:13:26Z",
+    "evidence": "User approved local intake updates."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/3eb664b6-0304-48cf-a573-3f5184c8f9c2/staging",
+  "intendedTargets": [
+    "Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md"
+  ],
+  "validatedTargets": [
+    "Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md"
+  ],
+  "publishedTargets": [
+    "Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md"
+  ],
+  "rollbackBoundary": "Local source only. The targets, receipts, predecessors and series material are validated together.",
+  "failure": {
+    "message": "N/A",
+    "class": "N/A"
+  },
+  "reviewEvidence": "No current review for this successor hash. Historical invalidation and review evidence are retained.",
+  "nextAction": "After confirmed SandboxBaseline from Position 7 and with separate authority: $speckit-intake-review Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md"
+}

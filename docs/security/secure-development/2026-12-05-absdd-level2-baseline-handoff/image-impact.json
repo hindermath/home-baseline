@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "SecureDevelopmentGateEvidence",
+  "contextId": "absdd-level2-baseline-handoff",
+  "gate": "image-impact",
+  "mode": "development",
+  "createdAt": "2026-12-05T01:12:18+01:00",
+  "outcome": "NeedsRemediation",
+  "sourceRepository": "https://github.com/hindermath/absdd-image-sandbox",
+  "sourceCommit": "69d367bb4499e2e491107815837dd6cbf1421279",
+  "imageIdentity": {
+    "reference": "localhost/absdd-image-sandbox_ade:latest",
+    "kind": "ObservedShortLocalImageId",
+    "value": "9faa59f0483e",
+    "platform": "linux/arm64",
+    "profile": "all",
+    "ociRegistryDigest": "Open",
+    "liveInspection": "Open"
+  },
+  "evidencedUse": "Local development on macOS in a Podman Linux VM with a session-reported port override. No broader scope approved.",
+  "decisionStatus": "Open",
+  "acceptedRisks": [],
+  "externalComparisonBoundary": "HOSK/GWDG: ExternalComparison only; never local evidence",
+  "runbookApplicability": "N/A",
+  "runbookRationale": "Documentary evidence consolidation only. Operational verification and training are separate.",
+  "review": {
+    "owner": "ABS-DD repository owner for technical evidence and the responsible Home Baseline role for the adoption decision",
+    "reviewer": "Codex, documentary evidence consolidation",
+    "reviewedAt": "2026-12-05T01:12:18+01:00",
+    "reviewDue": "2026-12-31",
+    "residualRisk": "Open. No residual risks accepted. This read-only evidence review grants no adoption or rollout authority.",
+    "reevaluationTrigger": "Before handoff; any change to source, image, Compose, toolchain, platform, use or security boundary."
+  },
+  "imageChecks": {
+    "build": "Partly Fulfilled",
+    "compose": "Partly Fulfilled",
+    "toolchain": "Partly Fulfilled",
+    "ociDigest": "Not Assessed",
+    "sbom": "Partly Fulfilled",
+    "secrets": "Not Assessed",
+    "mounts": "Not Assessed",
+    "network": "Partly Fulfilled",
+    "ci": "Partly Fulfilled"
+  },
+  "assessments": [
+    {
+      "id": "IMAGE-001",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "build: 4 December local session log records a native build with profile all.",
+      "nextAction": "Open – reproducible build record for the intended scope.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    },
+    {
+      "id": "IMAGE-002",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "compose: Configuration checked. Session log reports a healthy service after a local port override and VM restart.",
+      "nextAction": "Open – default configuration and portable reproduction without the local override.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    },
+    {
+      "id": "IMAGE-003",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "toolchain: Session log reports six toolchain checks plus PowerShell and OpenCode.",
+      "nextAction": "Open – versioned test results for each supported platform.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    },
+    {
+      "id": "IMAGE-004",
+      "applicability": "Applicable",
+      "implementation": "Not Assessed",
+      "evidence": "ociDigest: 9faa59f0483e is a shortened local image ID. The Podman endpoint was unavailable for the read-only recheck.",
+      "nextAction": "Open – OCI registry digest and binding to the built image.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    },
+    {
+      "id": "IMAGE-005",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "sbom: The session log records successful CycloneDX generation.",
+      "nextAction": "Open – retained, digest-bound software bill of materials and VEX where applicable.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    },
+    {
+      "id": "IMAGE-006",
+      "applicability": "Applicable",
+      "implementation": "Not Assessed",
+      "evidence": "secrets: Earlier evidence applies to its own configuration.",
+      "nextAction": "Open – credential handling and containment for the intended profile.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    },
+    {
+      "id": "IMAGE-007",
+      "applicability": "Applicable",
+      "implementation": "Not Assessed",
+      "evidence": "mounts: The current session note does not show effective mounts or write boundaries.",
+      "nextAction": "Open – mount and write boundary enforcement for the intended use.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    },
+    {
+      "id": "IMAGE-008",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "network: The log reports HTTP 200 on local OpenCode Web at 127.0.0.1:5199.",
+      "nextAction": "Open – approved ports, network boundaries, egress and portability.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    },
+    {
+      "id": "IMAGE-009",
+      "applicability": "Applicable",
+      "implementation": "Partly Fulfilled",
+      "evidence": "ci: GitHub reports successful Pin Contracts on Linux, Windows and macOS and successful pin validation with Podman.",
+      "nextAction": "Open – build/runtime checks and provenance for that image in the intended scope.",
+      "owner": "ABS-DD Feature 004 owner",
+      "dueAt": "2026-12-31"
+    }
+  ],
+  "nextAction": "Obtain the missing evidence for the intended scope and record the separate owner decision before handoff."
+}

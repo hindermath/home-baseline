@@ -15,13 +15,13 @@
     {
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
       "role": "OrderedMember",
-      "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
+      "normalizedSha256": "16c96a3fac611733dfcad2be628a3bd3089eed495ed84feffdd4ceb055b91d68",
       "status": "Eligible"
     },
     {
       "path": "Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md",
       "role": "OrderedMember",
-      "normalizedSha256": "9da71e3248c7ee036c0f5455a7aef5cb344a8f4623316dff599029a2a04afc8a",
+      "normalizedSha256": "06269e7ee7df89500a2cc2a3b939f1709340abfbef327d1873fdc4e3b8aa9737",
       "status": "Blocked"
     },
     {
@@ -515,7 +515,9 @@
     "specs/intake-authoring-receipts/absdd-secure-development-assurance-adoption.json",
     "specs/intake-authoring-archive/c4fbd340-6f96-489d-9c8b-d9a479641921/f9b6c6c2-db27-4fe3-9383-50a06690e990/Lastenheft_Verlinkte-Abarbeitungsreihenfolgen-und-Spec-Kit-Feature-Nachweise.032-linked-intake-evidence.md",
     "specs/032-linked-intake-evidence/autonomous-run-state.json",
-    "specs/032-linked-intake-evidence/retrospective.md"
+    "specs/032-linked-intake-evidence/retrospective.md",
+    "docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/evidence-matrix.md",
+    "docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/image-impact.json"
   ],
   "evidenceSources": [
     "specs/025-rl-se-self-assessment/autonomous-run-gate-evidence.json",

@@ -1,97 +1,78 @@
 <!-- intake-authoring:begin -->
-# Lastenheft: Level-2-Sandbox-Anbindung und Haertungsvorbereitung
+# Lastenheft: Vier vorhandene Level-2-Sandbox-Intakes abgleichen
 
-**Dokumenttyp:** Spec-Kit Intake / Lastenheft  
-**Status:** Vorbereitung fuer spaetere Spec-Kit-Laeufe, kein gestarteter Lauf  
-**Zielgruppe:** Fachinformatiker*innen in Ausbildung, Entwickler*innen, Reviewer und KI-Agenten  
-**Scope:** MSL-basierte Level-2-Repositories mit Secure-Development-Basis
-**Stand:** 2026-08-29
+**Dokumenttyp:** Spec-Kit Intake / Lastenheft
 
-## Ziel / Goal
+**Stand:** 2026-12-05
 
-Dieses Lastenheft beschreibt, wie Level-2-Repositories von einer sicheren Entwicklungs-Sandbox profitieren sollen. Es erzeugt nur Intake, Reihenfolge und Vorbereitung. Die eigentliche Haertung einzelner Level-2-Repositories bleibt je Repository ein separater Spec-Kit-Lauf.
+**Reihenfolge:** sichtbare Position 8
 
-*This intake document describes how level-2 repositories should benefit from a secure development sandbox. It creates only intake, ordering, and preparation. The actual hardening of individual level-2 repositories remains a separate Spec Kit run per repository.*
+**Status:** `Blocked` bis zur bestätigten Sandbox Baseline aus Position 7.
 
-Dieser Intake steht auf Position 8 und benoetigt die abgeschlossene Sandbox
-Baseline aus `Lastenheft_Secure-Development-Container-Hardening.md` auf
-Position 7. Ohne diesen Nachweis bleibt Position 8 gesperrt.
+## Ziel und Kontext / Goal and context
 
-*This intake is position 8 and requires the completed sandbox baseline from
-position 7. Position 8 remains blocked until that evidence exists.*
+Die vier vorhandenen Level-2-Intakes werden mit dem bestätigten
+Einsatzbereich aus [Position 7](Lastenheft_Secure-Development-Container-Hardening.md)
+abgeglichen. Maßgeblich sind Richtlinie Sichere Entwicklung, CL_12,
+die [Sandbox-Leitlinie](docs/secure-development/mitgeltende-dokumente/Leitlinie_Sichere-Entwicklungs-Sandbox.md),
+der [Prüfvertrag](docs/security/secure-development/README.md) und die
+Profilzuweisung je Repository im [Preset-Profilregister](scripts/config/spec-kit-preset-profiles.json).
+Ein Preset ist ein wiederverwendbares Paket von Spec-Kit-Regeln. Der lokale
+Ist-Stand vom 5. Dezember 2026 beträgt in Home Baseline und in den vier
+Zielprojekten jeweils 14 registrierte Presets. Die Abnahme verwendet je Ziel
+die aktuelle Profilzuweisung und die tatsächlich installierten Presets.
 
-## Verbindliche Handoff-Ergänzung 2026-08-29
+*Compare the four existing Level-2 intakes with the confirmed scope from
+position 7. Apply the shared policy, sandbox guidance, evidence contract and
+the profile assigned to each repository. A preset is a reusable package of
+Spec Kit rules. The local inventories on 5 December 2026 each showed 14
+registered presets. Acceptance uses the current assignment and the installed
+presets in each repository.*
 
-Die Übertragung auf Level 2 übernimmt den technischen Vertrag aus Position 7,
-nicht dessen Freigaben. Jedes Zielrepository führt baseline, delta, closure
-und bei Container- oder Toolchainwirkung image-impact im eigenen Kontext.
-Training und mixed benötigen ein Runbook; development benötigt ein Runbook
-oder eine begründete N/A-Entscheidung. Container-first gilt vor dem ersten
-Agentenaufruf. Technische Validierung ersetzt weder Pilotfreigabe,
-Projektabnahme noch allgemeine Sandbox-/Flottenfreigabe.
+## Vorhandene Intakes / Existing intakes
 
-## Kontext / Context
-
-Die zentrale Secure-Development-Basis besteht aus Richtlinie, Checklisten,
-Sammelband, mitgeltenden Dokumenten und dem bestehenden Zwölfer-Preset-Profil.
-`absdd-image-sandbox` ist das vorgesehene Referenzprofil fuer eine
-oeffentlichkeitsfaehige Ausbildungs-Sandbox. Level-2-Repositories bleiben die
-konkreten Entwicklungs- und Haertungsziele.
-
-## Geltungsbereich / Scope
-
-Dieses Lastenheft gilt fuer Level-2-Repositories, die:
-
-- eine Memory-Safe Language als Primaersprache nutzen oder als MSL-Projekt vorbereitet werden,
-- KI-Agenten fuer Analyse, Spezifikation, Planung, Review, Tests oder Codeaenderungen einsetzen,
-- spaeter in oder mit `absdd-image-sandbox` bearbeitet werden sollen,
-- die Secure-Development-Basis aus `docs/secure-development/` enthalten oder erhalten sollen.
-
-## Nicht-Ziele / Non-Goals
-
-- Kein Start eines Spec-Kit-Laufs.
-- Keine technische Haertung eines konkreten Level-2-Repositories.
-- Kein automatisches Fuellen von `docs/security/`-Nachweisen.
-- Kein Container-Build und keine Aenderung am Sandbox-Image.
-- Keine pauschale Pflicht, alle MSL-Toolchains sofort im Sandbox-Image bereitzustellen.
-
-## Anforderungen / Requirements
-
-1. Fuer jedes betroffene Level-2-Repository wird eine konkrete Intake-Datei fuer einen spaeteren Sandbox-gestuetzten Secure-Development-Haertungslauf bereitgestellt.
-2. Die Intake-Datei nennt Projektkontext, Runtime, Build/Test-Baseline, Dokumentations-/A11Y-Basis und Agentenflaechen aus dem zentralen Level-2-Register.
-3. Die Intake-Datei verweist auf Richtlinie, CL_12, die Leitlinie Sichere
-   Entwicklungs-Sandbox, vorhandene Secure-Development-Lastenhefte und das
-   bestehende Zwölfer-Preset-Profil.
-4. Die Intake-Datei prueft, wie das Projekt sicher in oder mit der Sandbox bearbeitet werden kann: Mounts, Schreibgrenzen, Secrets, Build/Test, SBOM, Scans, KI-Agenten, Statistik und Review.
-5. Jede Intake-Datei endet mit einem kopierbaren `/speckit-specify` Prompt.
-6. `Lastenheft_Abarbeitungsreihenfolge.md` wird geschuetzt ergaenzt. Branch-spezifische Lastenhefte mit Feature-Branch-Kennung werden nicht erneut eingeplant.
-
-## Erste Zielmenge / Initial Target Set
-
-Die erste konkrete Zielmenge sind die vier C#/.NET-Referenzrepos:
-
-- `RiderProjects/TuiVision`
-- `RiderProjects/TinyCalc`
-- `RiderProjects/TinyPl0`
-- `RiderProjects/InventarWorkerService`
-
-## Akzeptanzkriterien / Acceptance Criteria
-
-- Die zentrale Sandbox-Leitlinie ist vorhanden und in Richtlinie, `CL_12`, Sammelband, README und Verzahnungsdokument referenziert.
-- Jedes der vier C#/.NET-Referenzrepos besitzt `Lastenheft_Sandbox-gestuetzte-Secure-Development-Haertung.md`.
-- Die Reihenfolgedateien ordnen das neue Lastenheft nach dem bestehenden Secure-Development-Hardening-Intake ein.
-- Jede neue Intake-Datei ist DE/EN-verstaendlich genug fuer Auszubildende auf CEFR-B2-Niveau.
-- Keine Datei behauptet, dass die technische Haertung bereits umgesetzt wurde.
-
-## Evidenzpfade / Evidence Paths
-
-| Artefakt | Erwartete Evidenz |
+| Projekt / Project | Vorhandener Intake und weitere Behandlung / Existing intake and follow-up |
 |---|---|
-| Zentrale Leitlinie | `docs/secure-development/mitgeltende-dokumente/Leitlinie_Sichere-Entwicklungs-Sandbox.md` |
-| Zentrale Reihenfolge | `Lastenheft_Abarbeitungsreihenfolge.md` |
-| Level-2-Intake | `Lastenheft_Sandbox-gestuetzte-Secure-Development-Haertung.md` im jeweiligen Repo |
-| Sandbox-Kontext | `container-images/absdd-image-sandbox` und dortige `docs/security/`-Nachweise |
-| Preset-Kontext | `.specify/presets/`, `specify preset list`, Preset-Versionen und Prioritaeten |
+| TuiVision | [Archivierter Intake](https://github.com/hindermath/TuiVision/blob/756eedb00bfc99cc9907bf55cd0a74c7bca60ffb/requirements/intakes/archive/Lastenheft_Sandbox-gestuetzte-Secure-Development-Haertung.044-sandbox-secure-development-hardening.md) und [Abschluss Feature 044](https://github.com/hindermath/TuiVision/blob/756eedb00bfc99cc9907bf55cd0a74c7bca60ffb/specs/044-sandbox-secure-development-hardening/autonomous-run-state.json), 75/75 Aufgaben. Abschlussnachweis übernehmen und seinen Geltungsbereich angeben. / Carry forward the bounded completion evidence. |
+| TinyPl0 | [Archivierter Intake](https://github.com/hindermath/TinyPl0/blob/51a8637fd5d5da4351652c2f17e143888576f28d/requirements/intakes/archive/Lastenheft_Sandbox-gestuetzte-Secure-Development-Haertung.005-sandbox-secure-development.md) und [Abschluss Feature 005](https://github.com/hindermath/TinyPl0/blob/51a8637fd5d5da4351652c2f17e143888576f28d/specs/005-sandbox-secure-development/autonomous-run-state.json), 69/69 Aufgaben. Abschlussnachweis übernehmen und seinen Geltungsbereich angeben. / Carry forward the bounded completion evidence. |
+| TinyCalc | Vorhandener Intake `requirements/intakes/active/Lastenheft_Sandbox-gestuetzte-Secure-Development-Haertung.md`. Nur konkrete Abweichungen zur bestätigten Baseline für spätere Aufträge erfassen. / Record only specific gaps for later work. |
+| InventarWorkerService | Vorhandener Intake `Lastenheft_Sandbox-gestuetzte-Secure-Development-Haertung.md` an der Repository-Wurzel. Nur konkrete Abweichungen zur bestätigten Baseline für spätere Aufträge erfassen. / Record only specific gaps for later work. |
+
+## Anforderungen und Abnahme / Requirements and acceptance
+
+1. Die bestätigte Übergabe aus Position 7 mit Quellcommit, Image-Identität,
+   Plattform, Nutzungsumfang und Entscheidung referenzieren. Bis zur
+   dokumentierten Übergabe gilt die bindende Kante `SandboxBaseline` und
+   Position 8 bleibt `Blocked`.
+2. Je Zielrepository das zugewiesene Profil mit Quelle erfassen. Die tatsächlich
+   installierten Presets mit ID, Version und Priorität aus dem lokalen
+   Inventar ermitteln. Soll und Ist je Preset vergleichen und Abweichungen
+   mit Quelle und Datum dokumentieren. Unbelegte Angaben als `Open` führen.
+   Profiländerungen und Installationen brauchen einen eigenen Auftrag.
+3. Die vier vorhandenen Intakes mit Projekt, Laufzeit, Build/Test, Mounts,
+   Schreibgrenzen, Secrets, Netzwerk, SBOM/Scans, Agenten, Barrierefreiheit
+   und dem vorgesehenen Sandbox-Einsatz abgleichen. Für TuiVision und TinyPl0
+   die belegten Abschlüsse referenzieren. Für TinyCalc und
+   InventarWorkerService konkrete Deltas mit Zuständigkeit als Hinweise auf
+   spätere Einzelaufträge dokumentieren. Keine neuen Projekt-Intakes anlegen.
+4. Jedes Zielprojekt behält seine eigenen Prüfungen `baseline`, `delta`,
+   `closure` und bei Container- oder Toolchain-Wirkung `image-impact`.
+   `training` und `mixed` brauchen ein Runbook, `development` ein
+   Runbook oder ein begründetes `N/A`. Container-first gilt vor dem ersten
+   Agentenaufruf. NIST SSDF und CWE Top 25 bleiben die Basis. Lieferketten-,
+   Architektur- und regulatorische Anwendbarkeit wird je Ziel ausgewiesen.
+   Jedes Projekt entscheidet über seinen Pilotbetrieb und seine Abnahme.
+5. Die Abnahme dokumentiert vier nachvollziehbare Abgleiche mit Soll/Ist
+   und Evidenzgrenzen. Ergebnis und Abhängigkeiten stehen als Text auf
+   Deutsch und Englisch zur Verfügung. Projektänderungen, Sandbox-Härtung
+   und der Start eines Feature-Laufs sind eigene Aufträge.
+
+*Reference the confirmed handoff before proceeding. Compare the assigned
+profile with installed preset IDs, versions and priorities for each repository
+and document gaps and unknowns. Review the four existing intakes. Carry
+forward the two completed features and record concrete gaps for TinyCalc and
+InventarWorkerService. Preserve repository-specific assurance and approvals.
+Acceptance requires four traceable comparisons and a bilingual text result.*
 
 <!-- intake-authoring:prompts -->
 ## Copy-Ready Spec Kit Prompts
@@ -100,25 +81,14 @@ Die erste konkrete Zielmenge sind die vier C#/.NET-Referenzrepos:
 ### Specify
 
 ```text
-$speckit-specify Nutze Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md als verbindliche Eingabedatei. Pruefe zuerst die Sandbox Baseline von Position 7 und bewahre die Position 8. Erstelle eine Feature-Spezifikation fuer die Vorbereitung MSL-basierter Level-2-Repositories auf spaetere Sandbox-gestuetzte Secure-Development-Haertung.
-
-Ziel: Level-2-Repositories sollen sicher, nachvollziehbar und ausbildungsgeeignet in oder mit der absdd-image-sandbox bearbeitet werden koennen. Die Spezifikation darf noch keine technische Haertung eines konkreten Level-2-Repositories starten.
-
-Beruecksichtige:
-- Richtlinie Sichere Entwicklung und CL_12 Agentische KI in Sandbox-Umgebungen.
-- Leitlinie_Sichere-Entwicklungs-Sandbox.md.
-- Das bestehende Zwölfer-Preset-Profil mit auditfaehigen
-  Applicable/N/A/Open-Entscheidungen.
-- MSL-Scope: Rust, Swift, C#, F#, Java, Kotlin, Scala, Go, Dart, Python, Ruby, JavaScript, TypeScript, Haskell, OCaml, Erlang, Elixir, Ada und SPARK.
-- Die vier C#/.NET-Referenzrepos TuiVision, TinyCalc, TinyPl0 und InventarWorkerService als erste Zielmenge.
-- Keine Spec-Kit-Implementierung und keine Projekt-Haertung in diesem Lauf.
+$speckit-specify Nutze Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md als verbindliche Eingabe für Position 8. Beginne erst nach bestätigter SandboxBaseline-Übergabe aus Position 7. Spezifiziere den Abgleich der vier vorhandenen Intakes in TuiVision, TinyPl0, TinyCalc und InventarWorkerService. Prüfe je Repository das zugewiesene Profil und die tatsächlich installierten Presets mit ID, Version und Priorität. Halte Soll/Ist-Abweichungen und fehlende Nachweise fest. Übernimm die belegten Abschlüsse von TuiVision und TinyPl0 und dokumentiere nur konkrete Deltas für TinyCalc und InventarWorkerService als spätere Einzelaufträge. Erhalte projektspezifische Prüf- und Freigabegrenzen. Kein neuer Projekt-Intake, keine Preset-Installation, keine Sandbox-Änderung und kein Projektrollout.
 ```
 
 <!-- spec-kit-command-id: speckit.autonomous -->
 ### Autonomous
 
 ```text
-$speckit-autonomous Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md Fuehre den vollstaendigen Spec-Kit-Lauf mit deliveryAuthority=LocalImplementation aus. Nutze dieses Lastenheft als verbindlichen Intake. Pruefe zuerst die Sandbox Baseline von Position 7 und bewahre die Position 8 sowie alle Anforderungen, Nicht-Ziele, Sicherheits-, A11Y-, Plattform-, Evidence- und Abnahmegrenzen. Implementiere und validiere nur lokal. Erstelle keine Commits, Pushes, Pull Requests oder Merges, veraendere keine Remote-Zustaende und starte nach Abschluss kein Folgefeature.
+$speckit-autonomous Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md deliveryAuthority=LocalImplementation. Nur auf separaten Auftrag nach bestätigter Übergabe aus Position 7 und bestandenem Intake Review ausführen. Begrenze die Umsetzung auf den dokumentarischen Abgleich der bestehenden Intakes einschließlich Profil-Soll/Ist. Keine Projektänderung, Git-Lieferung, Installation, Freigabe und kein Folgefeature.
 ```
 
 <!-- intake-authoring:end -->
