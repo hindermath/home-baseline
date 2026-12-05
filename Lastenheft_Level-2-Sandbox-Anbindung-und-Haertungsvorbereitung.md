@@ -38,6 +38,29 @@ presets in each repository.*
 | TinyCalc | Vorhandener Intake `requirements/intakes/active/Lastenheft_Sandbox-gestuetzte-Secure-Development-Haertung.md`. Nur konkrete Abweichungen zur bestätigten Baseline für spätere Aufträge erfassen. / Record only specific gaps for later work. |
 | InventarWorkerService | Vorhandener Intake `Lastenheft_Sandbox-gestuetzte-Secure-Development-Haertung.md` an der Repository-Wurzel. Nur konkrete Abweichungen zur bestätigten Baseline für spätere Aufträge erfassen. / Record only specific gaps for later work. |
 
+## Abgrenzung der Build-Nachweise / Build evidence boundaries
+
+Die dokumentarischen Abschlüsse von TuiVision 044 und TinyPl0 005 gelten
+für ihren jeweiligen Umfang. Die nativen macOS-ARM64-Builds sind an ihre
+jeweils geprüften Stände gebunden: [TuiVision #225](https://github.com/hindermath/TuiVision/pull/225),
+[TinyPl0 #148](https://github.com/hindermath/TinyPl0/pull/148),
+[TinyCalc #147](https://github.com/hindermath/TinyCalc/pull/147) und
+[InventarWorkerService #123](https://github.com/hindermath/InventarWorkerService/pull/123).
+Bereits belegte native Builds nicht für diesen Abgleich wiederholen.
+Der Image-Build ist davon getrennt. Der [ABS-DD-Buildnachweis](docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/project-builds-2026-12-05.md)
+belegt die vier Release-Builds für die dort gebundenen Projektcommits.
+Diese Builds nicht wiederholen, solange der Nachweis zum geprüften Stand
+passt. Tests, Smoke-Checks und Freigaben bleiben getrennt. Position 8
+bleibt bis zur bestätigten Übergabe aus Position 7 blockiert.
+
+*Reuse the documentary conclusions of TuiVision 044 and TinyPl0 005 within
+their respective scope. Reuse the linked native ARM64 macOS builds for the
+revisions they cover; do not repeat them for this comparison. The image
+build does not prove product builds. Reuse the four separately recorded
+ABS-DD Release builds only within their bound scope. Keep tests, smoke
+checks and approvals separate. Position 8 stays blocked until the
+confirmed position 7 handoff.*
+
 ## Anforderungen und Abnahme / Requirements and acceptance
 
 1. Die bestätigte Übergabe aus Position 7 mit Quellcommit, Image-Identität,
@@ -81,7 +104,7 @@ Acceptance requires four traceable comparisons and a bilingual text result.*
 ### Specify
 
 ```text
-$speckit-specify Nutze Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md als verbindliche Eingabe für Position 8. Beginne erst nach bestätigter SandboxBaseline-Übergabe aus Position 7. Spezifiziere den Abgleich der vier vorhandenen Intakes in TuiVision, TinyPl0, TinyCalc und InventarWorkerService. Prüfe je Repository das zugewiesene Profil und die tatsächlich installierten Presets mit ID, Version und Priorität. Halte Soll/Ist-Abweichungen und fehlende Nachweise fest. Übernimm die belegten Abschlüsse von TuiVision und TinyPl0 und dokumentiere nur konkrete Deltas für TinyCalc und InventarWorkerService als spätere Einzelaufträge. Erhalte projektspezifische Prüf- und Freigabegrenzen. Kein neuer Projekt-Intake, keine Preset-Installation, keine Sandbox-Änderung und kein Projektrollout.
+$speckit-specify Nutze Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md als verbindliche Eingabe für Position 8. Beginne erst nach bestätigter SandboxBaseline-Übergabe aus Position 7. Spezifiziere den Abgleich der vier vorhandenen Intakes in TuiVision, TinyPl0, TinyCalc und InventarWorkerService. Prüfe je Repository das zugewiesene Profil und die tatsächlich installierten Presets mit ID, Version und Priorität. Halte Soll/Ist-Abweichungen und fehlende Nachweise fest. Trenne native macOS-Builds, ABS-DD-Image-Build und commitgebundene Produkt-Builds im Container. Übernimm die belegten Abschlüsse von TuiVision und TinyPl0 und dokumentiere nur konkrete Deltas für TinyCalc und InventarWorkerService als spätere Einzelaufträge. Erhalte projektspezifische Prüf- und Freigabegrenzen. Kein neuer Projekt-Intake, keine Preset-Installation, keine Sandbox-Änderung und kein Projektrollout.
 ```
 
 <!-- spec-kit-command-id: speckit.autonomous -->

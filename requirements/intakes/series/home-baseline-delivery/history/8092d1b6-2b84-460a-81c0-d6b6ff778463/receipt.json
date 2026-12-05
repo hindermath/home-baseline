@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesReceipt",
+  "receiptId": "7949f733-aa0c-48d3-89d2-0ae826427cf7",
+  "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+  "generator": {
+    "preset": "intake-sequencing-governance",
+    "version": "0.2.3"
+  },
+  "createdAt": "2026-12-05T13:51:38Z",
+  "operation": {
+    "operationId": "efe0a8d5-bfe6-4c19-b828-a8852c83be28",
+    "type": "Update",
+    "authorityEvidence": "Explicit instruction from Thorsten on 2026-12-05 to update existing intakes locally and reuse matching build evidence. No review, release, remote delivery, or baseline approval."
+  },
+  "status": "Ready",
+  "manifest": {
+    "path": "requirements/intakes/series/home-baseline-delivery/manifest.json",
+    "normalizedSha256": "cc3842861e365486bdb89978a581f4e391becbad21869f8837455da99d7261f7"
+  },
+  "supersedes": {
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/efe0a8d5-bfe6-4c19-b828-a8852c83be28/receipt.json",
+    "receiptNormalizedSha256": "eef29c43d928c2abd4349fd196740d6184183ee926ec40a5b3a8c4da4cc7dcd9",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/efe0a8d5-bfe6-4c19-b828-a8852c83be28/manifest.json",
+    "manifestArchiveSha256": "3b7faad4ac42bbcbb07582e8a5849cd28b98c9a90745f0f728aeb25f6c58c56f"
+  },
+  "tombstone": {
+    "path": "N/A",
+    "normalizedSha256": "N/A"
+  },
+  "nextAction": "$speckit-intake-series-status"
+}

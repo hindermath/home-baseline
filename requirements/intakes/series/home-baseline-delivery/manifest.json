@@ -15,13 +15,13 @@
     {
       "path": "Lastenheft_Secure-Development-Container-Hardening.md",
       "role": "OrderedMember",
-      "normalizedSha256": "16c96a3fac611733dfcad2be628a3bd3089eed495ed84feffdd4ceb055b91d68",
+      "normalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307",
       "status": "Eligible"
     },
     {
       "path": "Lastenheft_Level-2-Sandbox-Anbindung-und-Haertungsvorbereitung.md",
       "role": "OrderedMember",
-      "normalizedSha256": "06269e7ee7df89500a2cc2a3b939f1709340abfbef327d1873fdc4e3b8aa9737",
+      "normalizedSha256": "6dbbbdb89ff66e58628206b5a5d5227f4ed215093e69ae632a8fbeb55f328d92",
       "status": "Blocked"
     },
     {
