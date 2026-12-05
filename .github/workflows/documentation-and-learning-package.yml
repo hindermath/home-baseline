@@ -25,6 +25,8 @@ jobs:
       - name: Check local Markdown links and headings with Lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
+          # These four byte-preserved receipt snapshots retain links relative to
+          # their original repository-root location; active intakes remain checked.
           args: >-
             --offline
             --include-fragments
@@ -33,6 +35,7 @@ jobs:
             --exclude-path specs/032-linked-intake-evidence/fixtures/linked-intake-evidence/positive
             --exclude-path scripts/templates/project-readme-template.md
             --exclude-path scripts/templates/secure-development-compendium-header.md
+            --exclude-path '^specs/intake-authoring-archive/(307ea31d-022e-4cd2-b94f-896eaea411a1/(79aa85d6-122e-4ab5-a04e-993f68e10177|a6cd5e91-ce09-4a09-abd2-1ed4d01e468a)|5125345a-66bf-46a5-b98d-274e20e07ec3/(5263c79b-03bc-444f-8e8c-54c3dc145930|fe6278c0-807c-4a2e-8a07-09dfe960b387))/target\.md$'
             './**/*.md'
           fail: true
           failIfEmpty: true
