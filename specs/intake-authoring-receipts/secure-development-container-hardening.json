@@ -1,29 +1,31 @@
 {
   "schemaVersion": "2.0",
   "documentType": "IntakeReceipt",
-  "receiptId": "845dbae9-6a2f-4420-9e41-1b8a9a6a021b",
+  "receiptId": "16ec2773-0edc-4306-a5c0-97ca8389319b",
   "intakeId": "5125345a-66bf-46a5-b98d-274e20e07ec3",
   "generator": {
     "preset": "intake-authoring-governance",
     "version": "0.3.1"
   },
-  "createdAt": "2026-12-05T21:45:10Z",
+  "createdAt": "2026-12-06T15:25:29Z",
   "operation": {
-    "operationId": "fe6278c0-807c-4a2e-8a07-09dfe960b387",
+    "operationId": "d99926cb-2ba5-437e-a128-6ed743b7d793",
     "type": "Update",
-    "authorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery."
+    "authorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery."
   },
   "status": "ReadyForReview",
   "target": {
     "path": "Lastenheft_Secure-Development-Container-Hardening.md",
-    "normalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307"
+    "normalizedSha256": "679f80febaeb0e1eeec74935b1635f9793e1b732a3b1d69ae432775a3ba315d7"
   },
   "sources": [
     {
+      "order": 1,
+      "sourceId": "SRC001",
       "kind": "File",
       "label": "Byte-identical predecessor intake",
       "location": "Repository",
-      "path": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/1c77905e-681c-4ac2-a9a8-1cd0cd232f95/target.md",
+      "path": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/d99926cb-2ba5-437e-a128-6ed743b7d793/target.txt",
       "requestedUrl": "N/A",
       "finalUrl": "N/A",
       "retrievedAt": "N/A",
@@ -34,11 +36,9 @@
       "lastModified": "N/A",
       "redirectChain": [],
       "rawSha256": "N/A",
-      "normalizedSha256": "d73f7c495ae5f0ead4aade553c499ded06ff5540783653b88841a0e1bf0ba21c",
+      "normalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307",
       "gitBlob": "N/A",
-      "proofBoundary": "ArchivedSupersededTarget",
-      "sourceId": "SRC001",
-      "order": 1
+      "proofBoundary": "ArchivedSupersededTarget"
     },
     {
       "sourceId": "SRC002",
@@ -165,6 +165,48 @@
       "proofBoundary": "HistoricalSourceNotSeriesGate",
       "order": 7,
       "sourceId": "SRC007"
+    },
+    {
+      "order": 8,
+      "sourceId": "SRC008",
+      "kind": "File",
+      "label": "Single review findings IR701 and IR702",
+      "location": "Repository",
+      "path": "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-result.json",
+      "requestedUrl": "N/A",
+      "finalUrl": "N/A",
+      "retrievedAt": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A",
+      "contentLength": "N/A",
+      "etag": "N/A",
+      "lastModified": "N/A",
+      "redirectChain": [],
+      "rawSha256": "N/A",
+      "normalizedSha256": "0f652e859b5d0076dc715412c340e30b2b6ba994a15b235a7c905310eb3eea75",
+      "gitBlob": "N/A",
+      "proofBoundary": "HistoricalReviewFindings"
+    },
+    {
+      "order": 9,
+      "sourceId": "SRC009",
+      "kind": "File",
+      "label": "Single review with local candidate evidence",
+      "location": "Repository",
+      "path": "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-report.txt",
+      "requestedUrl": "N/A",
+      "finalUrl": "N/A",
+      "retrievedAt": "N/A",
+      "httpStatus": "N/A",
+      "contentType": "N/A",
+      "contentLength": "N/A",
+      "etag": "N/A",
+      "lastModified": "N/A",
+      "redirectChain": [],
+      "rawSha256": "N/A",
+      "normalizedSha256": "3f261ede8eb92407acf5e9d76003e1cd6ed1f0e8850f0d1c2da0d17768131292",
+      "gitBlob": "N/A",
+      "proofBoundary": "HistoricalReviewEvidence"
     }
   ],
   "profile": "home-baseline-lastenheft",
@@ -173,16 +215,23 @@
     {
       "id": "IAD001",
       "status": "Answered",
-      "question": "Welcher Umfang gilt?",
-      "answer": "Übernahme der bestehenden Sandbox für den belegten Einsatz.",
-      "evidence": "Freigegebener Plan vom 5. Dezember 2026."
+      "question": "Welcher Einsatz und welche Referenz gelten?",
+      "answer": "Lokale Linux/ARM64-Entwicklung auf einem ARM64-Mac mit Podman-VM und Profil all. Der Quellkandidat, die lokale Image-ID und der lokale Manifest-Digest sind im Lastenheft festgelegt.",
+      "evidence": "Lastenheft_Secure-Development-Container-Hardening.md"
     },
     {
       "id": "IAD002",
       "status": "Answered",
-      "question": "Was gilt für die Übergabe?",
-      "answer": "Position 8 bleibt bis zur bestätigten SandboxBaseline aus Position 7 gesperrt. Pflichtbelege und Entscheidung sind offen.",
-      "evidence": "docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/evidence-matrix.md"
+      "question": "Wie wird Position 7 abgenommen?",
+      "answer": "Ein datierter Entscheidungsvermerk ist auch mit gesperrter Übergabe abnahmefähig. Eine Bestätigung erfordert sämtliche anwendbaren Pflichtbelege und die dokumentierte menschliche Übernahmeentscheidung.",
+      "evidence": "Lastenheft_Secure-Development-Container-Hardening.md"
+    },
+    {
+      "id": "IAD003",
+      "status": "Answered",
+      "question": "Welche Zielgruppe und Begriffserklärungen gelten?",
+      "answer": "Verantwortliche und technische Prüfer*innen. Git-, Container- und Dateirechte-Grundkenntnisse genügen. Zentrale Begriffe sind deutsch und englisch erläutert.",
+      "evidence": "Lastenheft_Secure-Development-Container-Hardening.md"
     }
   ],
   "openDecisionIds": [],
@@ -194,15 +243,15 @@
     "autonomousInvocation": "$speckit-autonomous"
   },
   "deliveryAuthority": "LocalImplementation",
-  "authorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery.",
+  "authorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery.",
   "promptState": "Enabled",
   "provenanceMode": "Supersession",
   "supersedes": {
-    "receiptPath": "specs/intake-authoring-receipts/history/secure-development-container-hardening-fe6278c0-807c-4a2e-8a07-09dfe960b387.json",
-    "receiptNormalizedSha256": "f85d471fb93e293ea1365e97f1ba30cd9b0868dbd0ab324937b948d86739c500",
-    "targetNormalizedSha256": "c47d8033769026b030335a5c834dd9883e850a50c7f4c8f2784ea894064e14c1",
-    "archiveTargetPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/fe6278c0-807c-4a2e-8a07-09dfe960b387/target.md",
-    "archiveReceiptPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/fe6278c0-807c-4a2e-8a07-09dfe960b387/receipt.json"
+    "receiptPath": "specs/intake-authoring-receipts/history/secure-development-container-hardening-d99926cb-2ba5-437e-a128-6ed743b7d793.json",
+    "receiptNormalizedSha256": "c703f2cad54b6fa25aa32e875813ea4db177645862eb788f4b26a3183bba49aa",
+    "targetNormalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307",
+    "archiveTargetPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/d99926cb-2ba5-437e-a128-6ed743b7d793/target.txt",
+    "archiveReceiptPath": "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/d99926cb-2ba5-437e-a128-6ed743b7d793/receipt.json"
   },
   "legacyAdoption": {
     "evidenceType": "N/A",
@@ -210,7 +259,7 @@
     "priorGitBlob": "N/A"
   },
   "updateAuthorized": true,
-  "updateAuthorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery.",
+  "updateAuthorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery.",
   "series": {
     "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
     "manifestPath": "requirements/intakes/series/home-baseline-delivery/manifest.json",

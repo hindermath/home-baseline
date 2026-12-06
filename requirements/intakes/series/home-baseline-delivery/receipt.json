@@ -1,28 +1,28 @@
 {
   "schemaVersion": "1.0",
   "documentType": "IntakeSeriesReceipt",
-  "receiptId": "0d8e6e24-3f87-4e87-816f-5030d86c34b4",
+  "receiptId": "4f01f33a-916e-4e1b-a303-a593eb617121",
   "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
   "generator": {
     "preset": "intake-sequencing-governance",
     "version": "0.2.3"
   },
-  "createdAt": "2026-12-05T21:45:10Z",
+  "createdAt": "2026-12-06T15:25:29Z",
   "operation": {
-    "operationId": "8092d1b6-2b84-460a-81c0-d6b6ff778463",
+    "operationId": "54dc1a39-1694-4c70-9ee1-6d7a890abcc2",
     "type": "Update",
-    "authorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery."
+    "authorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery."
   },
   "status": "Ready",
   "manifest": {
     "path": "requirements/intakes/series/home-baseline-delivery/manifest.json",
-    "normalizedSha256": "5c88bbf39f276b8bdfe550f6398728fc8165e8af846e78a30f7d0b99ce902044"
+    "normalizedSha256": "f206e585eb1c4cfec23e4e512ff579d16b39e6c03d1137e28e6252821ffdc3e7"
   },
   "supersedes": {
-    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/8092d1b6-2b84-460a-81c0-d6b6ff778463/receipt.json",
-    "receiptNormalizedSha256": "73a7ce00788c8494929924c4f05c1c5cc49da5f8060359a083532b72321be2af",
-    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/8092d1b6-2b84-460a-81c0-d6b6ff778463/manifest.json",
-    "manifestArchiveSha256": "cc3842861e365486bdb89978a581f4e391becbad21869f8837455da99d7261f7"
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/54dc1a39-1694-4c70-9ee1-6d7a890abcc2/receipt.json",
+    "receiptNormalizedSha256": "c04bc002e0de876eacc4c7d61923d2253ec15a3de46c987593baa01e150a0e6a",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/54dc1a39-1694-4c70-9ee1-6d7a890abcc2/manifest.json",
+    "manifestArchiveSha256": "5c88bbf39f276b8bdfe550f6398728fc8165e8af846e78a30f7d0b99ce902044"
   },
   "tombstone": {
     "path": "N/A",

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.1",
+  "reviewId": "c8cd9c39-404e-4229-b027-09f929514f79",
+  "mode": "Single",
+  "policy": "home-baseline-active-intake-v2",
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "role": "Primary"
+    }
+  ],
+  "series": {
+    "orderedTargetPaths": [],
+    "roots": [],
+    "dependencies": []
+  },
+  "campaign": {
+    "manifestPath": "N/A",
+    "workers": [],
+    "operatorExceptions": []
+  }
+}

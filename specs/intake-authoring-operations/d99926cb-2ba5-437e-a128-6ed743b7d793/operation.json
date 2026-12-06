@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeOperation",
+  "operationId": "d99926cb-2ba5-437e-a128-6ed743b7d793",
+  "type": "Update",
+  "status": "Completed",
+  "createdAt": "2026-12-06T15:25:29Z",
+  "authorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery.",
+  "proposalPath": "specs/intake-authoring-operations/d99926cb-2ba5-437e-a128-6ed743b7d793/proposal.json",
+  "proposalNormalizedSha256": "567556224b2f6c728e13b68d8c2b5e15c476fd620341e162c4b81c924c14be36",
+  "approval": {
+    "approved": true,
+    "approvedBy": "Thorsten Hindermann",
+    "approvedAt": "2026-12-06T15:25:29Z",
+    "evidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery."
+  },
+  "stagingDirectory": "specs/intake-authoring-operations/d99926cb-2ba5-437e-a128-6ed743b7d793/staging",
+  "intendedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md"
+  ],
+  "validatedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md"
+  ],
+  "publishedTargets": [
+    "Lastenheft_Secure-Development-Container-Hardening.md"
+  ],
+  "rollbackBoundary": "Local intake, source bindings, archivals and series are one validated change.",
+  "failure": {
+    "class": "N/A",
+    "message": "N/A"
+  },
+  "nextAction": "$speckit-intake-review Lastenheft_Secure-Development-Container-Hardening.md"
+}

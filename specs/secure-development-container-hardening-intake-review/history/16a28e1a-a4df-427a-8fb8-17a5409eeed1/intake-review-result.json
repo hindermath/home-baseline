@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.1",
+  "reviewId": "16a28e1a-a4df-427a-8fb8-17a5409eeed1",
+  "mode": "Single",
+  "status": "NeedsRemediation",
+  "policy": "home-baseline-active-intake-v2",
+  "reviewedAt": "2026-12-06T15:17:53Z",
+  "repository": {
+    "root": ".",
+    "head": "a212ca54d29de462cb59c4696a7e320a37553455"
+  },
+  "requestEvidence": {
+    "path": "specs/secure-development-container-hardening-intake-review/intake-review-request.json",
+    "normalizedSha256": "0c2bd4637a773ecce58183518c161ac6fed8749dbc0da4861570c08dc5c65e84"
+  },
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "role": "Primary",
+      "normalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307",
+      "gitBlob": "eb616b6018af7f7204c18a223b51c41134a7bbc1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "IR701",
+      "severity": "High",
+      "category": "Acceptance and evidence scope",
+      "target": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "disposition": "Open",
+      "owner": "Home Baseline Owner für den Einsatzumfang und ABS-DD Owner für die technischen Belege",
+      "evidence": "Das Lastenheft nennt den belegten lokalen Fall, verlangt aber einen „beantragten“ und später „erlaubten“ Einsatz ohne verbindlich referenzierten Referenzkandidaten, explizite Pflichtbelege pro Einsatz und nachprüfbares Ergebnis bei fehlenden Belegen. Der datierte Beleg bindet 69d367b. ABS-DD main steht auf 159de81, mit geänderten .NET-Basisimage-Pins. Die lokale Image-ID und der lokale Manifest-Digest sind nachprüfbar, aber eine unabhängige Commitbindung, die Freigabe und durchgesetzte Schreib-/Zugriffsgrenzen sind offen.",
+      "remediation": "Quellcommit und Digest des zu bewertenden Kandidaten festlegen. Den anfänglichen Einsatz auf lokale Entwicklung mit macOS/Podman und linux/arm64 begrenzen oder für einen größeren Einsatz die zusätzlichen Pflichtbelege benennen. Je Prüfaspekt Belegart, Verantwortlichkeit und Konsequenz bei Open festlegen. Einen dokumentierten Entscheid mit gesperrter Übergabe als prüfbares Ergebnis zulassen. Einen positiven Handoff erst bei belegten Pflichtkontrollen und verzeichneter Ownerentscheidung zulassen.",
+      "reevaluationTrigger": "Änderung von Quellcommit, Image, Profil, Plattform, Systemgrenzen oder beabsichtigtem Einsatz sowie jede Freigabeentscheidung."
+    },
+    {
+      "id": "IR702",
+      "severity": "Medium",
+      "category": "Audience and terminology",
+      "target": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "disposition": "Open",
+      "owner": "Home Baseline Intake Owner",
+      "evidence": "Das Lastenheft nennt weder die primäre Zielgruppe noch erforderliche Vorkenntnisse. Begriffe wie Intake Review, Baseline, OCI-Digest und Handoff werden für Leser*innen ohne Spec-Kit-Erfahrung nicht beim ersten Auftreten erläutert. Reihenfolge und Status sind als Text vorhanden.",
+      "remediation": "Zielgruppe und Vorkenntnisse nennen und die Begriffe kurz auf Deutsch und Englisch erklären. Bei einer rein technischen Zielgruppe die Reichweite für Lernende ausdrücklich benennen.",
+      "reevaluationTrigger": "Änderung des Zielpublikums, der Sprachfassungen oder der Arbeitsanweisungen."
+    }
+  ],
+  "questions": [],
+  "acceptedRisks": [],
+  "operatorExceptions": [],
+  "coverage": {
+    "individual": [
+      "Lastenheft_Secure-Development-Container-Hardening.md"
+    ],
+    "series": [],
+    "workers": []
+  },
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 0
+  },
+  "supersedes": "N/A",
+  "historicalReview": {
+    "reviewId": "d1a90dcb-dc43-4938-b837-1e98744184ab",
+    "coverage": "Earlier Series review; already invalidated for Position 7. Its lineage and other targets are unaffected.",
+    "invalidationPath": "specs/intake-review-invalidations/bd1d2c54-1ede-4d39-815f-295af2a8d56a.json"
+  },
+  "nextAction": "Revise Position 7 under separate intake-update authority, rebind the series, then repeat Single Intake Review."
+}

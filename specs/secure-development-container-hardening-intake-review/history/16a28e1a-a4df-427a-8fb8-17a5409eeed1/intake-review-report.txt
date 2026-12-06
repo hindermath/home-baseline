@@ -1,0 +1,106 @@
+# Intake Review für Home Baseline Position 7
+
+**Ergebnis / Outcome** `NeedsRemediation`  
+**Zeitpunkt / Time** `2026-12-06T15:17:53Z`  
+**Review-ID** `16a28e1a-a4df-427a-8fb8-17a5409eeed1`  
+**Prüfumfang / Coverage** `Single`, ein Lastenheft, keine Worker. 0 Critical, 1 High, 1 Medium, 0 Low. Keine akzeptierten Risiken, keine offenen Review-Fragen.  
+**Ziel / Target** [Lastenheft Position 7](../../Lastenheft_Secure-Development-Container-Hardening.md)  
+**Home-Baseline-Stand / Source head** `a212ca54d29de462cb59c4696a7e320a37553455`  
+**Normalisierter SHA-256 / Normalized SHA-256** `df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307`
+
+## Review des Lastenhefts / Intake assessment
+
+Ziel und Nicht-Ziele sind klar. Position 7 bereitet eine Entscheidung über die
+Übernahme einer bestehenden Sandbox als Referenz für Level-2-Projekte vor.
+Technische Folgearbeit verbleibt bei ABS-DD Feature 004. Der Text und beide
+Prompts begrenzen die Arbeit auf die Dokumentation und Vorbereitung der
+Entscheidung. Die Serie weist Position 7 als einzigen `Eligible`-Eintrag aus.
+Position 5 liefert historischen Kontext, Position 39 ist beratend und die
+`SandboxBaseline`-Kante zu Position 8 ist bindend. Der frühere Serienreview
+wurde für diesen Intake bereits invalidiert. Dieser erste Einzelreview lässt
+den historischen Serienreview als solchen bestehen.
+
+*The objective, implementation boundary and ordering agree. Position 7
+prepares a decision on adopting an existing sandbox as a reference. ABS-DD
+feature 004 owns technical follow-up. Position 5 is historical, position 39
+is advisory and position 8 has a binding dependency. This first Single review
+does not overwrite the historical Series result.*
+
+| ID | Schwere / Severity | Befund und Korrektur / Finding and disposition |
+|---|---|---|
+| IR701 | High · Open | Die Abnahme nennt einen „beantragten“ Einsatz, ohne Referenzkandidat, Pflichtbelege je Einsatz und prüfbaren Ausgang bei fehlenden Belegen eindeutig zu bestimmen. Den Kandidaten und den lokalen Entwicklungsumfang festlegen, die unten offenen Pflichtbelege je Anwendungsfall zuordnen und auch einen Entscheid mit gesperrter Übergabe als prüfbares Ergebnis definieren. Erneut prüfen bei Änderungen an Image, Quellcommit, Profil, Plattform, Systemgrenzen oder Einsatz. Zuständig sind Home Baseline für Umfang und Entscheidung sowie ABS-DD für die technischen Belege. / Fix the candidate and proposed scope, assign mandatory evidence and define a traceable outcome with handoff held if evidence is missing. Reassess on changes to candidate, boundaries or intended use. |
+| IR702 | Medium · Open | Zielgruppe und Vorkenntnisse fehlen. Die Abhängigkeiten und Zustände stehen als Text bereit. Intake Review, Baseline, OCI-Digest und Übergabe beim ersten Auftreten erklären. Zuständig ist der Intake Owner. Erneut prüfen bei Änderungen an Zielgruppe, Sprache oder Arbeitsanweisung. / State the audience and assumed knowledge, and explain the key terms at first use. |
+
+## Belegter Sandbox-Einsatz / Evidenced sandbox use
+
+Der [datierte Quellenabgleich](../../docs/security/secure-development/2026-12-05-absdd-level2-baseline-handoff/evidence-matrix.md)
+und das dort benannte lokale Sitzungsprotokoll vom 4. Dezember dokumentieren
+einen Build und lokalen Start für macOS mit Podman-VM, Plattform `linux/arm64`
+und Profil `all`. Der Bericht nennt einen lokalen Port-Override und HTTP 200
+für die OpenCode-Weboberfläche. Er ordnet den Build dem ABS-DD-Commit
+[`69d367b`](https://github.com/hindermath/absdd-image-sandbox/commit/69d367bb4499e2e491107815837dd6cbf1421279)
+zu. Der aktuelle Stand [`159de81`](https://github.com/hindermath/absdd-image-sandbox/commit/159de814f7749787c705bbd37fe97b7b22839c03)
+enthält neuere .NET-Basisimage-Pins.
+
+Podman bestätigte am 6. Dezember die gespeicherte Containerkonfiguration
+und das zugehörige lokale Image. Der Container war gestoppt. Das Image
+meldete Linux/ARM64 und trug kein OCI-Label für den Quellcommit.
+
+- **Lokale Image-ID** `sha256:9faa59f0483ecc7033a3c5d0748b9f6024a171b0222ccff5be2a9f4691fa8944`
+- **Lokaler Manifest-Digest laut Podman** `sha256:4518fc1dd071c7fbcaada5741ce1118577a8bf958c244ab421ea027e4a0e0200`
+- **Sichtbare Sicherheitskonfiguration** Benutzer `adedev`, `no-new-privileges`,
+  kein privilegierter Container. Die Root-Dateisystemschicht ist schreibbar.
+  13 schreibbare und ein lesender Bind-Mount sowie sechs benannte Volumes.
+  Die gespeicherten Portbindungen nutzen Loopback, einschließlich
+  `127.0.0.1:5199`. Der Befund erfasst die Konfiguration. Die Durchsetzung im
+  Betrieb, ausgehender Zugriff und die Erreichbarkeit wurden dabei nicht gemessen.
+
+*The record covers local development on macOS with a Podman VM and Linux/ARM64.
+The 4 December session links the build to the earlier commit and records a
+local UI smoke test. Podman confirms the stored image and configuration of the
+stopped container. It reports a local manifest digest, but no source revision
+label. Runtime enforcement, live reachability, and a registry publication
+remain unverified.*
+
+## Offene Pflichtbelege / Open mandatory evidence
+
+Die folgende Liste gilt für die Entscheidung über die Baseline und wird im
+Lastenheft je beantragtem Einsatz verbindlich abgegrenzt. Die technische Matrix
+vom 5. Dezember bleibt als historischer Beleg erhalten.
+
+| Prüfaspekt / Check | Offener Beleg / Remaining evidence |
+|---|---|
+| Build und Toolchain | Reproduzierbarer Build mit commitgebundener Prüf- und Versionsliste für den ausgewählten Kandidaten. Der lokale Sitzungsbericht ist ein begrenzter Vorbefund. / Reproducible, commit-bound build and toolchain results. |
+| Compose und Netzwerk | Versionierte Konfiguration mit dokumentiertem Port-Override oder reproduzierbare Standardkonfiguration. Zulässige Port- und Netzwerkgrenzen, ausgehenden Zugriff und tatsächlichen Betrieb im Zielumfang prüfen. / Versioned Compose configuration and runtime network boundaries. |
+| OCI-Digest und Herkunft | Lokalen Digest dem ausgewählten Commit und Build nachvollziehbar zuordnen. Registry-Digest bei Verteilung nachweisen oder seine Nichtanwendbarkeit für rein lokale Entwicklung begründen. / Bind the local digest to source and build. Require a registry digest when distribution applies. |
+| SBOM und CI | Dauerhaft verfügbare, digestgebundene Software-Stückliste und passende Build-/CI-Provenienz. VEX für relevante bekannte Schwachstellen. Die vorhandenen Pin- und Ansichtsprüfungen decken den lokalen Build nicht ab. / Retained SBOM and attributable CI provenance for the selected image, with VEX where applicable. |
+| Secrets und Mounts | Zugriff auf Zugangsdaten, Bereinigung von Protokollen und den vorgesehenen Schreibbereich praktisch verifizieren. Die gespeicherten Mounts und Ports liefern Konfigurationsbelege. Geheimniswerte wurden für den Review weder ausgelesen noch protokolliert. / Verify credential isolation, log hygiene and write-boundary enforcement. |
+| Erweiterte Anwendung | Für AMD64, Windows/WSL2, praktische Barrierefreiheit, Training, Release oder Projektnutzung die jeweiligen Pflichtbelege und Freigaben vor Übernahme klären. Der lokale Entwicklungsfall trägt diese Aussagen noch nicht. / Obtain evidence and approval specific to broader use. |
+
+Der Review berücksichtigt NIST SSDF und CWE Top 25 als Projektbasis. Für die
+Image-Lieferkette sind SBOM, bedingtes VEX und SLSA-Provenienz relevant.
+AI-SBOM ist für die hier bewertete KI-Nutzung als Entwicklungswerkzeug
+`N/A`. ASVS, Zero Trust, C3A/C5 und regulatorische Anwendbarkeit bleiben für
+den festzulegenden Einsatz projektspezifisch zu bewerten. Der Quellenabgleich
+erteilt keine rechtliche oder betriebliche Freigabe. Die textorientierte
+Darstellung wurde geprüft. Praktische Barrierefreiheit bleibt offen und ist
+unter [ABS-DD #148](https://github.com/hindermath/absdd-image-sandbox/issues/148)
+nachverfolgt.
+
+*The review applies the project's security standards and records evidence
+boundaries. It grants no legal, operational, accessibility or rollout approval.*
+
+## Nächster Schritt / Next action
+
+Den Intake mit gesonderter Update-Freigabe nach IR701 und IR702 korrigieren,
+die Hash-Bindung der Serie aktualisieren und anschließend denselben
+Einzelreview erneut ausführen. Bis dahin ist der Feature-Start gesperrt.
+Position 8 bleibt bis zur dokumentierten Baseline-Entscheidung und vollständigen
+Pflichtbelegen für ihren Einsatz gesperrt. Kein Feature wurde gestartet.
+
+*Amend the intake under separate update authority, bind the revised intake in
+the series, then repeat the Single review. The feature start and the handoff to
+position 8 remain gated.*
+
+[Maschinenlesbarer Review / Machine-readable review](intake-review-result.json) ·
+[Review-Auftrag / Review request](intake-review-request.json)
