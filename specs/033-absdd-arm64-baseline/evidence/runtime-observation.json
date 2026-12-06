@@ -1,0 +1,22 @@
+{
+  "observedOn": "2026-12-06",
+  "environment": "ARM64 macOS and Podman VM",
+  "container": "absdd-image-sandbox_ade_1",
+  "containerId": "e8a60c4229bf903b78d1e17644d5bca1b90de5b7c06fde1732d41ab0ad1f64ce",
+  "containerStartedAt": "2026-12-06T18:06:21.599199177+01:00",
+  "imageId": "sha256:9faa59f0483ecc7033a3c5d0748b9f6024a171b0222ccff5be2a9f4691fa8944",
+  "manifestDigest": "sha256:4518fc1dd071c7fbcaada5741ce1118577a8bf958c244ab421ea027e4a0e0200",
+  "platform": "linux/arm64",
+  "revisionLabel": null,
+  "status": "running",
+  "health": "healthy",
+  "httpObservation": "HTTP 200 on http://127.0.0.1:5199/",
+  "declaredUser": "adedev",
+  "privileged": false,
+  "readOnlyRoot": false,
+  "noNewPrivileges": true,
+  "bindMountsReadWrite": 13,
+  "bindMountsReadOnly": 1,
+  "declaredPortsLoopbackOnly": true,
+  "boundary": "Read-only container/image inspection and local HTTP GET. Source linkage and runtime enforcement of access, mounts and egress remain open. No sandbox mutation or authorization."
+}

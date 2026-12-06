@@ -234,6 +234,8 @@
 
 | 2026-12-04 | Feature 030: Administrativer Abschluss / Administrative closeout | N/A | N/A | N/A | UpdateRequired: [Abschlussvermerk](../specs/030-stage-b-rollout/administrative-closeout.md). Stage-B-Lieferung über PRs #258/#259 belegt. Lauf `Blocked / Publish`, 171/194 Aufgaben abgehakt, zwölf Abnahme-Gates offen. Historische Statistikwerte bleiben erhalten. / Stage B delivery evidenced by PRs #258/#259. Run `Blocked / Publish`, 171/194 tasks checked and twelve acceptance gates open. Historical metrics retained. |
 
+| 2026-12-06 | Feature 033: Lokale ARM64-Baseline / Local ARM64 baseline | N/A | N/A | N/A | UpdateRequired: Lokaler Dokumentationsabschluss mit 6/6 Aufgaben und neun validierten Phasen. Übernahme offen, Übergabe gesperrt und Position 8 Blocked. Keine Commit- oder Laufzeitänderung. [Abschlussbericht / Completion report](../specs/033-absdd-arm64-baseline/completion-report.md). / Local documentary closeout; baseline adoption pending, handoff held and position 8 blocked. |
+
 ## Gesamtstand des Repositories / Repository Snapshot
 
 Stand / As of: **2026-07-19**

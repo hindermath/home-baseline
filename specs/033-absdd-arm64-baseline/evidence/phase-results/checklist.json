@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "phaseId": "checklist",
+  "attemptId": "23dcff90-7fb7-4863-990e-f1a670f55e0c",
+  "outcome": "Completed",
+  "expectedTasks": 1,
+  "completedTasks": 1,
+  "blockedReason": "",
+  "gatesSatisfied": true,
+  "payloadPath": "specs/033-absdd-arm64-baseline/checklists/requirements.md",
+  "payloadSha256": "e5affde8a776cac2cdf956ed2e8c74152df810746cbdedf34bcbbbea09cbd9a3"
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0",
+  "gates": [
+    {
+      "gateId": "INPUT",
+      "applicability": "Applicable",
+      "requiredScope": "Akzeptiertes Lastenheft, installierter Authoring-Receipt und aktueller Ready-Review: Ziel-/Quellhashes und Umfang read-only prüfen. / Validate accepted intake, installed authoring receipt and current ready review, including bound hashes and scope; no writes.",
+      "requiredCommandTokens": [
+        "validate-intake-authoring-receipt.sh",
+        "--receipt",
+        "validate-intake-review-result.sh",
+        "--result",
+        "--repo"
+      ],
+      "requiredRunnerOrPlatformTokens": [
+        "macOS"
+      ],
+      "rationale": "Zwei installierte Validatoren; Ready ist keine Übernahme. / Both installed validators; Ready grants no adoption.",
+      "reevaluationTrigger": "Geänderte Eingabe, Receipt oder Review. / Input, receipt or review drift."
+    },
+    {
+      "gateId": "SERIES",
+      "applicability": "Applicable",
+      "requiredScope": "Installiertes Serienmanifest und Receipt unter requirements/intakes/series/home-baseline-delivery/ prüfen: Position 39 alleiniger beratender Vorgänger, Position 8 weiterhin Blocked. / Validate installed series manifest and receipt; preserve advisory position 39 and blocked position 8.",
+      "requiredCommandTokens": [
+        "validate-intake-series-manifest.sh",
+        "validate-intake-series-receipt.sh",
+        "--file",
+        "--repo"
+      ],
+      "requiredRunnerOrPlatformTokens": [
+        "macOS"
+      ],
+      "rationale": "Reihenfolge prüfen, keine Statusänderung. / Verify ordering without state changes.",
+      "reevaluationTrigger": "Manifest-/Receipt-/Abhängigkeitsänderung. / Manifest, receipt or dependency drift."
+    },
+    {
+      "gateId": "STATE",
+      "applicability": "Applicable",
+      "requiredScope": "Featurelokalen Laufzustand und exakte Phase/Versuch/LocalImplementation prüfen; akzeptierte normalisierte Hashes abgleichen. / Validate feature-local run state, exact phase/attempt/LocalImplementation and accepted normalized hashes.",
+      "requiredCommandTokens": [
+        "validate-autonomous-run-state.sh",
+        "--state"
+      ],
+      "requiredRunnerOrPlatformTokens": [
+        "macOS"
+      ],
+      "rationale": "Read-only; keine selbst erteilte Autorität. / Read-only, no self-granted authority.",
+      "reevaluationTrigger": "Unterbrechung, Zustands-/Autoritätsdrift oder Stop. / Interruption, state/authority drift or stop."
+    },
+    {
+      "gateId": "EVIDENCE",
+      "applicability": "Applicable",
+      "requiredScope": "Coordinator-check-phase.py prüft lokale Dateien: neun FR-002/003–011-Zeilen, H/O-Datierung, exakter Kandidat und Digest, Manifestwert getrennt von offener Quellbindung, Bewertung-/Entscheidungs-Hashes, Hold bei Lücke oder fehlender menschlicher Entscheidung; Bestätigung nur hypothetisch bei beiden erfüllten Bedingungen. / Check local evidence, nine full rows, dated sources, exact identity and digest, unproved source linkage, assessment/decision hashes, hold and hypothetical confirmation predicates.",
+      "requiredCommandTokens": [
+        "check-phase.py"
+      ],
+      "requiredRunnerOrPlatformTokens": [
+        "macOS"
+      ],
+      "rationale": "Nur lokale Dateiprüfung; erwartetes Ergebnis dokumentierter Hold, keine Übernahme, Position 8 Blocked. / Local file evidence only; expected documented hold, no adoption, position 8 Blocked.",
+      "reevaluationTrigger": "Neue Evidence, Kandidat, Einsatz oder autorisierte menschliche Entscheidung. / New evidence, candidate, use or authorized human decision."
+    },
+    {
+      "gateId": "DOCS",
+      "applicability": "Applicable",
+      "requiredScope": "Feature-Dateien offline auf lokale Links und Secrets prüfen; DE/EN, Begriffe, textliche Zustände und UpdateRequired inhaltlich lesen. Exitcodes, Plattform und geprüfte Dateien erfassen; keine Reports/Caches schreiben. / Check local links and secrets offline, review bilingual text and documentation impact, record exit codes/platform/file scope without report or cache writes.",
+      "requiredCommandTokens": [
+        "lychee",
+        "--offline",
+        "--no-progress",
+        "gitleaks",
+        "dir",
+        "--no-banner",
+        "--redact"
+      ],
+      "requiredRunnerOrPlatformTokens": [
+        "macOS"
+      ],
+      "rationale": "Dokumentprüfung ersetzt weder Plattform- noch Hilfsmittelabnahme. / Document checks do not replace platform or assistive-tool acceptance.",
+      "reevaluationTrigger": "Geänderte Dokumente, Links, Toolsyntax oder Scope. / Document, link, tool syntax or scope change."
+    },
+    {
+      "gateId": "REMOTE",
+      "applicability": "N/A",
+      "requiredScope": "Providergebundene Pre-/Post-Merge-Checks. / Provider pre/post-merge checks.",
+      "requiredCommandTokens": [],
+      "requiredRunnerOrPlatformTokens": [],
+      "rationale": "N/A: LocalImplementation ohne Commit, Push, PR oder Merge; keine Remote-Lieferung. / N/A: local documentary work without remote delivery.",
+      "reevaluationTrigger": "Ausdrückliche Remote-/Merge-Autorität oder geplanter Provider-Closeout; exact-head Pre-/Post-Merge neu bestimmen. / Explicit remote/merge authority or provider closeout requires exact-head checks."
+    },
+    {
+      "gateId": "RUNTIME_CHANGE",
+      "applicability": "N/A",
+      "requiredScope": "Image-, Generator-, Service- oder Laufzeitänderungsprüfung. / Image, generator, service or runtime-change validation.",
+      "requiredCommandTokens": [],
+      "requiredRunnerOrPlatformTokens": [],
+      "rationale": "N/A: sourceOnly-Dokumente; kein Build, Podman-Schreiben, Dienstbetrieb oder neuer Laufzeittest. / N/A: sourceOnly documents with no runtime mutation or new runtime testing.",
+      "reevaluationTrigger": "Code-, Generator-, Image-, Konfigurations- oder Betriebsänderung separat autorisiert. / Separately authorized code, generator, image, config or operations change."
+    },
+    {
+      "gateId": "PROJECT_TESTS",
+      "applicability": "N/A",
+      "requiredScope": "Projekt-Builds und fachliche Projektprüfungen. / Project builds and functional tests.",
+      "requiredCommandTokens": [],
+      "requiredRunnerOrPlatformTokens": [],
+      "rationale": "N/A: kein Projektcode geändert; Position 8 verantwortet eigene spätere Projektprüfungen, Dokumentprädikate liegen bei EVIDENCE. / N/A: no project code changes; position 8 owns later project checks, while EVIDENCE covers document predicates.",
+      "reevaluationTrigger": "Projektcode-/Teständerung oder ausdrücklich autorisierter Position-8-Einsatz. / Project code/test change or explicitly authorized position 8 use."
+    }
+  ]
+}

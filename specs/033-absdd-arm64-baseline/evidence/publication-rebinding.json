@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "d5d50888-9fe8-4014-8184-3de4d6084275",
+  "executionMode": "LocalImplementation",
+  "deliveryMode": "MergeAndSync",
+  "observation": {
+    "path": "specs/033-absdd-arm64-baseline/evidence/runtime-observation.json",
+    "normalizedSha256": "99f15115a80db05f23579d74e58d50d73a9c66532b1a324bbb5744087e639c75"
+  },
+  "transformedArtifacts": [
+    {
+      "path": "specs/033-absdd-arm64-baseline/baseline-assessment.md",
+      "runSha256": "0d3916de0d281cad2c81176b4088c28aa0ca381076fef9372d543481c6895c7b",
+      "deliverySha256": "a0eabd3e40783f8e2eee3a89ff75e31ddc71a1fc8f3462e097be910d4065ec70",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "../../.specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "evidence/runtime-observation.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/decision-draft.md",
+      "runSha256": "192509585087eea0a782f6901fc0c19d5ed21001a107a3ef5be9a65bc2fde4d9",
+      "deliverySha256": "8346df177187985ee6911c70b60752c59115dcdaf6570e7ddeaf107b41751357",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "0d3916de0d281cad2c81176b4088c28aa0ca381076fef9372d543481c6895c7b",
+          "delivered": "a0eabd3e40783f8e2eee3a89ff75e31ddc71a1fc8f3462e097be910d4065ec70",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/verification-notes.md",
+      "runSha256": "09f00d10261a48b7af910de09cd96c8ca762ee29b9cc912d5f1a5294c5de4c02",
+      "deliverySha256": "6ba680a1c542a9a16b9c2a1de47c36110bcad0aa32df1075dcefd33814095199",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "0d3916de0d281cad2c81176b4088c28aa0ca381076fef9372d543481c6895c7b",
+          "delivered": "a0eabd3e40783f8e2eee3a89ff75e31ddc71a1fc8f3462e097be910d4065ec70",
+          "count": 1
+        },
+        {
+          "type": "substitute",
+          "prior": "192509585087eea0a782f6901fc0c19d5ed21001a107a3ef5be9a65bc2fde4d9",
+          "delivered": "8346df177187985ee6911c70b60752c59115dcdaf6570e7ddeaf107b41751357",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/analysis.md",
+      "runSha256": "9c6db43865c7287d5ab3e93355fc3bcba6a135fe25d989514448d438fe629398",
+      "deliverySha256": "a20a3ffbaa1940036a5cd796d7f9b6eedb56bc082db98605b239997e0181169e",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "../../.specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "evidence/runtime-observation.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/plan-review.md",
+      "runSha256": "99afe3a02054cdb6c9b856e2109320bc118a1cbd47a2da25d4de55a24401aec5",
+      "deliverySha256": "2ceb635119cef288ca048f60dad0ff100cf8710a74472492e181f38cd309a0d3",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "../../.specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "evidence/runtime-observation.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/tasks.md",
+      "runSha256": "8cd5bfacacda6b3f8f38cda3b7a9e55e272e4bab30f81b415d04f2b5de0ca71a",
+      "deliverySha256": "5dd23607e17906aff9e8f661e9da680113c79d32e1b33e0c263798aab5482d3e",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "../../.specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "evidence/runtime-observation.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/autonomous-run-evidence.md",
+      "runSha256": "b1c0328a51daefeff84362dc378841dabcb3f842879973d65106cbc97a58046d",
+      "deliverySha256": "a25101050343dc65aadfebfd3e56445c8ce0fed814c27442fdb6154b725e01e3",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": ".specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "specs/033-absdd-arm64-baseline/evidence/runtime-observation.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/plan.md",
+      "runSha256": "6a9bf2105486f7fc07ea77e70c027c1c956b85f0f7c18a057c30de9aa777ad0f",
+      "deliverySha256": "e5b91c14d674a1329aa38629eae225b346ae749f77233c7d44ab3bd92a8b0e1f",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "../../.specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "evidence/runtime-observation.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/spec.md",
+      "runSha256": "22c3159569b26c5112ee407e7bf448836d2de990b40ca1bcdea4bf422741eda6",
+      "deliverySha256": "fb0931780ed343e407dc6253688ddf3ef6e5083786b12b7ee44441800bced9b2",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "../../.specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "evidence/runtime-observation.json",
+          "count": 1
+        },
+        {
+          "type": "markdownHardBreakToParagraph",
+          "line": 5
+        },
+        {
+          "type": "markdownHardBreakToParagraph",
+          "line": 4
+        },
+        {
+          "type": "markdownHardBreakToParagraph",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/clarification.md",
+      "runSha256": "1f1189ca51ff830deab7c4fb80b61d29eeac8f024e484034f602c5b06f403846",
+      "deliverySha256": "f640f0ed92159ba69fc06045d60daa0bdea0aa1bb13711b89aa519b825b31446",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "../../.specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "evidence/runtime-observation.json",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "specs/033-absdd-arm64-baseline/retrospective.md",
+      "runSha256": "805704d7a17a75a0e762b14a024a3a13e26ef11a6635975a37b381dc8421c62f",
+      "deliverySha256": "e5523f8588232d5a184db8133fe87e9056e1014b2f670ae2ea99f7baf084fb00",
+      "operations": [
+        {
+          "type": "substitute",
+          "prior": "../../.specify/runtime/autonomous-routing/d5d50888-9fe8-4014-8184-3de4d6084275/runtime-observation.json",
+          "delivered": "evidence/runtime-observation.json",
+          "count": 1
+        },
+        {
+          "type": "substitute",
+          "prior": "0d3916de0d281cad2c81176b4088c28aa0ca381076fef9372d543481c6895c7b",
+          "delivered": "a0eabd3e40783f8e2eee3a89ff75e31ddc71a1fc8f3462e097be910d4065ec70",
+          "count": 1
+        },
+        {
+          "type": "substitute",
+          "prior": "192509585087eea0a782f6901fc0c19d5ed21001a107a3ef5be9a65bc2fde4d9",
+          "delivered": "8346df177187985ee6911c70b60752c59115dcdaf6570e7ddeaf107b41751357",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "phaseResults": "Unchanged structured outputs. Run-time payload hashes remain in the phase results. For modified artifacts reverse the listed operations to reproduce their run-time payload.",
+  "authorityBoundary": "Source documentation only. No baseline approval, sandbox operation, or Position 8 transition."
+}
