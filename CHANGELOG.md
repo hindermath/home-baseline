@@ -8,6 +8,60 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ---
 
+## [0.21.0](https://github.com/hindermath/home-baseline/compare/v0.20.0...v0.21.0) (2026-12-06)
+
+
+### Features / Neue Funktionen
+
+* support bounded local sandbox approval ([bde15bc](https://github.com/hindermath/home-baseline/commit/bde15bcd2fdc0c05b1578ccbbdc5e948eb97d9d4))
+
+
+### Bug Fixes / Fehlerbehebungen
+
+* bind Secure Trader maintenance to approved package image ([cd672ca](https://github.com/hindermath/home-baseline/commit/cd672cac2f5a7b1227d4109c638865a533af7a68))
+* bind Secure Trader maintenance to approved package image ([9d5e320](https://github.com/hindermath/home-baseline/commit/9d5e320a3273d2651306ea46e7cb24625ed6de45))
+* keep approval output paths in the maintenance runner ([0d05246](https://github.com/hindermath/home-baseline/commit/0d05246662cf2185f30bbef886f51db1d25b233b))
+* preserve Secure Trader maintenance package variants ([efe7cd8](https://github.com/hindermath/home-baseline/commit/efe7cd80a94527bc310826e3306e7296237f9a05))
+* preserve Secure Trader maintenance package variants ([5e8c656](https://github.com/hindermath/home-baseline/commit/5e8c65660968c07c698e60f5a7446c1f7b0ea6c0))
+* rebind Secure Trader maintenance to approved transport image ([d040dc5](https://github.com/hindermath/home-baseline/commit/d040dc59e20511b983629ebc7fa5293bdebe3d1e))
+* rebind Secure Trader maintenance to approved transport image ([62699c5](https://github.com/hindermath/home-baseline/commit/62699c5a3bab873ae73f9fa629fe54285b2711c6))
+* retry transient Secure Trader bundle transport failures ([ebc9ef2](https://github.com/hindermath/home-baseline/commit/ebc9ef2a40d68ca444b5701dc8647db03b6b29b9))
+* retry transient Secure Trader bundle transport failures ([b041a47](https://github.com/hindermath/home-baseline/commit/b041a4734b7e2220e128ae9075af7b48fc37efca))
+
+
+### Documentation / Dokumentation
+
+* bind preset E2E evidence to installed versions ([8bdd7c0](https://github.com/hindermath/home-baseline/commit/8bdd7c0980cd94417447418b6e8c7df8993fb637))
+* bind preset E2E evidence to installed versions ([91093d6](https://github.com/hindermath/home-baseline/commit/91093d6327472fa841bd611ccfcbfe485d323af5))
+* close Feature 030 administratively ([cb72a01](https://github.com/hindermath/home-baseline/commit/cb72a010bacfb5271f07eeac58ff0b6aadd71574))
+* close Feature 030 administratively ([0958f66](https://github.com/hindermath/home-baseline/commit/0958f66c84eaa890ed0554d0486f0bc523cd7b5f))
+* close Position 7 intake review findings ([75ca673](https://github.com/hindermath/home-baseline/commit/75ca6733c5276e0a2a454cef8bcd8cb2161de34e))
+* close Position 7 intake review findings ([8c03938](https://github.com/hindermath/home-baseline/commit/8c0393841364ceb89c404be418912d1e794497a3))
+* reconcile Home Baseline intake series after Feature 032 ([9e1f94f](https://github.com/hindermath/home-baseline/commit/9e1f94fbcd2c8f26508663e79a2c0de1bdb6872a))
+* reconcile Home Baseline intake series after Feature 032 ([e2e1608](https://github.com/hindermath/home-baseline/commit/e2e1608b01977f39f085c84e5e2cf9b4c70e3b4a))
+* refresh generated project statistics ([0e6e22b](https://github.com/hindermath/home-baseline/commit/0e6e22bfebca361087e7a73407a58228c7bd568a))
+* refresh generated statistics for preset evidence changes ([d263859](https://github.com/hindermath/home-baseline/commit/d26385945702422a5309258f20d5ff1b170c192c))
+* refresh intake series statistics after stack rebase ([95545cd](https://github.com/hindermath/home-baseline/commit/95545cd41076498fa5a43287ad865514a0bfff6d))
+* refresh public and aggregate private Spec Kit statistics ([6fa879c](https://github.com/hindermath/home-baseline/commit/6fa879c012aa2b29290eb2fdf92f2e290e93e086))
+* refresh public and aggregate private Spec Kit statistics ([def343d](https://github.com/hindermath/home-baseline/commit/def343d518036071a29b0231f5df6cb63f554b02))
+* refresh Spec Kit run statistics and execution modes ([bfb111b](https://github.com/hindermath/home-baseline/commit/bfb111b0886936e2b6f350f3ab9cc175bcfa58f4))
+* refresh statistics for Feature 030 closeout ([aba97ec](https://github.com/hindermath/home-baseline/commit/aba97ecde6b99ed4000e6fe1700022898ee0c01a))
+* refresh statistics for intake series reconciliation ([edc8e34](https://github.com/hindermath/home-baseline/commit/edc8e344ba67bf84136c1b6d97935cb9afb740c3))
+* refresh statistics for Position 7 review ([7d908b1](https://github.com/hindermath/home-baseline/commit/7d908b1675a5fd3bc80764b6ee5cc33af678f85f))
+* refresh statistics for sandbox intake update ([d640502](https://github.com/hindermath/home-baseline/commit/d640502eac7793b808079c6c09a8b8ffbf34b022))
+* regenerate statistics for Secure-Trader pin ([a29e46a](https://github.com/hindermath/home-baseline/commit/a29e46abe9555782ecc795c326a17d4348b941b2))
+* regenerate statistics for Windows CI adjustment ([7fb49c0](https://github.com/hindermath/home-baseline/commit/7fb49c083c14dbb905224ca5ec097ee52543f9ac))
+* update sandbox intake positions 7 and 8 ([c75229d](https://github.com/hindermath/home-baseline/commit/c75229de7194e33110387c6f6bfe21e5961d6a4b))
+* update sandbox intake positions 7 and 8 ([49b06bf](https://github.com/hindermath/home-baseline/commit/49b06bf99bfb410ed2e9a28e6b9c0bf3d20cef49))
+
+
+### Maintenance / Wartung
+
+* refresh sandbox rebind statistics ([b7d58be](https://github.com/hindermath/home-baseline/commit/b7d58be1e2188c64b8ee37b602d727af4a50e55e))
+* refresh Secure Trader approval statistics ([a99d34e](https://github.com/hindermath/home-baseline/commit/a99d34eab81234c7e3a465fe33e8ad21462a1976))
+* refresh Secure Trader package statistics ([e865dbe](https://github.com/hindermath/home-baseline/commit/e865dbef261f4fc987abff14fe72f45a69aa9480))
+* refresh transport PR statistics ([1cf8f77](https://github.com/hindermath/home-baseline/commit/1cf8f772b56cf6609b9c4df30b78114c67af6866))
+
 ## [0.20.0](https://github.com/hindermath/home-baseline/compare/v0.19.0...v0.20.0) (2026-11-22)
 
 
