@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "phaseId": "plan-review",
+  "attemptId": "17b2a141-db71-4620-88c0-76094a2d7885",
+  "outcome": "Completed",
+  "expectedTasks": 1,
+  "completedTasks": 1,
+  "blockedReason": "",
+  "gatesSatisfied": true,
+  "payloadPath": "specs/033-absdd-arm64-baseline/plan-review.md",
+  "payloadSha256": "99afe3a02054cdb6c9b856e2109320bc118a1cbd47a2da25d4de55a24401aec5"
+}

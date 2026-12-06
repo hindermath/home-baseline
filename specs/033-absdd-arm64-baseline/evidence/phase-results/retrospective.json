@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "phaseId": "retrospective",
+  "attemptId": "9574fde2-eb25-4da7-8a50-bfee68a5ad67",
+  "outcome": "Completed",
+  "expectedTasks": 1,
+  "completedTasks": 1,
+  "blockedReason": "",
+  "gatesSatisfied": true,
+  "payloadPath": "specs/033-absdd-arm64-baseline/retrospective.md",
+  "payloadSha256": "805704d7a17a75a0e762b14a024a3a13e26ef11a6635975a37b381dc8421c62f"
+}

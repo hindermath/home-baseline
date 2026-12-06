@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "phaseId": "specify",
+  "attemptId": "4a5a664f-d5ae-4699-b272-67d38ebf1c51",
+  "outcome": "Completed",
+  "expectedTasks": 1,
+  "completedTasks": 1,
+  "blockedReason": "",
+  "gatesSatisfied": true,
+  "payloadPath": "specs/033-absdd-arm64-baseline/spec.md",
+  "payloadSha256": "22c3159569b26c5112ee407e7bf448836d2de990b40ca1bcdea4bf422741eda6"
+}

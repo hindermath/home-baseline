@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "phaseId": "clarify",
+  "attemptId": "b31ef646-6e12-4b0c-9028-6297a1f39452",
+  "outcome": "Completed",
+  "expectedTasks": 1,
+  "completedTasks": 1,
+  "blockedReason": "",
+  "gatesSatisfied": true,
+  "payloadPath": "specs/033-absdd-arm64-baseline/clarification.md",
+  "payloadSha256": "1f1189ca51ff830deab7c4fb80b61d29eeac8f024e484034f602c5b06f403846"
+}
