@@ -90,7 +90,21 @@
           "delivered": "evidence/runtime-observation.json",
           "count": 1
         }
-      ]
+      ],
+      "phasePayloadReconstruction": {
+        "phaseId": "tasks",
+        "baseSha256": "8cd5bfacacda6b3f8f38cda3b7a9e55e272e4bab30f81b415d04f2b5de0ca71a",
+        "operation": "restoreUncheckedTaskMarks",
+        "taskIds": [
+          "T001",
+          "T002",
+          "T003",
+          "T004",
+          "T005",
+          "T006"
+        ],
+        "expectedPayloadSha256": "2c86e636efe1e478e4b65e6eb148da017fbfb1c0bc475dbd4fd7bb8ec0dcdd3f"
+      }
     },
     {
       "path": "specs/033-absdd-arm64-baseline/autonomous-run-evidence.md",
@@ -182,6 +196,6 @@
       ]
     }
   ],
-  "phaseResults": "Unchanged structured outputs. Run-time payload hashes remain in the phase results. For modified artifacts reverse the listed operations to reproduce their run-time payload.",
+  "phaseResults": "Unchanged structured outputs. Reverse publication operations to recover run-time payloads. For the tasks phase, then restore the six unchecked task marks per phasePayloadReconstruction.",
   "authorityBoundary": "Source documentation only. No baseline approval, sandbox operation, or Position 8 transition."
 }

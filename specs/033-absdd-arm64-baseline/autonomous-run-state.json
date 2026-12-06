@@ -75,7 +75,7 @@
     },
     {
       "path": "specs/033-absdd-arm64-baseline/evidence/publication-rebinding.json",
-      "sha256": "e27fc2d7e3c300eaa7c41b34b369b8a1bc56faf268e5b533d3136a0789a1d644"
+      "sha256": "75cc9bbffd0858c745142752fc8cc1ec6605112c8263490b979886be00c5bca0"
     },
     {
       "path": "specs/033-absdd-arm64-baseline/evidence/runtime-observation.json",
