@@ -1873,18 +1873,18 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 806595 lines |
+| Textbasis / Text base | 806609 lines |
 | Textdateien / Text files | 4086 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-14..2026-12-06 |
 | Aktivtage / Active days | 151 |
-| Relevante Commits / Relevant commits | 1079 |
-| Zeilen je Aktivtag / Lines per active day | 5341.7 |
+| Relevante Commits / Relevant commits | 1080 |
+| Zeilen je Aktivtag / Lines per active day | 5341.8 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
 | Speedup vs. 80 lines/day | 66.8x |
 | Speedup vs. 100 lines/day | 53.4x |
-| Methodik / Methodology | v2; source `79313de8cb63` |
+| Methodik / Methodology | v2; source `b2ffe0b663a2` |
 
 ### Artefaktmix / Artifact Mix
 
@@ -1893,7 +1893,7 @@ Produktiv / Production          [#...................]   0.3% | 2314
 Tests                           [#...................]   4.4% | 35861
 Dokumentation / Documentation   [###########.........]  54.4% | 438673
 Skripte / Scripts               [##..................]   8.1% | 65711
-Konfiguration / Configuration   [#######.............]  32.6% | 263349
+Konfiguration / Configuration   [#######.............]  32.7% | 263363
 Daten und Medien / Data and media [....................]   0.0% | 0
 Sonstiger Text / Other text     [#...................]   0.1% | 687
 ```
@@ -2172,7 +2172,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [###########.........] 5341.7
+Visible repository [###########.........] 5341.8
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -2198,6 +2198,6 @@ DE: Das Fenster beginnt am 2025-12-14 und endet am 2026-12-06. Es enthaelt 151 a
 | 2026-09 | 144845 |
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
-| 2026-12 | 15877 |
+| 2026-12 | 15897 |
 
 <!-- project-statistics-v2:end -->
