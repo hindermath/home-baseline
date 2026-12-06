@@ -1,17 +1,17 @@
 {
   "schemaVersion": "2.0",
   "documentType": "IntakeReceipt",
-  "receiptId": "d8d5c38f-d4bc-4bed-a587-cf544affb50d",
+  "receiptId": "1f91633e-f170-4652-b87b-e58558636c16",
   "intakeId": "307ea31d-022e-4cd2-b94f-896eaea411a1",
   "generator": {
     "preset": "intake-authoring-governance",
     "version": "0.3.1"
   },
-  "createdAt": "2026-12-05T21:45:10Z",
+  "createdAt": "2026-12-06T15:25:29Z",
   "operation": {
-    "operationId": "79aa85d6-122e-4ab5-a04e-993f68e10177",
+    "operationId": "3407ea2a-db2a-4249-8cfe-e5c7a244b08e",
     "type": "Update",
-    "authorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery."
+    "authorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery."
   },
   "status": "ReadyForReview",
   "target": {
@@ -20,10 +20,12 @@
   },
   "sources": [
     {
+      "order": 1,
+      "sourceId": "SRC001",
       "kind": "File",
       "label": "Byte-identical predecessor intake",
       "location": "Repository",
-      "path": "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/3eb664b6-0304-48cf-a573-3f5184c8f9c2/target.md",
+      "path": "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/target.txt",
       "requestedUrl": "N/A",
       "finalUrl": "N/A",
       "retrievedAt": "N/A",
@@ -34,11 +36,9 @@
       "lastModified": "N/A",
       "redirectChain": [],
       "rawSha256": "N/A",
-      "normalizedSha256": "9da71e3248c7ee036c0f5455a7aef5cb344a8f4623316dff599029a2a04afc8a",
+      "normalizedSha256": "6dbbbdb89ff66e58628206b5a5d5227f4ed215093e69ae632a8fbeb55f328d92",
       "gitBlob": "N/A",
-      "proofBoundary": "ArchivedSupersededTarget",
-      "sourceId": "SRC001",
-      "order": 1
+      "proofBoundary": "ArchivedSupersededTarget"
     },
     {
       "sourceId": "SRC002",
@@ -160,7 +160,7 @@
       "lastModified": "N/A",
       "redirectChain": [],
       "rawSha256": "N/A",
-      "normalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307",
+      "normalizedSha256": "679f80febaeb0e1eeec74935b1635f9793e1b732a3b1d69ae432775a3ba315d7",
       "gitBlob": "N/A",
       "proofBoundary": "ContractOnlyPendingApproval",
       "sourceId": "SRC007",
@@ -236,15 +236,15 @@
     "autonomousInvocation": "$speckit-autonomous"
   },
   "deliveryAuthority": "LocalImplementation",
-  "authorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery.",
+  "authorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery.",
   "promptState": "Enabled",
   "provenanceMode": "Supersession",
   "supersedes": {
-    "receiptPath": "specs/intake-authoring-receipts/history/level-2-sandbox-anbindung-und-haertungsvorbereitung-79aa85d6-122e-4ab5-a04e-993f68e10177.json",
-    "receiptNormalizedSha256": "b3cf424a9446bb72644fa784a7dfa5240befd04f5315932d4ee01909c7daa5e5",
+    "receiptPath": "specs/intake-authoring-receipts/history/level-2-sandbox-anbindung-und-haertungsvorbereitung-3407ea2a-db2a-4249-8cfe-e5c7a244b08e.json",
+    "receiptNormalizedSha256": "8fb0f558329ae886906892c23489cd16b697e77c463291f7500704d797801c62",
     "targetNormalizedSha256": "6dbbbdb89ff66e58628206b5a5d5227f4ed215093e69ae632a8fbeb55f328d92",
-    "archiveTargetPath": "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/79aa85d6-122e-4ab5-a04e-993f68e10177/target.md",
-    "archiveReceiptPath": "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/79aa85d6-122e-4ab5-a04e-993f68e10177/receipt.json"
+    "archiveTargetPath": "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/target.txt",
+    "archiveReceiptPath": "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/receipt.json"
   },
   "legacyAdoption": {
     "evidenceType": "N/A",
@@ -252,7 +252,7 @@
     "priorGitBlob": "N/A"
   },
   "updateAuthorized": true,
-  "updateAuthorityEvidence": "Thorsten asked to correct the reviewed intakes locally on 2026-12-05. No execution, baseline approval, deployment, commit, or remote delivery.",
+  "updateAuthorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery.",
   "series": {
     "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
     "manifestPath": "requirements/intakes/series/home-baseline-delivery/manifest.json",

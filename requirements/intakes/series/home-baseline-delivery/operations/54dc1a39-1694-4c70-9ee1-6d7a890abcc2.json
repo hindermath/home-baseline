@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.0",
+  "documentType": "IntakeSeriesOperation",
+  "operationId": "54dc1a39-1694-4c70-9ee1-6d7a890abcc2",
+  "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+  "type": "Update",
+  "status": "Published",
+  "createdAt": "2026-12-06T15:25:29Z",
+  "authorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery.",
+  "proposalNormalizedSha256": "fd920a7b1f3f297d3bd6dcc585db1ecc8b18b48f02ffbb3f3aabf128c6061172",
+  "proposal": {
+    "seriesId": "97735937-6a49-4507-9698-acad4498f8d4",
+    "authorityEvidence": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery.",
+    "differences": {
+      "targetCount": {
+        "before": 33,
+        "after": 33
+      },
+      "rootCount": {
+        "before": 3,
+        "after": 3
+      },
+      "dependencyCount": {
+        "before": 37,
+        "after": 37
+      },
+      "changedTargets": [
+        {
+          "order": 2,
+          "before": {
+            "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+            "role": "OrderedMember",
+            "normalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307",
+            "status": "Eligible"
+          },
+          "after": {
+            "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+            "role": "OrderedMember",
+            "normalizedSha256": "679f80febaeb0e1eeec74935b1635f9793e1b732a3b1d69ae432775a3ba315d7",
+            "status": "Eligible"
+          }
+        }
+      ]
+    }
+  },
+  "differences": {
+    "targetCount": {
+      "before": 33,
+      "after": 33
+    },
+    "rootCount": {
+      "before": 3,
+      "after": 3
+    },
+    "dependencyCount": {
+      "before": 37,
+      "after": 37
+    },
+    "changedTargets": [
+      {
+        "order": 2,
+        "before": {
+          "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+          "role": "OrderedMember",
+          "normalizedSha256": "df996f62106b6228b09bc0cb911e7036995fd9c6e206aa75cee097e3c9058307",
+          "status": "Eligible"
+        },
+        "after": {
+          "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+          "role": "OrderedMember",
+          "normalizedSha256": "679f80febaeb0e1eeec74935b1635f9793e1b732a3b1d69ae432775a3ba315d7",
+          "status": "Eligible"
+        }
+      }
+    ]
+  },
+  "archive": {
+    "receiptPath": "requirements/intakes/series/home-baseline-delivery/history/54dc1a39-1694-4c70-9ee1-6d7a890abcc2/receipt.json",
+    "receiptNormalizedSha256": "c04bc002e0de876eacc4c7d61923d2253ec15a3de46c987593baa01e150a0e6a",
+    "manifestArchivePath": "requirements/intakes/series/home-baseline-delivery/history/54dc1a39-1694-4c70-9ee1-6d7a890abcc2/manifest.json",
+    "manifestArchiveSha256": "5c88bbf39f276b8bdfe550f6398728fc8165e8af846e78a30f7d0b99ce902044"
+  },
+  "orderDocument": {
+    "path": "Lastenheft_Abarbeitungsreihenfolge.md",
+    "changed": true,
+    "beforeNormalizedSha256": "fe7af9eb5cb514595c5e5b077b815c752ae2b9eb48d746055cdb2a6b4fa7286b",
+    "afterNormalizedSha256": "1ee0297ab067673f6b46c83ca845c7843053fb6218d32f9390d6f061fb6c6845"
+  },
+  "preparedPaths": [
+    "Lastenheft_Secure-Development-Container-Hardening.md",
+    "Lastenheft_Abarbeitungsreihenfolge.md",
+    "specs/secure-development-container-hardening-intake-review/intake-review-request.json",
+    "specs/secure-development-container-hardening-intake-review/intake-review-result.json",
+    "specs/secure-development-container-hardening-intake-review/intake-review-report.md",
+    "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-request.json",
+    "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-result.json",
+    "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-report.txt",
+    "specs/intake-authoring-receipts/secure-development-container-hardening.json",
+    "specs/intake-authoring-receipts/history/secure-development-container-hardening-d99926cb-2ba5-437e-a128-6ed743b7d793.json",
+    "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/d99926cb-2ba5-437e-a128-6ed743b7d793/target.txt",
+    "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/d99926cb-2ba5-437e-a128-6ed743b7d793/receipt.json",
+    "specs/intake-authoring-operations/d99926cb-2ba5-437e-a128-6ed743b7d793/proposal.json",
+    "specs/intake-authoring-operations/d99926cb-2ba5-437e-a128-6ed743b7d793/operation.json",
+    "specs/intake-authoring-receipts/level-2-sandbox-anbindung-und-haertungsvorbereitung.json",
+    "specs/intake-authoring-receipts/history/level-2-sandbox-anbindung-und-haertungsvorbereitung-3407ea2a-db2a-4249-8cfe-e5c7a244b08e.json",
+    "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/target.txt",
+    "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/receipt.json",
+    "specs/intake-authoring-operations/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/proposal.json",
+    "specs/intake-authoring-operations/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/operation.json",
+    "requirements/intakes/series/home-baseline-delivery/manifest.json",
+    "requirements/intakes/series/home-baseline-delivery/receipt.json",
+    "requirements/intakes/series/home-baseline-delivery/history/54dc1a39-1694-4c70-9ee1-6d7a890abcc2/manifest.json",
+    "requirements/intakes/series/home-baseline-delivery/history/54dc1a39-1694-4c70-9ee1-6d7a890abcc2/receipt.json",
+    "requirements/intakes/series/home-baseline-delivery/operations/54dc1a39-1694-4c70-9ee1-6d7a890abcc2.json"
+  ],
+  "publication": {
+    "status": "Published",
+    "publishedPaths": [
+      "Lastenheft_Secure-Development-Container-Hardening.md",
+      "Lastenheft_Abarbeitungsreihenfolge.md",
+      "specs/secure-development-container-hardening-intake-review/intake-review-request.json",
+      "specs/secure-development-container-hardening-intake-review/intake-review-result.json",
+      "specs/secure-development-container-hardening-intake-review/intake-review-report.md",
+      "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-request.json",
+      "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-result.json",
+      "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-report.txt",
+      "specs/intake-authoring-receipts/secure-development-container-hardening.json",
+      "specs/intake-authoring-receipts/history/secure-development-container-hardening-d99926cb-2ba5-437e-a128-6ed743b7d793.json",
+      "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/d99926cb-2ba5-437e-a128-6ed743b7d793/target.txt",
+      "specs/intake-authoring-archive/5125345a-66bf-46a5-b98d-274e20e07ec3/d99926cb-2ba5-437e-a128-6ed743b7d793/receipt.json",
+      "specs/intake-authoring-operations/d99926cb-2ba5-437e-a128-6ed743b7d793/proposal.json",
+      "specs/intake-authoring-operations/d99926cb-2ba5-437e-a128-6ed743b7d793/operation.json",
+      "specs/intake-authoring-receipts/level-2-sandbox-anbindung-und-haertungsvorbereitung.json",
+      "specs/intake-authoring-receipts/history/level-2-sandbox-anbindung-und-haertungsvorbereitung-3407ea2a-db2a-4249-8cfe-e5c7a244b08e.json",
+      "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/target.txt",
+      "specs/intake-authoring-archive/307ea31d-022e-4cd2-b94f-896eaea411a1/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/receipt.json",
+      "specs/intake-authoring-operations/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/proposal.json",
+      "specs/intake-authoring-operations/3407ea2a-db2a-4249-8cfe-e5c7a244b08e/operation.json",
+      "requirements/intakes/series/home-baseline-delivery/manifest.json",
+      "requirements/intakes/series/home-baseline-delivery/receipt.json",
+      "requirements/intakes/series/home-baseline-delivery/history/54dc1a39-1694-4c70-9ee1-6d7a890abcc2/manifest.json",
+      "requirements/intakes/series/home-baseline-delivery/history/54dc1a39-1694-4c70-9ee1-6d7a890abcc2/receipt.json",
+      "requirements/intakes/series/home-baseline-delivery/operations/54dc1a39-1694-4c70-9ee1-6d7a890abcc2.json"
+    ]
+  },
+  "documentationImpact": "UpdateRequired: record the bounded ARM64 intake, the successor review, and the series source bindings.",
+  "statisticsImpact": "Intake maintenance and review only. No feature run or execution phase completed.",
+  "validation": {
+    "governanceBashAndPowerShell": "Passed: schema 2.0 Aligned.",
+    "authoringBashAndPowerShell": "Passed for both successor receipts. Position 8 target unchanged.",
+    "seriesBashAndPowerShell": "Passed: exact successor manifest and receipt. Positions, roots, statuses and 37 dependencies unchanged.",
+    "orderProjectionBashAndPowerShell": "Current, zero writes.",
+    "intakeReviewBashAndPowerShell": "Passed: one current Single result for Position 7, Ready. Handoff and adoption remain open.",
+    "linkAndSecretChecks": "Passed for the changed intake and review documentation."
+  }
+}

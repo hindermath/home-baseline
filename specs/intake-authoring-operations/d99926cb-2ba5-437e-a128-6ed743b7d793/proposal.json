@@ -1,0 +1,11 @@
+{
+  "proposalVersion": "1.0",
+  "target": "Lastenheft_Secure-Development-Container-Hardening.md",
+  "authority": "User authorized local correction of IR701 and IR702 for Position 7, series and source-hash rebinding, and a new Single review. Scope: local Linux/ARM64 development on macOS/Podman. No feature start or external delivery.",
+  "source": "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-result.json",
+  "constraints": [
+    "Correct the Position 7 findings and pin the local ARM64 candidate.",
+    "Keep the intake identity, series order, dependencies and authority boundaries.",
+    "No feature start, baseline adoption, sandbox operation or Git delivery."
+  ]
+}

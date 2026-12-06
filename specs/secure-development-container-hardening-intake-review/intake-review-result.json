@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.1",
+  "reviewId": "c8cd9c39-404e-4229-b027-09f929514f79",
+  "mode": "Single",
+  "status": "Ready",
+  "policy": "home-baseline-active-intake-v2",
+  "reviewedAt": "2026-12-06T15:26:04Z",
+  "repository": {
+    "root": ".",
+    "head": "a212ca54d29de462cb59c4696a7e320a37553455"
+  },
+  "requestEvidence": {
+    "path": "specs/secure-development-container-hardening-intake-review/intake-review-request.json",
+    "normalizedSha256": "596b355aa0b6c55db0504c3d0060bf0f5e00fb5704aa1706d4912826c78389cd"
+  },
+  "targets": [
+    {
+      "path": "Lastenheft_Secure-Development-Container-Hardening.md",
+      "role": "Primary",
+      "normalizedSha256": "679f80febaeb0e1eeec74935b1635f9793e1b732a3b1d69ae432775a3ba315d7",
+      "gitBlob": "N/A"
+    }
+  ],
+  "findings": [],
+  "questions": [],
+  "acceptedRisks": [],
+  "operatorExceptions": [],
+  "coverage": {
+    "individual": [
+      "Lastenheft_Secure-Development-Container-Hardening.md"
+    ],
+    "series": [],
+    "workers": []
+  },
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "supersedes": "16a28e1a-a4df-427a-8fb8-17a5409eeed1",
+  "predecessorEvidence": {
+    "resultPath": "specs/secure-development-container-hardening-intake-review/history/16a28e1a-a4df-427a-8fb8-17a5409eeed1/intake-review-result.json",
+    "normalizedSha256": "0f652e859b5d0076dc715412c340e30b2b6ba994a15b235a7c905310eb3eea75"
+  },
+  "resolvedFindings": [
+    {
+      "id": "IR701",
+      "disposition": "Resolved",
+      "evidence": "Exact source and image candidate, local scope, nine testable evidence rows, owners, and explicit hold versus confirmation criteria."
+    },
+    {
+      "id": "IR702",
+      "disposition": "Resolved",
+      "evidence": "Technical audience and required basic knowledge are stated, and four core terms are explained in German and English."
+    }
+  ],
+  "reviewScope": "Local Linux/ARM64 development on an ARM64 Mac using a Podman VM and profile all",
+  "baselineAdoption": "Open",
+  "handoffToPosition8": "Blocked",
+  "nextAction": "Obtain a separate start instruction. The documented later execution mode for this intake is LocalImplementation."
+}
