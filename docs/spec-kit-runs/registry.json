@@ -1232,7 +1232,7 @@
           "executed": true,
           "completed": true,
           "reviewedBy": "hindermath-maintained-evidence-register",
-          "reason": "Review 2026-12-07: independent documentary ARM64 baseline assessment, not an installation, smoke test or baseline adoption. Six implementation tasks are checked; the assessment and unsigned decision draft are substantive outputs. Nine routed phase-result hashes, the scoped completion report and Completed/Retrospective LocalImplementation state establish completion of the documentary assessment. Runtime/source provenance gaps, human baseline adoption and successor handoff remain Open/Blocked; this classification grants no runtime, product, platform or security acceptance. No remote delivery is required by this local-only feature contract.",
+          "reason": "Review 2026-12-07: independent documentary ARM64 baseline assessment, not an installation, smoke test or baseline adoption. Six implementation tasks are checked; the assessment and unsigned decision draft are substantive outputs. Nine routed phase-result hashes, the scoped completion report and Completed/Retrospective LocalImplementation state establish completion of the documentary assessment. Runtime/source provenance gaps, human baseline adoption and successor handoff remain Open/Blocked; this classification grants no runtime, product, platform or security acceptance. No remote delivery is required by this local-only feature contract. All nine phase payloads were independently reconstructed using the public publication-rebinding manifest: reverse only declared path/hash/Markdown substitutions and the six recorded task checkbox changes. Result hashes and recovered run-time payload hashes match exactly; the manifest and every phase payload are included as pinned public proofs. Publication transformations do not create extra runs.",
           "proofs": [
             {
               "kind": "file",
@@ -1367,6 +1367,69 @@
               "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/retrospective.json",
               "roles": [],
               "sha256": "d6327a4555add0728dc5efe63c220e455e582db43349b36d8281efb9e9a652ae"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/analysis.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "a20a3ffbaa1940036a5cd796d7f9b6eedb56bc082db98605b239997e0181169e"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/checklists/requirements.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "e5affde8a776cac2cdf956ed2e8c74152df810746cbdedf34bcbbbea09cbd9a3"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/clarification.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "f640f0ed92159ba69fc06045d60daa0bdea0aa1bb13711b89aa519b825b31446"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/publication-rebinding.json",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "75cc9bbffd0858c745142752fc8cc1ec6605112c8263490b979886be00c5bca0"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/plan-review.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "2ceb635119cef288ca048f60dad0ff100cf8710a74472492e181f38cd309a0d3"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/plan.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "e5b91c14d674a1329aa38629eae225b346ae749f77233c7d44ab3bd92a8b0e1f"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/retrospective.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "e5523f8588232d5a184db8133fe87e9056e1014b2f670ae2ea99f7baf084fb00"
             }
           ],
           "executionMode": "serial",
