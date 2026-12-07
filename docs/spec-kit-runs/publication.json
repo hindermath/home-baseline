@@ -1,8 +1,8 @@
 {
   "schemaVersion": 3,
-  "collectedAt": "2026-12-04T18:02:02Z",
-  "snapshotSha256": "0bd86e370fc29fc86dc23d61f18e3f8cda461a7b42d0f9cf4abc60d694d3faa8",
-  "tableSha256": "e1d3a875bcbf7af4b0b447dc2e7f985ef94f9b3a37dad50e6ff123dddf817d26",
-  "tableEnSha256": "73271eb8b7a2f50d8e8435dafaac37cb234ee85dc591b1fed1a02713a70c63d3",
+  "collectedAt": "2026-12-07T12:39:02Z",
+  "snapshotSha256": "7e54d0db2504d863dfecb8b517ab1c16b51be93c4aab907af0518ccd4ea1836b",
+  "tableSha256": "1ceb571d50ba81d855e9fb82aafdfa73b2115e705f2e136550b6105386db4e5f",
+  "tableEnSha256": "cb4daa93413702a11198530df678d64f3bb58c61ec7ea8e14ce628eea57bba96",
   "tableFormat": "accessible-html-v1"
 }
