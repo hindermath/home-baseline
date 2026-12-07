@@ -1226,6 +1226,151 @@
           ],
           "reviewedBy": "hindermath-maintained-evidence-register",
           "executed": true
+        },
+        {
+          "feature": "specs/033-absdd-arm64-baseline",
+          "executed": true,
+          "completed": true,
+          "reviewedBy": "hindermath-maintained-evidence-register",
+          "reason": "Review 2026-12-07: independent documentary ARM64 baseline assessment, not an installation, smoke test or baseline adoption. Six implementation tasks are checked; the assessment and unsigned decision draft are substantive outputs. Nine routed phase-result hashes, the scoped completion report and Completed/Retrospective LocalImplementation state establish completion of the documentary assessment. Runtime/source provenance gaps, human baseline adoption and successor handoff remain Open/Blocked; this classification grants no runtime, product, platform or security acceptance. No remote delivery is required by this local-only feature contract.",
+          "proofs": [
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/spec.md",
+              "roles": [
+                "started"
+              ],
+              "sha256": "fb0931780ed343e407dc6253688ddf3ef6e5083786b12b7ee44441800bced9b2"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/tasks.md",
+              "roles": [
+                "executed"
+              ],
+              "sha256": "5dd23607e17906aff9e8f661e9da680113c79d32e1b33e0c263798aab5482d3e"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/autonomous-run-state.json",
+              "roles": [
+                "mode",
+                "completed"
+              ],
+              "sha256": "f31a9615ade9bcbeaa0ef1a877dcb67f8e59215677714090310cd6e11330023d"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/completion-report.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "26e390208c214ea9e0f449704c811c76c679e6224f6d3bd19a1b8af6576e2d69"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/baseline-assessment.md",
+              "roles": [
+                "executed"
+              ],
+              "sha256": "a0eabd3e40783f8e2eee3a89ff75e31ddc71a1fc8f3462e097be910d4065ec70"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/decision-draft.md",
+              "roles": [],
+              "sha256": "8346df177187985ee6911c70b60752c59115dcdaf6570e7ddeaf107b41751357"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/verification-notes.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "6ba680a1c542a9a16b9c2a1de47c36110bcad0aa32df1075dcefd33814095199"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/autonomous-run-evidence.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "a25101050343dc65aadfebfd3e56445c8ce0fed814c27442fdb6154b725e01e3"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/specify.json",
+              "roles": [],
+              "sha256": "57cafd33227ca44c3ea7f5db5c6566a9742eead9048f5d1856f9bb081f6f3ab6"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/clarify.json",
+              "roles": [],
+              "sha256": "a7fb5a0b95081c0773ed1e0116c1ed367b8a8fe2ec86c60394e3fcf1b4addc9a"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/checklist.json",
+              "roles": [],
+              "sha256": "f621d36d6536fb82b462f86210a14c14555f4103edd7028d6257dbcfefb1b7e5"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/plan.json",
+              "roles": [],
+              "sha256": "28818bd5931ee7075935ae93a731ab748ff3c5894f7eeea324db28953ea237e6"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/plan-review.json",
+              "roles": [],
+              "sha256": "d19544b5afc73d5161c328b988fd2122c1a027aec4cdccb62bf2b29e533eeb42"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/tasks.json",
+              "roles": [],
+              "sha256": "fa8f533ea71152f3c2b4a7340108f4ac626f29f7a87c23f12bd1bba9354439c4"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/analyze.json",
+              "roles": [],
+              "sha256": "acd96bbcfcf44e210965bfef0067daa1c5aadcec04a5d1f8a7b162c575aafbdf"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/implement.json",
+              "roles": [],
+              "sha256": "38570679f7302b8f27abd369ac133afd01e805a5ce19b0f8288e91ae1f5ce1c7"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/033-absdd-arm64-baseline/evidence/phase-results/retrospective.json",
+              "roles": [],
+              "sha256": "d6327a4555add0728dc5efe63c220e455e582db43349b36d8281efb9e9a652ae"
+            }
+          ],
+          "executionMode": "serial",
+          "modeReason": "The completed autonomous run binds sequential routed phases and a six-task substantive documentary implementation. The tasks explicitly prohibit parallel agents/tasks; the reviewed source inventory provides no executed parallel campaign-worker assignment for this run. LocalImplementation is delivery scope, not manual execution."
         }
       ]
     },
