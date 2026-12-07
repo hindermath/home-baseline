@@ -1102,11 +1102,11 @@
           "executed": true,
           "completed": false,
           "reviewedBy": "hindermath-maintained-evidence-register",
-          "reason": "Feature 030 Stage B: implementation and delivery exist, but the tracked Active/Publish state retains pending final validation. Public PR #259 does not itself prove all terminal read-only tasks. Completion remains unproven. Review 2026-11-07: current specification adds fail-closed security/evidence requirements; start proof repinned after semantic comparison. Historical task/run classifications remain at their accepted evidence cutoffs; this does not assert current Primary/Pass, product acceptance or fulfillment of subsequently added requirements.",
+          "reason": "Review 2026-12-07: implementation and historical delivery establish execution. The 2026-12-04 administrative closeout explicitly preserves Blocked/Publish, 171/194 checked tasks, finalValidation and postMergeActions Pending, and twelve Supplemental/Open acceptance gates. Administrative closure and merged delivery do not establish terminal technical completion. Spec, tasks, run state and closeout are pinned to the reviewed current public revision; completion remains unproven.",
           "proofs": [
             {
               "kind": "file",
-              "ref": "38d70258dd3d1ff14a3a402ca5210129c10e0958",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
               "path": "specs/030-stage-b-rollout/spec.md",
               "roles": [
                 "started"
@@ -1115,28 +1115,28 @@
             },
             {
               "kind": "file",
-              "ref": "2d1dc80065817426b97c13eeba8387f653b8cc41",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
               "path": "specs/030-stage-b-rollout/tasks.md",
               "roles": [
                 "executed"
               ],
-              "sha256": "0c6cc01552b08869dde4e611dde9d5c3264535de34be96868abe779d889bc455"
+              "sha256": "0e2705a7a12035912be7e58fe83aa9e57197185dd4bf1b89cdc15b5c84936ccd"
             },
             {
               "kind": "file",
-              "ref": "2d1dc80065817426b97c13eeba8387f653b8cc41",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
               "path": "specs/030-stage-b-rollout/autonomous-run-state.json",
-              "roles": [],
-              "sha256": "23d1fd76e82fae7b8ebc820ac5275aab2d6a27a15226afc6ba6d0345921c70bb"
-            },
-            {
-              "path": "specs/030-stage-b-rollout/autonomous-run-state.json",
-              "sha256": "23d1fd76e82fae7b8ebc820ac5275aab2d6a27a15226afc6ba6d0345921c70bb",
-              "kind": "file",
               "roles": [
                 "mode"
               ],
-              "ref": "8bfd92c0a6054feb947a6b00cd4b2ee3dca24bd4"
+              "sha256": "95b23a9c8f1bf0a7ff5d8000c55ada8993d7668dd54866696858de869e028b06"
+            },
+            {
+              "kind": "file",
+              "ref": "636687694821e15519775da8126d1f8eafb4780e",
+              "path": "specs/030-stage-b-rollout/administrative-closeout.md",
+              "roles": [],
+              "sha256": "c2897f6f26312b99f8d03a23869126b781b5b64d8e450bcfeba6252f015a1ba1"
             }
           ],
           "executionMode": "serial",
