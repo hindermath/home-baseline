@@ -1429,6 +1429,89 @@
           ],
           "executionMode": "serial",
           "modeReason": "Affirmative completed autonomous feature state; reviewed pinned source-tree inventory has no executed parallel campaign assignment for this feature/run. Retries, remediation phases and delivery PRs do not add runs."
+        },
+        {
+          "feature": "specs/005-reference-agentic-workspace",
+          "executed": true,
+          "completed": true,
+          "reviewedBy": "hindermath-maintained-evidence-register",
+          "reason": "Review 2026-12-07: RAW-01 has 33/33 checked tasks, a technical closeout explicitly recording T001-T033 complete, three-platform native product acceptance (34 tests per platform), scoped Terminal.app/VoiceOver acceptance, and the completed lifecycle handoff. Public PR82 independently confirms the implementation merge; PR83 confirms byte-preserving archival and RAW-01 Completed. These combined proofs establish bounded feature completion, not universal product, regulatory or assistive-technology acceptance. Implementation, archival and review PRs count as one feature.",
+          "proofs": [
+            {
+              "kind": "file",
+              "ref": "1d5d9e73a3ab9d1b3fa81858389ed20185b56e47",
+              "path": "specs/005-reference-agentic-workspace/spec.md",
+              "roles": [
+                "started"
+              ],
+              "sha256": "14c3e306c4fbb4a48c7393d587667bee14e58b7bc2b7c0eaa68a25dcdcc67ddd"
+            },
+            {
+              "kind": "file",
+              "ref": "1d5d9e73a3ab9d1b3fa81858389ed20185b56e47",
+              "path": "specs/005-reference-agentic-workspace/tasks.md",
+              "roles": [
+                "executed",
+                "completed"
+              ],
+              "sha256": "232eb2390986132a51df61aee354531aaa503f6b3f214f8c36887e66ad10d393"
+            },
+            {
+              "kind": "file",
+              "ref": "1d5d9e73a3ab9d1b3fa81858389ed20185b56e47",
+              "path": "specs/005-reference-agentic-workspace/verification.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "2f986d27afc7dc2a20db73b10d7446fe6311cd4fcdf2dbf0a787b398dd9be95b"
+            },
+            {
+              "kind": "file",
+              "ref": "1d5d9e73a3ab9d1b3fa81858389ed20185b56e47",
+              "path": "specs/005-reference-agentic-workspace/phase-results/native-acceptance.md",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "171ef22c57cfe297bdf638ee2f14c758cdcdfc5f3b462a9576fe308228bfdc66"
+            },
+            {
+              "kind": "file",
+              "ref": "1d5d9e73a3ab9d1b3fa81858389ed20185b56e47",
+              "path": "specs/005-reference-agentic-workspace/engineering-retrospective.md",
+              "roles": [
+                "mode",
+                "completed"
+              ],
+              "sha256": "7366f6bbea600b47eb80be1e917ca7f49012204f7f4e6faafd96b33254b9ef55"
+            },
+            {
+              "kind": "file",
+              "ref": "1d5d9e73a3ab9d1b3fa81858389ed20185b56e47",
+              "path": "specs/005-reference-agentic-workspace/intake-lifecycle.json",
+              "roles": [
+                "completed"
+              ],
+              "sha256": "ecd29b691cf1700194a93174a62b575beceaec8236ed6ef99aabd06e58f3c905"
+            },
+            {
+              "kind": "pullRequest",
+              "number": 82,
+              "roles": [
+                "completed"
+              ],
+              "sha256": "5f6e8564cebde7f3f7b4c9f9401219e9c2e13922168ad0384d822855d242cec2"
+            },
+            {
+              "kind": "pullRequest",
+              "number": 83,
+              "roles": [
+                "completed"
+              ],
+              "sha256": "31180799a2735af96075e4c9b5bd6576f1fb77b78174d8a950c47edc626e82b2"
+            }
+          ],
+          "executionMode": "manual",
+          "modeReason": "The pinned engineering retrospective explicitly identifies a manual Spec-Kit implement run, not an autonomous run. This affirmative mode statement is corroborated by the reviewed bounded implementation/acceptance/delivery sequence; no mode is inferred merely from absent autonomous state or task parallelism markers."
         }
       ]
     },
@@ -1758,25 +1841,23 @@
           "executed": false,
           "completed": false,
           "reviewedBy": "hindermath-maintained-evidence-register",
-          "reason": "Reviewed concrete specified and clarified accessibility feature, so start is evidenced. All 60 implementation tasks remain unchecked; spec explicitly withholds implementation authority. Planning, task generation and analysis corrections alone do not prove substantive feature execution.",
+          "reason": "Review 2026-12-07: the concrete specified and clarified accessibility feature proves start. All 60 implementation tasks remain unchecked, and the current specification explicitly withholds implementation authority. Changes to planning, source bindings, task detail and analysis do not establish substantive feature execution or completion. Spec and tasks repinned after semantic review; counts remain started only.",
           "proofs": [
             {
               "kind": "file",
-              "ref": "14f47971026c4172f5e05e0d18863b2a95bfff4b",
+              "ref": "7f2616ec5e7a2bbddac6d2538084adc0b785a258",
               "path": "specs/007-tui-accessibility/spec.md",
               "roles": [
                 "started"
               ],
-              "sha256": "645a04d7cdab2220d6744ae4743fabd38b12e8d772e351380d0a5dff0e3c65ed"
+              "sha256": "f5fa6dc0af630fcb7389556a02cae196626ad2d3ecfb2def1a7109e7d3c164d5"
             },
             {
               "kind": "file",
-              "ref": "14f47971026c4172f5e05e0d18863b2a95bfff4b",
+              "ref": "7f2616ec5e7a2bbddac6d2538084adc0b785a258",
               "path": "specs/007-tui-accessibility/tasks.md",
-              "roles": [
-                null
-              ],
-              "sha256": "b815e1d0354005414c8cc4240ec20998a0f7d5e42d24b4a415fc7da374e1bfc9"
+              "roles": [],
+              "sha256": "9f774a4a29730ef0930140a21ed0506601d26d5829a1a20a432b69c5673639cc"
             }
           ],
           "executionMode": "unknown",
