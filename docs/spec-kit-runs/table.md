@@ -1,6 +1,6 @@
 <div lang="de">
 
-Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [Methodik und Beleggrenzen](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md)
+Datenstand öffentlich: 2026-12-07T12:39:02Z; privat: 2026-12-07T12:27:25Z · [Methodik und Beleggrenzen](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md)
 
 <table aria-label="Spec-Kit-Läufe und Repository-Schätzungen" lang="de">
 <caption>Spec-Kit-Läufe und Repository-Schätzungen</caption>
@@ -23,15 +23,15 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <tr>
 <td>0</td>
 <th scope="row"><a href="https://github.com/hindermath/home-baseline">home-baseline</a></th>
+<td align="right">30</td>
+<td align="right">30</td>
 <td align="right">29</td>
-<td align="right">29</td>
-<td align="right">28</td>
 <td align="right">0</td>
-<td align="right">22</td>
+<td align="right">23</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">7</td>
-<td align="right">67,0&#215;</td>
+<td align="right">66,8&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -62,10 +62,10 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <tr>
 <td>2</td>
 <th scope="row"><a href="https://github.com/hindermath/agent-operations-cockpit">agent-operations-cockpit</a></th>
-<td align="right">4</td>
-<td align="right">4</td>
-<td align="right">4</td>
-<td align="right">0</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">1</td>
 <td align="right">4</td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -83,7 +83,7 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">1</td>
-<td align="right">29,9&#215;</td>
+<td align="right">31,5&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -96,7 +96,7 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">5</td>
-<td align="right">49,3&#215;</td>
+<td align="right">50,6&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -109,7 +109,7 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">2</td>
-<td align="right">39,3&#215;</td>
+<td align="right">38,6&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -122,7 +122,7 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">27</td>
-<td align="right">93,2&#215;</td>
+<td align="right">91,6&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -135,7 +135,7 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="right">2</td>
-<td align="right">69,6&#215;</td>
+<td align="right">71,4&#215;</td>
 </tr>
 <tr>
 <td>2</td>
@@ -153,28 +153,28 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <tr>
 <td></td>
 <th scope="row"><strong>&#214;ffentliche Level-2-Repositories gesamt</strong></th>
+<td align="right"><strong>73</strong></td>
 <td align="right"><strong>72</strong></td>
-<td align="right"><strong>71</strong></td>
-<td align="right"><strong>68</strong></td>
-<td align="right"><strong>0</strong></td>
+<td align="right"><strong>69</strong></td>
+<td align="right"><strong>1</strong></td>
 <td align="right"><strong>32</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>39</strong></td>
-<td align="right"><strong>69,5&#215;</strong></td>
+<td align="right"><strong>69,9&#215;</strong></td>
 </tr>
 <tr>
 <td></td>
 <th scope="row"><strong>&#214;ffentliche Level-0-/2-Repositories gesamt</strong></th>
-<td align="right"><strong>101</strong></td>
-<td align="right"><strong>100</strong></td>
-<td align="right"><strong>96</strong></td>
-<td align="right"><strong>0</strong></td>
-<td align="right"><strong>54</strong></td>
+<td align="right"><strong>103</strong></td>
+<td align="right"><strong>102</strong></td>
+<td align="right"><strong>98</strong></td>
+<td align="right"><strong>1</strong></td>
+<td align="right"><strong>55</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>46</strong></td>
-<td align="right"><strong>69,1&#215;</strong></td>
+<td align="right"><strong>69,4&#215;</strong></td>
 </tr>
 <tr>
 <td></td>
@@ -187,20 +187,20 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 <td align="right"><strong>24</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>0</strong></td>
-<td align="right"><strong>68,6&#215; (34/112 Repos)</strong></td>
+<td align="right"><strong>68,7&#215; (34/112 Repos)</strong></td>
 </tr>
 <tr>
 <td></td>
 <th scope="row"><strong>Alle erfassten Repositories gesamt</strong></th>
-<td align="right"><strong>125</strong></td>
-<td align="right"><strong>124</strong></td>
-<td align="right"><strong>96</strong></td>
-<td align="right"><strong>0</strong></td>
-<td align="right"><strong>54</strong></td>
+<td align="right"><strong>127</strong></td>
+<td align="right"><strong>126</strong></td>
+<td align="right"><strong>98</strong></td>
+<td align="right"><strong>1</strong></td>
+<td align="right"><strong>55</strong></td>
 <td align="right"><strong>24</strong></td>
 <td align="right"><strong>0</strong></td>
 <td align="right"><strong>46</strong></td>
-<td align="right"><strong>68,8&#215; (44/122 Repos)</strong></td>
+<td align="right"><strong>69,1&#215; (44/122 Repos)</strong></td>
 </tr>
 </tbody>
 </table>
@@ -208,6 +208,6 @@ Datenstand öffentlich: 2026-12-04T18:02:02Z; privat: 2026-12-04T17:50:53Z · [M
 Ausführungsarten teilen ausschließlich Ausgeführt auf. Private ungeprüfte Kandidaten: 0; nicht mitgezählt.
 
 Repo-Schätzung gegenüber 80 Textzeilen/Arbeitstag; × bedeutet Faktor. Gesamter Textbestand und Git-Aktivtage, einschließlich importierter Inhalte und Repos ohne Spec-Kit-Läufe; keine gemessene KI-Zeitersparnis. Summen sind nach Repo-Aktivtagen gewichtet; bei Lücken zeigt N/M die Abdeckung.
-Statistik-Quellstände öffentlich: 2026-11-23 bis 2026-12-03; privat: 2026-11-14 bis 2026-12-04. Vorhandene Werte behalten ihren Quellstand; [Berechnungsbelege und Lücken](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md).
+Statistik-Quellstände öffentlich: 2026-11-23 bis 2026-12-07; privat: 2026-11-14 bis 2026-12-07. Vorhandene Werte behalten ihren Quellstand; [Berechnungsbelege und Lücken](https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md).
 
 </div>
