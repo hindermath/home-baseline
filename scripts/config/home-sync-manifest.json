@@ -37,9 +37,13 @@
       "**/.git/**",
       "**/__pycache__/**",
       ".agents/skills/speckit-statistics-*/**",
+      ".agents/skills/speckit-constitution-*/**",
       ".claude/skills/speckit-statistics-*/**",
+      ".claude/skills/speckit-constitution-*/**",
       ".claude/commands/speckit.statistics-*.md",
-      ".opencode/command/speckit.statistics-*.md"
+      ".claude/commands/speckit.constitution-*.md",
+      ".opencode/command/speckit.statistics-*.md",
+      ".opencode/command/speckit.constitution-*.md"
     ]
   },
   "sourceOnly": {
@@ -59,9 +63,13 @@
     ],
     "trackedGlobs": [
       ".agents/skills/speckit-statistics-*/**",
+      ".agents/skills/speckit-constitution-*/**",
       ".claude/skills/speckit-statistics-*/**",
+      ".claude/skills/speckit-constitution-*/**",
       ".claude/commands/speckit.statistics-*.md",
-      ".opencode/command/speckit.statistics-*.md"
+      ".claude/commands/speckit.constitution-*.md",
+      ".opencode/command/speckit.statistics-*.md",
+      ".opencode/command/speckit.constitution-*.md"
     ],
     "excludePaths": [],
     "excludePrefixes": [],
