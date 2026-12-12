@@ -127,11 +127,12 @@ Kanonische Quelle / canonical source: `scripts/config/spec-kit-preset-profiles.j
 | `model-routing-twelve-governance-presets` | 12 | Model Routing |
 | `secure-development-assurance-thirteen-governance-presets` | 13 | Secure Development Assurance, Priorität / priority 15 |
 | `project-statistics-fourteen-governance-presets` | 14 | Project Statistics |
+| `constitution-fifteen-governance-presets` | 15 | Constitution Governance, optional nur in Level 0 / optional in Level 0 only |
 | `none` | 0 | Explizite Profilentscheidung, kein stiller Fallback / explicit decision, no silent fallback |
 
-DE: Level 0 verwendet das zugewiesene Vierzehnerprofil. Andere Repositories behalten ihre ausdrücklich zugeordnete Matrix. Die Registrierung allein beweist keine Installation. Eine höhere Profilzahl ist keine höhere Sicherheitsbewertung.
+DE: Level 0 erprobt das optionale Fuenfzehnerprofil; das Vierzehnerprofil bleibt erhalten. Andere Repositories behalten ihre ausdrücklich zugeordnete Matrix. Die Registrierung allein beweist keine Installation. Eine höhere Profilzahl ist keine höhere Sicherheitsbewertung.
 
-EN: Level 0 uses its assigned fourteen-preset profile. Other repositories retain their explicitly assigned matrix. Registration alone does not prove installation. A higher profile count is not a higher security rating.
+EN: Level 0 pilots the optional fifteen-preset profile; the fourteen-preset profile remains available. Other repositories retain their explicitly assigned matrix. Registration alone does not prove installation. A higher profile count is not a higher security rating.
 
 | Bestandteil / Component | Zuständigkeit / Responsibility | Grenze / Boundary |
 |---|---|---|
