@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-13",
   "description": "Canonical files propagated from Level-0 to existing Level-1 and Level-2 repositories.",
   "referenceFiles": [
     "scripts/variants/secure-casetracker-csharp/.github/workflows/maintenance-tui.yml"
@@ -805,6 +805,10 @@
     },
     {
       "path": "scripts/config/spec-kit-project-statistics-governance-presets.json",
+      "executable": false
+    },
+    {
+      "path": "scripts/config/spec-kit-constitution-governance-presets.json",
       "executable": false
     },
     {

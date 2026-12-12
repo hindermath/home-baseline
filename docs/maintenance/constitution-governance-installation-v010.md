@@ -61,7 +61,7 @@ and serial community submission have separate authority.*
 ## Dokumentationsauswirkung / Documentation impact
 
 `UpdateRequired`: Der neue optionale Profilname, die Installationsmethode und
-der Scope werden in zentraler Matrix, Profilkatalog, README, gemeinsamer
+der Scope werden in zentraler Matrix, Profil- und Propagationskatalog, README, gemeinsamer
 Guidance und dieser Referenz dokumentiert. Die Level-0-Constitution bleibt
 fachlich gleich, weil das Preset keine neue globale Pflicht einfuehrt.
 Generator-Templates fuer Level 1/2 bleiben deshalb beim bestehenden Default;
