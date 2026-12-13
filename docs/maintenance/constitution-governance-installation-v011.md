@@ -33,6 +33,36 @@ erneuter Pruefung des aktuellen PR-Heads als geloest markiert.
 on Level-0 PR #411. Review threads are resolved only after checking the new
 PR head.*
 
+### CodeQL-Triage auf PR #411 / CodeQL triage on PR #411
+
+Der CodeQL-Lauf auf Head `5b22fd1458f630d5d3993b2df4d2d029e8ae0246`
+hat die alten Alerts #220, #221, #223 und #224 als `fixed` erkannt.
+Alert #222 bleibt an `safe_file` offen. Neu sind #225–#228
+(`py/command-line-injection`) und #229–#234 (`py/path-injection`). Diese elf
+Meldungen wurden einzeln auf ihre Quelle, den Zielaufruf und die davorliegenden
+Kontrollen geprueft:
+
+| Alerts | Datenfluss und Begrenzung / Flow and boundary | Gegenpruefung / Countercheck |
+|---|---|---|
+| #222, #229, #230 | `safe_file` liest nur den vom lokalen Aufrufer benannten Pfad. Vor dem Lesen werden `..` und Symlink-Komponenten abgewiesen; `lstat`, `O_NOFOLLOW`, `fstat`, Inode-Abgleich und Groessenlimit verhindern einen Wechsel der Enddatei und unbegrenzte Lesevorgaenge. Die Dateibytes erscheinen nicht im Fehlerergebnis. | `test_hash_and_symlink_are_rejected`, `test_candidate_path_with_symlink_ancestor_is_rejected`, `test_read_only_modes_leave_repo_and_index_unchanged` |
+| #231, #232 | `safe_directory` liest nur Metadaten der separat vom Operator gewaehlten Roots. Symlinks und unter POSIX fremd beschreibbare Verzeichnisse werden abgewiesen; Windows prueft Owner und DACL. | `test_selected_trust_root_rejects_replaceable_ancestor`, `test_windows_lower_trust_write_acl_blocks_apply` |
+| #233, #234 | `_pin_windows_directory` oeffnet das Root mit `OPEN_REPARSE_POINT`, haelt den Handle bis nach der Operation und prueft Reparse-Flag sowie Objektidentitaet. Die markierten `is_dir`/`lstat`-Aufrufe sind Metadatenpruefungen. | `test_windows_validation_holds_repository_against_rename`, `test_windows_approval_binds_repository_object` |
+| #225–#228 | Alle `subprocess.run`-Aufrufe uebergeben eine Argumentliste und kein Shell-Kommando. `git_executable` liefert nur einen absoluten, nicht verlinkten, geschuetzten Git-Pfad. `git_value` wird ausschliesslich mit festen Unterbefehlen aufgerufen. `committed_bytes` bekommt fuer Parent-Commits einen 40-stelligen Hex-Hash und fuer die Registry einen festen relativen Pfad; der Parent-Pfad muss vor dem Aufruf zur registrierten Hierarchie passen. | `test_repository_git_executable_is_never_searched`, `test_posix_git_ignores_repository_path_entry`, `test_unregistered_parent_is_rejected_before_file_read`, `test_registered_target_requires_exact_trusted_workspace_path` |
+
+Die markierten Eingaben sind ausdrueckliche lokale CLI-Datei- und
+Repository-Auswahlen. Der Prozess laeuft mit denselben Rechten wie der
+Aufrufer; es gibt keinen Netzwerk- oder Shell-Eingang und keine Ausgabe der
+gelesenen Dateibytes. Deshalb zeigen die elf markierten Datenfluesse nach
+dieser Pruefung keinen Pfad- oder Kommando-Injektionsweg. Die Einstufung
+betrachtet nur diese CodeQL-Meldungen; sie ersetzt keine allgemeine
+Sicherheitszertifizierung und keine Freigabe fremder Repositories.
+
+*The flagged inputs are explicit local CLI file and repository selections.
+The process has the caller's privileges, no network or shell input, and does
+not return file bytes. The eleven flows therefore do not establish a path or
+command injection route under this CLI contract. This disposition is scoped
+to the listed CodeQL alerts and is not a general security certification.*
+
 ## Grenzen / Boundaries
 
 Die installierte Preset-Kopie und generierte Constitution-Kommandos sind
