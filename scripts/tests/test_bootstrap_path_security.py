@@ -270,6 +270,13 @@ class BootstrapPathSecurityTests(unittest.TestCase):
                                            home=home, extra_env=env)
                 self.assertEqual(preview.returncode, 0, preview.stdout)
                 self.assertNotIn("konnte nicht initialisiert werden", preview.stdout)
+                if shell == "bash" and os.uname().sysname == "Darwin":
+                    # Exercise Apple's Bash 3.2 even when Homebrew Bash is first on PATH.
+                    native = self.run_command(
+                        ["/bin/bash", *command[1:], "--dry-run"], home=home,
+                        extra_env={**env, "LC_ALL": "en_US.UTF-8"})
+                    self.assertEqual(native.returncode, 0, native.stdout)
+                    self.assertIn("commit -m", native.stdout)
                 self.assertFalse((workspace / ".specify/local").exists())
                 result = self.run_command(command, home=home, timeout=100, extra_env=env)
                 self.assertEqual(result.returncode, 0, result.stdout)

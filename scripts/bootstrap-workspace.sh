@@ -463,7 +463,9 @@ echo ""
 run() {
   if [ "$DRY_RUN" -eq 1 ]; then
     printf '  [dry-run]'
-    printf ' %q' "$@"
+    # Bash 3.2 can quote only part of a UTF-8 character in multiline arguments.
+    # Byteweise quotieren, damit die Vorschau gueltiges UTF-8 bleibt.
+    (export LC_ALL=C; printf ' %q' "$@")
     printf '\n'
   else
     "$@"
