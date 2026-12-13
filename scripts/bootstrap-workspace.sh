@@ -463,7 +463,9 @@ echo ""
 run() {
   if [ "$DRY_RUN" -eq 1 ]; then
     printf '  [dry-run]'
-    printf ' %q' "$@"
+    # Bash 3.2 can quote only part of a UTF-8 character in multiline arguments.
+    # Byteweise quotieren, damit die Vorschau gueltiges UTF-8 bleibt.
+    (export LC_ALL=C; printf ' %q' "$@")
     printf '\n'
   else
     "$@"
@@ -754,17 +756,6 @@ jobs:
 RPWF
   fi
 
-  if command -v specify >/dev/null 2>&1; then
-    for agent in agy opencode claude copilot codex; do
-      (cd "$WORKSPACE_DIR" && specify init --here --force --integration "$agent" >/dev/null 2>&1) || log "WARN: specify init fehlgeschlagen fuer $agent"
-    done
-    if [ -f "$WORKSPACE_DIR/constitution.md" ] && [ -d "$WORKSPACE_DIR/.specify/memory" ]; then
-      cp "$WORKSPACE_DIR/constitution.md" "$WORKSPACE_DIR/.specify/memory/constitution.md"
-    fi
-  else
-    log "WARN: specify nicht installiert — Spec-Kit manuell nachziehen"
-  fi
-
   ok "Agentische Level-1-Baseline erzeugt"
 else
   echo "  [dry-run] Agenten-Dateien, Constitution, Workflows, Statistik, Release Please und Spec-Kit würden erzeugt."
@@ -797,7 +788,7 @@ Nach dem Clonen auf neuem Gerät:
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
 ok "Initialer Commit erstellt"
 
-if [ -f "$SCRIPTS_SRC/render-project-statistics.sh" ]; then
+if [ "$DRY_RUN" -eq 0 ] && [ -f "$SCRIPTS_SRC/render-project-statistics.sh" ]; then
   info "Initialisiere ASCII-Statistikprofil 2 ..."
   if bash "$SCRIPTS_SRC/render-project-statistics.sh" --repo "$WORKSPACE_DIR" >/dev/null; then
     if [ -n "$(git -C "$WORKSPACE_DIR" status --porcelain -- docs/project-statistics.md)" ]; then
@@ -809,6 +800,21 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
     ok "ASCII-Statistikprofil 2 initialisiert"
   else
     warn "ASCII-Statistikprofil 2 konnte nicht initialisiert werden"
+  fi
+fi
+
+# Erst nach dem Statistik-Commit lokale, unversionierte Agentendateien anlegen.
+# Generate local, untracked agent files only after the clean statistics commit.
+if [ "$DRY_RUN" -eq 0 ]; then
+  if command -v specify >/dev/null 2>&1; then
+    for agent in agy opencode claude copilot codex; do
+      (cd "$WORKSPACE_DIR" && specify init --here --force --integration "$agent" >/dev/null 2>&1) || log "WARN: specify init fehlgeschlagen fuer $agent"
+    done
+    if [ -f "$WORKSPACE_DIR/constitution.md" ] && [ -d "$WORKSPACE_DIR/.specify/memory" ]; then
+      cp "$WORKSPACE_DIR/constitution.md" "$WORKSPACE_DIR/.specify/memory/constitution.md"
+    fi
+  else
+    log "WARN: specify nicht installiert — Spec-Kit manuell nachziehen"
   fi
 fi
 

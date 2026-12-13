@@ -614,25 +614,6 @@ jobs:
 '@ | Set-Content (Join-Path $workspaceDir '.github/workflows/release-please.yml') -Encoding UTF8
     }
 
-    if (Get-Command specify -ErrorAction SilentlyContinue) {
-        foreach ($agent in @('agy', 'opencode', 'claude', 'copilot', 'codex')) {
-            Push-Location $workspaceDir
-            try {
-                specify init --here --force --integration $agent 2>$null | Out-Null
-            } catch {
-                Write-Host "    WARN: specify init fehlgeschlagen fuer $agent" -ForegroundColor Yellow
-            } finally {
-                Pop-Location
-            }
-        }
-        $specifyMemory = Join-Path $workspaceDir '.specify/memory'
-        if ((Test-Path $workspaceConstitution) -and (Test-Path $specifyMemory)) {
-            Copy-Item $workspaceConstitution (Join-Path $specifyMemory 'constitution.md') -Force
-        }
-    } else {
-        Write-Host '    WARN: specify nicht installiert — Spec-Kit manuell nachziehen' -ForegroundColor Yellow
-    }
-
     Write-Host '    OK  Agentische Level-1-Baseline erzeugt' -ForegroundColor Green
 }
 
@@ -680,6 +661,30 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
         } else {
             Write-Host '    WARN: ASCII-Statistikprofil 2 konnte nicht initialisiert werden' -ForegroundColor Yellow
         }
+    }
+}
+
+# Erst nach dem Statistik-Commit lokale, unversionierte Agentendateien anlegen.
+# Generate local, untracked agent files only after the clean statistics commit.
+if ($PSCmdlet.ShouldProcess($workspaceDir, 'Lokale Spec-Kit-Dateien erzeugen / Generate local Spec Kit files')) {
+    $workspaceConstitution = Join-Path $workspaceDir 'constitution.md'
+    if (Get-Command specify -ErrorAction SilentlyContinue) {
+        foreach ($agent in @('agy', 'opencode', 'claude', 'copilot', 'codex')) {
+            Push-Location $workspaceDir
+            try {
+                specify init --here --force --integration $agent 2>$null | Out-Null
+            } catch {
+                Write-Host "    WARN: specify init fehlgeschlagen fuer $agent" -ForegroundColor Yellow
+            } finally {
+                Pop-Location
+            }
+        }
+        $specifyMemory = Join-Path $workspaceDir '.specify/memory'
+        if ((Test-Path $workspaceConstitution) -and (Test-Path $specifyMemory)) {
+            Copy-Item $workspaceConstitution (Join-Path $specifyMemory 'constitution.md') -Force
+        }
+    } else {
+        Write-Host '    WARN: specify nicht installiert — Spec-Kit manuell nachziehen' -ForegroundColor Yellow
     }
 }
 

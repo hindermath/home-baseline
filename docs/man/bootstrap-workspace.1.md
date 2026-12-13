@@ -20,6 +20,14 @@ Das Skript initialisiert ein Workspace-Verzeichnis: `git init`, `.gitignore`, Ko
 
 *The script initializes a workspace directory: `git init`, `.gitignore`, copying the standard scripts, optionally creating a private repository through `gh`, `glab`, or the Forgejo API, pushing, and installing the git hooks. With `--teardown` the script delegates to `teardown-workspace`.*
 
+Bei einem neuen Workspace wird zuerst die Statistik aus dem Baseline-Commit erzeugt.
+Erst danach legt Spec Kit lokale Dateien an. Die Vorschau startet keinen Renderer.
+Bestehende lokale Änderungen bleiben ein Grund, den schreibenden Statistiklauf zu stoppen.
+
+*In a new workspace the statistics renderer reads the baseline commit before
+Spec Kit creates local files. Preview skips the renderer. Existing local changes
+still block statistics writes.*
+
 ## OPTIONS
 
 | Bash | PowerShell | Bedeutung / Meaning |

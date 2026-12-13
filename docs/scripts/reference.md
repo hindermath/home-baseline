@@ -4,8 +4,8 @@
 >
 > Generated from `scripts/config/script-catalog.json` and the Git index. Do not edit manually.
 
-Stand / Updated: 2026-09-09
-Kanonische Skriptdateien / Canonical script files: 174
+Stand / Updated: 2026-12-13
+Kanonische Skriptdateien / Canonical script files: 175
 
 ## Workspace-Lebenszyklus / Workspace lifecycle
 
@@ -383,6 +383,18 @@ pwsh -NoProfile -File scripts/register-level2-repository.ps1 -WhatIf  # falls Su
 ```text
 bash scripts/register-level2-repository.sh --help
 bash scripts/register-level2-repository.sh --dry-run  # falls angeboten / when supported
+```
+
+### `scripts/resolve-model-routing-runner.ps1`
+
+- **Rolle / Role:** oeffentliches Kommando / public command
+- **Kurzbeschreibung / Summary:** Bindet vier lokale Rollen an eine externe Nachpruefung.
+- **Voraussetzungen / Prerequisites:** passende Shell; weitere Anforderungen stehen in `--help` oder `Get-Help`.
+- **Nebenwirkungen / Side effects:** zuerst Check-, Dry-Run- oder WhatIf-Modus verwenden, sofern angeboten.
+
+```text
+Get-Help ./scripts/resolve-model-routing-runner.ps1 -Full
+pwsh -NoProfile -File scripts/resolve-model-routing-runner.ps1 -WhatIf  # falls SupportsShouldProcess angeboten wird / when supported
 ```
 
 ### `scripts/resolve-model-routing.ps1`
