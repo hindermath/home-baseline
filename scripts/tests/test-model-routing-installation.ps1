@@ -85,15 +85,8 @@ try {
         $dir = New-Item -ItemType Directory (Join-Path $catalog $source.Directory.Name) -Force
         Copy-Item -LiteralPath $source.FullName -Destination $dir
     }
-    # The pinned 0.1.2 lacks three fields. Model the reviewed 0.1.3 candidate only in the fixture.
     $path = Join-Path $catalog 'constitution-governance/model-routing.json'
     $entry = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -AsHashtable
-    if ((Get-Content (Join-Path $installed 'constitution-governance/preset.yml') -Raw) -match 'version: "0\.1\.2"') {
-        $entry.presetId = 'constitution-governance'
-        $entry.fallbackPolicy = 'fail-closed'
-        $entry.defaultRole = 'frontier-reasoning'
-        $entry | ConvertTo-Json | Set-Content -LiteralPath $path
-    }
     $gate = Join-Path $temporary 'external.ps1'
     Set-Content -LiteralPath $gate -Value 'throw "binding must never execute the gate"'
     $sourceConfig = Join-Path $temporary 'fresh.json'
