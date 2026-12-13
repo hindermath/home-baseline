@@ -4,11 +4,11 @@
   "presets": [
     {
       "id": "constitution-governance",
-      "tag": "v0.1.1",
-      "commit": "26720add884680d41dce831cd299e145cbeaec87",
+      "tag": "v0.1.2",
+      "commit": "d632ae568e538ba6ffe13105892c68c26e7e1164",
       "repository": "https://github.com/hindermath/spec-kit-preset-constitution-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-constitution-governance/archive/refs/tags/v0.1.1.zip",
-      "archiveSha256": "1076a57a31542f33d325c2fe2a4af7326799393b89c2e36f94f8b13356f813d2"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-constitution-governance/archive/refs/tags/v0.1.2.zip",
+      "archiveSha256": "d256d6156987054279bd7f2ab688e92225a2fc1b49ae17a3a1e3522ebf34ea8f"
     },
     {
       "id": "security-governance",

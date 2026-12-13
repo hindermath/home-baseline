@@ -681,9 +681,9 @@
       "installed_at": "2026-11-13T13:38:44.688620+00:00"
     },
     "constitution-governance": {
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": "local",
-      "manifest_hash": "sha256:83c018a26603306d40964a57996a007b108f006d28f2d3878806df08eca994f1",
+      "manifest_hash": "sha256:7d083fcfdeb5ac9b9475b53ea37443e08f8bc52fb7e0af7ab98bbdaafbcca497",
       "enabled": true,
       "priority": 5,
       "registered_commands": {
@@ -730,7 +730,7 @@
         "speckit-constitution-update",
         "speckit-constitution-status"
       ],
-      "installed_at": "2026-12-13T10:53:07.687035+00:00"
+      "installed_at": "2026-12-13T11:15:09.752650+00:00"
     }
   }
 }
