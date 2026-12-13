@@ -4,9 +4,9 @@ Prueft veroeffentlichte Preset-Pakete in temporaeren Projekten.
 Tests published preset packages in temporary projects.
 .DESCRIPTION
 Laedt ausschliesslich die hashgebundenen GitHub-Archive der Quellenliste,
-prueft Tag/Commit-Bindung, Profile 8 bis 14 und die Assurance-Vertraege. Bestehende Installationen
+prueft Tag/Commit-Bindung, Profile 8 bis 15 und die Assurance-Vertraege. Bestehende Installationen
 werden weder gelesen noch veraendert. Temporaere Projekte werden entfernt.
-Downloads only hash-bound GitHub archives, verifies tag/commit bindings, tests profiles 8 through 14 and
+Downloads only hash-bound GitHub archives, verifies tag/commit bindings, tests profiles 8 through 15 and
 assurance contracts, and removes temporary projects without touching installations.
 .EXAMPLE
 pwsh -NoProfile -File scripts/tests/test-preset-sources.ps1
@@ -188,6 +188,7 @@ try {
     if ($profiles.defaultProfile -cne 'standard-eight-governance-presets') { throw 'Statistics pilot must not change the default profile.' }
     $assuranceMatrix = Get-Content (Join-Path $repo $profiles.profiles.'secure-development-assurance-thirteen-governance-presets'.presetConfig) -Raw | ConvertFrom-Json
     $statisticsMatrix = Get-Content (Join-Path $repo $profiles.profiles.'project-statistics-fourteen-governance-presets'.presetConfig) -Raw | ConvertFrom-Json
+    $constitutionMatrix = Get-Content (Join-Path $repo $profiles.profiles.'constitution-fifteen-governance-presets'.presetConfig) -Raw | ConvertFrom-Json
     # DE: Der Pilot darf nur additiv sein; alle 13 bestehenden Eintraege bleiben gleich.
     # EN: The pilot is additive only; preserve all thirteen existing entries exactly.
     if (@($assuranceMatrix.presets).Count -ne 13 -or @($statisticsMatrix.presets).Count -ne 14 -or
@@ -195,8 +196,13 @@ try {
         (ConvertTo-Json -InputObject @($assuranceMatrix.presets) -Depth 10 -Compress)) { throw 'Statistics profile changed the thirteen-preset base.' }
     $statisticsPreset = $statisticsMatrix.presets[13]
     if ($statisticsPreset.id -cne 'project-statistics-governance' -or $statisticsPreset.version -cne 'v0.1.4' -or $statisticsPreset.priority -ne 90) { throw 'Unexpected statistics pilot version or priority.' }
+    if (@($constitutionMatrix.presets).Count -ne 15 -or
+        (ConvertTo-Json -InputObject @($constitutionMatrix.presets[1..14]) -Depth 10 -Compress) -cne
+        (ConvertTo-Json -InputObject @($statisticsMatrix.presets) -Depth 10 -Compress)) { throw 'Constitution profile changed the fourteen-preset base.' }
+    $constitutionPreset = $constitutionMatrix.presets[0]
+    if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.1.2' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
     $packages = @{}
-    if (@($lock.presets).Count -ne 14) { throw 'Expected exactly 14 source bindings, including the optional statistics pilot.' }
+    if (@($lock.presets).Count -ne 15) { throw 'Expected exactly 15 source bindings, including the optional constitution pilot.' }
     foreach ($preset in $lock.presets) {
         if ($preset.id -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$' -or $packages.ContainsKey($preset.id)) { throw 'Invalid or duplicate preset ID.' }
         if ($preset.tag -notmatch '^v\d+\.\d+\.\d+$' -or $preset.commit -notmatch '^[a-f0-9]{40}$' -or $preset.archiveSha256 -notmatch '^[a-f0-9]{64}$') { throw 'Invalid source binding.' }
@@ -284,7 +290,7 @@ try {
     $statisticsRoot = $packages['project-statistics-governance'].root
     $output = Invoke-PresetTestCommand pwsh @('-NoProfile','-File',(Join-Path $statisticsRoot 'tests/test-installed-preset.ps1'),'-Package',$statisticsRoot)
     Write-Output $output
-    Write-Output 'PASS: 14 verified packages; profiles 8-14; assurance and statistics generated commands.'
+    Write-Output 'PASS: 15 verified packages; profiles 8-15; assurance and statistics generated commands.'
 } finally {
     $env:PATH = $originalPath
     Set-Location $originalLocation

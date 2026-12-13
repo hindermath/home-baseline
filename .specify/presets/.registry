@@ -679,6 +679,58 @@
         "speckit-intake-create-status"
       ],
       "installed_at": "2026-11-13T13:38:44.688620+00:00"
+    },
+    "constitution-governance": {
+      "version": "0.1.2",
+      "source": "local",
+      "manifest_hash": "sha256:7d083fcfdeb5ac9b9475b53ea37443e08f8bc52fb7e0af7ab98bbdaafbcca497",
+      "enabled": true,
+      "priority": 5,
+      "registered_commands": {
+        "agy": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "claude": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "codex": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "copilot": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "opencode": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "zed": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ]
+      },
+      "registered_skills": [
+        "speckit-constitution-create",
+        "speckit-constitution-review",
+        "speckit-constitution-update",
+        "speckit-constitution-status"
+      ],
+      "installed_at": "2026-12-13T11:15:09.752650+00:00"
     }
   }
 }

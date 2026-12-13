@@ -273,7 +273,7 @@ across Spec Kit updates.*
 <!-- END spec-kit-diagrams-completion -->
 
 <!-- project-statistics-pilot:begin -->
-## Optionaler Statistik-Pilot / Optional Statistics Pilot
+## Optionale Statistik- und Verfassungs-Piloten / Optional Statistics and Constitution Pilots
 
 Dieses Projekt verwendet im ausdruecklich freigegebenen Profil das Profil
 `project-statistics-fourteen-governance-presets`: unveraenderte 13er-Basis plus
@@ -287,8 +287,17 @@ Integrationsnachweis: `docs/maintenance/project-statistics-installation-v010.md`
 relativ zur Repository-Wurzel. Kein impliziter Home-Runtime-Sync und keine globale
 Default-Aenderung. Operative Profilzuordnung erst nach gepruefter Lieferung.
 
+Constitution Governance v0.1.2 ergaenzt Level 0 im optionalen Profil
+`constitution-fifteen-governance-presets` mit Prioritaet 5. Das bestehende
+14er-Profil und die globalen Defaults bleiben verfuegbar. Die vier
+`speckit.constitution-*`-Befehle erstellen, pruefen und aktualisieren
+Verfassungen nur nach ihrem jeweiligen Auftrag. Level 1/2 benoetigen einen
+separat gewaehlten Level-0-Quellklon als Registry-Quelle. Feldtests A–D,
+weitere Installationen und Community-Einreichung haben eigene Freigaben.
+Nachweis: `docs/maintenance/constitution-governance-installation-v012.md`.
+
 This project's explicitly authorized profile opts into fourteen presets: the unchanged
-thirteen-preset base plus Project Statistics Governance v0.1.2 at priority 90.
+thirteen-preset base plus Project Statistics Governance v0.1.4 at priority 90.
 It provides reproducible project transparency, not learner ratings, quality
 scores or AI time-savings measurements. Existing statistics remain canonical;
 the future pilot context is separate and reference estimates remain off.
@@ -296,6 +305,13 @@ Installation starts no measurement or Spec Kit feature and grants no delivery
 authority. See the integration record relative to the repository root.
 No implicit Home Runtime sync or global default change; operational assignment follows
 reviewed delivery.
+
+Constitution Governance v0.1.2 adds priority 5 in the optional
+`constitution-fifteen-governance-presets` profile for Level 0. The fourteen
+preset profile and global defaults remain available. Its four commands act
+only on a specific request; Levels 1 and 2 require a separately selected
+trusted Level-0 registry checkout. Scenario A–D field tests, further installs
+and community submission have separate authority. See the integration record.
 <!-- project-statistics-pilot:end -->
 
 <!-- BEGIN stable-msl-host-toolchains -->

@@ -24,6 +24,9 @@
     "project-statistics-fourteen-governance-presets": {
       "presetConfig": "scripts/config/spec-kit-project-statistics-governance-presets.json"
     },
+    "constitution-fifteen-governance-presets": {
+      "presetConfig": "scripts/config/spec-kit-constitution-governance-presets.json"
+    },
     "none": {
       "presetConfig": null
     }
