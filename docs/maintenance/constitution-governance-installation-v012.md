@@ -21,7 +21,7 @@ The v0.1.1 tag was not released after new CodeQL findings appeared.*
 | Produkt-CI | Exakter PR-Head und `main`: macOS, Ubuntu, Windows und CodeQL gruen; 45 Produktregressionen lokal gruen |
 | Version | Annotierter Tag `v0.1.2` zeigt unveraenderlich auf `d632ae568e538ba6ffe13105892c68c26e7e1164` |
 | Offizielles Tag-ZIP | SHA-256 `d256d6156987054279bd7f2ab688e92225a2fc1b49ae17a3a1e3522ebf34ea8f`; alle 27 Dateien bytegleich zum Tag-Commit |
-| Release-Workflow | [Lauf](https://github.com/hindermath/spec-kit-preset-constitution-governance/actions/runs/49102603239): Build- und Publish-Status vor Lieferung erneut pruefen |
+| Release-Workflow | [Lauf](https://github.com/hindermath/spec-kit-preset-constitution-governance/actions/runs/49102603239): Build gruen; persoenliche Freigabe des Publish-Jobs ausstehend |
 | Installation | `--check-only` und `--dry-run` vor dem Schreibvorgang; Spec-Kit-Installation aus dem geprueften Tag-ZIP; danach 15/15 Matrixeintraege exakt |
 | Bindungen | `preset-source-lock.json` bindet Tag, Commit und ZIP-Hash; `preset-installed-lock.json` bindet Registry, Manifest und 27 installierte Dateien |
 
@@ -38,43 +38,45 @@ bound directory. Windows pins the checked parent while reading. Git
 provenance uses a validated absolute executable, fixed commands and bound
 references.*
 
-Die CodeQL-Alerts und Review-Threads aus Level-0-PR #411 werden nur nach
-erneuter Pruefung des aktuellen v0.1.2-Heads dispositioniert. Die
-Produkt-CI allein beweist nicht den Alert-Status der installierten Kopie.
+Die CodeQL-Alerts und Review-Threads aus Level-0-PR #411 wurden auf dem
+installierten v0.1.2-Head erneut geprueft. Die Produkt-CI allein diente
+nicht als Nachweis fuer den Alert-Status der installierten Kopie.
 
-*The Level-0 CodeQL alerts and review threads receive a disposition only
-after a fresh check of the v0.1.2 PR head. Product CI alone does not establish
-the installed copy's alert state.*
+*The Level-0 CodeQL alerts and review threads were rechecked on the installed
+v0.1.2 PR head. Product CI alone was not used as proof of the installed
+copy's alert state.*
 
-### Offene CodeQL-Datenfluesse / Open CodeQL flows
+### CodeQL-Einzeldispositionen / Individual CodeQL dispositions
 
-Der Level-0-Scan auf der installierten v0.1.2-Kopie meldet weiterhin elf
-High-Taint-Datenfluesse: #222, #225, #226 und #228–#235. Die folgenden
-Gegenpruefungen sind die Grundlage fuer eine spaetere Einzelentscheidung;
-sie schliessen die Alerts derzeit nicht.
+Der Level-0-Scan auf der installierten v0.1.2-Kopie meldete elf
+High-Taint-Datenfluesse: #222, #225, #226 und #228–#235. Jeder wurde auf
+dem exakten PR-Head einzeln mit Quellstelle, Datenfluss, Schutzmassnahme und
+Negativtest geprueft und mit eigener Begruendung als Fehlalarm dispositioniert.
+Die zuvor erkannte echte Luecke beim POSIX-Vorfahrenwechsel wurde bereits im
+Produkt-PR #8 durch komponentenweise deskriptorrelative Zugriffe korrigiert.
 
 | Alerts | Senke und Korrektur / Sink and correction | Gepruefte Negativfaelle / Checked negatives |
 |---|---|---|
 | #222, #229, #230 | Windows-Dateilesen: Der Elternordner ist vor `lstat` und `os.open` durch einen No-Delete-Handle fixiert und wird auf Symlink und fremde Schreibrechte geprueft. Dateityp, Inode und Groesse werden vor dem Lesen kontrolliert. | Symlink-Vorfahre wird blockiert; Windows-ACL- und Root-Handle-Fixtures auf nativer Windows-CI gruen. |
-| #231, #232 | `safe_directory` prueft nur Metadaten des explizit gewaehlten lokalen Roots; POSIX oeffnet jede Komponente mit `O_NOFOLLOW`, Windows kontrolliert Owner und DACL. | Austauschbarer POSIX-Root und fremd beschreibbarer Windows-Ordner werden abgewiesen. |
+| #231, #232 | `safe_directory` prueft Metadaten des explizit gewaehlten lokalen Roots; POSIX oeffnet jede Komponente mit `O_NOFOLLOW`, Windows kontrolliert Owner und DACL. Die in #232 markierte `path.stat`-Verzweigung ist nach dem frueheren POSIX-Return und dem Windows-Zweig unerreichbar. | Austauschbarer POSIX-Root und fremd beschreibbarer Windows-Ordner werden abgewiesen. |
 | #233, #234 | `_pin_windows_directory` prueft das Reparse-Flag eines bereits geoeffneten Verzeichnis-Handles. Dieser Handle verhindert Umbenennung waehrend der Operation. | Nativer Windows-Test versucht die Umbenennung bei gehaltenem Handle und scheitert. |
 | #225, #226, #228, #235 | Git-Provenienz: feste Unterbefehle und Quellpfade, Parent-Commit als 40-stelliger Hexwert, gepruefte absolute Git-Binaerdatei, `subprocess.run` mit Argumentliste ohne Shell; `show` ohne Textkonverter oder externen Diff. | Repository-eigene `git`/`git.exe` auf `PATH`, fremder Parent und nicht registrierter Root werden abgewiesen; macOS-, Ubuntu- und Windows-CI gruen. |
 
 Zusaetzlich beweist `test_file_read_stays_on_opened_directory_during_ancestor_swap`,
 dass ein POSIX-Lesezugriff nach Austausch eines Vorfahren beim urspruenglich
 gebundenen Verzeichnis bleibt. Die alten Alerts #220, #221, #223 und #224
-sind durch CodeQL als `fixed` bestaetigt; ihre vier Review-Threads sind
-geschlossen. #227 ist ebenfalls als `fixed` markiert. Alle elf oben genannten
-Alerts sowie der alte Thread zu #222 bleiben offen. Die automatische
-Freigabepruefung hat ein pauschales Schliessen der High-Alerts abgelehnt;
-eine Einzelentscheidung muss diesen Nachweis und den aktuellen PR-Head
-beruecksichtigen.
+sind durch CodeQL als `fixed` bestaetigt; #227 ist ebenfalls `fixed`.
+Die elf oben genannten Alerts sind einzeln dispositioniert. Die automatische
+Freigabepruefung hatte ein pauschales Schliessen abgelehnt; nach der
+Produktkorrektur und den Einzelpruefungen wurde keine Sammeldisposition
+vorgenommen. GitHub meldet fuer PR #411 einen gruenen CodeQL-Check und null
+offene Review-Threads.
 
-*The remaining eleven High taint flows are open. v0.1.2 binds POSIX reads
-to directory descriptors, pins the checked Windows parent, and restricts Git
-commands and references. Native tests cover malicious path and executable
-selection. A later per-alert decision must use this evidence and the exact
-Level-0 PR head; no blanket dismissal is implied.*
+*The eleven remaining High taint flows were individually reviewed and
+dispositioned after v0.1.2 bound POSIX reads to directory descriptors, pinned
+the checked Windows parent, and restricted Git commands and references.
+Native tests cover malicious path and executable selection. GitHub now reports
+a green CodeQL check and no open review threads on PR #411.*
 
 ## Grenzen / Boundaries
 
