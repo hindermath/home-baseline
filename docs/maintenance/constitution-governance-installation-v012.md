@@ -21,7 +21,8 @@ The v0.1.1 tag was not released after new CodeQL findings appeared.*
 | Produkt-CI | Exakter PR-Head und `main`: macOS, Ubuntu, Windows und CodeQL gruen; 45 Produktregressionen lokal gruen |
 | Version | Annotierter Tag `v0.1.2` zeigt unveraenderlich auf `d632ae568e538ba6ffe13105892c68c26e7e1164` |
 | Offizielles Tag-ZIP | SHA-256 `d256d6156987054279bd7f2ab688e92225a2fc1b49ae17a3a1e3522ebf34ea8f`; alle 27 Dateien bytegleich zum Tag-Commit |
-| Release-Workflow | [Lauf](https://github.com/hindermath/spec-kit-preset-constitution-governance/actions/runs/49102603239): Build gruen; persoenliche Freigabe des Publish-Jobs ausstehend |
+| Release | [v0.1.2](https://github.com/hindermath/spec-kit-preset-constitution-governance/releases/tag/v0.1.2); [Workflow](https://github.com/hindermath/spec-kit-preset-constitution-governance/actions/runs/49102603239) mit gruenem Build und Publish |
+| Release-Assets | ZIP SHA-256 `eac4eb1371527032a0e7026fb4e67cdcfa9bc9436f9953ec1d58a7f291f417cd`; SPDX-2.3-SBOM `cc7803cdce106997ca192e3977e26d54348c3d63f817a4eb272737cf0f5dfc55`; `SHA256SUMS` `32cecf092f3be22ee179d32298963a20e5da369acdf13c94ebfe97ea4a052abc`; Checksummen und Provenance-Verifikation erfolgreich |
 | Installation | `--check-only` und `--dry-run` vor dem Schreibvorgang; Spec-Kit-Installation aus dem geprueften Tag-ZIP; danach 15/15 Matrixeintraege exakt |
 | Bindungen | `preset-source-lock.json` bindet Tag, Commit und ZIP-Hash; `preset-installed-lock.json` bindet Registry, Manifest und 27 installierte Dateien |
 
