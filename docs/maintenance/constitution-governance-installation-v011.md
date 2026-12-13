@@ -21,7 +21,7 @@ unchanged. The v0.1.0 integration remains documented separately.*
 | Version | Annotierter Tag `v0.1.1` zeigt unveraenderlich auf `26720add884680d41dce831cd299e145cbeaec87` |
 | Offizielles Tag-ZIP | SHA-256 `1076a57a31542f33d325c2fe2a4af7326799393b89c2e36f94f8b13356f813d2`; alle 27 Dateien bytegleich zum Tag-Commit |
 | Produkt-CI | `main` auf exakt diesem Commit: macOS, Ubuntu, Windows und CodeQL gruen |
-| Release-Workflow | [Lauf](https://github.com/hindermath/spec-kit-preset-constitution-governance/actions/runs/49100467197): Build gruen; Publish-Status vor Lieferung erneut pruefen |
+| Release-Workflow | [Lauf](https://github.com/hindermath/spec-kit-preset-constitution-governance/actions/runs/49100467197): Build gruen; Publish wegen neuer CodeQL-Befunde vor Veroeffentlichung abgebrochen |
 | Installation | `--check-only` und `--dry-run` vor dem Schreibvorgang; Spec-Kit-Installation aus dem geprueften Tag-ZIP; danach 15/15 Matrixeintraege exakt |
 | Bindungen | `preset-source-lock.json` bindet Tag, Commit und ZIP-Hash; `preset-installed-lock.json` bindet Registry, Manifest und 27 installierte Dateien |
 
@@ -33,7 +33,16 @@ erneuter Pruefung des aktuellen PR-Heads als geloest markiert.
 on Level-0 PR #411. Review threads are resolved only after checking the new
 PR head.*
 
-### CodeQL-Triage auf PR #411 / CodeQL triage on PR #411
+### Offene CodeQL-Triage auf PR #411 / Open CodeQL triage on PR #411
+
+Diese Zwischenbewertung ist keine Freigabe. Der v0.1.1-Publish-Lauf wurde
+vor der Veroeffentlichung gestoppt. [Produkt-PR #8](https://github.com/hindermath/spec-kit-preset-constitution-governance/pull/8)
+behebt die bei der Triage erkannte Luecke beim komponentenweisen Pfadzugriff
+und haertet Git-Provenienzaufrufe fuer v0.1.2. Die Alerts bleiben offen.
+
+*This interim review is not an approval. The v0.1.1 publish job was stopped
+before release. Product PR #8 hardens path access and Git provenance for
+v0.1.2. The alerts remain open.*
 
 Der CodeQL-Lauf auf Head `5b22fd1458f630d5d3993b2df4d2d029e8ae0246`
 hat die alten Alerts #220, #221, #223 und #224 als `fixed` erkannt.
@@ -49,19 +58,16 @@ Kontrollen geprueft:
 | #233, #234 | `_pin_windows_directory` oeffnet das Root mit `OPEN_REPARSE_POINT`, haelt den Handle bis nach der Operation und prueft Reparse-Flag sowie Objektidentitaet. Die markierten `is_dir`/`lstat`-Aufrufe sind Metadatenpruefungen. | `test_windows_validation_holds_repository_against_rename`, `test_windows_approval_binds_repository_object` |
 | #225–#228 | Alle `subprocess.run`-Aufrufe uebergeben eine Argumentliste und kein Shell-Kommando. `git_executable` liefert nur einen absoluten, nicht verlinkten, geschuetzten Git-Pfad. `git_value` wird ausschliesslich mit festen Unterbefehlen aufgerufen. `committed_bytes` bekommt fuer Parent-Commits einen 40-stelligen Hex-Hash und fuer die Registry einen festen relativen Pfad; der Parent-Pfad muss vor dem Aufruf zur registrierten Hierarchie passen. | `test_repository_git_executable_is_never_searched`, `test_posix_git_ignores_repository_path_entry`, `test_unregistered_parent_is_rejected_before_file_read`, `test_registered_target_requires_exact_trusted_workspace_path` |
 
-Die markierten Eingaben sind ausdrueckliche lokale CLI-Datei- und
-Repository-Auswahlen. Der Prozess laeuft mit denselben Rechten wie der
-Aufrufer; es gibt keinen Netzwerk- oder Shell-Eingang und keine Ausgabe der
-gelesenen Dateibytes. Deshalb zeigen die elf markierten Datenfluesse nach
-dieser Pruefung keinen Pfad- oder Kommando-Injektionsweg. Die Einstufung
-betrachtet nur diese CodeQL-Meldungen; sie ersetzt keine allgemeine
-Sicherheitszertifizierung und keine Freigabe fremder Repositories.
+Die Eingaben sind lokale CLI-Datei- und Repository-Auswahlen. Dennoch
+verhindert die v0.1.1-Vorpruefung nicht zuverlaessig einen zeitgleichen
+Austausch einer uebergeordneten Pfadkomponente. Daher werden die Alerts nicht
+pauschal als Fehlalarm geschlossen. Die v0.1.2-Korrektur und der neue
+Level-0-CodeQL-Lauf muessen vor der Disposition geprueft werden.
 
-*The flagged inputs are explicit local CLI file and repository selections.
-The process has the caller's privileges, no network or shell input, and does
-not return file bytes. The eleven flows therefore do not establish a path or
-command injection route under this CLI contract. This disposition is scoped
-to the listed CodeQL alerts and is not a general security certification.*
+*The inputs are local CLI file and repository selections, but the v0.1.1
+precheck does not reliably prevent a concurrent ancestor swap. The alerts
+are not broadly dismissed. The v0.1.2 fix and a fresh Level-0 CodeQL run
+must be checked before disposition.*
 
 ## Grenzen / Boundaries
 
