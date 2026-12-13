@@ -200,7 +200,7 @@ try {
         (ConvertTo-Json -InputObject @($constitutionMatrix.presets[1..14]) -Depth 10 -Compress) -cne
         (ConvertTo-Json -InputObject @($statisticsMatrix.presets) -Depth 10 -Compress)) { throw 'Constitution profile changed the fourteen-preset base.' }
     $constitutionPreset = $constitutionMatrix.presets[0]
-    if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.1.2' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
+    if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.1.3' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
     $packages = @{}
     if (@($lock.presets).Count -ne 15) { throw 'Expected exactly 15 source bindings, including the optional constitution pilot.' }
     foreach ($preset in $lock.presets) {
