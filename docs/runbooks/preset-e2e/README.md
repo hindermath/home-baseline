@@ -46,6 +46,12 @@ Die [leere Auftragsvorlage](maintainer-order-template.md) nennt Szenario, Ausfü
 
 **Vor dem Start (A–D):** Trage die für diesen Lauf relevanten [Feldlehren](#feldlehren-aus-szenario-a) in die Auftragsvorlage ein. Prüfe den tatsächlich aufgelösten Programm- und Prüfpfad, Version, Architektur und die beim Start geladene Laufzeit. Halte Caches und temporäre Dateien im Test-HOME; unterbinde für den Test unnötige Erstlaufaktionen wie Telemetrie oder Zertifikatserzeugung, soweit das Werkzeug dies unterstützt. Ein Startfehler ist kein Produkttest. Korrigiere nur die Prozessumgebung, nicht das Host-Profil. Prüfe Zielgruppe, Abnahme und Reihenfolge der vollständigen Intakes fachlich, bevor ihre genaue Fassung per Hash zur Freigabe vorgelegt wird.
 
+### Nachprüfung vor Feature 1
+
+Beim optionalen 15er-Profil den [Integrationsablauf](scenario-a-integration.md)
+verwenden. Vor dem Start den gesamten Katalog, vier externe Nachprüfungen,
+den getrennten Statistikstand und den Assurance-Kontext prüfen.
+
 ### Ausführungsort
 
 [Bash- und PowerShell-7-Beispiele](shell-examples.md) zeigen Vorbereitung, lesende Prüfungen, CLI/TUI, HTTP und PDF-Abnahme. Für Bootstrap und Wartung gilt weiterhin die native Skriptvariante der Plattform.
@@ -296,6 +302,12 @@ The [blank request template](maintainer-order-template.md) records scenario, `Ho
 5. Record tests, preset behavior and human review in the [coverage sheet](preset-coverage-template.md), [report](run-report-template.md) and [learner review sheet](learner-review-template.md). Never reuse old counts.
 
 **Before starting (A–D):** Record the relevant [field lessons](#field-lessons-from-scenario-a) in the request template. Verify the resolved tool and check executable, version, architecture and the runtime actually loaded. Keep caches and temporary files in the test HOME. Where supported, disable unrelated first-run actions such as telemetry or certificate creation. A launch failure is not a product test. Correct only the process environment, not the host profile. Review the audience, acceptance criteria and order of the complete intakes before requesting approval of their exact hashed version.
+
+### Checks before feature one
+
+For the optional fifteen-preset profile follow the [integration procedure](scenario-a-integration.md).
+Check the full catalog, external postflight for all four roles, isolated
+statistics and the assurance context before starting.
 
 ### Execution location
 

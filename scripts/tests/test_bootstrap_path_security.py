@@ -246,6 +246,38 @@ class BootstrapPathSecurityTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0, result.stdout)
             self.assertFalse(remote_marker.exists(), result.stdout)
 
+    @unittest.skipIf(os.name == "nt", "POSIX specify fixture")
+    def test_workspace_statistics_precede_untracked_spec_kit_files(self) -> None:
+        for shell in ("bash", "pwsh"):
+            with self.subTest(shell=shell), tempfile.TemporaryDirectory() as temporary:
+                home = Path(temporary).resolve()
+                workspace = home / "Workspace"
+                workspace.mkdir()
+                (home / ".gitconfig").write_text(
+                    "[user]\nname = Bootstrap Test\nemail = bootstrap@example.invalid\n", encoding="utf-8")
+                fixture = home / "specify"
+                fixture.write_text(
+                    "#!/bin/sh\nmkdir -p .specify/memory\n"
+                    "git log -1 --format=%s -- docs/project-statistics.md > .specify/local\n",
+                    encoding="utf-8",
+                )
+                fixture.chmod(0o755)
+                command = (["bash", str(WORKSPACE_SH), "--no-remote", "Workspace"]
+                           if shell == "bash" else ["pwsh", "-NoProfile", "-File",
+                                                   str(WORKSPACE_PS1), "-WorkspaceName", "Workspace", "-NoRemote"])
+                env = {"PATH": str(home) + os.pathsep + os.environ["PATH"]}
+                preview = self.run_command(command + ["--dry-run" if shell == "bash" else "-WhatIf"],
+                                           home=home, extra_env=env)
+                self.assertEqual(preview.returncode, 0, preview.stdout)
+                self.assertNotIn("konnte nicht initialisiert werden", preview.stdout)
+                self.assertFalse((workspace / ".specify/local").exists())
+                result = self.run_command(command, home=home, timeout=100, extra_env=env)
+                self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertEqual((workspace / ".specify/local").read_text().strip(),
+                                 "docs: initialize ASCII statistics profile 2", result.stdout)
+                self.assertFalse(subprocess.check_output(
+                    ["git", "-C", str(workspace), "ls-files", ".specify/local"]))
+
     def test_workspace_bootstrap_preserves_ignores_and_disables_template_hooks(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
