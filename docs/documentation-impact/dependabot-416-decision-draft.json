@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "dependabot-416-decision-draft",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Level-0 issue 416 draft assessment and isolated read-only evaluator prototype",
+      "decision": "UpdateRequired",
+      "rationale": "Record verified drift and gate blockers, implement bounded dry-run prototype without activating governance.",
+      "documents": [
+        "docs/maintenance/dependabot-416-decision.md",
+        "docs/maintenance/dependabot-416-pilot.json",
+        "docs/maintenance/dependabot-416-inventory.json"
+      ],
+      "owner": "Repository Maintainer",
+      "audiences": [
+        "Maintainers",
+        "AI agents",
+        "Reviewers"
+      ],
+      "readerPaths": [
+        "Issue #416 -> decision draft -> pilot and inventory -> source/test"
+      ],
+      "canonicalSource": "Existing Constitution, Profile 2 renderer, dependency maintenance guide and exact-head GitHub findings",
+      "navigationImpact": "Draft only; official navigation and generated reference to be updated before acceptance.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first, equivalent English summary; full bilingual parity review pending",
+      "languagePartners": [],
+      "platformAndExampleProof": "12 isolated Python unit-test methods pass in Linux cloud; no full checkout/native or ABS-DD proof.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/maintenance/dependabot-416-decision.md",
+      "risk": "Input data not authenticated by prototype; no merge authority. All unknown gates block.",
+      "criticality": "Security",
+      "reevaluationTrigger": "Changed head/base, policy, source, risk or evidence; before any activation."
+    }
+  ]
+}

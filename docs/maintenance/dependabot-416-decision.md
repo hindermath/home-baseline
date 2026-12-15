@@ -1,0 +1,184 @@
+# ABS-DD Dependabot maintenance: decision draft / Entscheidungsentwurf
+
+Status: Draft, issue [#416](https://github.com/hindermath/home-baseline/issues/416), 2026-12-15.
+Scope: Level 0 policy clarification and read-only prototype; no activation, no merge authority.
+
+## Deutsch
+
+### Ausgangslage und Entscheidung
+
+Die vorhandene [Abhängigkeitspflege](../../.github/DEPENDENCY-MAINTENANCE.md),
+[Constitution](../../constitution.md), [CI-Budget-Governance](../../specs/029-ci-budget-governance/spec.md),
+[Copilot-Review-Governance](../operations/copilot-review-governance.md) und
+[ABS-DD-Baseline](../../specs/033-absdd-arm64-baseline/spec.md) bleiben verbindlich.
+Die neue Entscheidung ergänzt den bestehenden Prüfablauf, sie ersetzt weder
+GSDB noch Schutzregeln. Der [Intake-Serienstand](../../requirements/intakes/series/home-baseline-delivery/manifest.json)
+bleibt unverändert; insbesondere wird die gesperrte Position 8 nicht freigegeben.
+Eine spätere produktive Implementierung muss vorhandene Intakes abgleichen und
+nach Intake-Authoring-/Sequencing-Regeln eingeordnet werden.
+
+Die [Inventur](dependabot-416-inventory.json) erfasst 16 offene PRs aus der
+Kontosuche; 15 melden blocked. Die 23 Kern-Repositories ergeben sich aus acht
+eigenen Herzensprojekt-Hauptabschnitten und 15 Presets; cc65 und tvision stehen
+zusätzlich in der Statistikübersicht. Die Suchergebnisse sind keine Garantie
+für nicht sichtbare Repositories. Der alte 15er-Snapshot darf nicht als
+Freigabeliste verwendet werden.
+
+### Statistik: Ursache und kontrollierte Reparatur
+
+Der [Windows-Job](https://github.com/hindermath/home-baseline/actions/runs/49220375804/job/151420391395)
+von #415 meldet explizit ASCII Statistics Profile 2 drift (Exit 1).
+Der PR ändert Projektdatei und Paket-Lockfile, nicht den Ledger. Der
+[Renderer](../../scripts/render-project-statistics.ps1) zählt getrackten Text
+und sichtbare Nicht-Merge-Aktivität, mit den kanonischen Ausschlüssen. Die
+fehlende Aktualisierung nach dem Dependency-Commit erklärt den Befund
+plausibel; die genaue Differenz ist noch auf vollständiger Git-Historie zu
+reproduzieren. Der Workflow nutzt bereits fetch-depth: 0. Das Gate bleibt rot,
+bis die Ableitung nachweislich stimmt. Keine Änderung der Zählmethodik.
+
+1. Vollständigen, sauberen PR-Kandidaten auf exakten Head und Base auschecken.
+   Im autorisierten Checkout zuerst die kanonische Vorschau ausführen, dann
+   read-only Status (Bash: `bash scripts/render-project-statistics.sh --repo . --dry-run`
+   und `--check-only --json`; Windows: `pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -WhatIf`
+   und separat `-CheckOnly -Json`).
+2. Nur ein ausdrücklich autorisierter Maintainer-/Agenten-Branch darf nach
+   committed Inhaltsänderungen die generierte Statistik schreiben. Keine
+   Schreibberechtigung an untrusted PR-Workflows oder Dependabot vergeben.
+   Bot-Branches nicht heimlich verändern; bei fehlender Autorisierung
+   Reparatur-PR bzw. abgestimmten Wartungskandidaten vorbereiten.
+3. Ledger separat committen, den finalen Head erneut vollständig prüfen und
+   Bash/PowerShell-Parität, Wiederholbarkeit, Drift-Negativtest und keine
+   fremden Änderungen nachweisen. Die interne SourceRevision kann vom
+   finalen Head abweichen; sie ist nicht die Merge-Autorisierung.
+4. Bei verändertem Base/Head alte Belege verwerfen; Merge-Pfad und
+   Statistikaktualität nach Merge auf main nochmals prüfen. Drift auf main
+   nur durch einen regulären autorisierten Korrektur-PR beheben. Kein
+   automatischer Direktpush, kein Ausschalten des Gates.
+   Noch offen: native Reproduktion, Basiswechsel-/Zeitfenster-/Merge-Fälle
+   und ein realer aktueller Nachweis in der vorgesehenen ABS-DD-Umgebung.
+
+### Risiko- und Evidenzvertrag (Entwurf)
+
+| Änderung | Niedrig nur wenn | Eskalation |
+| --- | --- | --- |
+| NuGet/npm Patch | keine Security-/Verhaltensänderung, alle Lockfile- und transitive Änderungen bewertet | unbekannte Auswirkungen, Security, Minor/Major, Downgrade |
+| SDK/Runtime | nicht automatisch niedrig | Toolchain, Plattform- und Vertragstests |
+| Actions | nicht automatisch niedrig | SHA/Tag, Berechtigungen, Laufzeit, Workflow-Verträge |
+| Container | nicht automatisch niedrig | Digest/Image/SBOM, GSDB, Sicherheits- und Sandbox-Prüfung |
+| Gruppen | alle Mitglieder einzeln vollständig belegt | höchste Risikoklasse, kein Durchschnitt |
+
+Für #414 stimmt der neue SHA-Pin mit dem Upstream-Tag v5.0.2 überein
+([Tag-Referenz](https://github.com/googleapis/release-please-action/releases/tag/v5.0.2)).
+Das allein beweist weder Kompatibilität noch Vertrags-/GSDB-Erfüllung.
+Die Release-Workflow-Berechtigungen, Pin-Verträge, native Tests und
+projektbezogene GSDB-Belege sind separat zu prüfen.
+
+Die [Pilot-Evidenz](dependabot-416-pilot.json) zeigt das Datenformat:
+Repository, PR, vollständiger Head/Base, Änderungen mit Versionen/Risiko/Scope,
+betroffene Verträge, Quellen und Gate-Ergebnis. Für die spätere Produktivfassung
+zusätzlich je Gate Source locator, geprüfter SHA, Zeitpunkt, Exit, Artifact-Digest,
+Runner/Plattform, Regeln und Applicability/N/A-Begründung verpflichtend erfassen.
+GSDB-Nachweise nach dem bestehenden Assurance-Vertrag heranziehen; historische
+Ergebnisse und gewöhnliche Hosted-CI sind kein Ersatz für geforderte ABS-DD-Evidence.
+
+Ein vertrauenswürdiger Read-only-Collector muss die effektiven Regeln
+(Rulesets, klassische Branch Protection, Required Checks samt App-ID,
+Code Owners, Reviews, Threads, Konflikte, Berechtigung und Merge Queue)
+vollständig und frisch erheben. Bei 403/fehlender Information bleibt das
+automatisierte Gate unbekannt. Die Browser-Sichtprüfung bestätigte für
+home-baseline die erforderliche Zustimmung; dies ist keine reproduzierbare
+automatische Datenerhebung. Keine Berechtigungsvergrößerung oder Regeländerung.
+Ein Gate gilt nur als pass, wenn sein gültiger Nachweis bzw. ausdrücklich
+begründetes N/A durch die geltende Policy bestätigt ist; unbekannt ist nie pass.
+
+### Dry-run und MergeAndSync
+
+Der isolierte [Python-Prototyp](../../scripts/lib/dependabot_decision.py)
+entscheidet ausschließlich BLOCK, ESCALATE oder CANDIDATE. Er verarbeitet
+keine Tokens, führt keine Netzwerkanfragen aus, schreibt und merged nichts.
+Die Belege und die getrennte aktuelle Identität muss ein vertrauenswürdiger
+Collector liefern. Der Prototyp validiert keine Echtheit selbst; er ist
+kein produktives Merge-Gate. Ein CANDIDATE ist keine Freigabe.
+Erst nach dokumentierter Abnahme und gültiger Autorisierung darf ein
+bestehender MergeAndSync-Ablauf mit exakter Head-/Base-Prüfung, gültigem
+Review und allen Gates die reguläre Merge-Operation durchführen; anschließend
+main, Pflichtchecks, Statistik und gegebenenfalls autorisierten Sync prüfen.
+Bei Fehlern stoppen, nicht wiederholt blind schreiben.
+
+Pilot #415: überschaubarer Test-SDK-Änderungsumfang, aber Minor statt Patch und
+deshalb ausdrücklich nicht als bereits risikoarm akzeptiert. 16 erfolgreiche
+Checks, 1 fehlgeschlagen, 2 abgebrochen, 1 neutral; keine Reviews. Drift,
+fehlende Zustimmung und weitere unbekannte Belege führen zu BLOCK. Der
+erneut abgefragte Head/Base blieb gleich. Vorher: ein manuell zu prüfender PR;
+nachher: eine automatisch blockierte Entscheidung, null automatisch
+mergefähige Fälle, weiterhin menschliche erforderliche Prüfung. Keine
+behauptete Zeiteinsparung; ein tatsächlich risikoarmer grüner Pilot steht aus.
+
+Lokaler isolierter Test (Linux-Cloud, Python 3, nicht ABS-DD):
+`python3 -m unittest discover -s scripts/tests -p test_dependabot_decision.py -v`
+12/12 Testmethoden erfolgreich, einschließlich aller 15 Gates mit fünf
+negativen Statusvarianten, stale SHA, Gruppierung, unbekannter Security und
+realem BLOCK-Fixture. Kein nativer macOS-/Windows-Nachweis, keine
+Repository-Vollvalidierung und kein Flottenrollout.
+
+Automationsempfehlung: je Lauf Live-Scope und aktualisierte Head/Base-Identität
+ermitteln; alle Änderungen und unveränderte Pflichtgates prüfen; bei
+DRIFT/403/fehlendem Review/unklarer Evidence BLOCK mit Beleg und nächster Aktion;
+bei Security, Major, Minor, Actions, SDK, Container oder unklarem Risiko
+ESCALATE; CANDIDATE nur als Empfehlung. Kein Merge vor Abnahme dieses Verfahrens;
+kein stilles Ändern der Automation.
+
+### Offene Abnahme und Zuständigkeit
+
+- Level 0: kanonischer Intake-/Policy-Abgleich, native Statistikreproduktion,
+  Collector, Schema- und Evidenzvalidierung, Dokumentationsindex und
+  generierte Skriptreferenz, native Homogeneity-/GSDB-/ABS-DD-Validierung.
+- Level 2: projektbezogener Delta-Nachweis, zunächst Test-Pilot und anschließend
+  vier .NET-Projekte sowie übrige Herzensprojekte/Preset-Repositories entsprechend
+  den geltenden Regeln; Folgeaufträge erst nach Level-0-Entscheidung.
+- Maintainer: unabhängige fachliche und Security-Abnahme, Berechtigungsentscheidung
+  und Freigabe der Ausweitung. Issue #416 bleibt offen.
+
+## English
+
+Decision draft, not activated. Reuse the current dependency guide, constitution,
+CI budget, review governance, statistics renderer, GSDB and ABS-DD baseline.
+Do not reorder the existing intake series or unblock position 8. The account
+query found 16 open PRs, 15 blocked; this is a snapshot, not an exhaustive
+private-repository inventory or authorization.
+
+The Windows Homogeneity job for #415 explicitly failed on Profile 2 drift.
+The PR changes tracked dependency files without refreshing the ledger; this
+is a plausible cause, pending full-history reproduction. Use the existing
+renderer on the exact candidate: preview, check, authorized clean-branch
+render, separate ledger commit, full read-only recheck. Keep the existing
+method and gates; verify freshness again after base/head changes and on main
+after merge. No direct writes from untrusted PR jobs or automatic pushes.
+
+Only fully assessed NuGet/npm patches without security or behavior changes
+can be low risk. Changes to SDKs, actions, containers, minor/major versions,
+security, uncertain changes and downgrades require escalation. Assess each
+group member and use the highest risk. Verify SHA/tag/digest, contracts,
+permissions and applicable GSDB/ABS-DD evidence separately.
+
+The JSON fixture records exact PR identity, updates, contracts, gates and
+locators. A production collector must establish fresh, independently verified
+per-gate source, SHA, timestamp, exit status, artifact digest and platform;
+justify N/A under existing policy. A 403 or missing evidence stays unknown.
+The browser observation confirms the review requirement, not a repeatable
+automated collector. No permission expansion or branch protection change.
+
+The read-only Python prototype produces BLOCK, ESCALATE or CANDIDATE, never
+merge authority. Its inputs require an independent trusted collector.
+The pilot #415 is a bounded test tooling change but a minor update, and is
+BLOCKED by drift, missing review and other missing proof. Twelve isolated
+Linux-cloud test methods passed; native platform, ABS-DD and integration
+evidence remain open. No time-saving claim; one blocked decision, no approved
+merge. A genuinely low-risk successful pilot is still required.
+
+After formal acceptance, use existing MergeAndSync only with fresh identity,
+valid review, mandatory evidence and explicit authorization. Verify main
+and applicable sync after merge; stop on ambiguity. Adapt the existing
+automation only after review, using live scope, highest-risk group evaluation
+and explicit BLOCK/ESCALATE/CANDIDATE outcomes. No automated merge,
+rollout, policy change, or closure is authorized by this draft.

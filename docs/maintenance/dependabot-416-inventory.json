@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "0.1-draft",
+  "observationDate": "2026-12-15",
+  "scope": "Search of all open Dependabot PRs for hindermath; 8 headline passion repositories + 15 matching presets, cc65 and tvision additionally observed in profile statistics table; no claim of exhaustive private repository visibility.",
+  "profileProjects": [
+    "hindermath/home-baseline",
+    "hindermath/agent-operations-cockpit",
+    "hindermath/TinyPl0",
+    "hindermath/TinyCalc",
+    "hindermath/TuiVision",
+    "hindermath/InventarWorkerService",
+    "hindermath/absdd-image-sandbox",
+    "hindermath/Show-CommandTui400"
+  ],
+  "presetRepositories": [
+    "hindermath/spec-kit-preset-security-governance",
+    "hindermath/spec-kit-preset-isaqb-architecture-governance",
+    "hindermath/spec-kit-preset-a11y-governance",
+    "hindermath/spec-kit-preset-architecture-governance",
+    "hindermath/spec-kit-preset-autonomous-run-governance",
+    "hindermath/spec-kit-preset-constitution-governance",
+    "hindermath/spec-kit-preset-project-statistics-governance",
+    "hindermath/spec-kit-preset-intake-authoring-governance",
+    "hindermath/spec-kit-preset-intake-review-governance",
+    "hindermath/spec-kit-preset-agent-parity-governance",
+    "hindermath/spec-kit-preset-cross-platform-governance",
+    "hindermath/spec-kit-preset-intake-sequencing-governance",
+    "hindermath/spec-kit-preset-model-routing-governance",
+    "hindermath/spec-kit-preset-secure-development-assurance-governance",
+    "hindermath/spec-kit-preset-parallel-autonomous-run-governance"
+  ],
+  "additionalProfileStatisticsRepositories": [
+    "hindermath/cc65",
+    "hindermath/tvision"
+  ],
+  "count": 16,
+  "blocked": 15,
+  "prs": [
+    {
+      "repository": "hindermath/cc65",
+      "pr": 62,
+      "headSha": "f03eb9feedf53cebf6a8683c3a7824a09647695e",
+      "baseSha": "ba71e477022c531f4b7ada359c36b6e724f52183",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `googleapis/release-please-action` from 5.0.0 to 5.0.2"
+      ]
+    },
+    {
+      "repository": "hindermath/Show-CommandTui400",
+      "pr": 81,
+      "headSha": "dd783b60812bf2877ff359cb7ec5bbf4ebd3b456",
+      "baseSha": "7b7ae66f4107edbe2a8208a2c94ce074ded0f8fa",
+      "mergeability": "blocked",
+      "updates": [
+        "Updated System.Security.Cryptography.Pkcs from 11.0.0 to 11.0.1."
+      ]
+    },
+    {
+      "repository": "hindermath/InventarWorkerService",
+      "pr": 139,
+      "headSha": "9db7c82868e2ae5cd033fdbdd7ce0c69532d0955",
+      "baseSha": "d850a02d7f68a328287fab882502d295a7b9090f",
+      "mergeability": "blocked",
+      "updates": [
+        "Updated Microsoft.AspNetCore.OpenApi from 11.0.0 to 11.0.1.",
+        "Updated Microsoft.Data.Sqlite from 11.0.0 to 11.0.1.",
+        "Updated Microsoft.Data.Sqlite.Core from 11.0.0 to 11.0.1.",
+        "Updated Microsoft.Extensions.Hosting from 11.0.0 to 11.0.1.",
+        "Updated Microsoft.Extensions.Hosting.Systemd from 11.0.0 to 11.0.1.",
+        "Updated Microsoft.Extensions.Hosting.WindowsServices from 11.0.0 to 11.0.1.",
+        "Updated Microsoft.Extensions.Logging from 11.0.0 to 11.0.1.",
+        "Updated Microsoft.Extensions.Logging.Abstractions from 11.0.0 to 11.0.1.",
+        "Updated Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0.",
+        "Updated Microsoft.Playwright from 1.65.2 to 1.66.0.",
+        "Updated Microsoft.PowerShell.SDK from 7.7.0 to 7.7.1.",
+        "Updated System.Diagnostics.PerformanceCounter from 11.0.0 to 11.0.1.",
+        "Updated System.Management.Automation from 7.7.0 to 7.7.1.",
+        "Updated System.Security.Cryptography.Xml from 11.0.0 to 11.0.1.",
+        "Updated System.ServiceProcess.ServiceController from 11.0.0 to 11.0.1."
+      ]
+    },
+    {
+      "repository": "hindermath/InventarWorkerService",
+      "pr": 138,
+      "headSha": "7096a1938915253fee7ff8c827ffbe33c65ef19a",
+      "baseSha": "d850a02d7f68a328287fab882502d295a7b9090f",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `googleapis/release-please-action` from 5.0.0 to 5.0.2"
+      ]
+    },
+    {
+      "repository": "hindermath/InventarWorkerService",
+      "pr": 137,
+      "headSha": "e3bd982feda6fa1ed92ce724365db28d7169b1ea",
+      "baseSha": "d850a02d7f68a328287fab882502d295a7b9090f",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `dotnet-sdk` from 11.0.100 to 11.0.101"
+      ]
+    },
+    {
+      "repository": "hindermath/TuiVision",
+      "pr": 236,
+      "headSha": "bef3fad7949dd8feefb62fd705ff3a284d7180e7",
+      "baseSha": "c68f3f0f4ff488c7fd24941c67171b0cb3d6a43d",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `dotnet-sdk` from 11.0.100 to 11.0.101"
+      ]
+    },
+    {
+      "repository": "hindermath/TuiVision",
+      "pr": 235,
+      "headSha": "45b0e557ae7570278afb831842b70fe71ebc851c",
+      "baseSha": "c68f3f0f4ff488c7fd24941c67171b0cb3d6a43d",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `googleapis/release-please-action` from 5.0.0 to 5.0.2"
+      ]
+    },
+    {
+      "repository": "hindermath/TuiVision",
+      "pr": 234,
+      "headSha": "520c31c7295bdc3777ba4c9508cb2fc53966dce9",
+      "baseSha": "c68f3f0f4ff488c7fd24941c67171b0cb3d6a43d",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `@playwright/test` from 1.65.2 to 1.66.0"
+      ]
+    },
+    {
+      "repository": "hindermath/TinyCalc",
+      "pr": 159,
+      "headSha": "a93ff7adc2134defe11a07779b06f4c656191429",
+      "baseSha": "94ca30fb60586936952f16471adb5c12d4aa7b92",
+      "mergeability": "blocked",
+      "updates": [
+        "Updated Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0."
+      ]
+    },
+    {
+      "repository": "hindermath/TinyCalc",
+      "pr": 158,
+      "headSha": "25e42f73a8042cb654b22c7ca15e73d00a713c04",
+      "baseSha": "94ca30fb60586936952f16471adb5c12d4aa7b92",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `googleapis/release-please-action` from 5.0.0 to 5.0.2"
+      ]
+    },
+    {
+      "repository": "hindermath/TinyPl0",
+      "pr": 171,
+      "headSha": "928ffdea2443d14924b1271ba487deb81a773418",
+      "baseSha": "6772e1428c12379d654e33acb56ef3b34b1b14a4",
+      "mergeability": "blocked",
+      "updates": [
+        "Updated Microsoft.Build.Tasks.Git from 11.0.100 to 11.0.101.",
+        "Updated Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0."
+      ]
+    },
+    {
+      "repository": "hindermath/TinyPl0",
+      "pr": 170,
+      "headSha": "93e50a8aa827b4e3380794b5e119f694de0fbe9f",
+      "baseSha": "6772e1428c12379d654e33acb56ef3b34b1b14a4",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `googleapis/release-please-action` from 5.0.0 to 5.0.2"
+      ]
+    },
+    {
+      "repository": "hindermath/TinyPl0",
+      "pr": 169,
+      "headSha": "001463514cc1a7d8829cbbe0497cb979998c9d65",
+      "baseSha": "6772e1428c12379d654e33acb56ef3b34b1b14a4",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `@playwright/test` from 1.65.2 to 1.66.0"
+      ]
+    },
+    {
+      "repository": "hindermath/home-baseline",
+      "pr": 415,
+      "headSha": "e6abf47503a7f553e203bf2dd7d630875a9bf926",
+      "baseSha": "6f68b7b8e1721a360ec1e4a5a8ae879d3a8a9af1",
+      "mergeability": "blocked",
+      "updates": [
+        "Updated Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0."
+      ]
+    },
+    {
+      "repository": "hindermath/home-baseline",
+      "pr": 414,
+      "headSha": "7e34d900935d2c999b8480df7dc7ede860d9c0a8",
+      "baseSha": "6f68b7b8e1721a360ec1e4a5a8ae879d3a8a9af1",
+      "mergeability": "blocked",
+      "updates": [
+        "Updates `googleapis/release-please-action` from 5.0.0 to 5.0.2"
+      ]
+    },
+    {
+      "repository": "hindermath/spec-kit-preset-project-statistics-governance",
+      "pr": 20,
+      "headSha": "ff2ba3b3d313e0a23b84081e4d405a9f2464218f",
+      "baseSha": "ebde54b383bd0c7f6fd25a63ccd67ce1bb8b81b8",
+      "mergeability": "clean",
+      "updates": [
+        "Updates `astral-sh/setup-uv` from 10.4.0 to 10.4.2"
+      ]
+    }
+  ]
+}
