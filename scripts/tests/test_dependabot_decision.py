@@ -77,5 +77,73 @@ class DryRunTests(unittest.TestCase):
         self.assertEqual(decision.evaluate(evidence, evidence)["decision"], "BLOCK")
 
 
+
+class CheckSnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.current = dict(repository="example/project", pr=1, headSha="a"*40, baseSha="b"*40)
+        self.snapshot = dict(self.current, totalCount=1, checks=[dict(
+            id=10, name="CI", headSha="a"*40, appId=1,
+            status="completed", conclusion="success",
+            detailsUrl="https://example.invalid/check/10",
+            completedAt="2026-12-15T10:00:00Z")])
+
+    def decision(self):
+        return decision.inspect_check_snapshot(self.snapshot, self.current)["decision"]
+
+    def test_green_is_observation_only(self):
+        self.assertEqual(self.decision(), "OBSERVED_ONLY")
+
+    def test_non_success_is_blocked(self):
+        for conclusion in ("neutral", "skipped", "cancelled", "failure", None):
+            with self.subTest(conclusion=conclusion):
+                self.snapshot["checks"][0]["conclusion"] = conclusion
+                self.assertEqual(self.decision(), "BLOCK")
+
+    def test_missing_page(self):
+        self.snapshot["totalCount"] = 2
+        self.assertEqual(self.decision(), "BLOCK")
+
+    def test_duplicate_run(self):
+        self.snapshot["checks"].append(dict(self.snapshot["checks"][0]))
+        self.snapshot["totalCount"] = 2
+        self.assertEqual(self.decision(), "BLOCK")
+
+    def test_stale_head_and_base(self):
+        for field in ("headSha", "baseSha"):
+            with self.subTest(field=field):
+                current = dict(self.current, **{field: "c"*40})
+                self.assertEqual(decision.inspect_check_snapshot(self.snapshot, current)["decision"], "BLOCK")
+        self.snapshot["checks"][0]["headSha"] = "c"*40
+        self.assertEqual(self.decision(), "BLOCK")
+
+    def test_missing_provenance(self):
+        for field in ("name", "appId", "detailsUrl", "completedAt"):
+            with self.subTest(field=field):
+                snapshot = copy.deepcopy(self.snapshot)
+                del snapshot["checks"][0][field]
+                self.assertEqual(decision.inspect_check_snapshot(snapshot, self.current)["decision"], "BLOCK")
+
+    def test_malformed_and_empty(self):
+        self.assertEqual(decision.inspect_check_snapshot(None, self.current)["decision"], "BLOCK")
+        self.snapshot["checks"] = []
+        self.assertEqual(self.decision(), "BLOCK")
+
+    def test_historical_observation_all_blocked(self):
+        import json
+        root = pathlib.Path(__file__).resolve().parents[2] / "docs" / "maintenance"
+        report = json.loads((root / "dependabot-416-check-reconciliation.json").read_text(encoding="utf-8"))
+        inventory = json.loads((root / "dependabot-416-inventory.json").read_text(encoding="utf-8"))
+        identity = {(pr["repository"], pr["pr"]): pr for pr in inventory["prs"]}
+        snapshots = report["snapshots"]
+        self.assertEqual(len(snapshots), 16)
+        self.assertEqual(sum(len(s["checks"]) for s in snapshots), 345)
+        self.assertEqual({(s["repository"], s["pr"]) for s in snapshots}, set(identity))
+        for snapshot in snapshots:
+            current = identity[(snapshot["repository"], snapshot["pr"])]
+            with self.subTest(repo=snapshot["repository"], pr=snapshot["pr"]):
+                self.assertEqual(snapshot["totalCount"], len(snapshot["checks"]))
+                self.assertEqual(decision.inspect_check_snapshot(snapshot, current)["decision"], "BLOCK")
+
+
 if __name__ == "__main__":
     unittest.main()

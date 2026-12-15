@@ -182,3 +182,81 @@ and applicable sync after merge; stop on ambiguity. Adapt the existing
 automation only after review, using live scope, highest-risk group evaluation
 and explicit BLOCK/ESCALATE/CANDIDATE outcomes. No automated merge,
 rollout, policy change, or closure is authorized by this draft.
+
+
+## Follow-up 2026-12-15 / Cloud-Nachprüfung
+
+Deutsch: Die 16 PRs der Inventur wurden einzeln erneut abgerufen: alle sind offen,
+nicht gemerged, mit unverändertem Head/Base. Die [Check-Run-Nachprüfung](dependabot-416-check-reconciliation.json)
+hält alle 345 zurückgegebenen Check-Runs (216 success, 55 failure, 50 cancelled,
+16 neutral, 8 skipped) anhand Check-ID, App-ID, Head, Name, Status, Abschlusszeit
+und Detail-Link fest. Pro PR stimmen total_count und Anzahl der zurückgegebenen
+Datensätze überein (100 pro Seite, jeweils weniger als 100). Dies ist keine
+Ermittlung der erforderlichen Checks und auch keine Garantie für alte/inzwischen
+ersetzte Runs. Mehrere Runs gleichen Namens sind nicht ohne Vertrag gleichwertig.
+Die früheren 15 Drift-Nachweise und zusätzlichen Buildfehler sind im
+[Issue-Kommentar](https://github.com/hindermath/home-baseline/issues/416#issuecomment-7736959408)
+dokumentiert; deren Head/Base stimmen weiterhin mit der Inventur überein.
+Auch der sauber wirkende Statistik-Preset-PR #20 hat CodeQL neutral, kein
+Freigabenachweis. Klassischer Branch-Schutz für Home Baseline liefert weiterhin
+HTTP 403; die zwei sichtbaren aktiven Rulesets allein beweisen nicht alle
+wirksamen Anforderungen. Keine neue Freigabe und kein Merge.
+
+Der ergänzte Offline-Prototyp `inspect_check_snapshot` prüft Vollständigkeit
+der Beobachtung, Head/Base, eindeutige Check-ID, minimale Provenienz und
+nicht erfolgreiche Runs. 16 historische Beobachtungen ergeben BLOCK,
+einschließlich #20. Selbst ein vollständig grüner synthetischer Snapshot ergibt
+nur OBSERVED_ONLY, nie Pass oder Merge-Autorität. Die 20 isolierten Python-
+Testmethoden (12 bisherige + 8 neue) sind im Linux-Cloud-Scratch erfolgreich
+ausgeführt. Das Modell authentifiziert weder URLs, Provider noch Zeitangaben,
+löst nicht erforderliche Kontexte auf und ist nicht produktiv in CI aktiviert.
+Der andere Evaluator behält seine eigenständige Dry-Run-Grenze. Nicht
+anwendbare/absichtlich übersprungene Checks dürfen später nur anhand einer
+belegten, exakt gebundenen Applicability-Entscheidung bewertet werden,
+nicht anhand von neutral/skipped allein; der Prototyp blockiert konservativ.
+
+### Anschlussvertrag für einen vertrauenswürdigen Collector / Collector follow-up
+
+1. Autorisierter read-only Provider-Zugang; Pr-ID, Base/Head und aktuellen
+   Zielbranch erfassen, Query-/Zeit-/Versionsbezug und Paging beweisen.
+   Bei Zugriffslücke 403, unvollständiger Seite oder Mehrdeutigkeit abbrechen.
+2. Aktive Rulesets (einschließlich anwendbarer Vererbung), Branch Protection,
+   required check contexts samt erwarteter App, Review policy, Queue und
+   Berechtigung ermitteln. Kein bloßer Vergleich der Check-Namen.
+3. Exakte aktuelle Runs je erwartetem Kontext und App auflösen; Status,
+   Re-Run/Attempt, Merge-Group-/Head-Bindung und Run-/Artefakt-Digests erfassen.
+   Neutral, skipped, cancelled, fehlend oder stale sind ohne begründete,
+   überprüfte Nichtanwendbarkeit keine Freigabe.
+4. Review-Evidence, offene Threads, Pin-/GSDB-/ABS-DD- und Statistik-Evidence
+   getrennt erfassen. Authentifizierte Quellen und anwendbare Regeln belegen.
+5. Head/Base nach Abschluss erneut abfragen; bei jeder Änderung alle
+   betroffenen Belege erneuern. Dry-Run bleibt eine Empfehlung; ausschließlich
+   der autorisierte Merge-Prozess darf nach gültiger Freigabe liefern.
+
+Die [Pilot-Architektur aus #418 / Draft #419](https://github.com/hindermath/home-baseline/pull/419)
+referenziert die gleiche Wartungsevidenz; keine konkurrierende Statistik oder
+Merge-Regel. Der konkrete Profile-2-Reparatur- und native ABS-DD-Nachweis
+bleibt offen: HTTPS-Git-Checkout scheitert an TLS-Vertrauen, gh ist nicht
+angemeldet; kein bypass. Das Ledger wird nicht manuell angepasst.
+
+English: all 16 previously inventoried PRs remain open and unmerged with identical
+head/base. The linked report records 345 returned runs (216 success, 55 failure,
+50 cancelled, 16 neutral, 8 skipped), with check ID, app, exact head, state,
+completion timestamp and details. Counts match the returned records for each
+single page; required contexts and superseded attempts are not resolved. The
+15 historical drift findings and additional build failures are linked in the
+issue comment above. #20 still has neutral CodeQL. Home Baseline classic branch
+protection still returns 403; visible rulesets cannot prove all effective gates.
+No approvals or merges. The offline snapshot inspector checks count, identity,
+unique IDs, minimum provenance and non-success; all 16 observations BLOCK.
+Even a synthetic green result is OBSERVED_ONLY. All 20 isolated Python methods
+(12 existing, 8 added) passed in Linux cloud scratch; no authenticated collector,
+current required-context resolution, native/ABS-DD evidence or activation.
+The future collector must authenticate and paginate, resolve applicable inherited
+rules/protection and required contexts against expected app and current attempts,
+bind run/artefact digests, independently collect review, threads, pins, GSDB,
+ABS-DD and statistics, then re-read head/base and block on drift or unknown.
+Explicitly reviewed non-applicability cannot be inferred solely from neutral/skipped.
+#419 reuses the same evidence contract; no competing governance. Full checkout
+remains blocked by TLS trust and unauthenticated gh; no bypass or manual ledger
+adjustment. Full native reproduction and acceptance remain open.

@@ -10,7 +10,8 @@
       "documents": [
         "docs/maintenance/dependabot-416-decision.md",
         "docs/maintenance/dependabot-416-pilot.json",
-        "docs/maintenance/dependabot-416-inventory.json"
+        "docs/maintenance/dependabot-416-inventory.json",
+        "docs/maintenance/dependabot-416-check-reconciliation.json"
       ],
       "owner": "Repository Maintainer",
       "audiences": [
@@ -26,11 +27,11 @@
       "documentClass": "ActiveSemantic",
       "languageStrategy": "German first, equivalent English summary; full bilingual parity review pending",
       "languagePartners": [],
-      "platformAndExampleProof": "12 isolated Python unit-test methods pass in Linux cloud; no full checkout/native or ABS-DD proof.",
+      "platformAndExampleProof": "20 isolated Python test methods passed in Linux cloud scratch (12 existing, 8 added); 16 exact-head check observations BLOCK; no full checkout/native or ABS-DD proof.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "evidence": "docs/maintenance/dependabot-416-decision.md",
-      "risk": "Input data not authenticated by prototype; no merge authority. All unknown gates block.",
+      "risk": "Input data not authenticated by prototype; observations do not resolve required contexts or grant merge authority. All unknown gates block.",
       "criticality": "Security",
       "reevaluationTrigger": "Changed head/base, policy, source, risk or evidence; before any activation."
     }

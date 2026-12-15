@@ -68,3 +68,60 @@ def evaluate(evidence, current):
     if escalation:
         return {"decision": "ESCALATE", "reasons": ["risk:requires-human-review"]}
     return {"decision": "CANDIDATE", "reasons": ["dry-run-only:no-merge-authority"]}
+
+def inspect_check_snapshot(snapshot, current):
+    """Check structural completeness only; never grant a required-check pass.
+
+    A provider response is untrusted until collected by an authorized reader.
+    This conservative offline prototype deliberately blocks neutral, skipped,
+    cancelled, incomplete and duplicate observations pending adjudication.
+    """
+    if not isinstance(snapshot, dict) or not isinstance(current, dict):
+        return {"decision": "BLOCK", "reasons": ["invalid-input"]}
+    reasons = []
+    for field in ("repository", "pr", "headSha", "baseSha"):
+        value = snapshot.get(field)
+        valid = (
+            isinstance(value, str) and bool(SHA.fullmatch(value))
+            if field.endswith("Sha") else
+            type(value) is int and value > 0 if field == "pr" else
+            isinstance(value, str) and bool(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", value))
+        )
+        if not valid or value != current.get(field):
+            reasons.append("identity:" + field)
+    checks = snapshot.get("checks")
+    count = snapshot.get("totalCount")
+    if not isinstance(checks, list) or not checks:
+        reasons.append("checks:missing")
+        checks = []
+    if type(count) is not int or count < 1 or count != len(checks):
+        reasons.append("checks:incomplete")
+    seen = set()
+    for i, check in enumerate(checks):
+        if not isinstance(check, dict):
+            reasons.append(f"check:{i}:invalid")
+            continue
+        check_id = check.get("id")
+        if type(check_id) is not int or check_id < 1 or check_id in seen:
+            reasons.append(f"check:{i}:invalid-or-duplicate-id")
+        else:
+            seen.add(check_id)
+        if check.get("headSha") != snapshot.get("headSha"):
+            reasons.append(f"check:{i}:stale-head")
+        if not (
+            isinstance(check.get("name"), str) and check["name"].strip()
+            and type(check.get("appId")) is int and check["appId"] > 0
+            and isinstance(check.get("detailsUrl"), str)
+            and check["detailsUrl"].startswith("https://")
+            and isinstance(check.get("completedAt"), str)
+            and check["completedAt"].strip()
+        ):
+            reasons.append(f"check:{i}:missing-provenance")
+        if check.get("status") != "completed" or check.get("conclusion") != "success":
+            reasons.append(f"check:{i}:not-success")
+    if reasons:
+        return {"decision": "BLOCK", "reasons": reasons}
+    return {
+        "decision": "OBSERVED_ONLY",
+        "reasons": ["required-contexts-applicability-and-authority-not-established"],
+    }
