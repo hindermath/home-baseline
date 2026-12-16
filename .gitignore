@@ -23,6 +23,7 @@
 !CHANGELOG.md
 !LICENSE
 !release-please-config.json
+!/global.json
 !.release-please-manifest.json
 !AGENTS.md
 !CLAUDE.md

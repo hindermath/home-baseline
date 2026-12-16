@@ -21,6 +21,7 @@ OPT_REPOS=()
 OPT_CHECK_ONLY=false
 OPT_DRY_RUN=false
 OPT_FAIL_ON_OPEN=false
+OPT_LEVEL0_SOURCE=false
 
 usage() {
   cat <<'EOF'
@@ -35,6 +36,8 @@ Options:
   --registry PATH         Registry JSON. Default: ~/.home-baseline/level2-repository-registry.json.
   --home-dir PATH         Home directory for registry-relative paths.
   --check-only            Do not write report, intake, or order file.
+  --level0-source         Check this Home Baseline source checkout using its linked intakes.
+                          Requires one explicit --repo, --preset-profile and --check-only.
   --fail-on-open          Exit non-zero when Open findings exist.
   --dry-run               Show write actions only; implies no tracked-file writes.
   -h, --help              Show this help.
@@ -84,6 +87,10 @@ while [ $# -gt 0 ]; do
       OPT_CHECK_ONLY=true
       shift
       ;;
+    --level0-source)
+      OPT_LEVEL0_SOURCE=true
+      shift
+      ;;
     --fail-on-open)
       OPT_FAIL_ON_OPEN=true
       shift
@@ -102,6 +109,14 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+if $OPT_LEVEL0_SOURCE; then
+  if ! $OPT_CHECK_ONLY || [ "${#OPT_REPOS[@]}" -ne 1 ] || [ -z "$OPT_PRESET_PROFILE" ]; then
+    die "Level 0 requires one explicit repository, profile and check-only mode."
+  fi
+  if [ "$(cd "${OPT_REPOS[0]}" && pwd -P)" != "$(cd "$SCRIPT_DIR/.." && pwd -P)" ]; then
+    die "Level 0 requires the checkout that supplied this checker."
+  fi
+fi
 OPT_REGISTRY="${OPT_REGISTRY:-$(default_registry)}"
 
 load_registry_repos() {
@@ -348,7 +363,12 @@ check_repo() {
 
   [ -e "$repo/.git" ] || die "kein Git-Repository: $repo"
   project_name="$(basename "$repo")"
-  registry_meta="$(registry_entry_for_repo "$repo" || true)"
+  if $OPT_LEVEL0_SOURCE; then
+    registry_meta=""
+    registry_level=0
+  else
+    registry_meta="$(registry_entry_for_repo "$repo" || true)"
+  fi
   if [ -n "$registry_meta" ]; then
     IFS=$'\t' read -r registry_level registry_language registry_msl_status registry_preset_profile <<< "$registry_meta"
   fi
@@ -357,6 +377,9 @@ check_repo() {
     language="$registry_language"
   elif [ -z "$language" ] && [ -n "$registry_language" ]; then
     language="$registry_language"
+  fi
+  if $OPT_LEVEL0_SOURCE; then
+    language="Bash, PowerShell, Python, C#/.NET"
   fi
   [ -n "$language" ] || language="unknown"
 
@@ -392,7 +415,10 @@ check_repo() {
     open_count=$((open_count + 1))
   fi
 
-  if [ "$registry_level" = "1" ] || [ "$registry_msl_status" = "n/a" ] || [ "$language" = "none" ]; then
+  if $OPT_LEVEL0_SOURCE; then
+    check_path "$repo" "$report_tmp" "MSL-/Tooling-Mix" \
+      "docs/maintenance/gsdb-level0-preflight.md" "Level-0-Tooling dokumentieren" || open_count=$((open_count + 1))
+  elif [ "$registry_level" = "1" ] || [ "$registry_msl_status" = "n/a" ] || [ "$language" = "none" ]; then
     append_row "$report_tmp" "N/A" "MSL-Status" "~/.home-baseline/level2-repository-registry.json" "Koordinations- oder Nicht-Implementierungsrepo" "-"
   elif [ "$registry_msl_status" = "msl-mixed-tooling" ]; then
     append_row "$report_tmp" "OK" "MSL-Status" "~/.home-baseline/level2-repository-registry.json" "Registry dokumentiert GSDB-relevanten MSL-/Tooling-Mix" "-"
@@ -449,13 +475,19 @@ check_repo() {
   fi
 
   check_intake_path "$repo" "$report_tmp" "RL-SE-/Checklist-Selbstpruefungs-Intake" "Lastenheft_RL-SE-Checklist-Selbstpruefung.md" "Intake vorbereiten" || open_count=$((open_count + 1))
-  if [ "$registry_level" = "1" ]; then
+  if $OPT_LEVEL0_SOURCE; then
+    check_intake_path "$repo" "$report_tmp" "Level-0-Container-Hardening-Intake" \
+      "Lastenheft_Secure-Development-Container-Hardening.md" "Position 7 pruefen" || open_count=$((open_count + 1))
+  elif [ "$registry_level" = "1" ]; then
     append_row "$report_tmp" "N/A" "Secure-Development-Hardening-Intake" "Lastenheft_Secure-Development-Hardening.md" "Koordinationsrepo ohne eigene Implementierungshaertung" "-"
   else
     check_intake_path "$repo" "$report_tmp" "Secure-Development-Hardening-Intake" "Lastenheft_Secure-Development-Hardening.md" "Intake vorbereiten" || open_count=$((open_count + 1))
   fi
 
-  if ! check_intake_path "$repo" "$report_tmp" "GSDB-Spec-Kit-Intensivpruefungs-Intake" "Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md" "durch diesen Checker erzeugen lassen"; then
+  if $OPT_LEVEL0_SOURCE; then
+    check_intake_path "$repo" "$report_tmp" "Level-0-Skript-und-Konfigurations-GSDB-Audit" \
+      "Lastenheft_Script-and-Config-GSDB-Pruefung.md" "Position 13 pruefen" || open_count=$((open_count + 1))
+  elif ! check_intake_path "$repo" "$report_tmp" "GSDB-Spec-Kit-Intensivpruefungs-Intake" "Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md" "durch diesen Checker erzeugen lassen"; then
     open_count=$((open_count + 1))
     gsdb_intake_missing=true
   fi
@@ -470,6 +502,9 @@ EOF
 
   sdh_assert_safe_managed_destination "$repo" 'docs/security/gsdb-self-assessment.md'
   sdh_assert_safe_managed_destination "$repo" 'Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md'
+  if $OPT_LEVEL0_SOURCE; then
+    awk '/^\| (OK|Open|N\/A) \|/ { print }' "$report_tmp"
+  fi
   if $OPT_CHECK_ONLY; then
     printf '  check-only: Bericht und Intake nicht geschrieben; Open=%s\n' "$open_count"
   elif $OPT_DRY_RUN; then
@@ -485,7 +520,9 @@ EOF
     rm -f "$report_tmp"
   fi
 
-  render_gsdb_intake "$repo" "$project_name"
+  if ! $OPT_LEVEL0_SOURCE; then
+    render_gsdb_intake "$repo" "$project_name"
+  fi
 
   dry_mode=0
   $OPT_DRY_RUN && dry_mode=1

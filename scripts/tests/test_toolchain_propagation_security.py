@@ -90,12 +90,12 @@ class ToolchainPropagationSecurityTests(unittest.TestCase):
     def test_variant_is_the_canonical_workflow_with_only_the_reviewed_sdk_overlay(self) -> None:
         canonical = (ROOT / WORKFLOW).read_text(encoding="utf-8")
         self.assertIn("fetch-depth: 0", canonical)
-        name = "      - name: Install .NET 10 SDK\n"
-        sdk = "          dotnet-version: 10.0.x\n"
+        name = "      - name: Set up .NET 11 SDK\n"
+        sdk = "          dotnet-version: 11.0.x\n"
         self.assertEqual(canonical.count(name), 1)
         self.assertEqual(canonical.count(sdk), 1)
-        expected = canonical.replace(name, "      - name: Set up the pinned SDK and .NET 10 runtime\n")
-        expected = expected.replace(sdk, "          global-json-file: global.json\n" + sdk)
+        expected = canonical.replace(name, "      - name: Set up the pinned .NET 11 SDK\n")
+        expected = expected.replace(sdk, "          global-json-file: global.json\n")
         self.assertEqual((ROOT / CASETRACKER_VARIANT).read_text(encoding="utf-8"), expected)
 
     def test_variant_is_scoped_and_additional_changes_remain_drift(self) -> None:

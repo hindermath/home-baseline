@@ -58,6 +58,7 @@ not start a Spec Kit run.*
 | `--preset-profile NAME` | `-PresetProfile NAME` | Explizites Profil; sonst Registry-Eintrag, danach Katalogstandard / Explicit profile, then registry, then catalog default |
 | `--registry PATH` | `-Registry PATH` | Alternative Registry-Datei |
 | `--home-dir PATH` | `-HomeDir PATH` | Root fuer registry-relative Pfade |
+| `--level0-source` | `-Level0Source` | [Level-0-Vorprüfung](../maintenance/gsdb-level0-preflight.md) im eigenen Quellklon mit explizitem Repo, Profil und Check-only / Source checkout preflight with explicit repo, profile and check-only |
 | `--check-only` | `-CheckOnly` | Nur pruefen, nichts schreiben |
 | `--fail-on-open` | `-FailOnOpen` | Bei offenen Punkten non-zero beenden |
 | `--dry-run` | `-WhatIf` | Schreibaktionen nur anzeigen |

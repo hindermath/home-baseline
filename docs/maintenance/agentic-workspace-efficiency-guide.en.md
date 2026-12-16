@@ -185,7 +185,8 @@ implicit success.
 | Headless | `--no-tui` / `-NoTui` or another maintenance option | non-interactive automation |
 
 The UI selectors are mutually exclusive. Missing terminal capability, missing
-.NET 10 SDK, or an unsafe build cache may fall back to Plain before engine
+.NET SDK 11 or 10, a missing .NET 10 runtime, or an unsafe build cache may
+fall back to Plain before engine
 start. After engine start, no second engine process starts. A fallback may
 reduce presentation but never bypass confirmation, blockers, or authority.
 
