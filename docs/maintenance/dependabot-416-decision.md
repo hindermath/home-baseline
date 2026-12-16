@@ -389,3 +389,51 @@ Its first line is `<!-- dependabot-project-evidence:v1 -->`, followed by the
 JSON. The owner verifies the linked inputs and attests to the receipt through
 the approval. The dry run binds the review ID and the receipt SHA-256 digest.
 An existing but inaccessible policy blocks the decision.*
+
+## Nachprüfung der Abnahme / Acceptance follow-up
+
+Die GSDB-Vorprüfung meldete drei Punkte. Für Home Baseline sind der
+gemischte Sprach- und Werkzeugbestand, die Container-Härtung auf Position 7
+und das vorgesehene Skript- und Konfigurationsaudit auf Position 13 jetzt
+im expliziten [Level-0-Prüfpfad](gsdb-level0-preflight.md) gebunden.
+Die beiden Einstiege melden mit dem 15-Preset-Profil jeweils null offene
+Vorprüfpunkte. Das prüft die Voraussetzungen und die vorhandenen
+Lastenhefte. Für den praktischen Betrieb gelten die offenen
+Nachweise und Freigaben aus der Arbeitsreihenfolge.
+
+Der [Windows-Assurance-Lauf](https://github.com/hindermath/home-baseline/actions/runs/49807160736/job/153454203964)
+war für den zuvor geprüften PR-Head
+`d3e9e3934f26e0c64d39e433147aba9a1bfcb809` erfolgreich.
+[Dependabot-Pilot #415](https://github.com/hindermath/home-baseline/pull/415)
+lief am Head `e6abf47503a7f553e203bf2dd7d630875a9bf926` mit dem
+Collector erneut auf `BLOCK`. Die aktuelle Zustimmung und ein
+gebundener Projektbeleg fehlen. Die Prüfung umfasst 16 offene
+Dependabot-PRs.
+
+Safari stellte die Überschrift des Lernabschnitts, seine Unterüberschriften
+und die verlinkten Belege im Accessibility-Baum bereit. VoiceOver war bei der
+Stichprobe eingeschaltet. Die beobachteten Tastaturereignisse bestätigten
+weder eine Navigation im VoiceOver-Rotor noch dessen Text- oder Sprachausgabe.
+Die praktische Screenreader-Abnahme bleibt deshalb offen.
+
+*The preflight reported three items. Home Baseline now has an explicit
+[Level 0 preflight](gsdb-level0-preflight.md) with its mixed language and
+tooling scope, the container hardening requirements at item 7, and the
+planned script and configuration audit at item 13. Both entry points
+return zero open preflight items with the 15-preset profile. This checks
+prerequisites and the existing requirements. Operational evidence and
+approvals remain governed by the work order.*
+
+*The [Windows Assurance job](https://github.com/hindermath/home-baseline/actions/runs/49807160736/job/153454203964)
+passed for the prior PR head
+`d3e9e3934f26e0c64d39e433147aba9a1bfcb809`.
+[Dependabot pilot #415](https://github.com/hindermath/home-baseline/pull/415)
+returned `BLOCK` again at `e6abf47503a7f553e203bf2dd7d630875a9bf926`.
+Current approval and a bound project receipt are missing. The inventory
+contains 16 open Dependabot PRs.*
+
+*Safari exposed the learning section heading, its subheadings, and the
+evidence links in the accessibility tree. VoiceOver was enabled for the
+sample. The observed keyboard events did not confirm VoiceOver rotor
+navigation, captions, or spoken output. Practical screen reader acceptance
+remains open.*

@@ -14,7 +14,9 @@
         "docs/maintenance/dependabot-416-check-reconciliation.json",
         "docs/man/render-project-statistics.1.md",
         "docs/scripts/reference.md",
-        "docs/project-statistics.md"
+        "docs/project-statistics.md",
+        "docs/maintenance/gsdb-level0-preflight.md",
+        "docs/man/check-gsdb-self-assessment.1.md"
       ],
       "owner": "Repository Maintainer",
       "audiences": [
@@ -31,7 +33,7 @@
       "documentClass": "ActiveSemantic",
       "languageStrategy": "German first, followed by equivalent English instructions and evidence explanations.",
       "languagePartners": [],
-      "platformAndExampleProof": "Native macOS tests, read-only Linux container tests and observed GitHub pilot. Complete Windows, ABS-DD and GSDB evidence remain open.",
+      "platformAndExampleProof": "Native macOS check-only GSDB returns zero open items in both shells with the Level 0 source mode. Windows Assurance passed at the recorded prior PR head. Native Linux and VoiceOver outcomes are tracked separately.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "evidence": "docs/maintenance/dependabot-416-decision.md",
