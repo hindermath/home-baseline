@@ -160,5 +160,6 @@ class DependabotEvidenceTests(unittest.TestCase):
         self.assertEqual(collect(REPO, 42, answer)["decision"], "CANDIDATE")
 
     def test_rejects_malformed_repository_path_before_contacting_provider(self):
-        with self.assertRaises(ValueError):
-            collect("example/project/pulls", 42, lambda *_: self.fail("unexpected provider call"))
+        for repository in ("example/project/pulls", "missing-owner-separator", "example/..", "example/ä", "example/-/-"):
+            with self.subTest(repository=repository), self.assertRaises(ValueError):
+                collect(repository, 42, lambda *_: self.fail("unexpected provider call"))

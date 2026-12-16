@@ -5,6 +5,7 @@ import hashlib
 from datetime import datetime, timezone
 import json
 import re
+from string import ascii_letters, digits
 import subprocess
 from urllib.parse import quote
 
@@ -13,7 +14,7 @@ from .dependabot_decision import GATES, SHA, evaluate
 PROJECT_GATES = ("statistics", "actionPins", "contractTests", "gsdb", "absdd", "riskReview")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 POLICY_PATH = ".github/dependabot-evidence.json"
-REPOSITORY = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
+REPOSITORY_CHARACTERS = frozenset(ascii_letters + digits + "_.-")
 THREAD_QUERY = """
 query($owner:String!, $name:String!, $number:Int!, $endCursor:String) {
   repository(owner:$owner, name:$name) {
@@ -314,9 +315,10 @@ def owner_receipt(api, pull, repository, number, first, reviews):
 
 
 def collect(repository, number, api=github_api):
+    owner, separator, name = repository.partition("/") if isinstance(repository, str) else ("", "", "")
     if (
-        not isinstance(repository, str) or not REPOSITORY.fullmatch(repository)
-        or any(part in (".", "..") for part in repository.split("/"))
+        not separator or owner in ("", ".", "..") or name in ("", ".", "..")
+        or not REPOSITORY_CHARACTERS.issuperset(owner) or not REPOSITORY_CHARACTERS.issuperset(name)
         or type(number) is not int or number < 1
     ):
         raise ValueError("expected OWNER/REPO and a positive PR number")
