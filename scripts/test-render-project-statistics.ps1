@@ -61,7 +61,11 @@ function Invoke-TestProcess {
         $null = $startInfo.ArgumentList.Add($argument)
     }
     foreach ($key in $Environment.Keys) {
-        $startInfo.Environment[$key] = [string]$Environment[$key]
+        if ($null -eq $Environment[$key]) {
+            $null = $startInfo.Environment.Remove($key)
+        } else {
+            $startInfo.Environment[$key] = [string]$Environment[$key]
+        }
     }
 
     $process = [Diagnostics.Process]::new()
@@ -233,10 +237,11 @@ function Invoke-TestRenderer {
     param(
         [Parameter(Mandatory)][string]$Repository,
         [ValidateSet('pwsh', 'bash')][string]$EntryPoint = 'pwsh',
-        [string[]]$Options = @()
+        [string[]]$Options = @(),
+        [switch]$UseCommitDate
     )
 
-    $environment = @{ SOURCE_DATE_EPOCH = '1784455200' }
+    $environment = @{ SOURCE_DATE_EPOCH = if ($UseCommitDate) { $null } else { '1784455200' } }
     if ($EntryPoint -eq 'bash') {
         $bashRenderer = $script:BashRenderer
         $bashRepository = $Repository
@@ -367,6 +372,26 @@ try {
     Confirm-TestCondition -Condition (
         $currentPreviewPowerShell.StdOut -ceq $currentPreviewBash.StdOut
     ) -Message 'current Bash and PowerShell dry-run output is byte-identical'
+
+    $commitDateRepo = Initialize-TestRepository -Name 'commit-date'
+    $result = Invoke-TestRenderer -Repository $commitDateRepo -UseCommitDate -Options @('--json')
+    Confirm-TestCondition -Condition ($result.ExitCode -eq 0) -Message 'commit-date render succeeds'
+    $commitLedger = Join-Path $commitDateRepo 'docs/project-statistics.md'
+    Confirm-TestCondition -Condition ([IO.File]::ReadAllText($commitLedger).Contains('..2026-07-18')) `
+        -Message 'snapshot uses the counted commit date, not the current day'
+    Add-TestCommit -Repository $commitDateRepo -Message 'docs: render commit-date snapshot' `
+        -Date '2026-08-03T12:15:00+02:00'
+    $result = Invoke-TestRenderer -Repository $commitDateRepo -UseCommitDate `
+        -Options @('--check-only', '--json')
+    Confirm-TestCondition -Condition ($result.ExitCode -eq 0) `
+        -Message 'ledger-only commit in a later week does not cause drift'
+    [IO.File]::AppendAllText((Join-Path $commitDateRepo 'README.md'), "`nNew counted text.`n")
+    Add-TestCommit -Repository $commitDateRepo -Message 'docs: change counted source' `
+        -Date '2026-08-04T12:15:00+02:00'
+    $result = Invoke-TestRenderer -Repository $commitDateRepo -UseCommitDate `
+        -Options @('--check-only', '--json')
+    Confirm-TestCondition -Condition ($result.ExitCode -eq 1) `
+        -Message 'a later counted commit still causes drift'
 
     foreach ($bootstrapFile in @(
             'bootstrap-workspace.sh',

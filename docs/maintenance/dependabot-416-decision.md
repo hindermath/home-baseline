@@ -260,3 +260,115 @@ Explicitly reviewed non-applicability cannot be inferred solely from neutral/ski
 #419 reuses the same evidence contract; no competing governance. Full checkout
 remains blocked by TLS trust and unauthenticated gh; no bypass or manual ledger
 adjustment. Full native reproduction and acceptance remain open.
+
+## Einstieg und Auswertung / Getting started and assessment
+
+### Deutsch
+
+Du lernst, wie du die Belege für eine Änderung an einer Abhängigkeit liest.
+Eine Abhängigkeit ist ein Paket oder Werkzeug, das ein Projekt verwendet.
+Ein Pull Request (PR) schlägt eine Änderung vor. Der Head ist der aktuelle
+Commit des Vorschlags, die Base ist der aktuelle Stand des Zielbranches.
+
+Du brauchst Git, Python 3, PowerShell 7 für Profil 2 und die GitHub-CLI
+`gh`. Nutze für Live-Abfragen eine bereits berechtigte GitHub-Sitzung. Für
+die Übung reicht der festgehaltene [Pilotbefund](dependabot-416-pilot.json)
+oder der Test mit Beispieldaten:
+
+```sh
+python3 -m unittest discover -s scripts/tests -p test_dependabot_evidence.py
+```
+
+Der Test prüft unter anderem einen fehlenden Beleg und einen Check der
+falschen GitHub-App. Bei `OK` hat die Test-Sammlung bestanden.
+Ausbilder*innen und Ausbildungsbeauftragte können die Lernenden erklären
+lassen, welcher Beleg fehlt und warum auch ein grüner Check zum falschen
+Commit keine Freigabe ergibt.
+
+Mit Zugang zum Repository liefert der folgende Probelauf JSON. Er liest
+GitHub-Daten und protokolliert Blocker als Text.
+
+```sh
+python3 -m scripts.lib.dependabot_evidence hindermath/home-baseline 415
+```
+
+`BLOCK` und Exitcode 1 bedeuten, dass die Freigabevoraussetzungen nicht
+vollständig belegt sind. `http-403` bedeutet, dass der Zugriff auf eine
+Quelle fehlt. Geprüfte IDs, Schutzregeln, Checks und Workflow-Versuche stehen
+unter `observations`. Artefakt-Prüfsummen aus der GitHub-Antwort sind
+Beobachtungen. Die Prüfung des Artefaktinhalts gegen einen verbindlichen
+Projektvertrag bleibt separat. Der Statistik-Renderer nutzt regulär das
+Commit-Datum der letzten gezählten Änderung als Stichtag. Prüfe den Ledger
+mit `bash scripts/render-project-statistics.sh --repo . --check-only --json`.
+
+### English
+
+Learn how to read the evidence for a dependency update. A dependency is a
+package or tool the project uses. A pull request (PR) proposes a change.
+Its head is the current commit of the proposal. Its base is the current
+commit of the target branch.
+
+You need Git, Python 3, PowerShell 7 for Profile 2, and the GitHub CLI
+`gh`. Use a GitHub session that already has access for live queries.
+For a practice exercise, use the [recorded pilot](dependabot-416-pilot.json)
+or run the test with sample data:
+
+```sh
+python3 -m unittest discover -s scripts/tests -p test_dependabot_evidence.py
+```
+
+The test covers cases such as missing evidence and a check from the wrong
+GitHub app. `OK` means the test suite passed. Trainers and training
+coordinators can ask learners to identify which evidence is missing and
+explain why a successful check on the wrong commit cannot support approval.
+
+With repository access, the following dry run returns JSON. It reads
+GitHub data and reports blockers as text.
+
+```sh
+python3 -m scripts.lib.dependabot_evidence hindermath/home-baseline 415
+```
+
+`BLOCK` and exit code 1 mean the evidence does not establish all approval
+requirements. `http-403` means access to a source is missing. The checked
+IDs, protection settings, checks, and workflow attempts are in
+`observations`. Artifact digests returned by GitHub are observations.
+Verifying the artifact contents against a binding project contract is a
+separate step. The statistics renderer normally uses the commit date of the
+latest counted change as its cutoff. Check the ledger with
+`bash scripts/render-project-statistics.sh --repo . --check-only --json`.
+
+## Bindung der Projektbelege / Project evidence binding
+
+Der Zielbranch kann in `.github/dependabot-evidence.json` eine dedizierte
+GitHub-App als Aussteller festlegen. Der Collector liest die Datei vom
+exakten Base-Commit. Das Format Version 1 enthält `schemaVersion`, `issuer`
+mit numerischer `id` und `slug` sowie den erwarteten Check-Namen `context`.
+Ein gewöhnlicher GitHub-Actions-Check genügt für diese Rolle nicht.
+
+Der eindeutig zugeordnete, erfolgreiche Check der App trägt als JSON im
+Feld `output.summary` einen Beleg mit `schemaVersion`, `repository`, `pr`,
+`headSha`, `baseSha`, `updates` und `gates`. Für Statistik, Action-Pins,
+Vertragstests, GSDB, ABS-DD und Risikobewertung prüft der Aussteller die
+Quellen und die Artefaktinhalte. Jeder Eintrag nennt Status, Begründung,
+HTTPS-Quelle und SHA-256. Der Collector prüft die Identität des Ausstellers
+und bindet ausstellenden Check, Policy-Prüfsumme und Beleg an das Ergebnis.
+Eine fehlende Policy oder ein fehlender App-Beleg blockiert den Dry-Run.
+Ein vollständiger risikoarmer Fall kann `CANDIDATE` mit Exitcode 0 liefern.
+Die Freigabe und der eigentliche Merge bleiben eigene Schritte.
+
+*The target branch may designate a dedicated GitHub app in
+`.github/dependabot-evidence.json`. The collector reads the policy at the
+exact base commit. Version 1 contains `schemaVersion`, `issuer` with
+numeric `id` and `slug`, and the expected check name in `context`. A generic
+GitHub Actions check cannot act as this issuer.*
+
+*In `output.summary`, the uniquely matched successful app check carries JSON
+with `schemaVersion`, `repository`, `pr`, `headSha`, `baseSha`, `updates`, and
+`gates`. The issuer verifies the source and artifact contents for statistics,
+action pins, contract tests, GSDB, ABS-DD, and risk review. Each gate records
+its status, reason, HTTPS source, and SHA-256 digest. The collector verifies
+the issuer identity and binds the check, policy digest, and receipt to the
+result. Missing policy or app evidence blocks the dry run. A complete
+low-risk case can return `CANDIDATE` with exit code 0. Approval and the actual
+merge are separate steps.*

@@ -4,34 +4,38 @@
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Level-0 issue 416 draft assessment and isolated read-only evaluator prototype",
+      "scope": "Level-0 issue 416 draft, deterministic Profile 2 cutoff and GitHub dry-run evidence collection",
       "decision": "UpdateRequired",
-      "rationale": "Record verified drift and gate blockers, implement bounded dry-run prototype without activating governance.",
+      "rationale": "Explain the fixed statistics cutoff and the source, trust boundary, and use of the read-only collector.",
       "documents": [
         "docs/maintenance/dependabot-416-decision.md",
         "docs/maintenance/dependabot-416-pilot.json",
         "docs/maintenance/dependabot-416-inventory.json",
-        "docs/maintenance/dependabot-416-check-reconciliation.json"
+        "docs/maintenance/dependabot-416-check-reconciliation.json",
+        "docs/man/render-project-statistics.1.md",
+        "docs/scripts/reference.md",
+        "docs/project-statistics.md"
       ],
       "owner": "Repository Maintainer",
       "audiences": [
+        "First-year IT apprentices",
+        "Trainers and training coordinators",
         "Maintainers",
-        "AI agents",
         "Reviewers"
       ],
       "readerPaths": [
-        "Issue #416 -> decision draft -> pilot and inventory -> source/test"
+        "Issue #416 -> bilingual practice exercise -> dry-run output and observed pilot -> evidence binding"
       ],
       "canonicalSource": "Existing Constitution, Profile 2 renderer, dependency maintenance guide and exact-head GitHub findings",
-      "navigationImpact": "Draft only; official navigation and generated reference to be updated before acceptance.",
+      "navigationImpact": "Existing maintenance note provides the direct learner and reviewer entry points.",
       "documentClass": "ActiveSemantic",
-      "languageStrategy": "German first, equivalent English summary; full bilingual parity review pending",
+      "languageStrategy": "German first, followed by equivalent English instructions and evidence explanations.",
       "languagePartners": [],
-      "platformAndExampleProof": "20 isolated Python test methods passed in Linux cloud scratch (12 existing, 8 added); 16 exact-head check observations BLOCK; no full checkout/native or ABS-DD proof.",
+      "platformAndExampleProof": "Native macOS tests, read-only Linux container tests and observed GitHub pilot. Complete Windows, ABS-DD and GSDB evidence remain open.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "evidence": "docs/maintenance/dependabot-416-decision.md",
-      "risk": "Input data not authenticated by prototype; observations do not resolve required contexts or grant merge authority. All unknown gates block.",
+      "risk": "The collector requires a base-bound dedicated issuer for project evidence. The live pilot has no readable issuer policy or required approval.",
       "criticality": "Security",
       "reevaluationTrigger": "Changed head/base, policy, source, risk or evidence; before any activation."
     }
