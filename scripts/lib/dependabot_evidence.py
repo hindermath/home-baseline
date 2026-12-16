@@ -199,6 +199,23 @@ def review_evidence(api, repository, number):
     }
 
 
+def confirm_no_issuer_policy(api, repo, base):
+    """Distinguish a missing policy from GitHub hiding an inaccessible file."""
+    tree = api(f"{repo}/git/commits/{base}")["tree"]["sha"]
+    root = api(f"{repo}/git/trees/{tree}")
+    if root["truncated"] is not False:
+        raise EvidenceError("incomplete-base-tree")
+    github = [entry for entry in root["tree"] if entry["path"] == ".github"]
+    if github:
+        if len(github) != 1 or github[0]["type"] != "tree":
+            raise EvidenceError("invalid-base-tree")
+        directory = api(f"{repo}/git/trees/{github[0]['sha']}")
+        if directory["truncated"] is not False:
+            raise EvidenceError("incomplete-base-tree")
+        if any(entry["path"] == "dependabot-evidence.json" for entry in directory["tree"]):
+            raise EvidenceError("issuer-policy-unreadable")
+
+
 def project_evidence(api, repo, repository, number, first, runs):
     """Trust only a dedicated integration designated by the current base tree."""
     base = first["baseSha"]
@@ -207,7 +224,8 @@ def project_evidence(api, repo, repository, number, first, runs):
         file = api(f"{repo}/contents/{POLICY_PATH}?ref={base}")
     except EvidenceError as error:
         if str(error) == "http-404":
-            raise EvidenceError("no-readable-policy-on-base") from error
+            confirm_no_issuer_policy(api, repo, base)
+            raise EvidenceError("no-issuer-policy-on-base") from error
         raise
     if file["path"] != POLICY_PATH or file["type"] != "file" or file["encoding"] != "base64":
         raise EvidenceError("invalid-project-policy")
@@ -235,7 +253,17 @@ def project_evidence(api, repo, repository, number, first, runs):
     if summarize_run(check) != run:
         raise EvidenceError("project-check-changed")
     receipt = json.loads(check["output"]["summary"])
-    expected = {"repository": repository, "pr": number, "headSha": head, "baseSha": base}
+    verify_receipt(receipt, repository, number, first)
+    return {
+        "policySha256": hashlib.sha256(blob).hexdigest(),
+        "checkRunId": run["id"],
+        "receipt": receipt,
+    }
+
+
+def verify_receipt(receipt, repository, number, first):
+    expected = {"repository": repository, "pr": number,
+                "headSha": first["headSha"], "baseSha": first["baseSha"]}
     if receipt["schemaVersion"] != 1 or any(receipt[field] != value for field, value in expected.items()):
         raise EvidenceError("project-evidence-identity-mismatch")
     for gate in PROJECT_GATES:
@@ -248,11 +276,41 @@ def project_evidence(api, repo, repository, number, first, runs):
             or not DIGEST.fullmatch(proof["sha256"])
         ):
             raise EvidenceError(f"unverified-project-gate:{gate}")
-    return {
-        "policySha256": hashlib.sha256(blob).hexdigest(),
-        "checkRunId": run["id"],
-        "receipt": receipt,
-    }
+
+
+def owner_receipt(api, pull, repository, number, first, reviews):
+    """Reuse an existing, current owner approval carrying an explicit receipt."""
+    latest = {}
+    for review in sorted(reviews, key=lambda item: (item["submitted_at"] or "", item["id"])):
+        if review["state"] in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+            latest[review["login"]] = review
+    receipts = []
+    for review in latest.values():
+        if (
+            review["state"] != "APPROVED" or review["commit_id"] != first["headSha"]
+            or review["author_association"] != "OWNER"
+        ):
+            continue
+        record = api(f"{pull}/reviews/{review['id']}")
+        body = record.get("body") or ""
+        if not body.startswith("<!-- dependabot-project-evidence:v1 -->\n"):
+            continue
+        if (
+            any(record[field] != review[field] for field in ("id", "state", "commit_id", "author_association"))
+            or record["user"]["login"] != review["login"]
+        ):
+            raise EvidenceError("owner-approval-changed")
+        raw = body.split("\n", 1)[1].strip()
+        receipt = json.loads(raw)
+        verify_receipt(receipt, repository, number, first)
+        receipts.append({
+            "reviewId": review["id"],
+            "receiptSha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+            "receipt": receipt,
+        })
+    if len(receipts) != 1:
+        raise EvidenceError("missing-or-ambiguous-owner-receipt")
+    return receipts[0]
 
 
 def collect(repository, number, api=github_api):
@@ -327,7 +385,7 @@ def collect(repository, number, api=github_api):
     if permissions is not None and permissions.get("push") is not True:
         blockers.append("permission:write-authority-not-established")
     reviews = read("reviews", lambda: [
-        {field: review[field] for field in ("id", "state", "commit_id", "submitted_at")}
+        {field: review[field] for field in ("id", "state", "commit_id", "submitted_at", "author_association")}
         | {"login": review["user"]["login"]}
         for review in list_pages(f"{pull}/reviews?per_page=100", "id")
     ])
@@ -353,9 +411,15 @@ def collect(repository, number, api=github_api):
 
     read("changedFiles", get_files)
     read("workflowRuns", lambda: workflow_evidence(api, repo, head))
-    project = read("projectEvidence", lambda: project_evidence(
-        api, repo, repository, number, first, runs or [],
-    ))
+    def verified_project():
+        try:
+            return project_evidence(api, repo, repository, number, first, runs or [])
+        except EvidenceError as error:
+            if str(error) != "no-issuer-policy-on-base" or reviews is None:
+                raise
+            return owner_receipt(api, pull, repository, number, first, reviews)
+
+    project = read("projectEvidence", verified_project)
     if first["state"] != "open" or first["draft"] or first["mergeable"] is not True:
         blockers.append("identity:not-an-open-mergeable-pr")
     if first["author"] != "dependabot[bot]":

@@ -35,7 +35,7 @@
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "evidence": "docs/maintenance/dependabot-416-decision.md",
-      "risk": "The collector requires a base-bound dedicated issuer for project evidence. The live pilot has no readable issuer policy or required approval.",
+      "risk": "Project evidence requires a base-bound issuer or, where the base has no issuer policy, a current repository-owner approval carrying a bound receipt. The live pilot lacks the required approval.",
       "criticality": "Security",
       "reevaluationTrigger": "Changed head/base, policy, source, risk or evidence; before any activation."
     }

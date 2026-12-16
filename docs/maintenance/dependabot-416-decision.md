@@ -372,3 +372,20 @@ the issuer identity and binds the check, policy digest, and receipt to the
 result. Missing policy or app evidence blocks the dry run. A complete
 low-risk case can return `CANDIDATE` with exit code 0. Approval and the actual
 merge are separate steps.*
+
+Liegt laut vollständigem Base-Dateibaum keine Aussteller-Policy vor, kann der
+Collector eine bestehende GitHub-Zustimmung des Repository-Owners auswerten.
+Voraussetzung ist ein Beleg mit demselben JSON-Vertrag in der Zustimmung
+zum aktuellen Head. Die erste Zeile lautet
+`<!-- dependabot-project-evidence:v1 -->`, danach folgt das JSON. Der Owner
+prüft die verlinkten Eingaben und bestätigt den Beleg mit der Zustimmung.
+Der Dry-Run bindet die Review-ID und den SHA-256-Hash des Belegs. Bei
+fehlendem Zugriff auf eine vorhandene Policy bleibt die Auswertung blockiert.
+
+*If the complete base tree shows that no issuer policy exists, the collector
+can use an existing GitHub approval from the repository owner. The approval
+for the current head must contain a receipt using the same JSON contract.
+Its first line is `<!-- dependabot-project-evidence:v1 -->`, followed by the
+JSON. The owner verifies the linked inputs and attests to the receipt through
+the approval. The dry run binds the review ID and the receipt SHA-256 digest.
+An existing but inaccessible policy blocks the decision.*

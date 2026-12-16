@@ -108,6 +108,8 @@ class DependabotEvidenceTests(unittest.TestCase):
                       for gate in PROJECT_GATES},
         }
 
+        issuer_configured = True
+
         def answer(*args):
             endpoint = args[-1]
             if endpoint.endswith("/pulls/42"):
@@ -116,10 +118,16 @@ class DependabotEvidenceTests(unittest.TestCase):
                 return {"url": "https://api.github.com/protection"}
             if endpoint.endswith("/check-runs?filter=all&per_page=100"):
                 return [{"total_count": 1, "check_runs": [check]}]
+            if "/git/commits/" in endpoint:
+                return {"tree": {"sha": "d" * 40}}
+            if "/git/trees/" in endpoint:
+                return {"truncated": False, "tree": []}
             if endpoint.endswith("/check-runs/9"):
                 return check | {"output": {"summary": json.dumps(receipt)}}
             if "/contents/" in endpoint:
                 self.assertTrue(endpoint.endswith(f"?ref={BASE}"))
+                if not issuer_configured:
+                    raise EvidenceError("http-404")
                 return {"path": ".github/dependabot-evidence.json", "type": "file", "encoding": "base64",
                         "content": base64.b64encode(json.dumps(policy).encode()).decode()}
             if "/actions/runs" in endpoint:
@@ -129,9 +137,12 @@ class DependabotEvidenceTests(unittest.TestCase):
                     "reviewDecision": "APPROVED",
                     "reviewThreads": {"pageInfo": {"hasNextPage": False}, "nodes": []},
                 }}}}]
+            reviewer = {"id": 12, "state": "APPROVED", "commit_id": HEAD, "submitted_at": None,
+                        "user": {"login": "maintainer"}, "author_association": "OWNER"}
             if endpoint.endswith("/reviews?per_page=100"):
-                return [[{"id": 12, "state": "APPROVED", "commit_id": HEAD, "submitted_at": None,
-                          "user": {"login": "maintainer"}}]]
+                return [[reviewer]]
+            if endpoint.endswith("/reviews/12"):
+                return reviewer | {"body": '<!-- dependabot-project-evidence:v1 -->\n' + json.dumps(receipt)}
             if endpoint == f"repos/{REPO}":
                 return {"permissions": {"push": True}}
             return [[]]
@@ -145,6 +156,8 @@ class DependabotEvidenceTests(unittest.TestCase):
         app["slug"] = "github-actions"
         invalid_issuer = collect(REPO, 42, answer)
         self.assertIn("projectEvidence:invalid-project-policy", invalid_issuer["blockers"])
+        issuer_configured = False
+        self.assertEqual(collect(REPO, 42, answer)["decision"], "CANDIDATE")
 
     def test_rejects_malformed_repository_path_before_contacting_provider(self):
         with self.assertRaises(ValueError):
