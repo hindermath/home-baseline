@@ -1,5 +1,7 @@
 # GSDB-Vorprüfung für Home Baseline / Home Baseline GSDB preflight
 
+<div lang="de">
+
 ## Deutsch
 
 Home Baseline ist der Level-0-Quellklon für gemeinsame Werkzeuge. Für
@@ -31,6 +33,10 @@ pwsh -NoProfile -File scripts/check-gsdb-self-assessment.ps1 -Repo . -Level0Sour
 Der Modus liest die vorhandenen Quellen im selben Checkout und gibt die
 einzelnen Befunde als Text aus.
 
+</div>
+
+<div lang="en">
+
 ## English
 
 Home Baseline is the Level 0 source checkout for shared tooling. For #417,
@@ -49,3 +55,5 @@ exist. Their execution and acceptance require separate evidence.
 
 Use the commands above in the same source checkout. This read-only mode
 prints individual findings.
+
+</div>

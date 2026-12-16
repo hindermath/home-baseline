@@ -3,6 +3,8 @@
 Status: Draft, issue [#416](https://github.com/hindermath/home-baseline/issues/416), 2026-12-15.
 Scope: Level 0 policy clarification and read-only prototype; no activation, no merge authority.
 
+<div lang="de">
+
 ## Deutsch
 
 ### Ausgangslage und Entscheidung
@@ -139,6 +141,10 @@ kein stilles Ändern der Automation.
 - Maintainer: unabhängige fachliche und Security-Abnahme, Berechtigungsentscheidung
   und Freigabe der Ausweitung. Issue #416 bleibt offen.
 
+</div>
+
+<div lang="en">
+
 ## English
 
 Decision draft, not activated. Reuse the current dependency guide, constitution,
@@ -183,8 +189,11 @@ automation only after review, using live scope, highest-risk group evaluation
 and explicit BLOCK/ESCALATE/CANDIDATE outcomes. No automated merge,
 rollout, policy change, or closure is authorized by this draft.
 
+</div>
 
 ## Follow-up 2026-12-15 / Cloud-Nachprüfung
+
+<div lang="de">
 
 Deutsch: Die 16 PRs der Inventur wurden einzeln erneut abgerufen: alle sind offen,
 nicht gemerged, mit unverändertem Head/Base. Die [Check-Run-Nachprüfung](dependabot-416-check-reconciliation.json)
@@ -239,6 +248,10 @@ Merge-Regel. Der konkrete Profile-2-Reparatur- und native ABS-DD-Nachweis
 bleibt offen: HTTPS-Git-Checkout scheitert an TLS-Vertrauen, gh ist nicht
 angemeldet; kein bypass. Das Ledger wird nicht manuell angepasst.
 
+</div>
+
+<div lang="en">
+
 English: all 16 previously inventoried PRs remain open and unmerged with identical
 head/base. The linked report records 345 returned runs (216 success, 55 failure,
 50 cancelled, 16 neutral, 8 skipped), with check ID, app, exact head, state,
@@ -261,7 +274,11 @@ Explicitly reviewed non-applicability cannot be inferred solely from neutral/ski
 remains blocked by TLS trust and unauthenticated gh; no bypass or manual ledger
 adjustment. Full native reproduction and acceptance remain open.
 
+</div>
+
 ## Einstieg und Auswertung / Getting started and assessment
+
+<div lang="de">
 
 ### Deutsch
 
@@ -301,6 +318,10 @@ Projektvertrag bleibt separat. Der Statistik-Renderer nutzt regulär das
 Commit-Datum der letzten gezählten Änderung als Stichtag. Prüfe den Ledger
 mit `bash scripts/render-project-statistics.sh --repo . --check-only --json`.
 
+</div>
+
+<div lang="en">
+
 ### English
 
 Learn how to read the evidence for a dependency update. A dependency is a
@@ -338,7 +359,11 @@ separate step. The statistics renderer normally uses the commit date of the
 latest counted change as its cutoff. Check the ledger with
 `bash scripts/render-project-statistics.sh --repo . --check-only --json`.
 
+</div>
+
 ## Bindung der Projektbelege / Project evidence binding
+
+<div lang="de">
 
 Der Zielbranch kann in `.github/dependabot-evidence.json` eine dedizierte
 GitHub-App als Aussteller festlegen. Der Collector liest die Datei vom
@@ -357,6 +382,10 @@ Eine fehlende Policy oder ein fehlender App-Beleg blockiert den Dry-Run.
 Ein vollständiger risikoarmer Fall kann `CANDIDATE` mit Exitcode 0 liefern.
 Die Freigabe und der eigentliche Merge bleiben eigene Schritte.
 
+</div>
+
+<div lang="en">
+
 *The target branch may designate a dedicated GitHub app in
 `.github/dependabot-evidence.json`. The collector reads the policy at the
 exact base commit. Version 1 contains `schemaVersion`, `issuer` with
@@ -373,6 +402,10 @@ result. Missing policy or app evidence blocks the dry run. A complete
 low-risk case can return `CANDIDATE` with exit code 0. Approval and the actual
 merge are separate steps.*
 
+</div>
+
+<div lang="de">
+
 Liegt laut vollständigem Base-Dateibaum keine Aussteller-Policy vor, kann der
 Collector eine bestehende GitHub-Zustimmung des Repository-Owners auswerten.
 Voraussetzung ist ein Beleg mit demselben JSON-Vertrag in der Zustimmung
@@ -382,6 +415,10 @@ prüft die verlinkten Eingaben und bestätigt den Beleg mit der Zustimmung.
 Der Dry-Run bindet die Review-ID und den SHA-256-Hash des Belegs. Bei
 fehlendem Zugriff auf eine vorhandene Policy bleibt die Auswertung blockiert.
 
+</div>
+
+<div lang="en">
+
 *If the complete base tree shows that no issuer policy exists, the collector
 can use an existing GitHub approval from the repository owner. The approval
 for the current head must contain a receipt using the same JSON contract.
@@ -390,7 +427,11 @@ JSON. The owner verifies the linked inputs and attests to the receipt through
 the approval. The dry run binds the review ID and the receipt SHA-256 digest.
 An existing but inaccessible policy blocks the decision.*
 
+</div>
+
 ## Nachprüfung der Abnahme / Acceptance follow-up
+
+<div lang="de">
 
 Die GSDB-Vorprüfung meldete drei Punkte. Für Home Baseline sind der
 gemischte Sprach- und Werkzeugbestand, die Container-Härtung auf Position 7
@@ -416,6 +457,10 @@ Stichprobe eingeschaltet. Die beobachteten Tastaturereignisse bestätigten
 weder eine Navigation im VoiceOver-Rotor noch dessen Text- oder Sprachausgabe.
 Die praktische Screenreader-Abnahme bleibt deshalb offen.
 
+</div>
+
+<div lang="en">
+
 *The preflight reported three items. Home Baseline now has an explicit
 [Level 0 preflight](gsdb-level0-preflight.md) with its mixed language and
 tooling scope, the container hardening requirements at item 7, and the
@@ -437,3 +482,5 @@ evidence links in the accessibility tree. VoiceOver was enabled for the
 sample. The observed keyboard events did not confirm VoiceOver rotor
 navigation, captions, or spoken output. Practical screen reader acceptance
 remains open.*
+
+</div>
