@@ -1,4 +1,89 @@
-# ABS-DD Dependabot maintenance: decision draft / Entscheidungsentwurf
+# ABS-DD – Dependabot-Pflege / Dependabot maintenance
+
+## Abschluss für #416 / Closeout for #416
+
+<div lang="de">
+
+Am 16.12.2026 hat der Owner den positiven Pilotversuch verbindlich nach
+[#420](https://github.com/hindermath/home-baseline/issues/420) verlagert.
+Der Prüfer liest Daten und gibt eine Empfehlung. Automatische Freigaben
+bleiben ausgeschaltet. Die Kontosuche ergab nach der letzten Lieferung
+keine offenen Dependabot-PRs. Die 16 Einträge unten sind historische Daten.
+
+Beim [Statistik-Preset #20](https://github.com/hindermath/spec-kit-preset-project-statistics-governance/pull/20)
+war ein Fall manuell zu prüfen. Der Prüfer blockierte ihn wegen fehlender
+Belege und ungeklärter Schutzregeln. Damit gab es eine automatische
+Ablehnung, null Freigabeempfehlungen und eine manuelle Lieferung.
+Der Owner nahm das Action-Update aus dem Pilotversuch. Nach Prüfung des
+Hersteller-Tags, der Zustimmung und der neun erfolgreichen Plattformprüfungen
+(CodeQL neutral) erfolgte der Merge ohne Ausnahme von Schutzregeln.
+Weder #20 noch #415 belegt einen risikoarmen Patch.
+
+Für den Stand `c6ba0f7c9f5b9c7b7bf71198e8ddb6b2e8106ea5` bestanden
+26 GitHub-Prüfungen einschließlich [Windows Assurance](https://github.com/hindermath/home-baseline/actions/runs/49870828393/job/153680268597).
+Im freigegebenen lokalen Linux-ARM64-Image (Profil `all`, Kennungen unten)
+bestanden 60 Python-Tests, 150 Statistikprüfungen sowie die Werkzeug- und
+Härtungstests. Beide GSDB-Vorprüfungen meldeten null offene Punkte.
+Das Statistikprotokoll war aktuell. Das Image verwendet .NET SDK 11.0.101
+und die Laufzeiten 10.0.16 und 11.0.1. Grype meldete nach dem Neubau
+einen kritischen Treffer in einer Go-Moduldatei und 66 hohe Treffer.
+Die geprüften HTTP/2-Pfade zeigten keine betroffene Implementierung.
+Die Freigabe gilt nur für dieses Image. Die Befunde bleiben dokumentiert.
+
+In Safari 27.3 unter macOS 27.3 bestätigten die Sprachausgabe und die letzte
+VoiceOver-Ansage am selben Stand die Navigation mit der Tastatur. Im Rotor,
+der Liste der Seitenelemente, führte Control+Option+U über die Überschriften
+zu „Einstieg und Auswertung“ (Ebene 2) und danach zu den Sprachabschnitten
+(Ebene 3). Die Tabelle meldete drei Spalten und sechs Zeilen. Auf
+„NuGet/npm Patch“ folgte „Niedrig nur wenn“ mit dem richtigen Zellinhalt.
+Mit Anna allein klang Englisch deutsch. Mit Karen als zusätzlicher
+englischer Stimme wechselte die Aussprache automatisch zwischen beiden
+Absätzen. Die Einstellungen wurden wiederhergestellt. Die Stichprobe
+deckt WCAG 2.2, Kriterien 1.3.1, 1.3.2, 2.1.1, 3.1.2 und 4.1.2 ab.
+
+</div>
+
+<div lang="en">
+
+On 16 December 2026 the owner made the positive pilot a mandatory
+[follow-up in #420](https://github.com/hindermath/home-baseline/issues/420).
+The collector is read-only. Automatic approval stays disabled.
+The account search found no open Dependabot PRs after delivery.
+The 16 entries below are historical.
+
+Statistics preset #20 required one manual review. Missing evidence and
+unresolved protection checks led to one automatic block, zero approval
+recommendations and one manual delivery. The owner excluded the action
+update from the pilot. The upstream tag, approval and nine successful
+platform checks were verified. CodeQL was neutral. The merge required
+no bypass. Neither #20 nor #415 qualifies as a low-risk patch.
+
+At commit c6ba0f7c all 26 GitHub checks passed, including Windows Assurance.
+The approved local Linux ARM64 image (all profile) passed 60 Python tests,
+150 statistics assertions, toolchain and hardening tests. Both GSDB
+preflights returned zero open items. Statistics were current.
+The image uses .NET SDK 11.0.101 and runtimes 10.0.16 and 11.0.1.
+Grype still reported one critical match in a Go manifest and 66 high
+matches. The tested HTTP/2 paths showed no affected implementation.
+Approval covers only this image and retains the findings.
+
+On macOS 27.3 with Safari 27.3, speech and VoiceOver output confirmed
+keyboard navigation at the same commit. Control+Option+U opened the rotor,
+a list of page elements. Heading navigation reached the level 2 learning
+section and level 3 language headings. VoiceOver reported three columns
+and six rows and read the second column header with the correct value for
+the NuGet/npm patch row. English sounded German with Anna alone.
+Adding Karen enabled automatic switching between German and English
+paragraphs. Settings were restored. This samples WCAG 2.2 criteria
+1.3.1, 1.3.2, 2.1.1, 3.1.2 and 4.1.2.
+
+</div>
+
+- Image-ID / Image ID `291c18a12b33c2990c3b987b6dade61dc2e789d300d26dbe0b17e5cba665b536`
+- Manifest-Prüfsumme / Manifest digest `sha256:8c2315470d26d4bc2e2bf67464fd8b0e576735f75883e661bdf532bf0041c653`
+- Stückliste / Software bill of materials (SHA-256) `47d6be26d26b73e0f5c33fa1418964256b65f7d1ac7a89f1ac476b0338829839`
+
+## Historischer Entwurf / Historical draft
 
 Status: Draft, issue [#416](https://github.com/hindermath/home-baseline/issues/416), 2026-12-15.
 Scope: Level 0 policy clarification and read-only prototype; no activation, no merge authority.
@@ -442,7 +527,7 @@ An existing but inaccessible policy blocks the decision.*
 
 </div>
 
-## Nachprüfung der Abnahme / Acceptance follow-up
+## Frühere Nachprüfung / Earlier acceptance check
 
 <div lang="de">
 

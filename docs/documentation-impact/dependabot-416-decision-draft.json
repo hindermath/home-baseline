@@ -33,11 +33,11 @@
       "documentClass": "ActiveSemantic",
       "languageStrategy": "German first, followed by equivalent English instructions and evidence explanations.",
       "languagePartners": [],
-      "platformAndExampleProof": "Native macOS check-only GSDB returns zero open items in both shells with the Level 0 source mode. Windows Assurance passed at the recorded prior PR head. Native Linux and VoiceOver outcomes are tracked separately.",
+      "platformAndExampleProof": "Native macOS check-only GSDB returns zero open items in both shells with the Level 0 source mode. Windows Assurance passed at the recorded prior PR head. The decision records the approved ARM64 image, remaining findings and Safari VoiceOver sample at c6ba0f7c.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "evidence": "docs/maintenance/dependabot-416-decision.md",
-      "risk": "Project evidence requires a base-bound issuer or, where the base has no issuer policy, a current repository-owner approval carrying a bound receipt. The live pilot lacks the required approval.",
+      "risk": "Project evidence requires a base-bound issuer or, where the base has no issuer policy, a current repository-owner approval carrying a bound receipt. The mandatory positive pilot is tracked in #420. Automatic approval remains disabled.",
       "criticality": "Security",
       "reevaluationTrigger": "Changed head/base, policy, source, risk or evidence; before any activation."
     }
