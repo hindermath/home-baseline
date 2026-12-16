@@ -116,6 +116,13 @@ nachher: eine automatisch blockierte Entscheidung, null automatisch
 mergefähige Fälle, weiterhin menschliche erforderliche Prüfung. Keine
 behauptete Zeiteinsparung; ein tatsächlich risikoarmer grüner Pilot steht aus.
 
+Am 16.12.2026 hat der Maintainer #415 nach 26 erfolgreichen GitHub-Prüfungen
+einschließlich Windows Assurance ausdrücklich als Einzelupdate geliefert. Der
+Merge `24ef32be4ac6` und der anschließende Home-Runtime-Sync sind bestätigt.
+Die Änderung von `Microsoft.NET.Test.Sdk` auf 18.13.0 bleibt ein Minor-Update.
+Die Pilotprüfung sucht weiterhin ein vollständiges Beispiel der Risikoklasse
+„niedrig“.
+
 Lokaler isolierter Test (Linux-Cloud, Python 3, nicht ABS-DD):
 `python3 -m unittest discover -s scripts/tests -p test_dependabot_decision.py -v`
 12/12 Testmethoden erfolgreich, einschließlich aller 15 Gates mit fünf
@@ -181,6 +188,12 @@ BLOCKED by drift, missing review and other missing proof. Twelve isolated
 Linux-cloud test methods passed; native platform, ABS-DD and integration
 evidence remain open. No time-saving claim; one blocked decision, no approved
 merge. A genuinely low-risk successful pilot is still required.
+
+On 16 December 2026 the maintainer delivered #415 as a separately authorized
+update after 26 successful GitHub checks, including Windows Assurance. Merge
+`24ef32be4ac6` and the subsequent Home Runtime sync were verified. The change
+to `Microsoft.NET.Test.Sdk` 18.13.0 remains a minor update. The pilot still
+requires a complete example in the low-risk category.
 
 After formal acceptance, use existing MergeAndSync only with fresh identity,
 valid review, mandatory evidence and explicit authorization. Verify main
