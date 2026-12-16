@@ -188,9 +188,11 @@ ein impliziter Erfolg.
 | Plain UI | `--plain-ui` / `-PlainUi` | linearer textorientierter Assistent |
 | Headless | `--no-tui` / `-NoTui` oder andere Wartungsoption | Automation ohne interaktive Auswahl |
 
-Die drei UI-Schalter schließen sich gegenseitig aus. Fehlende Terminalfähigkeit,
-fehlendes .NET-10-SDK oder ein unsicherer Buildcache darf vor Engine-Start zum
-Plain-Fallback führen. Nach Engine-Start wird nie ein zweiter Engine-Prozess
+Die drei UI-Schalter schließen sich gegenseitig aus. Die erweiterte
+Terminaloberfläche benötigt .NET SDK 11 oder 10 zum Bauen und die .NET-10-
+Laufzeit zum Starten. Wenn eine Voraussetzung fehlt oder der Buildcache
+unsicher ist, kann der Ablauf vor dem Engine-Start zur linearen Ausgabe
+wechseln. Nach Engine-Start wird nie ein zweiter Engine-Prozess
 gestartet. Ein Fallback darf Darstellung reduzieren, aber keine Bestätigung,
 Sperre oder Berechtigung umgehen.
 
