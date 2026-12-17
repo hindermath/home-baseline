@@ -15,7 +15,8 @@
         "docs/examples/repository-templates/README.md",
         "docs/examples/repository-templates/agent.md",
         "docs/examples/repository-templates/guide.md",
-        "docs/examples/repository-templates/security.md"
+        "docs/examples/repository-templates/security.md",
+        "docs/scripts/embedded-scripts.md"
       ],
       "owner": "Level-0 Maintainer",
       "audiences": [
