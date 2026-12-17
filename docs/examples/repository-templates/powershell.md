@@ -1,5 +1,7 @@
 # PowerShell 7 für die Startprojekte / PowerShell 7 for the starters
 
+[Zielprüfungen und VoiceOver 1.0.1 / Target checks and VoiceOver 1.0.1](acceptance.md)
+
 [StackLab und SheetLab / StackLab and SheetLab](README.md) · [Labor / Lab](../../architecture/absdd-template-lab.md) · [Modul / Module](RepositoryTemplate.psm1)
 
 ## Deutsch

@@ -10,7 +10,7 @@ $Sources = @{
         Type='TokenKind'; Old='Pl0.Core'; Example='2+3'; Answer='5'
         Repo='TinyPl0'; Revision='57bef4054aac10c95b00480de3b30f3e8152ec3a'; Path='src/Pl0.Core/TokenKind.cs'
         Hash='313011769b1f6517d9ddd0d144a4222a9158850f33a5a71990357e61660b70bb'
-        Digest='a71bdb41d7ae2fcb3a53fec46a23d9b45db9010c6caaf28284681e7370f7822c'
+        Digest='1bea141ed074a7b2e33ad76fed4adc4ac3d6bd797f6660c8d5729b40f6953da9'
         Lab='LabTokens'; LabDigest='836812585253ff8dbb5d510ff73a9d25ee549eb38cf0e682ee251bf08473e2b1'
         Test='System.Enum.GetName(TokenKind.Plus) == "Plus" && TokenKind.Plus != TokenKind.Number'
     }
@@ -18,7 +18,7 @@ $Sources = @{
         Type='EvaluationResult'; Old='MicroCalc.Core.Formula'; Example='=A1+3'; Answer='13'
         Repo='TinyCalc'; Revision='702c328ef7d63078ca8f5ccb65fca5f54705d2b3'; Path='src/MicroCalc.Core/Formula/EvaluationResult.cs'
         Hash='b0c3d690cc06f447521831acb5bed93779fd7e8294f9e0bdfae2dd66a834d329'
-        Digest='f4ef963f17dece96f2e515fc19bfbac45277c17e326ef8cbb9469e5c3b534dcf'
+        Digest='4b161086bb7708c4d8d969a1ad42888f5eba7bca367ea16479e05cdd91060401'
         Lab='LabResults'; LabDigest='57c47e79d0589183c9313dbc365bb6341bbc04369d80f9162cc59b64b0257e49'
         Test='EvaluationResult.Ok(7,true) is { Success:true, Value:7, IsFormula:true } && EvaluationResult.Failed("x",2) is { Success:false, ErrorPosition:2 }'
     }
@@ -103,7 +103,7 @@ function Get-Payload($Config) {
     $code = Read-Text "$PSScriptRoot/$($source.Type).cs.txt"
     Assert-Hash $license $LicenseHash
     Assert-Hash $code $source.Hash
-    $metadata = [ordered]@{parameters=$c; version='1.0.0'} | ConvertTo-Json -Depth 4
+    $metadata = [ordered]@{parameters=$c; version='1.0.1'} | ConvertTo-Json -Depth 4
     $schema = 'scripts/config/project-statistics.schema.json'
     $files = @{
         LICENSE=$license
@@ -150,7 +150,11 @@ updates:
         $schema=Read-Text "$Base/$schema"
         'docs/project-statistics.config.json'=(Read-Text "$Base/scripts/templates/project-statistics.config.json.tmpl").Replace('__REPOSITORY_NAME__',$name).Replace('__THORSTEN_LINES_PER_DAY__','125')
     }
-    foreach ($file in 'App.csproj','.github/dependabot.yml') { $files[$file]=$files[$file].Replace("`r`n","`n") }
+    foreach ($lang in 'de','en') {
+        $rule = (Read-Text "$PSScriptRoot/$($c.kind).$lang.txt").Trim()
+        $files['README.md'] = $files['README.md'].Replace("__RULE_$($lang.ToUpperInvariant())__",$rule)
+    }
+    foreach ($file in 'App.csproj' ,'.github/dependabot.yml') { $files[$file]=$files[$file].Replace("`r`n","`n") }
     foreach ($file in $Agents) { $files[$file]="# $name`n`n"+(Read-Text "$PSScriptRoot/agent.md") }
     $tasks = @(
         @('RL-SE-Checklist-Selbstpruefung','Prüfe die Checklisten CL_01 bis CL_12 und belege jede Entscheidung.','Check CL_01 through CL_12 and document each decision.'),
@@ -258,7 +262,7 @@ param(
 )
     $root = (Get-Item -LiteralPath $Target -Force).FullName
     $meta = Read-Text "$root/template.json" | ConvertFrom-Json
-    if ($meta.parameters.profile -cne $ProfileId -or $meta.version -cne '1.0.0') { throw $ProfileId }
+    if ($meta.parameters.profile -cne $ProfileId -or $meta.version -cnotin @('1.0.0','1.0.1')) { throw $ProfileId }
     foreach ($dir in '.specify','docs/secure-development') {
         if (Test-Path -LiteralPath "$root/$dir") { throw "Bereits vorhanden / exists: $dir" }
     }

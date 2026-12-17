@@ -10,8 +10,8 @@ from tempfile import TemporaryDirectory
 from create import AGENTS, BASE, HERE, PROFILE, SOURCES, create, fingerprint, payload, validate
 
 EXPECTED = {
-    "compiler": "a71bdb41d7ae2fcb3a53fec46a23d9b45db9010c6caaf28284681e7370f7822c",
-    "calculator": "f4ef963f17dece96f2e515fc19bfbac45277c17e326ef8cbb9469e5c3b534dcf",
+    "compiler": "1bea141ed074a7b2e33ad76fed4adc4ac3d6bd797f6660c8d5729b40f6953da9",
+    "calculator": "4b161086bb7708c4d8d969a1ad42888f5eba7bca367ea16479e05cdd91060401",
 }
 
 

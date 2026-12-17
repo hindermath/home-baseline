@@ -56,7 +56,7 @@ def payload(c):
         "global.json": '{"sdk":{"version":"11.0.101","rollForward":"disable","allowPrerelease":false}}\n',
         "NuGet.Config": "<configuration><packageSources><clear/></packageSources></configuration>\n",
         ".gitignore": "bin/\nobj/\n.env\n",
-        "template.json": json.dumps({"version": "1.0.0", "parameters": c}, sort_keys=True, indent=2) + "\n",
+        "template.json": json.dumps({"version": "1.0.1", "parameters": c}, sort_keys=True, indent=2) + "\n",
         "App.csproj": f"""<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -83,7 +83,9 @@ updates:
     schedule:
       interval: weekly
 """,
-        "README.md": read("guide.md").replace("__NAME__", name).replace("__INPUT__", sample).replace("__ANSWER__", answer),
+        "README.md": read("guide.md").replace("__NAME__", name).replace("__INPUT__", sample).replace("__ANSWER__", answer)
+                     .replace("__RULE_DE__", read(c["kind"] + ".de.txt").strip())
+                     .replace("__RULE_EN__", read(c["kind"] + ".en.txt").strip()),
         "docs/project-statistics.md": f"""# {name}
 
 ## Gesamtstatistik / Overall Statistics

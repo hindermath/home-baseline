@@ -1,5 +1,7 @@
 # ABS-DD Repository Template Ecosystem
 
+[Zielprüfungen und VoiceOver 1.0.1 / Target checks and VoiceOver 1.0.1](../examples/repository-templates/acceptance.md)
+
 [Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · [Python und PowerShell 7 / Python and PowerShell 7](../examples/repository-templates/powershell.md)
 
 Stand / Date: 2026-12-17 · Modell / model 1.0 · [Prüfergebnisse / Test results](absdd-template-lab.md)
