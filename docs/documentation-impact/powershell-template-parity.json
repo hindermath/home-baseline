@@ -30,7 +30,7 @@
       "documentClass": "ActiveSemantic",
       "languageStrategy": "German then English within each document",
       "languagePartners": [],
-      "platformAndExampleProof": "macOS and isolated ABS-DD on ARM64. Eight Pester cases and both full runs. CI checks the three hosted systems.",
+      "platformAndExampleProof": "macOS and isolated ABS-DD on ARM64. Nine Pester cases and both full runs. CI checks the three hosted systems.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "evidence": "docs/examples/repository-templates/powershell.md",

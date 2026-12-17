@@ -94,3 +94,15 @@ Describe 'Startprojekte / starter projects' -ForEach @(
         }
     }
 }
+
+Describe 'Temporäre Ordner / temporary folders' {
+    It 'Entfernt schreibgeschützte Git-Objekte / removes read-only Git objects' {
+        $module = Get-Module RepositoryTemplate
+        $work = & $module { New-Scratch }
+        $file = New-Item -ItemType File -Path "$work/.git/objects/00/object" -Force
+        $file.IsReadOnly = $true
+        & $module { param($Path) Remove-Scratch $Path } $work
+        $work | Should -Not -Exist
+        { & $module { param($Path) Remove-Scratch $Path } "$TestDrive/unrelated" } | Should -Throw
+    }
+}

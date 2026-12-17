@@ -170,6 +170,14 @@ function New-Scratch {
     $path = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))
     return (New-Item -ItemType Directory -Path $path -ErrorAction Stop).FullName
 }
+function Remove-Scratch($Path) {
+    # Git objects can be read-only on Windows. Only remove our own temporary directories.
+    if ([IO.Path]::GetFileName($Path) -cnotmatch '^[a-f0-9]{32}$' -or
+        [IO.Path]::GetDirectoryName($Path) -ne [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath([IO.Path]::GetTempPath()))) {
+        throw 'Fremder Ordner / unexpected directory'
+    }
+    Remove-Item -LiteralPath $Path -Recurse -Force -ErrorAction Stop
+}
 function Write-Payload($Files,$Target) {
     $null = New-Item -ItemType Directory -Path $Target -ErrorAction Stop
     foreach ($key in $Files.Keys) {
@@ -289,7 +297,7 @@ param(
         }
         $resolution = Invoke-Tool $root @('specify','preset','resolve','dependency-audit-template')
         if ($resolution -notmatch 'security-governance') { throw $resolution }
-    } finally { [IO.Directory]::Delete($scratch,$true) }
+    } finally { Remove-Scratch $scratch }
 }
 # ---
 
@@ -364,7 +372,7 @@ param(
                 $null = Invoke-Tool $root ($app+('x'*65)) 2
                 $null = Invoke-Tool $root ($app+@('1','2')) 2
                 "$kind $attempt $digest"
-            } finally { [IO.Directory]::Delete($work,$true) }
+            } finally { Remove-Scratch $work }
         }
     }
 }
@@ -445,7 +453,7 @@ param(
                 Assert-Payload $root $files
                 Test-Build $root 'Lab.csproj'
                 "$($s.Lab) $attempt $($s.LabDigest)"
-            } finally { [IO.Directory]::Delete($work,$true) }
+            } finally { Remove-Scratch $work }
         }
     }
 }

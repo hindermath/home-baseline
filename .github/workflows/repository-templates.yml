@@ -36,7 +36,7 @@ jobs:
           Save-PSResource -Name Pester -Version 5.7.1 -Path $env:RUNNER_TEMP -TrustRepository
           Import-Module "$env:RUNNER_TEMP/Pester/5.7.1/Pester.psd1"
           $result = Invoke-Pester ./docs/examples/repository-templates/RepositoryTemplate.Tests.ps1 -PassThru
-          if ($result.Result -ne 'Passed' -or $result.PassedCount -lt 8) { throw 'Pester' }
+          if ($result.Result -ne 'Passed' -or $result.PassedCount -lt 9) { throw 'Pester' }
       - name: Verify native PowerShell governance and both applications
         shell: pwsh
         env:
