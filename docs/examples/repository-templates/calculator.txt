@@ -1,0 +1,27 @@
+using System.Globalization;
+using __NS__;
+
+// DE: A1 ist die erste Zelle. Die Formel addiert eine ganze Zahl.
+// EN: A1 is the first cell. The formula adds a whole number.
+static EvaluationResult Evaluate(string input)
+{
+    const string error = "Ungültige Eingabe / Invalid input";
+    if (input.Length > 64 || !input.StartsWith("=A1+", StringComparison.Ordinal))
+        return EvaluationResult.Failed(error, 1);
+    if (!int.TryParse(input.AsSpan(4), NumberStyles.None, CultureInfo.InvariantCulture, out int n))
+        return EvaluationResult.Failed(error, 5);
+    return EvaluationResult.Ok(10.0 + n, true);
+}
+
+if (args is ["--test"])
+    return Evaluate("=A1+3") is { Success: true, Value: 13, IsFormula: true } &&
+        Evaluate("=B1+3") is { Success: false, ErrorPosition: 1 } &&
+        Evaluate("=A1+x") is { Success: false, ErrorPosition: 5 } &&
+        !Evaluate("=A1+" + new string('0', 61)).Success ? 0 : 1;
+if (args is [var input] && Evaluate(input) is { Success: true } result)
+{
+    Console.WriteLine(result.Value.ToString(CultureInfo.InvariantCulture));
+    return 0;
+}
+Console.Error.WriteLine("Gib eine Formel wie =A1+3 ein. / Enter a formula such as =A1+3.");
+return 2;

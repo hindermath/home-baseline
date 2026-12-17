@@ -1,0 +1,3 @@
+Lies zuerst die Verfassung und die Sicherheitsregeln. Ändere nur dieses Projekt. Starte keine Lernreihe ohne Auftrag. Schreibe auf Deutsch und danach Englisch, etwa B2. Prüfe Tastatur und Textausgabe nach WCAG 2.2 AA. Teste mit `dotnet run -c Release -- --test`. Für Veröffentlichungen ist eine eigene Freigabe erforderlich.
+
+Read the constitution and security rules first. Scope changes to this project. Start training only on request. Write German first, then English at B2. Check keyboard and text output against WCAG 2.2 AA. Test with `dotnet run -c Release -- --test`. Publication requires separate approval.
