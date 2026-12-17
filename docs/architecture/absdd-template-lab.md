@@ -1,5 +1,7 @@
 # Vorlagenlabor / Template lab · 1.0
 
+[Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · `create.py`, `governance.py`, `qualify.py`
+
 [Modell / Model](absdd-repository-template-ecosystem.md) · [Inventur / Inventory](absdd-template-pilot-inventory.md) · [#418](https://github.com/hindermath/home-baseline/issues/418)
 
 ## Deutsch

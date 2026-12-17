@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "repository-template-starters",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Local compiler and formula template candidates",
+      "decision": "UpdateRequired",
+      "rationale": "Document use, validation and promotion boundaries for two new starters.",
+      "documents": [
+        "docs/architecture/absdd-repository-template-ecosystem.md",
+        "docs/architecture/absdd-template-lab.md",
+        "docs/scripts/README.md",
+        "docs/project-statistics.md",
+        "docs/examples/repository-templates/README.md",
+        "docs/examples/repository-templates/agent.md",
+        "docs/examples/repository-templates/guide.md",
+        "docs/examples/repository-templates/security.md"
+      ],
+      "owner": "Level-0 Maintainer",
+      "audiences": [
+        "Maintainers",
+        "AI agents",
+        "Reviewers"
+      ],
+      "readerPaths": [
+        "Architecture -> template starters -> tests"
+      ],
+      "canonicalSource": "Pinned MIT inputs and reviewed starter definitions",
+      "navigationImpact": "Architecture and script index link to the starter guide",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German then English within each document",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS and ABS-DD runs, CLI input and error text. Hosted workflows checked separately.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/examples/repository-templates/README.md",
+      "risk": "No hosting change or rollout. Local starters only.",
+      "criticality": "Normal",
+      "reevaluationTrigger": "New source commit, feature promotion, policy or payload change; before review/merge"
+    }
+  ]
+}
