@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "absdd-template-418",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Level-0 template model, inventory and isolated qualification",
+      "decision": "UpdateRequired",
+      "rationale": "Version the issue 418 model and scope-bound pilot assessment; no active policy change.",
+      "documents": [
+        "docs/architecture/absdd-repository-template-ecosystem.md",
+        "docs/architecture/absdd-template-pilot-inventory.md",
+        "docs/README.md",
+        "docs/README.en.md",
+        "docs/architecture/absdd-template-lab.md",
+        "docs/project-statistics.md"
+      ],
+      "owner": "Level-0 Maintainer",
+      "audiences": [
+        "Maintainers",
+        "AI agents",
+        "Reviewers"
+      ],
+      "readerPaths": [
+        "Documentation portal -> Architecture -> model -> pilot inventory -> review"
+      ],
+      "canonicalSource": "Issue #418, Constitution and exact pilot Git trees; #416 governs maintenance evidence",
+      "navigationImpact": "Architecture links to model and lab",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first and equivalent English in the same model and inventory; portals paired",
+      "languagePartners": [
+        "docs/README.md",
+        "docs/README.en.md"
+      ],
+      "platformAndExampleProof": "macOS and ABS-DD ARM64, four native host and four sandboxed .NET 11 runs. No product or screen reader qualification.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/architecture/absdd-template-lab.md",
+      "risk": "Partial component results only. No activation or rollout.",
+      "criticality": "Normal",
+      "reevaluationTrigger": "New source commit, feature promotion, policy or payload change; before review/merge"
+    }
+  ]
+}
