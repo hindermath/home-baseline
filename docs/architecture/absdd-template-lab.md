@@ -1,5 +1,7 @@
 # Vorlagenlabor / Template lab · 1.0
 
+[Zielprüfungen und VoiceOver 1.0.1 / Target checks and VoiceOver 1.0.1](../examples/repository-templates/acceptance.md)
+
 [Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · [Python und PowerShell 7 / Python and PowerShell 7](../examples/repository-templates/powershell.md)
 
 [Modell / Model](absdd-repository-template-ecosystem.md) · [Inventur / Inventory](absdd-template-pilot-inventory.md) · [#418](https://github.com/hindermath/home-baseline/issues/418)

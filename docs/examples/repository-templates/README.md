@@ -1,8 +1,10 @@
-# StackLab und SheetLab / StackLab and SheetLab · 1.0.0
+# StackLab und SheetLab / StackLab and SheetLab · 1.0.1
 
 [Qualifikationsvertrag / Qualification contract](../../architecture/absdd-repository-template-ecosystem.md) · [Vorversuch / Earlier experiment](../../architecture/absdd-template-lab.md) · [Tests / Tests](qualify.py)
 
 [PowerShell 7 – Anleitung und Vergleich / Instructions and comparison](powershell.md)
+
+[Technische Abnahme 1.0.1 / Technical acceptance 1.0.1](acceptance.md)
 
 ## Deutsch
 
@@ -25,7 +27,7 @@ Kopiere [compiler.json](compiler.json) oder [calculator.json](calculator.json) f
 
 Level 0 pflegt Generator, Regeln und Tests. Die jeweiligen Projektverantwortlichen prüfen die Herkunft. Vor einem Update den alten Stand samt lokalen Änderungen sichern, eine neue Instanz daneben erzeugen und Änderungen an Lizenz, Code, Presets und Aktionsversionen einzeln vergleichen. Wiederhole die Vollprüfung. Bei Abweichung die alte Instanz weiterverwenden. Kopiere keine Arbeitsaufträge oder alten Prüfergebnisse über den neuen Stand. Die erzeugte Statistik wird nach dem ersten lokalen Commit mit dem zentralen [Renderer](../../../scripts/render-project-statistics.sh) erstellt. Die Vollprüfung zeigt die Reihenfolge in Wegwerfkopien.
 
-Die beiden Starter sind Abnahmekandidaten. Die Prüfungen gelten für diese beiden Konfigurationen. Vor einer Freigabe als vollständige GitHub-Vorlage sind die eigenständige Prüfung des Ziel-Repositories, eine unabhängige Abnahme und die Entscheidung des Besitzers erforderlich. Bei fehlenden Nachweisen bleibt die Freigabe gesperrt.
+Die beiden privaten Prüf-Instanzen haben die Zielprüfungen und den unabhängigen technischen Review bestanden. Die menschliche Freigabe und die Aktivierung als GitHub-Vorlage stehen aus.
 
 ## English
 
@@ -48,7 +50,7 @@ Open each generated README. Use the keyboard to try the example, enter an invali
 
 Level 0 maintains the generator, rules and tests. Project owners check provenance. Before upgrading, save the old version and local changes, create a sibling instance and compare licences, code, presets and action versions individually. Repeat full checks. Keep the old instance if results differ. Never overwrite new intake or evidence with old records. Generate statistics with the central renderer after the first local commit. The full test demonstrates this sequence in disposable copies.
 
-These two configurations are acceptance candidates. Full hosting approval requires checks on the target repository, independent acceptance and an owner decision. Missing evidence blocks promotion.
+Both private instances passed target checks and independent technical review. Human approval and template activation are pending.
 
 ## Commands
 
@@ -61,7 +63,7 @@ for kind in compiler calculator; do
 done
 ```
 
-## Prüfnachweis / Evidence · 2026-12-17
+## Historischer Prüfnachweis 1.0.0 / Historical evidence 1.0.0 · 2026-12-17
 
 Codex · [Quelle / Source 6128f1b0](https://github.com/hindermath/home-baseline/commit/6128f1b0eee1c9114147b9a4dcdbbcc31b80f9d7) · [CI](../../../.github/workflows/repository-templates.yml) · [Sicherheit / Security](security.md) · [MIT](LICENSE)
 
