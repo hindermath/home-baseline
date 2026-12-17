@@ -1,6 +1,6 @@
 # ABS-DD Repository Template Ecosystem
 
-Stand / Date: 2026-12-15 · Modell / model: 0.1 (Entwurf / draft)
+Stand / Date: 2026-12-17 · Modell / model 1.0 · [Prüfergebnisse / Test results](absdd-template-lab.md)
 Owner: Level-0 Maintainer. [#418](https://github.com/hindermath/home-baseline/issues/418), [#416](https://github.com/hindermath/home-baseline/issues/416).
 [Bestandsaufnahme der Piloten / Pilot inventory](absdd-template-pilot-inventory.md).
 
@@ -8,7 +8,7 @@ Owner: Level-0 Maintainer. [#418](https://github.com/hindermath/home-baseline/is
 
 ### Zweck und Grenzen
 
-Dieses Modell beschreibt die geplante Vorlagenfamilie, nicht eine bereits freigegebene Vorlage. Eine Repository-Vorlage ist ein reproduzierbarer Startpunkt für ein neues Projekt. Sie ist weder eine Kopie der gesamten Arbeitshistorie noch ein Ersatz für die projektspezifische Architektur. Vor einer Umsetzung sind die [Constitution](../../constitution.md), der [Source-/Runtime-Vertrag](source-and-home-runtime.md) und die [Dokumentations-Governance](../documentation-governance.md) zu lesen. Nächste sichere Aktion: die Pilotinventur auf aktuelle Commits überprüfen und den unten stehenden Qualifikationsvertrag gemeinsam reviewen.
+Dieses Modell beschreibt die geplante Vorlagenfamilie, nicht eine bereits freigegebene Vorlage. Eine Repository-Vorlage ist ein reproduzierbarer Startpunkt für ein neues Projekt. Sie ist weder eine Kopie der gesamten Arbeitshistorie noch ein Ersatz für die projektspezifische Architektur. Vor einer Umsetzung sind die [Constitution](../../constitution.md), der [Source-/Runtime-Vertrag](source-and-home-runtime.md) und die [Dokumentations-Governance](../documentation-governance.md) zu lesen. Das Vorlagenlabor zeigt die geprüften Bausteine und die offenen Schritte vor einer Freigabe.
 
 ```mermaid
 flowchart TD
@@ -51,7 +51,7 @@ Textalternative: Level 0 (home-baseline) verwaltet die verbindlichen Standards u
 
 Die bereits vorhandenen Bootstrap-Skripte (`scripts/bootstrap-project.sh`, `scripts/bootstrap-project.ps1`) und der bestehende Preset-Katalog sind der Ausgangspunkt. GitHub-Template-Erzeugung, lokale Parametrisierung/Bootstrap und Spec-Kit-Einstieg sind getrennte Schritte. Das bestehende Pending-Lastenheft [Level-0-Checkout und Public-Template-Erstellung](../../Lastenheft_Level-0-Checkout-und-Public-Template-Erstellung.md) wird nicht gestartet oder dupliziert.
 
-### Qualifikationsvertrag – Vorschlag zur Abnahme
+### Qualifikationsvertrag
 
 | Stufe | Bedeutung | Nachweis |
 |---|---|---|
@@ -59,7 +59,7 @@ Die bereits vorhandenen Bootstrap-Skripte (`scripts/bootstrap-project.sh`, `scri
 | T2 Template Ready | Bereinigte, parametrisierbare Vorlage, reproduzierbarer Start | Versionsgebundener Payload, Parametervertrag, frische isolierte Instanz, Positiv-/Negativtests, kein Identitäts- oder Secret-Leak. |
 | T3 ABS-DD Qualified Template | T2 plus anwendbare ABS-DD-Qualitätsverträge erfüllt | Frische projektspezifische Build-, Test-, CI-, Security-/GSDB-, A11Y-, Statistik- und Spec-Kit-Evidenz, Review und Entscheidung. |
 
-T1 ist eine separate Hosting-Eigenschaft, keine Vorbedingung, die vor T2 aktiviert werden soll. T2/T3 sind unabhängig davon qualifizierbar. Fehlende, nicht überprüfbare oder veraltete Evidenz ist Open bzw. Blocked, niemals Pass. Ein N/A benötigt einen nachvollziehbaren Scope und Review. Kein Template wird in diesem Entwurf als qualifiziert eingestuft.
+T1 ist eine separate Hosting-Eigenschaft, keine Vorbedingung, die vor T2 aktiviert werden soll. T2/T3 sind unabhängig davon qualifizierbar. Fehlende, nicht überprüfbare oder veraltete Evidenz ist Open bzw. Blocked, niemals Pass. Ein N/A benötigt einen nachvollziehbaren Scope und Review. Kein Template wird durch dieses Modell als qualifiziert eingestuft.
 
 | ID | Prüfkriterium | Erwarteter Beleg / Negativfall |
 |---|---|---|
@@ -89,13 +89,13 @@ Empfehlung zur Entscheidung: zuerst isolierter Allowlist-Payload als Prototyp, �
 
 ### Purpose and boundaries
 
-This model describes a proposed family of repository templates, not approved templates. A template is a reproducible starting point for a new project, not a copy of the complete work history or a substitute for product architecture. Read the Constitution, source/runtime contract and documentation governance linked above. Next safe action: refresh the pilot inventory against current commits and review the qualification contract.
+This model describes a proposed family of repository templates, not approved templates. A template is a reproducible starting point for a new project, not a copy of the complete work history or a substitute for product architecture. Read the Constitution, source/runtime contract and documentation governance linked above. The template lab shows the components tested and remaining steps before approval.
 
 Text alternative to the diagram: Level 0 (home-baseline) owns standards and the shared building blocks: Spec Kit presets, agent integration, security and accessibility, CI/CD and Dependabot, statistics and evidence, architecture and tests. Specialised templates use the relevant blocks. The equal pilots are TinyPl0 (compiler construction) and TinyCalc (interpreter). Other candidates are InventarWorkerService (.NET worker services), TuiVision (text user interfaces), Show-CommandTui400 (PowerShell modules), absdd-image-sandbox (containers and build environments), Agent Operations Cockpit (agent orchestration), and Spec Kit presets (governance extensions). New projects receive only suitable blocks. Arrows describe conceptual dependencies, not automatic rollouts; pilot roles are conveyed in text as well as color.
 
 Level 0 owns the model, profiles, rules, bootstrap and shared criteria without duplicating governance. Level 1 composes workspaces; Level 2 owns domain architecture, product code, variant-specific contracts and current evidence. Template payloads consist of explicitly allowed, versioned files and parameters with provenance and licensing; old evidence cannot qualify a new instance. Reuse the existing Bash/PowerShell bootstrap and preset catalog. Hosting template creation, local parameterisation/bootstrap and Spec Kit entry are separate. Do not start or duplicate the pending Level 0 checkout/public template intake.
 
-### Proposed qualification contract
+### Qualification contract
 
 T1 (Template Enabled) means an approved hosting flag is active, verified by current repository metadata; it is not quality evidence or a prerequisite before T2. T2 (Template Ready) means a cleaned, parameterised template with reproducible isolated creation and positive/negative tests. T3 (ABS-DD Qualified Template) adds fresh applicable build, test, CI, security/GSDB, accessibility, statistics and Spec Kit evidence, review and decision. Unknown, stale or inaccessible evidence is Open/Blocked, never Pass. Justify and review N/A. No candidate is qualified by this draft.
 

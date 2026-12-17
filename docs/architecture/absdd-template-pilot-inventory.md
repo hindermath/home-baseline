@@ -1,10 +1,10 @@
 # Pilotinventur / pilot inventory – TinyPl0 and TinyCalc
 
-2026-12-15 · Review draft for [#418](https://github.com/hindermath/home-baseline/issues/418). [Architecture and qualification contract](absdd-repository-template-ecosystem.md).
+[Aktueller Prüfstand / Current results](absdd-template-lab.md) · Historischer Vergleich / Historical comparison 2026-12-15 · [#418](https://github.com/hindermath/home-baseline/issues/418). [Architecture and qualification contract](absdd-repository-template-ecosystem.md).
 
 ## Commitgebundene Ausgangslage / commit-bound baseline
 
-- [Home Baseline] (Level 0): [6f68b7b8e1721a360ec1e4a5a8ae879d3a8a9af1](https://github.com/hindermath/home-baseline/commit/6f68b7b8e1721a360ec1e4a5a8ae879d3a8a9af1)
+- Home Baseline (Level 0): [6f68b7b8e1721a360ec1e4a5a8ae879d3a8a9af1](https://github.com/hindermath/home-baseline/commit/6f68b7b8e1721a360ec1e4a5a8ae879d3a8a9af1)
 - TinyPl0: [6772e1428c12379d654e33acb56ef3b34b1b14a4](https://github.com/hindermath/TinyPl0/commit/6772e1428c12379d654e33acb56ef3b34b1b14a4)
 - TinyCalc: [94ca30fb60586936952f16471adb5c12d4aa7b92](https://github.com/hindermath/TinyCalc/commit/94ca30fb60586936952f16471adb5c12d4aa7b92)
 
