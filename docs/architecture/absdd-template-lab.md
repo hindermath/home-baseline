@@ -11,6 +11,8 @@ Am 17.12.2026 hat Codex beide vollständigen Dateibäume aus getrennten, flachen
 - **TinyPl0, 2.797 Dateien.** [TokenKind](https://github.com/hindermath/TinyPl0/blob/57bef4054aac10c95b00480de3b30f3e8152ec3a/src/Pl0.Core/TokenKind.cs) unterscheidet Zeichenarten wie Plus und Zahl. LabTokens prüft Namen und Unterschied. Die Begrenzung der Fehlermeldungen im [Parser](https://github.com/hindermath/TinyPl0/blob/57bef4054aac10c95b00480de3b30f3e8152ec3a/src/Pl0.Core/Pl0Parser.cs) bleibt projektspezifisch. Der Maintainer muss vor einer Übernahme die Eingabegrenzen und die Paketbindung der virtuellen Maschine prüfen.
 - **TinyCalc, 2.493 Dateien.** [EvaluationResult](https://github.com/hindermath/TinyCalc/blob/702c328ef7d63078ca8f5ccb65fca5f54705d2b3/src/MicroCalc.Core/Formula/EvaluationResult.cs) trennt Wert und Fehlerposition. LabResults prüft beide Fälle. Die [Wiederherstellung des Terminals](https://github.com/hindermath/TinyCalc/blob/702c328ef7d63078ca8f5ccb65fca5f54705d2b3/src/MicroCalc.Tui/TerminalStateLease.cs) gehört zur Bedienoberfläche. Der Maintainer muss Abbruch, Tastatur und Screenreader getrennt testen.
 
+**Sicherheit.** Auf macOS trennen temporäre Ordner nur die Dateien. Dieser Host-Test ist kein isolierter Sicherheitsnachweis. Der Code läuft mit deinen Rechten und kann auf Dateien, Prozesse und Netzwerk zugreifen. Prüfe vorab den Beispielcode und beide Quelldateien. Verwende für die isolierte Wiederholung ausschließlich den freigegebenen ABS-DD-Container ohne Netzwerk, mit schreibgeschützten Quellen und beschreibbarem temporärem Speicher. Stelle die Klone vor dem Containerstart bereit.
+
 **Durchführung.** In einem leeren Ordner neben dem Home-Baseline-Klon die unten genannten Pilotklone anlegen. Aus der Wurzel von Home Baseline das geprüfte Python-Beispiel ausführen, wie unten gezeigt. Git liest nur die genannten Commits. Je Durchgang entstehen fünf Dateien in einem neuen temporären Ordner ohne Git-Historie, Remote oder Paketquellen. Nach dem Test wird er gelöscht. Vergleiche die vier Ausgabezeilen paarweise. Bei Fehlern stoppen und Quelle, Lizenz und Änderungen prüfen. Ausbildende lassen erklären, warum eine fehlende Lizenz trotz erfolgreichem Build die Übernahme verhindert.
 
 **Befund je Pilot.** Pass gilt nur für den genannten Versuch. Offen bedeutet, dass ein Beleg fehlt und die Freigabe gesperrt bleibt.
@@ -41,6 +43,8 @@ On 17 December 2026 Codex inspected both complete file trees in separate shallow
 
 - **TinyPl0, 2,797 files.** LabTokens checks the name of the plus token and distinguishes it from a number. The parser limits diagnostic messages. Its maintainer must test input limits and virtual machine package compatibility separately.
 - **TinyCalc, 2,493 files.** LabResults checks the value on success and the error position on failure. The interface owns terminal recovery. Its maintainer must test interruption, keyboard use and screen readers separately. The source links above identify both revisions.
+
+**Safety.** On macOS temporary folders separate files only. This host test supplies no sandbox evidence. Code runs with your permissions and can access files, processes and the network. Review the example and both source files first. For isolated reproduction use only the approved ABS-DD container with networking disabled, read-only sources and writable temporary storage. Prepare clones before starting the container.
 
 **Instructions.** Use a clean parent folder with Home Baseline and the two sibling clones shown below. From the Home Baseline root, run the reviewed Python example as shown. Git reads only the listed revisions. Each run creates five files in a fresh temporary directory without history, remote or package feeds and removes it afterwards. Compare the four output lines in pairs. Stop on errors and review source, licence and changes. Trainers can ask why a missing licence blocks reuse even if the build succeeds.
 
@@ -153,6 +157,9 @@ for repo,rev,path,source,old,name,test in [
             for marker in (b"SECRET_TEST",old.encode()):
                 reject("identity",verify,dict(files,**{"Module.cs":marker}),baseline)
             reject("drift",verify,dict(files,**{"Program.cs":b""}),baseline)
+            sdk = check_output(["dotnet","--version"],cwd=root,text=True).strip()
+            if sdk != "11.0.101":
+                raise RuntimeError(f"SDK 11.0.101 required, found {sdk}")
             run(["dotnet","run","--project","Lab.csproj","-c","Release","--disable-build-servers"],
                 cwd=root,check=True,env=dict(os.environ,DOTNET_CLI_TELEMETRY_OPTOUT="1"))
             print(name,i+1,baseline,flush=True)
