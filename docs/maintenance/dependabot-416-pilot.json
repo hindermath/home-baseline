@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "0.1-draft",
+  "mode": "dry-run-only",
+  "repository": "hindermath/home-baseline",
+  "pr": 415,
+  "headSha": "e6abf47503a7f553e203bf2dd7d630875a9bf926",
+  "baseSha": "6f68b7b8e1721a360ec1e4a5a8ae879d3a8a9af1",
+  "updates": [
+    {
+      "ecosystem": "nuget",
+      "dependency": "Microsoft.NET.Test.Sdk",
+      "from": "18.12.0",
+      "to": "18.13.0",
+      "risk": "review",
+      "scope": "test-only; lockfile changes",
+      "securityRelevant": false
+    }
+  ],
+  "affectedContracts": [
+    "Maintenance TUI tests",
+    "ASCII Statistics Profile 2",
+    "GSDB applicability and evidence"
+  ],
+  "gates": {
+    "identity": "pass",
+    "statistics": "fail",
+    "checks": "fail",
+    "rulesets": "pass",
+    "branchProtection": "unknown",
+    "review": "fail",
+    "threads": "pass",
+    "conflicts": "pass",
+    "permission": "unknown",
+    "mergeQueue": "unknown",
+    "actionPins": "unknown",
+    "contractTests": "unknown",
+    "gsdb": "unknown",
+    "absdd": "unknown",
+    "riskReview": "unknown"
+  },
+  "sources": [
+    "https://github.com/hindermath/home-baseline/pull/415",
+    "https://github.com/hindermath/home-baseline/actions/runs/49220375804/job/151420391395",
+    "https://github.com/hindermath/home-baseline/actions/runs/49220375809",
+    "https://github.com/hindermath/home-baseline/actions/runs/49220375852"
+  ],
+  "observationDate": "2026-12-15",
+  "decision": "BLOCK",
+  "reason": "CI statistics drift, missing approval and missing required evidence; manual browser observation does not supply repeatable automated gate evidence."
+}

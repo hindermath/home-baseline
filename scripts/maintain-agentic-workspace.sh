@@ -294,23 +294,28 @@ PY
 }
 
 run_enhanced_ui() {
-  local project platform fingerprint cache_parent cache_dir entry metadata temporary=""
+  local project platform fingerprint cache_parent cache_dir entry metadata sdk_version runtimes temporary=""
   local build_lock acquired=0 attempt=0
   if [ ! -t 0 ] || [ ! -t 1 ] || [ "${TERM:-}" = "dumb" ]; then
     warn "Erweiterte TUI nicht verfügbar; lineare Ausgabe wird verwendet / enhanced TUI unavailable; using plain output"
     run_plain_ui
     return $?
   fi
-  command -v dotnet >/dev/null 2>&1 || {
-    warn ".NET 10 fehlt; lineare Ausgabe wird verwendet / .NET 10 is missing; using plain output"
+  sdk_version=''
+  if command -v dotnet >/dev/null 2>&1; then
+    sdk_version="$(dotnet --version 2>/dev/null)" || sdk_version=''
+  fi
+  if [[ "$sdk_version" != 11.* && "$sdk_version" != 10.* ]]; then
+    warn ".NET SDK 11 oder 10 fehlt; lineare Ausgabe wird verwendet / .NET SDK 11 or 10 is missing; using plain output"
     run_plain_ui
     return $?
-  }
-  [[ "$(dotnet --version 2>/dev/null || true)" = 10.* ]] || {
-    warn ".NET-10-SDK fehlt; lineare Ausgabe wird verwendet / .NET 10 SDK is missing; using plain output"
+  fi
+  runtimes="$(dotnet --list-runtimes 2>/dev/null)" || runtimes=''
+  if [[ ! "$runtimes" =~ (^|[[:space:]])Microsoft\.NETCore\.App[[:space:]]10\.0\. ]]; then
+    warn ".NET-10-Laufzeit fehlt; lineare Ausgabe wird verwendet / .NET 10 runtime is missing; using plain output"
     run_plain_ui
     return $?
-  }
+  fi
   project="${SOURCE_ROOT}/scripts/lib/maintenance-tui/src/HomeBaseline.MaintenanceTui/HomeBaseline.MaintenanceTui.csproj"
   platform="$(tui_platform_id)" || {
     warn "Plattform wird nicht unterstützt / platform is unsupported"

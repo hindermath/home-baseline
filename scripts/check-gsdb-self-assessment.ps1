@@ -6,6 +6,10 @@ Checks GSDB readiness and prepares a Spec Kit intake.
 .PARAMETER PresetProfile
 DE: Profil explizit waehlen; sonst Registry-Eintrag, danach Katalogstandard.
 EN: Explicit profile; otherwise registry entry, then catalog default.
+.PARAMETER Level0Source
+DE: Prueft diesen Home-Baseline-Quellklon mit vorhandenen Intakes.
+EN: Checks this Home Baseline source checkout with its existing intakes.
+Requires one explicit Repo, PresetProfile and CheckOnly.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -14,6 +18,7 @@ param(
     [string]$PresetProfile = '',
     [string]$HomeDir = $HOME,
     [switch]$CheckOnly,
+    [switch]$Level0Source,
     [switch]$FailOnOpen
 )
 
@@ -195,7 +200,9 @@ function Invoke-GsdbRepoCheck {
     Assert-SdhSafeManagedDestination -Repo $Repository -RelativePath 'Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md'
 
     $projectName = Split-Path -Leaf $Repository
-    $registryEntry = Get-RegistryEntryForRepo -RegistryPath $Registry -Root $HomeDir -Repository $Repository
+    $registryEntry = if (-not $Level0Source) {
+        Get-RegistryEntryForRepo -RegistryPath $Registry -Root $HomeDir -Repository $Repository
+    }
     $registryLevel = if ($registryEntry) { [string]$registryEntry.level } else { '' }
     $registryLanguage = if ($registryEntry) { [string]$registryEntry.primaryLanguage } else { '' }
     $registryMslStatus = if ($registryEntry) { [string]$registryEntry.mslStatus } else { '' }
@@ -205,6 +212,7 @@ function Invoke-GsdbRepoCheck {
     } elseif (-not $language -and $registryLanguage) {
         $language = $registryLanguage
     }
+    if ($Level0Source) { $language = 'Bash, PowerShell, Python, C#/.NET' }
     if (-not $language) { $language = 'unknown' }
 
     Write-Host "## $Repository"
@@ -250,7 +258,10 @@ function Invoke-GsdbRepoCheck {
         $open++
     }
 
-    if (($registryLevel -eq '1') -or ($registryMslStatus -eq 'n/a') -or ($language -eq 'none')) {
+    if ($Level0Source) {
+        $open += Test-RepoPath $Repository $lines 'MSL-/Tooling-Mix' `
+            'docs/maintenance/gsdb-level0-preflight.md' 'Level-0-Tooling dokumentieren'
+    } elseif (($registryLevel -eq '1') -or ($registryMslStatus -eq 'n/a') -or ($language -eq 'none')) {
         Add-ReportRow $lines 'N/A' 'MSL-Status' '~/.home-baseline/level2-repository-registry.json' 'Koordinations- oder Nicht-Implementierungsrepo' '-'
     } elseif ($registryMslStatus -eq 'msl-mixed-tooling') {
         Add-ReportRow $lines 'OK' 'MSL-Status' '~/.home-baseline/level2-repository-registry.json' 'Registry dokumentiert GSDB-relevanten MSL-/Tooling-Mix' '-'
@@ -312,14 +323,20 @@ function Invoke-GsdbRepoCheck {
     }
 
     $open += Test-GsdbIntakePath $Repository $lines 'RL-SE-/Checklist-Selbstpruefungs-Intake' 'Lastenheft_RL-SE-Checklist-Selbstpruefung.md' 'Intake vorbereiten'
-    if ($registryLevel -eq '1') {
+    if ($Level0Source) {
+        $open += Test-GsdbIntakePath $Repository $lines 'Level-0-Container-Hardening-Intake' `
+            'Lastenheft_Secure-Development-Container-Hardening.md' 'Position 7 pruefen'
+    } elseif ($registryLevel -eq '1') {
         Add-ReportRow $lines 'N/A' 'Secure-Development-Hardening-Intake' 'Lastenheft_Secure-Development-Hardening.md' 'Koordinationsrepo ohne eigene Implementierungshaertung' '-'
     } else {
         $open += Test-GsdbIntakePath $Repository $lines 'Secure-Development-Hardening-Intake' 'Lastenheft_Secure-Development-Hardening.md' 'Intake vorbereiten'
     }
     $gsdbIntake = 'Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md'
     $gsdbIntakeMissing = $false
-    if ((Test-GsdbIntakePath $Repository $lines 'GSDB-Spec-Kit-Intensivpruefungs-Intake' $gsdbIntake 'durch diesen Checker erzeugen lassen') -ne 0) {
+    if ($Level0Source) {
+        $open += Test-GsdbIntakePath $Repository $lines 'Level-0-Skript-und-Konfigurations-GSDB-Audit' `
+            'Lastenheft_Script-and-Config-GSDB-Pruefung.md' 'Position 13 pruefen'
+    } elseif ((Test-GsdbIntakePath $Repository $lines 'GSDB-Spec-Kit-Intensivpruefungs-Intake' $gsdbIntake 'durch diesen Checker erzeugen lassen') -ne 0) {
         $open++
         $gsdbIntakeMissing = $true
     }
@@ -330,6 +347,9 @@ function Invoke-GsdbRepoCheck {
     $lines.Add("- Offene Punkte / Open findings: $open")
     $lines.Add('- Naechster Schritt / Next step: `Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md` spaeter manuell mit `/speckit-specify` starten, wenn die intensive Pruefung erfolgen soll.')
 
+    if ($Level0Source) {
+        $lines | Where-Object { $_ -match '^\| (OK|Open|N/A) \|' } | ForEach-Object { Write-Host $_ }
+    }
     if ($CheckOnly) {
         Write-Host "  check-only: Bericht und Intake nicht geschrieben; Open=$open"
     } elseif ($WhatIfPreference) {
@@ -340,7 +360,9 @@ function Invoke-GsdbRepoCheck {
         Write-Host '  geschrieben: docs/security/gsdb-self-assessment.md'
     }
 
-    Write-GsdbIntake -Repository $Repository -ProjectName $projectName
+    if (-not $Level0Source) {
+        Write-GsdbIntake -Repository $Repository -ProjectName $projectName
+    }
     if ($CheckOnly) {
         Write-Host '  check-only: Lastenheft_Abarbeitungsreihenfolge.md nicht aktualisiert'
     } else {
@@ -358,6 +380,16 @@ function Invoke-GsdbRepoCheck {
     return $open
 }
 
+if ($Level0Source) {
+    if (-not $CheckOnly -or $Repo.Count -ne 1 -or -not $PresetProfile) {
+        throw 'Level 0 requires one explicit repository, profile and check-only mode.'
+    }
+    $sourceRoot = (Resolve-Path -LiteralPath (Join-Path $ScriptDir '..')).Path
+    $targetRoot = (Resolve-Path -LiteralPath (Resolve-HBPath $Repo[0])).Path
+    if ($sourceRoot -cne $targetRoot) {
+        throw 'Level 0 requires the checkout that supplied this checker.'
+    }
+}
 if (-not $Registry) { $Registry = Get-DefaultRegistry }
 $Registry = Resolve-HBPath $Registry
 $HomeDir = Resolve-HBPath $HomeDir
