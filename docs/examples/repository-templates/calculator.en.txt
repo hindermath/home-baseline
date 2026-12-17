@@ -1,0 +1,1 @@
+Start with `=A1+` and enter one number. Cell A1 holds the value 10.

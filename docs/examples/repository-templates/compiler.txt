@@ -38,5 +38,5 @@ if (args is [var input] && Evaluate(input) is int result)
     Console.WriteLine(result);
     return 0;
 }
-Console.Error.WriteLine("Gib ganze Zahlen wie 2+3 ein. / Enter whole numbers such as 2+3.");
+Console.Error.WriteLine("Gib eine Summe wie 2+3 ohne Minuszeichen ein. / Enter a sum such as 2+3 without minus signs.");
 return 2;
