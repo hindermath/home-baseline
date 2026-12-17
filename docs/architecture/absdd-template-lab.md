@@ -1,6 +1,6 @@
 # Vorlagenlabor / Template lab · 1.0
 
-[Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · `create.py`, `governance.py`, `qualify.py`
+[Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · [Python und PowerShell 7 / Python and PowerShell 7](../examples/repository-templates/powershell.md)
 
 [Modell / Model](absdd-repository-template-ecosystem.md) · [Inventur / Inventory](absdd-template-pilot-inventory.md) · [#418](https://github.com/hindermath/home-baseline/issues/418)
 
@@ -77,6 +77,20 @@ The lab uses only the .NET standard library. File restrictions and rejection tes
 - SHA-256 vor Build / before build, Dateiname / filename + NUL + SHA-256 (binär / binary), sortiert / sorted. Keine Instanz-Commits / no instance commits.
 - LabTokens `836812585253ff8dbb5d510ff73a9d25ee549eb38cf0e682ee251bf08473e2b1`
 - LabResults `57c47e79d0589183c9313dbc365bb6341bbc04369d80f9162cc59b64b0257e49`
+
+### PowerShell 7
+
+DE: Lege die beiden unten genannten Klone separat neben dem Home-Baseline-Klon an. Der Befehl liest nur die festgelegten Commits. Die vier Ausführungen nutzen temporäre Projektordner. Die Sicherheitshinweise für Host und ABS-DD gelten auch hier.
+
+EN: Place the two separate clones listed below beside the Home Baseline clone. The command reads only the pinned commits. Four runs use temporary project folders. The same host and ABS-DD safety guidance applies.
+
+```powershell
+$lab = './docs/examples/repository-templates/Test-TemplateLab.ps1'
+& $lab -SourceParent .. -WhatIf
+& $lab -SourceParent ..
+```
+
+### Python
 
 ```bash
 git clone https://github.com/hindermath/TinyPl0.git ../TinyPl0
