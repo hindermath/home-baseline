@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "name": "StackLab",
+  "namespace": "School.StackLab",
+  "package": "School.StackLab.Core",
+  "owner": "example",
+  "remote": "https://github.com/example/StackLab",
+  "visibility": "private",
+  "platform": "net11.0",
+  "profile": "standard-eight-governance-presets"
+}

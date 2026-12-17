@@ -1,0 +1,42 @@
+using System.Globalization;
+using __NS__;
+
+// DE: Erst den Ausdruck in Befehle übersetzen, dann auf dem Stapel ausführen.
+// EN: Compile the expression into instructions, then execute them on a stack.
+static int? Evaluate(string input)
+{
+    if (input.Length > 64) return null;
+    var code = new List<(TokenKind Kind, int Operand)>();
+    var terms = input.Split('+');
+    for (int i = 0; i < terms.Length; i++)
+    {
+        if (!int.TryParse(terms[i], NumberStyles.None, CultureInfo.InvariantCulture, out int n))
+            return null;
+        code.Add((TokenKind.Number, n));
+        if (i > 0) code.Add((TokenKind.Plus, 0));
+    }
+    var stack = new Stack<int>();
+    foreach (var instruction in code)
+    {
+        if (instruction.Kind == TokenKind.Number) stack.Push(instruction.Operand);
+        else
+        {
+            long sum = (long)stack.Pop() + stack.Pop();
+            if (sum > int.MaxValue) return null;
+            stack.Push((int)sum);
+        }
+    }
+    return stack.Pop();
+}
+
+if (args is ["--test"])
+    return Evaluate("2+3+4") == 9 && Evaluate("0") == 0 &&
+        Evaluate("2+") == null && Evaluate("2147483647+1") == null &&
+        Evaluate(new string('0', 65)) == null ? 0 : 1;
+if (args is [var input] && Evaluate(input) is int result)
+{
+    Console.WriteLine(result);
+    return 0;
+}
+Console.Error.WriteLine("Gib ganze Zahlen wie 2+3 ein. / Enter whole numbers such as 2+3.");
+return 2;

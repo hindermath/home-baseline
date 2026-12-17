@@ -1,0 +1,32 @@
+name: Template tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-22.04, windows-2022]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '11.0.101'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - run: python docs/examples/repository-templates/qualify.py
+      - name: Install pinned Spec Kit for instance checks
+        if: runner.os == 'Linux'
+        run: python -m pip install 'git+https://github.com/github/spec-kit.git@464d57fe30c72e9a88d279cc49834539ec989c03'
+      - name: Check both new repositories, presets, GSDB and statistics
+        if: runner.os == 'Linux'
+        run: python docs/examples/repository-templates/qualify.py --full

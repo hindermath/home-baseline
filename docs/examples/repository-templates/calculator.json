@@ -1,0 +1,11 @@
+{
+  "kind": "calculator",
+  "name": "SheetLab",
+  "namespace": "School.SheetLab",
+  "package": "School.SheetLab.Core",
+  "owner": "example",
+  "remote": "https://github.com/example/SheetLab",
+  "visibility": "private",
+  "platform": "net11.0",
+  "profile": "standard-eight-governance-presets"
+}

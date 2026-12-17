@@ -164,6 +164,9 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/scripts/bash/create-new-feature.sh` | `.specify` |
 | `.specify/scripts/bash/setup-plan.sh` | `.specify` |
 | `.specify/scripts/bash/update-agent-context.sh` | `.specify` |
+| `docs/examples/repository-templates/create.py` | `docs` |
+| `docs/examples/repository-templates/governance.py` | `docs` |
+| `docs/examples/repository-templates/qualify.py` | `docs` |
 | `docs/learning-units/datasets/generate-secure-trader-dataset.py` | `docs` |
 | `specs/011-documentation-reality-audit/tests/test_documentation_audit.py` | `specs` |
 | `specs/011-documentation-reality-audit/tools/collect_documentation_audit.py` | `specs` |
