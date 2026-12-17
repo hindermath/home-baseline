@@ -1,6 +1,6 @@
 # Skripte / Scripts
 
-[Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · `create.py`, `governance.py`, `qualify.py`
+[Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · [Python und PowerShell 7 / Python and PowerShell 7](../examples/repository-templates/powershell.md)
 
 Dieser Ordner ist der zentrale Einstiegspunkt fuer alle ausfuehrbaren
 Werkzeuge der Home Baseline. Die Referenz ist bilingual, aus dem Git-Index

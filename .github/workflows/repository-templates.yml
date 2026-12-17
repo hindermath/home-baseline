@@ -8,7 +8,7 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -25,8 +25,47 @@ jobs:
           python-version: '3.14'
       - run: python docs/examples/repository-templates/qualify.py
       - name: Install pinned Spec Kit for instance checks
-        if: runner.os == 'Linux'
         run: python -m pip install 'git+https://github.com/github/spec-kit.git@464d57fe30c72e9a88d279cc49834539ec989c03'
       - name: Check both new repositories, presets, GSDB and statistics
         if: runner.os == 'Linux'
         run: python docs/examples/repository-templates/qualify.py --full
+      - name: Compare PowerShell and Python starters
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Save-PSResource -Name Pester -Version 5.7.1 -Path $env:RUNNER_TEMP -TrustRepository
+          Import-Module "$env:RUNNER_TEMP/Pester/5.7.1/Pester.psd1"
+          $result = Invoke-Pester ./docs/examples/repository-templates/RepositoryTemplate.Tests.ps1 -PassThru
+          if ($result.Result -ne 'Passed' -or $result.PassedCount -lt 9) { throw 'Pester' }
+      - name: Verify native PowerShell governance and both applications
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: ./docs/examples/repository-templates/Test-RepositoryTemplate.ps1 -Full
+      - name: Compare the two lab implementations at pinned public revisions
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lab = Join-Path $env:RUNNER_TEMP 'lab419'
+          $source = Join-Path $lab 'source'
+          $null = New-Item -ItemType Directory -Path $source -Force
+          $repos = @{
+            TinyPl0='57bef4054aac10c95b00480de3b30f3e8152ec3a'
+            TinyCalc='702c328ef7d63078ca8f5ccb65fca5f54705d2b3'
+          }
+          foreach ($repo in $repos.Keys) {
+            $path = Join-Path $lab $repo
+            git init -q $path
+            if ($LASTEXITCODE) { throw $repo }
+            git -C $path fetch --no-tags --depth=1 "https://github.com/hindermath/$repo.git" $repos[$repo]
+            if ($LASTEXITCODE) { throw $repo }
+          }
+          $native = ./docs/examples/repository-templates/Test-TemplateLab.ps1 -SourceParent $lab
+          $doc = Get-Content ./docs/architecture/absdd-template-lab.md -Raw
+          $code = [regex]::Match($doc, '(?ms)^```python\r?\n(.+?)^```').Groups[1].Value
+          Push-Location $source
+          try {
+            $reference = $code | python -B -
+            if ($LASTEXITCODE -or $reference.Count -ne 4 -or $native.Count -ne 4 -or
+                (Compare-Object $reference $native -CaseSensitive)) { throw 'Lab parity' }
+          } finally { Pop-Location }

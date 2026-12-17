@@ -2,6 +2,8 @@
 
 [Qualifikationsvertrag / Qualification contract](../../architecture/absdd-repository-template-ecosystem.md) · [Vorversuch / Earlier experiment](../../architecture/absdd-template-lab.md) · [Tests / Tests](qualify.py)
 
+[PowerShell 7 – Anleitung und Vergleich / Instructions and comparison](powershell.md)
+
 ## Deutsch
 
 Diese lokalen Vorlagen richten sich ab dem ersten Ausbildungsjahr an Fachinformatiker*innen, IT-System-Elektroniker*innen, Kaufleute für IT-System-Management und Kaufleute für Digitalisierungsmanagement.

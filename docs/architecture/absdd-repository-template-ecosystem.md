@@ -1,6 +1,6 @@
 # ABS-DD Repository Template Ecosystem
 
-[Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · `create.py`, `governance.py`, `qualify.py`
+[Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · [Python und PowerShell 7 / Python and PowerShell 7](../examples/repository-templates/powershell.md)
 
 Stand / Date: 2026-12-17 · Modell / model 1.0 · [Prüfergebnisse / Test results](absdd-template-lab.md)
 Owner: Level-0 Maintainer. [#418](https://github.com/hindermath/home-baseline/issues/418), [#416](https://github.com/hindermath/home-baseline/issues/416).

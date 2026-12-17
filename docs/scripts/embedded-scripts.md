@@ -166,7 +166,12 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/scripts/bash/update-agent-context.sh` | `.specify` |
 | `docs/examples/repository-templates/create.py` | `docs` |
 | `docs/examples/repository-templates/governance.py` | `docs` |
+| `docs/examples/repository-templates/Initialize-TemplateGovernance.ps1` | `docs` |
+| `docs/examples/repository-templates/New-RepositoryTemplate.ps1` | `docs` |
 | `docs/examples/repository-templates/qualify.py` | `docs` |
+| `docs/examples/repository-templates/RepositoryTemplate.Tests.ps1` | `docs` |
+| `docs/examples/repository-templates/Test-RepositoryTemplate.ps1` | `docs` |
+| `docs/examples/repository-templates/Test-TemplateLab.ps1` | `docs` |
 | `docs/learning-units/datasets/generate-secure-trader-dataset.py` | `docs` |
 | `specs/011-documentation-reality-audit/tests/test_documentation_audit.py` | `specs` |
 | `specs/011-documentation-reality-audit/tools/collect_documentation_audit.py` | `specs` |

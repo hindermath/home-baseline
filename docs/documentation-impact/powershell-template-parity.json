@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "powershell-template-parity",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "PowerShell 7 parity for lab and starter projects",
+      "decision": "UpdateRequired",
+      "rationale": "Document native PowerShell use and differential verification for #419 and #421.",
+      "documents": [
+        "docs/architecture/absdd-repository-template-ecosystem.md",
+        "docs/architecture/absdd-template-lab.md",
+        "docs/scripts/README.md",
+        "docs/examples/repository-templates/README.md",
+        "docs/examples/repository-templates/powershell.md",
+        "docs/scripts/embedded-scripts.md",
+        "docs/project-statistics.md"
+      ],
+      "owner": "Level-0 Maintainer",
+      "audiences": [
+        "Maintainers",
+        "AI agents",
+        "Reviewers"
+      ],
+      "readerPaths": [
+        "Architecture -> template starters -> tests"
+      ],
+      "canonicalSource": "Pinned lab sources, Python starter contract and native PowerShell module",
+      "navigationImpact": "Architecture, lab, script index and starters link to bilingual PowerShell instructions",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German then English within each document",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS and isolated ABS-DD on ARM64. Nine Pester cases and both full runs. CI checks the three hosted systems.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/examples/repository-templates/powershell.md",
+      "risk": "No hosting change or rollout. Local starters only.",
+      "criticality": "Normal",
+      "reevaluationTrigger": "New source commit, feature promotion, policy or payload change; before review/merge"
+    }
+  ]
+}
