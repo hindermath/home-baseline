@@ -175,8 +175,8 @@ class MaintenanceContractTests(unittest.TestCase):
         specification.loader.exec_module(module)
         manifest = module.load_manifest(CONFIG / "agentic-workspace-fleet.json")
         targets = manifest["targets"]
-        self.assertEqual(len(targets), 49)
-        self.assertEqual(sum(item["kind"] == "git-repository" for item in targets), 49)
+        self.assertEqual(len(targets), 52)
+        self.assertEqual(sum(item["kind"] == "git-repository" for item in targets), 52)
         self.assertEqual(sum(item["kind"] == "collection" for item in targets), 0)
         self.assertEqual(
             sum(item["maintenanceClass"] == "canonical-fleet" for item in targets),
@@ -188,17 +188,17 @@ class MaintenanceContractTests(unittest.TestCase):
                 and item["maintenanceClass"] == "preset"
                 for item in targets
             ),
-            12,
+            15,
         )
         self.assertEqual(
             1 + sum(item["kind"] == "git-repository" for item in targets),
-            50,
+            53,
             "Level 0 plus manifest Git targets define the freshness barrier.",
         )
 
-    def test_fleet_preset_repositories_match_managed_twelve_preset_profile(self) -> None:
+    def test_fleet_preset_repositories_match_fifteen_sources(self) -> None:
         manifest = read_json(CONFIG / "agentic-workspace-fleet.json")
-        profile = read_json(CONFIG / "spec-kit-model-routing-governance-presets.json")
+        profile = read_json(CONFIG / "spec-kit-constitution-governance-presets.json")
 
         baseline = next(
             item for item in manifest["targets"] if item["id"] == "spec-kit-preset-projects"
@@ -224,7 +224,19 @@ class MaintenanceContractTests(unittest.TestCase):
             for item in profile["presets"]
         }
 
-        self.assertEqual(len(profile["presets"]), 12)
+        self.assertEqual(len(profile["presets"]), 15)
+        self.assertEqual(len(preset_targets), 15)
+        assignments = {
+            row["repositoryId"]: row["profileId"]
+            for row in read_json(CONFIG / "ci-budget-profiles.json")["assignments"]
+        }
+        for item in preset_targets:
+            with self.subTest(target=item["id"]):
+                self.assertEqual(item["level"], 2)
+                self.assertEqual(item["defaultBranch"], "main")
+                self.assertEqual(item["forge"], "github")
+                self.assertEqual(assignments[item["id"]], "public-preset")
+                self.assertEqual(item["path"].split("/")[-1], item["remote"].split("/")[-1].removesuffix(".git"))
         self.assertEqual(declared_remotes, managed_remotes)
         self.assertEqual(declared_paths, managed_paths)
 
