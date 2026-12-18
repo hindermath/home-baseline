@@ -1,5 +1,5 @@
-<!-- 2026-12-18 1.23.0 to 1.23.1. DE: Sicherere Elternpfade in Constitution Governance.
-EN: Safer parent paths in Constitution Governance. Impact: pin and guidance. -->
+<!-- 2026-12-18 1.23.0 to 1.23.1. DE: Geprüfte Dateizugriffe in Constitution Governance.
+EN: Validated file access in Constitution Governance. Impact: pin and guidance. -->
 <!-- Fleet profile amendment 2026-12-18, 1.22.0 to 1.23.0.
 DE: Fleet-Standard auf 15 Presets erweitert. Frühere Profile bleiben verfügbar.
 EN: Expanded the fleet default to 15 presets. Legacy profiles remain available.
@@ -1055,7 +1055,7 @@ workspace family consists of:
 
 | Preset | Version | Priority | Scope |
 |---|---:|---:|---|
-| `constitution-governance` | `v0.1.4` | `5` | constitution creation, review and updates with trusted parent provenance |
+| `constitution-governance` | `v0.1.5` | `5` | constitution creation, review and updates with trusted parent provenance |
 | `security-governance` | `v0.7.5` | `10` | secure development, MSL, language-specific secure coding, SSDF, ASVS, SBOM/VEX/SLSA, AI-SBOM, CRA/regulatory applicability |
 | `secure-development-assurance-governance` | `v0.1.11` | `15` | source-bound security evidence and review gates |
 | `architecture-governance` | `v0.6.6` | `20` | secure architecture, STRIDE/CAPEC, Zero Trust, SAMM, S-ADR, BSI C3A cloud autonomy, BSI C5 cloud assurance |
