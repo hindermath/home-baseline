@@ -1551,3 +1551,49 @@ sdh_prepare_repo() {
   SDH_PREPARE_REASON="MSL erkannt: $language"
   return 0
 }
+
+# Resolve exactly one clean PR checkout. Secure Trader is sandbox-only.
+sdh_pr_target() {
+  python3 - "$1" "$2" "${3:-}" <<'PY'
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+source, target_id, series = sys.argv[1:]
+config = Path(source) / "scripts/config"
+fleet = json.loads((config / "agentic-workspace-fleet.json").read_text(encoding="utf-8"))
+context = json.loads((config / "maintenance-execution-contexts.json").read_text(encoding="utf-8"))
+matches = [row for row in fleet["targets"] if row["id"] == target_id and row["active"]
+           and row["kind"] == "git-repository" and row["maintenanceClass"] == "canonical-fleet"]
+if len(matches) != 1:
+    sys.exit("Unbekanntes Ziel / Unknown fleet target")
+row = matches[0]
+parts = row["path"].split("/")
+if len(parts) != row["level"] or any(not p or p in (".", "..") or "\\" in p
+                                    or not p.isprintable() for p in parts):
+    sys.exit("Unsicherer Pfad / Unsafe target path")
+mounts = {m["host"]: m["container"] for m in context["mounts"]}
+if series and (parts[0] != series + "Projects" or parts[0] not in mounts):
+    sys.exit("Falsche Lernreihe / Series mismatch")
+if parts[0] in mounts:
+    if source != context["source"]:
+        sys.exit("Sandbox erforderlich / Sandbox required")
+    root = Path(mounts[parts[0]]).joinpath(*parts[1:])
+else:
+    root = Path.home().resolve().joinpath(*parts)
+if root.resolve() != root or (root / ".git").is_symlink() or not (root / ".git").is_dir():
+    sys.exit("Unsicheres Ziel / Unsafe checkout")
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+
+base = "refs/remotes/origin/" + row["defaultBranch"]
+if (git("remote", "get-url", "origin") != row["remote"]
+        or not git("branch", "--show-current").startswith("codex/")
+        or git("rev-parse", "HEAD") != git("rev-parse", "--verify", base)
+        or git("status", "--porcelain", "--untracked-files=all")):
+    sys.exit("Sauberer PR-Zweig am Ursprung erforderlich / Clean PR branch at origin required")
+print(root)
+PY
+}

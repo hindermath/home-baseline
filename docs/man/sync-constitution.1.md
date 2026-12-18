@@ -20,6 +20,10 @@ Das Skript verteilt die kanonische `~/constitution.md` in alle erkannten Level-1
 
 *The script distributes the canonical `~/constitution.md` into all detected level-1 workspaces. `--dry-run` shows the planned copy operations, `--yes` skips the confirmation.*
 
+Die erste Überschrift `# Constitution vX.Y.Z` bestimmt die Version. Vorangestellte Änderungsvermerke zählen nicht. Für projektspezifische Verfassungen die gemeinsamen Abschnitte im PR zusammenführen. Der Vollabgleich ersetzt die ganze Datei.
+
+*The first `# Constitution vX.Y.Z` heading sets the version. Leading amendment notes are ignored. Merge shared sections in a PR for project-specific constitutions. Full sync replaces the entire file.*
+
 ## OPTIONS
 
 | Bash | PowerShell | Bedeutung / Meaning |

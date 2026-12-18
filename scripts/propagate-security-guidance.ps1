@@ -14,6 +14,10 @@
     Für eine vollständige native PowerShell-Implementierung: TODO (separate Aufgabe).
     For a full native PowerShell implementation: TODO (separate task).
 
+.PARAMETER PrTarget
+    Genau ein sauberer codex/-Zweig, kein Commit oder Push.
+    Select one clean codex/ branch without committing or pushing.
+
 .PARAMETER DryRun
     Vorschau ohne Schreiben / Preview without writing.
 
@@ -39,6 +43,8 @@
 
 [CmdletBinding(SupportsShouldProcess)]
 param(
+    [ValidatePattern('^[a-z0-9][a-z0-9-]*$')]
+    [string]$PrTarget,
     [switch]$DryRun,
     [switch]$OnlyLevel1,
     [switch]$OnlyConstitution,
@@ -72,6 +78,7 @@ A full native PowerShell implementation is planned (TODO).
 }
 
 $args_to_pass = @()
+if ($PrTarget) { $args_to_pass += @('--pr-target', $PrTarget) }
 if ($DryRun)            { $args_to_pass += '--dry-run' }
 if ($OnlyLevel1)        { $args_to_pass += '--only-level1' }
 if ($OnlyConstitution)  { $args_to_pass += '--only-constitution' }
@@ -85,5 +92,5 @@ if ($WhatIfPreference) {
     exit 0
 }
 
-wsl bash -c $bashCmd
+wsl --exec bash -c 'exec bash "$HOME/scripts/propagate-security-guidance.sh" "$@"' bash @args_to_pass
 exit $LASTEXITCODE

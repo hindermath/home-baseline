@@ -40,6 +40,7 @@ SERIES="SecureCaseTracker"        # Registry-/Verzeichnis-Token (ohne Bindestric
 FILE_SERIES=""                    # Datei-Praefix (mit Bindestrich); leer => aus SERIES ableiten
 REGISTRY="${HOME_DIR}/.home-baseline/level2-repository-registry.json"
 
+PR_TARGET=""
 DRY_RUN=0
 NO_PUSH=0
 VERBOSE=0
@@ -55,6 +56,7 @@ PUSH_FAILURES=0
 
 while [ $# -gt 0 ]; do
   case "${1:-}" in
+    --pr-target) PR_TARGET="${2:?Fleet-ID erforderlich / required}"; shift ;;
     --dry-run)   DRY_RUN=1 ;;
     --no-push)   NO_PUSH=1 ;;
     --shared-guides-only) SHARED_GUIDES_ONLY=1 ;;
@@ -67,6 +69,7 @@ while [ $# -gt 0 ]; do
       cat <<USAGE
 Verwendung / Usage: $(basename -- "$0") [OPTIONEN]
 
+  --pr-target ID   Ein Sandbox-Ziel, JSON-Inventar auf stdin / one sandbox target, JSON on stdin
   --dry-run        Vorschau ohne Schreiben / Preview without writing
   --no-push        Committen ohne Push / Commit without pushing
   --shared-guides-only
@@ -112,7 +115,7 @@ if [ ! -d "$SRC_UNITS" ]; then
   echo "Fehler / Error: Quelle nicht gefunden / source not found: $SRC_UNITS" >&2
   exit 1
 fi
-if [ ! -f "$REGISTRY" ]; then
+if [ -z "$PR_TARGET" ] && [ ! -f "$REGISTRY" ]; then
   echo "Fehler / Error: Registry nicht gefunden / registry not found: $REGISTRY" >&2
   exit 1
 fi
@@ -634,6 +637,83 @@ einschliesslich Startanleitungen, Unit-00-Verweisen und Container-First-Gate."
     fi
   fi
 }
+
+# The read-only sandbox source has no Git history. Receive reviewed source
+# timestamps and both file digests from the host, never credentials or paths
+# to execute. Derive every destination from the canonical series inventory.
+prepare_learning_pr() {
+  local repo level rel dest changes
+  case "$SERIES" in SecureCaseTracker|SecureOrderDesk|SecureServiceHarvester) ;; *) return 2 ;; esac
+  [ "$FILE_SERIES" = "Secure-${SERIES#Secure}" ] || return 2
+  repo="$(sdh_pr_target "$LEVEL0_DIR" "$PR_TARGET" "$SERIES")" || return 2
+  level="$(python3 -c 'import json,sys; print(next(r["level"] for r in json.load(open(sys.argv[1]))["targets"] if r["id"]==sys.argv[2]))' "$SCRIPT_DIR/config/agentic-workspace-fleet.json" "$PR_TARGET")"
+  validate_target_inventory "$level" "$repo" || return 2
+  changes="$(python3 - "$SRC_UNITS" "$repo" "$level" "$SHARED_GUIDES_ONLY" \
+      3<&0 4< <(propagation_unit_files) 5< <(shared_root_guides) <<'PY'
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+source, repo = map(Path, sys.argv[1:3])
+with os.fdopen(3) as stream:
+    inventory = json.load(stream)
+with os.fdopen(5) as stream:
+    guides = set(stream.read().splitlines())
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+with os.fdopen(4) as stream:
+    files = stream.read().splitlines()
+for rel in files:
+    if not rel.isprintable() or ".." in Path(rel).parts or Path(rel).is_absolute():
+        sys.exit("Unsafe source path")
+    mirrors = ["docs/learning-units/" + rel]
+    if rel in guides or (sys.argv[3:] == ["2", "0"] and rel.startswith("Lastenheft_")):
+        mirrors.append(rel)
+    expected = digest(source / rel)
+    for dest in mirrors:
+        target = repo / dest
+        actual = digest(target) if target.is_file() else None
+        if actual == expected:
+            continue
+        if dest.startswith("Lastenheft_") and not actual and any(
+                p.name.startswith(target.stem + ".") and p.suffix == ".md"
+                for p in repo.iterdir()):
+            print("Archiv geschützt / archived:", dest, file=sys.stderr)
+            continue
+        row = inventory.get(dest)
+        if not row or row.get("source") != expected or row.get("target") != actual:
+            sys.exit("Inventar abweichend / stale inventory: " + dest)
+        epoch = row["epoch"]
+        if type(epoch) is not int or epoch <= 0:
+            sys.exit("Invalid source timestamp")
+        if actual:
+            stamp = subprocess.check_output(
+                ["git", "-C", str(repo), "log", "-1", "--format=%ct", "--", dest], text=True).strip()
+            if not stamp or int(stamp) > epoch:
+                print("Neueres Ziel geschützt / target protected:", dest, file=sys.stderr)
+                continue
+        print(rel, dest, sep="\t")
+PY
+)" || return 2
+  [ -n "$changes" ] || return 0
+  while IFS=$'\t' read -r rel dest; do
+    plan "$dest"
+    if [ "$DRY_RUN" -eq 0 ]; then
+      sdh_copy_managed_file_atomic "$SRC_UNITS" "$rel" "$repo" "$dest" || return 2
+    fi
+  done <<< "$changes"
+}
+
+if [ -n "$PR_TARGET" ]; then
+  validate_source_inventory
+  prepare_learning_pr
+  exit 0
+fi
 
 # --- Hauptlauf / Main run -----------------------------------------------------
 

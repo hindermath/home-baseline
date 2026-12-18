@@ -87,3 +87,30 @@ pwsh -NoProfile -File scripts/propagate-learning-series.ps1 -DryRun
 ## SEE ALSO
 
 `package-learning-series(1)`, `register-level2-repository(1)`, `propagate-security-guidance(1)`
+
+## Einzelziel für Pull Requests / Single pull request target
+
+DE: `--pr-target ID` oder `-PrTarget ID` wählt genau eine aktive Fleet-ID.
+Vorher den freigegebenen Ausführungskontext und den aktuellen Remote-Stand prüfen.
+Der saubere Zweig `codex/…` muss am lokalen Abbild des Standardzweigs starten.
+Erst mit `--dry-run` prüfen. Der Modus erzeugt weder Commit noch Push.
+
+EN: `--pr-target ID` or `-PrTarget ID` selects one active fleet ID. Verify
+the approved context and live remote first. Start a clean `codex/…` branch at
+the remote-tracking default branch. Preview with `--dry-run`. This mode
+neither commits nor pushes.
+
+DE: In der freigegebenen Sandbox die passende `--series` angeben.
+Über Standardeingabe ein geprüftes JSON-Objekt je Zielpfad übergeben.
+Jeder Eintrag enthält `source` und `target` als SHA-256 in Hex
+(`null` für fehlendes Ziel) und `epoch` als Unix-Zeit des letzten
+Level-0-Dateicommits. Neuere Ziele und umbenannte Lastenhefte bleiben
+erhalten. Abweichende Prüfsummen stoppen vor dem ersten Schreiben.
+README, Git-Transport und Lieferung bleiben getrennt.
+
+EN: Set the matching `--series` inside the approved sandbox. Supply a
+reviewed JSON object keyed by target path on standard input. Each entry
+contains `source` and `target` as hex SHA-256 digests (`null` for an absent
+target) and `epoch`, the Unix timestamp of the last Level 0 file commit.
+Newer files and renamed intakes are preserved. Digest mismatches stop
+before the first write. README, Git transport and delivery stay separate.

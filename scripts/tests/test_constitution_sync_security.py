@@ -54,6 +54,20 @@ def run(home: Path, *args: str) -> subprocess.CompletedProcess[str]:
 
 
 class ConstitutionSyncSecurityTests(unittest.TestCase):
+    def test_version_after_amendment_history(self) -> None:
+        for command in (["bash", str(SCRIPTS / "sync-constitution.sh"), "--dry-run"],
+                        ["pwsh", "-NoProfile", "-File", str(SCRIPTS / "sync-constitution.ps1"), "-WhatIf"]):
+            if not shutil.which(command[0]):
+                continue
+            with self.subTest(command=command), tempfile.TemporaryDirectory() as tmp:
+                home, repo, _ = fixture(Path(tmp), linked_target=False)
+                for path in (home / "constitution.md", repo / "constitution.md"):
+                    path.write_text("<!-- v9.9.9 -->\n" + path.read_text(encoding="utf-8"), encoding="utf-8")
+                result = run(home, *command)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("v1.0.0 -> v2.0.0", result.stdout)
+                self.assertIn("old", (repo / "constitution.md").read_text(encoding="utf-8"))
+
     def test_bash_rejects_linked_constitution_target(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             home, _, outside = fixture(Path(tmp), linked_target=True)

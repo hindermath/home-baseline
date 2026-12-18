@@ -44,6 +44,17 @@ def preset_helper_source() -> str:
 
 
 class MaintenanceContractTests(unittest.TestCase):
+    def test_environment_registry_covers_active_canonical_projects(self) -> None:
+        fleet = read_json(CONFIG / "agentic-workspace-fleet.json")
+        expected = sorted(row["path"] for row in fleet["targets"]
+                          if row["active"] and row["level"] == 2 and row["kind"] == "git-repository"
+                          and row["maintenanceClass"] == "canonical-fleet")
+        for path in ("constitution.md", ".specify/memory/constitution.md"):
+            text = (REPOSITORY / path).read_text(encoding="utf-8")
+            section = text.split("\n## Level-2 Project Environment Registry", 1)[1].split("\n## ", 1)[0]
+            paths = [line.split("`")[1] for line in section.splitlines() if line.startswith("| `")]
+            self.assertEqual(sorted(paths), expected, path)
+
     def test_agent_guidance_entries_fit_codex_default_document_budget(self) -> None:
         entries = (
             "AGENTS.md",
