@@ -192,7 +192,8 @@ function Register-HBRepository {
         $data = [pscustomobject]@{
             schemaVersion = 1
             description = "Local operational registry for GSDB-relevant level-1 and level-2 repositories. Paths are relative to the user's home directory."
-            defaultPresetProfile = 'standard-eight-governance-presets'
+            defaultPresetProfile = 'constitution-fifteen-governance-presets'
+            level0PresetProfile = 'constitution-fifteen-governance-presets'
             updatedAt = $today
             repositories = @()
         }
@@ -204,7 +205,7 @@ function Register-HBRepository {
         $effectivePresetProfile = [string]$data.defaultPresetProfile
     }
     if (-not $effectivePresetProfile) {
-        $effectivePresetProfile = if (($effectiveLevel -eq '2') -and ($gsdbRequiredValue -eq 'true')) { 'standard-eight-governance-presets' } else { 'none' }
+        $effectivePresetProfile = 'constitution-fifteen-governance-presets'
     }
 
     $repos = @($data.repositories)

@@ -1567,7 +1567,7 @@ function Get-HBPresetTargets {
     $defaultProfile = if (($data.PSObject.Properties.Name -contains 'defaultPresetProfile') -and $data.defaultPresetProfile) {
         [string]$data.defaultPresetProfile
     } else {
-        'standard-eight-governance-presets'
+        'constitution-fifteen-governance-presets'
     }
     # Keep an explicit Level-0 opt-in separate from the fleet-wide default.
     $level0Profile = if ($data.PSObject.Properties.Name -contains 'level0PresetProfile') {
