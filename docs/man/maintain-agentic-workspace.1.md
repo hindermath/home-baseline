@@ -202,11 +202,11 @@ und Wartungspaket-Propagation werden auf aktive Git-Ziele der Klasse
 `canonical-fleet` begrenzt. Eine Dateisystemsuche darf keine nicht
 deklarierten Legacy-Repositories erneut registrieren oder propagieren.
 Die private Level-1-Baseline `SpecKitPresetProjects` nutzt den Branch `main`
-von `hindermath/spec-kit-preset-baseline`. Die eigenständigen Unterrepos
-bleiben ausgeschlossen. Die als Presets deklarierten Flottenziele entsprechen
-den zwoelf Repository-Quellen des verwalteten Profils
-`model-routing-twelve-governance-presets`; ein Regressionstest bindet beide
-Vertraege aneinander.
+von `hindermath/spec-kit-preset-baseline`. Die Flotte erfasst alle 15
+Preset-Quellen als eigenständige Level-2-Repositories der Klasse `preset`.
+Ein Test vergleicht Pfade und Remotes mit der Quellenliste von
+`constitution-fifteen-governance-presets`. Die Registrierung ändert weder
+die Installationsprofile noch die Auswahl eines Projekts.
 
 *The portable desired state lives in
 `scripts/config/agentic-workspace-fleet.json`. It distinguishes canonical
@@ -217,9 +217,10 @@ and maintenance-package propagation are restricted to active Git targets in
 the `canonical-fleet` class. Filesystem discovery cannot re-register or
 propagate undeclared legacy repositories. The private Level 1 baseline
 `SpecKitPresetProjects` tracks `main` at `hindermath/spec-kit-preset-baseline`.
-Its child repositories remain separate. The declared preset targets match the twelve repository
-sources of the managed `model-routing-twelve-governance-presets` profile; a
-regression test binds both contracts together.*
+The fleet tracks all 15 preset sources as independent Level 2 repositories
+in the `preset` class. A test compares paths and remotes with the source list
+in `constitution-fifteen-governance-presets`. Registration leaves installation
+profiles and each project's selection unchanged.*
 
 Collection-Wurzeln und alle manifestierten Zielpfade bleiben physisch unter
 `HOME`. Windows-Laufwerkspraefixe sowie verlinkte oder konfliktbehaftete
