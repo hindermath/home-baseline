@@ -176,11 +176,11 @@ class MaintenanceContractTests(unittest.TestCase):
         manifest = module.load_manifest(CONFIG / "agentic-workspace-fleet.json")
         targets = manifest["targets"]
         self.assertEqual(len(targets), 49)
-        self.assertEqual(sum(item["kind"] == "git-repository" for item in targets), 48)
-        self.assertEqual(sum(item["kind"] == "collection" for item in targets), 1)
+        self.assertEqual(sum(item["kind"] == "git-repository" for item in targets), 49)
+        self.assertEqual(sum(item["kind"] == "collection" for item in targets), 0)
         self.assertEqual(
             sum(item["maintenanceClass"] == "canonical-fleet" for item in targets),
-            36,
+            37,
         )
         self.assertEqual(
             sum(
@@ -192,7 +192,7 @@ class MaintenanceContractTests(unittest.TestCase):
         )
         self.assertEqual(
             1 + sum(item["kind"] == "git-repository" for item in targets),
-            49,
+            50,
             "Level 0 plus manifest Git targets define the freshness barrier.",
         )
 
@@ -200,12 +200,14 @@ class MaintenanceContractTests(unittest.TestCase):
         manifest = read_json(CONFIG / "agentic-workspace-fleet.json")
         profile = read_json(CONFIG / "spec-kit-model-routing-governance-presets.json")
 
-        collection = next(
+        baseline = next(
             item for item in manifest["targets"] if item["id"] == "spec-kit-preset-projects"
         )
-        self.assertEqual(collection["kind"], "collection")
-        self.assertEqual(collection["path"], "SpecKitPresetProjects")
-        self.assertEqual(collection["memberDiscovery"], "declared-targets")
+        self.assertEqual(baseline["kind"], "git-repository")
+        self.assertEqual(baseline["path"], "SpecKitPresetProjects")
+        self.assertEqual(baseline["level"], 1)
+        self.assertEqual(baseline["remote"], "https://github.com/hindermath/spec-kit-preset-baseline.git")
+        self.assertEqual(baseline["defaultBranch"], "main")
 
         preset_targets = [
             item
@@ -218,7 +220,7 @@ class MaintenanceContractTests(unittest.TestCase):
         managed_remotes = {item["repository"].removesuffix(".git") for item in profile["presets"]}
         declared_paths = {item["path"] for item in preset_targets}
         managed_paths = {
-            f'{collection["path"]}/{item["repository"].removesuffix(".git").rsplit("/", 1)[-1]}'
+            f'{baseline["path"]}/{item["repository"].removesuffix(".git").rsplit("/", 1)[-1]}'
             for item in profile["presets"]
         }
 

@@ -4,7 +4,7 @@
   "profileRegistryPath": "scripts/config/ci-budget-profiles.json",
   "level0Self": "home-baseline",
   "collectionNodesExcluded": true,
-  "repositoryIdsHash": "af397584dfa7eb9667d69e4a298d9bb75c82a518b4ab82b917eb2b71f5b06f75",
+  "repositoryIdsHash": "dcb97c35bfcb77f93fbdbf1556541789c24fc8e97124c15fc38904d2d2d0a300",
   "setRelation": "ManifestUnion=Assignments=Inventory=Plan",
   "sort": "lexicographic-stable-repository-id"
 }

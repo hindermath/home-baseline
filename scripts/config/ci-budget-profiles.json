@@ -34,6 +34,7 @@
     {"repositoryId":"c64-projects","profileId":"private-governance-scaffold","rationale":"Private workspace scaffold."},
     {"repositoryId":"clion-projects","profileId":"private-governance-scaffold","rationale":"Private workspace scaffold."},
     {"repositoryId":"datagrip-projects","profileId":"private-governance-scaffold","rationale":"Private workspace scaffold."},
+    {"repositoryId":"spec-kit-preset-projects","profileId":"private-governance-scaffold","rationale":"Private preset workspace baseline."},
     {"repositoryId":"rider-projects","profileId":"private-governance-scaffold","rationale":"Private workspace scaffold."},
     {"repositoryId":"secure-orderdesk-projects","profileId":"private-governance-scaffold","rationale":"Private secure workspace baseline."},
     {"repositoryId":"secure-orderdesk-csharp","profileId":"private-governance-scaffold","rationale":"Private governance-managed repository."},
