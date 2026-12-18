@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "purpose": "Verified fourteen-preset baseline plus optional Constitution Governance v0.1.3 at priority 5; no Spec Kit execution or model call.",
-  "baselineCommit": "289b1453d3b204eeafd252f77fac0c77e55fe3ec",
+  "purpose": "Verified fourteen-preset baseline plus optional Constitution Governance v0.1.4 at priority 5; no Spec Kit execution or model call.",
+  "baselineCommit": "511ba8e5c6ef4569a99574e7f6e054f0ef265056",
   "hashContract": "sha256-utf8-lf-bom-or-raw-v1",
-  "registrySha256": "0d3e3c17107260f96f55e246f3a456d8f6773df00ae17ae52269220aee07ce0f",
+  "registrySha256": "4f54084e294f7da3a1757d0a63a085341e3af76275ee14bad8f4cc7a2c6a026c",
   "presets": [
     {
       "id": "constitution-governance",
-      "version": "0.1.3",
+      "version": "0.1.5",
       "priority": 5,
       "enabled": true,
-      "manifest_hash": "sha256:c4acc04d5153c035ed03c3fb3c7c19b8d84e82ead18f43fbd84c90c447f2c8f8",
+      "manifest_hash": "sha256:c87403197a45600e0e7528047841dab5b6c4f1757c44e8a53bf61bd2a3c5d23f",
       "fileCount": 28,
-      "contentSha256": "56f44e96f4f0588ca61fd3161237827ddc30fffd44b1ebea9699458a20990209"
+      "contentSha256": "7d4108e5aa4d69e6ee2c33d00b29cba468228a28015e050b0272a7cb3b64d64e"
     },
     {
       "id": "security-governance",

@@ -104,31 +104,39 @@ def safe_file(path, limit=MAX_FILE):
 
 
 def _safe_windows_file(path, limit):
-    if has_link_component(path):
-        fail(f"file path traverses a symlink or parent segment: {path}")
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes
+    if has_link_component(path) or ":" in path.name or not path.name:
+        fail(f"unsafe Windows file: {path}")
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    create = kernel.CreateFileW
+    create.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+                       wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    create.restype = wintypes.HANDLE
+    # OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, allow readers only.
+    handle = create(str(path), 0x80000000, 1, None, 3, 0x00200000, None)
+    if not handle or handle == ctypes.c_void_p(-1).value:
+        if ctypes.get_last_error() in (2, 3):
+            return None
+        fail(f"cannot open Windows file: {path}")
     try:
-        mode = path.lstat().st_mode
-    except FileNotFoundError:
-        return None
-    if not stat.S_ISREG(mode):
-        fail(f"not a regular file: {path}")
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
-    try:
-        fd = os.open(path, flags)
-        with os.fdopen(fd, "rb") as stream:
-            opened = os.fstat(stream.fileno())
-            observed = path.lstat()
-            if (not stat.S_ISREG(opened.st_mode) or
-                    (opened.st_dev, opened.st_ino) != (observed.st_dev, observed.st_ino)):
-                fail(f"file replaced while reading: {path}")
-            if opened.st_size > limit:
-                fail(f"file size exceeds limit: {path}")
-            data = stream.read(limit + 1)
-            if len(data) > limit:
-                fail(f"file size exceeds limit: {path}")
-            return data
-    except OSError:
-        fail(f"unsafe file: {path}")
+        info = _windows_handle_info(handle)
+        if info.attributes & (0x10 | 0x400):
+            fail(f"not a regular file: {path}")
+        fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+    except BaseException:
+        _close_windows_handle(handle)
+        raise
+    # The descriptor owns the same checked handle. Never reopen the path.
+    with os.fdopen(fd, "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        if not stat.S_ISREG(opened.st_mode) or opened.st_size > limit:
+            fail(f"not a regular file or file size exceeds limit: {path}")
+        data = stream.read(limit + 1)
+        if len(data) > limit:
+            fail(f"file size exceeds limit: {path}")
+        return data
 
 
 def safe_directory(path):
@@ -143,12 +151,11 @@ def safe_directory(path):
         finally:
             os.close(fd)
         return
-    if has_link_component(path) or not path.is_dir():
-        fail(f"unsafe directory: {path}")
-    if os.name == "nt":
+    handle = _pin_windows_directory(path)
+    try:
         _windows_private_directory(path)
-    elif path.stat().st_mode & 0o022:
-        fail(f"directory allows group or other writes: {path}", "NeedsClarification")
+    finally:
+        _close_windows_handle(handle)
 
 
 def trusted_root_identity(path):
@@ -186,7 +193,9 @@ def has_link_component(path):
 def git_executable():
     if os.name != "nt":
         override = os.environ.get("CONSTITUTION_GIT")
-        candidates = [Path(override)] if override else [Path("/usr/bin/git")]
+        candidates = [Path("/usr/bin/git"), Path("/opt/homebrew/bin/git"), Path("/usr/local/bin/git")]
+        if override:
+            candidates = [p for p in candidates if str(p) == override]
         for candidate in candidates:
             if not candidate.is_absolute() or has_link_component(candidate):
                 continue
@@ -203,10 +212,10 @@ def git_executable():
     # Windows process search includes locations outside PATH. Never pass a
     # bare executable name while processing repository-controlled content.
     override = os.environ.get("CONSTITUTION_GIT")
-    roots = [Path(os.environ[name]) for name in ("ProgramFiles", "ProgramW6432", "ProgramFiles(x86)")
-             if os.environ.get(name)]
-    candidates = ([Path(override)] if override else
-                  [root / "Git" / folder / "git.exe" for root in roots for folder in ("cmd", "bin")])
+    candidates = [Path(root) / "Git" / folder / "git.exe"
+                  for root in ("C:/Program Files", "C:/Program Files (x86)") for folder in ("cmd", "bin")]
+    if override:
+        candidates = [p for p in candidates if p == Path(override)]
     for candidate in candidates:
         if not candidate.is_absolute() or has_link_component(candidate):
             continue
@@ -482,19 +491,20 @@ def verify_registration(repo, level0_root, workspace_root, obj):
             validated_upstream = git_value(repo, "remote", "get-url", "upstream")
             if not isinstance(upstream, str) or not upstream or validated_upstream != upstream:
                 fail("fork upstream differs from approved context", "NeedsClarification")
-    parent_path = Path(obj["parent"]["path"])
+    declared_parent = Path(obj["parent"]["path"])
+    parent_path = (level0_root if obj["level"] == 1 else repo.parent) / ROOT
     parent_row = None
     validated_parent_origin = None
     if obj["level"] == 1:
-        if parent_path != level0_root / ROOT:
+        if declared_parent != parent_path:
             fail("Level-1 parent must be selected Level-0 constitution", "NeedsClarification")
         parent_identity = trusted_root_identity(parent_path.parent)
     else:
         parent_rel = str(Path(row["path"]).parent)
         parent_rows = [item for item in entries if isinstance(item, dict) and item.get("path") == parent_rel
                        and item.get("level") == 1 and item.get("active") is True]
-        expected_parent = workspace_root / parent_rel
-        if len(parent_rows) != 1 or parent_path != expected_parent / ROOT or repo.parent != expected_parent:
+        expected_parent = repo.parent
+        if len(parent_rows) != 1 or declared_parent != parent_path or workspace_root / parent_rel != expected_parent:
             fail("Level-2 parent is not its registered Level-1 repository", "NeedsClarification")
         parent_identity = trusted_root_identity(expected_parent)
         if Path(git_value(expected_parent, "rev-parse", "--show-toplevel")).resolve() != expected_parent.resolve():
@@ -549,17 +559,18 @@ def context_from(path, repo, level0_root, workspace_root=None):
             fail("absolute parent path required", "NeedsClarification")
         if not SHA.fullmatch(str(parent.get("sha256", ""))) or not COMMIT.fullmatch(str(parent.get("commit", ""))):
             fail("parent hash and commit required", "NeedsClarification")
-        parent_path = Path(parent["path"])
-        if parent_path.name != "constitution.md" or has_link_component(parent_path):
-            fail("parent path traverses a symlink")
         obj["verifiedRegistration"] = verify_registration(repo, level0_root, workspace_root, obj)
+        parent_path = (level0_root if obj["level"] == 1 else repo.parent) / ROOT
+        if has_link_component(parent_path):
+            fail("parent path traverses a symlink")
         parent_bytes = safe_file(parent_path)
         if parent_bytes is None or digest(parent_bytes) != parent["sha256"]:
             fail("parent bytes do not match bound hash")
         try:
-            head = subprocess.run([git_executable(), "-C", str(parent_path.parent), "rev-parse", "HEAD"],
-                                  text=True, capture_output=True, check=True).stdout.strip()
-            tracked = committed_bytes(parent_path.parent, "constitution.md", parent["commit"])
+            head = git_value(parent_path.parent, "rev-parse", "HEAD")
+            if head != parent["commit"]:
+                fail("parent HEAD or committed bytes do not match binding")
+            tracked = committed_bytes(parent_path.parent, "constitution.md", head)
         except (OSError, subprocess.CalledProcessError):
             fail("parent commit is not available in its repository")
         if head != parent["commit"] or not matches_committed(parent_bytes, tracked):
@@ -1091,7 +1102,8 @@ def _pin_windows_directory(path):
     if not handle or handle == ctypes.c_void_p(-1).value:
         fail(f"cannot pin Windows directory: {path}", "NeedsClarification")
     try:
-        if has_link_component(path) or not path.is_dir() or getattr(path.lstat(), "st_file_attributes", 0) & 0x400:
+        attributes = _windows_handle_info(handle).attributes
+        if has_link_component(path) or not attributes & 0x10 or attributes & 0x400:
             fail(f"unsafe Windows directory: {path}", "NeedsClarification")
     except Exception:
         close(handle)
@@ -1111,17 +1123,8 @@ def _close_windows_handle(handle):
 
 def _pin_windows_validation_roots(repo, context_path, level0_root, workspace_root):
     paths = [repo, level0_root, workspace_root]
-    context = safe_file(context_path, MAX_CONTEXT)
-    if context is not None:
-        try:
-            parsed = json.loads(context)
-            parent = parsed.get("parent") if isinstance(parsed, dict) else None
-            if isinstance(parent, dict) and isinstance(parent.get("path"), str):
-                parent_path = Path(parent["path"])
-                if parent_path.is_absolute() and parent_path.parent.is_dir():
-                    paths.append(parent_path.parent)
-        except (ValueError, TypeError):
-            pass
+    # The ancestry loop already pins repo.parent. Level 1 uses level0_root.
+    # Never open a directory supplied by unverified context JSON.
     handles = []
     seen = set()
     try:
@@ -1140,7 +1143,7 @@ def _pin_windows_validation_roots(repo, context_path, level0_root, workspace_roo
         raise
 
 
-def _windows_directory_identity(handle):
+def _windows_handle_info(handle):
     """Use the volume and stable file index of a no-follow directory handle."""
     import ctypes
     from ctypes import wintypes
@@ -1158,6 +1161,11 @@ def _windows_directory_identity(handle):
     function.restype = wintypes.BOOL
     if not function(handle, ctypes.byref(info)):
         fail("cannot bind Windows repository identity", "NeedsClarification")
+    return info
+
+
+def _windows_directory_identity(handle):
+    info = _windows_handle_info(handle)
     return [info.volume, info.index_high, info.index_low]
 
 
@@ -1336,7 +1344,7 @@ def main():
                     fail("approved preview binding mismatch")
                 if args.operation == "update" and args.expected_sha256 != digest(root):
                     fail("current constitution hash mismatch")
-                if ctx["level"] > 0 and digest(safe_file(Path(ctx["parent"]["path"]))) != ctx["parent"]["sha256"]:
+                if ctx["level"] > 0 and digest(safe_file((args.level0_root if ctx["level"] == 1 else repo.parent) / ROOT)) != ctx["parent"]["sha256"]:
                     fail("parent changed before apply")
                 payload = candidate.rstrip(b"\n") + b"\n\n" + marker(ctx)
                 def preflight():
