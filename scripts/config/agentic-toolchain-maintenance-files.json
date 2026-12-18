@@ -240,6 +240,12 @@
       "path": "scripts/maintain-agentic-winget-apps.ps1",
       "reason": "Preserve TinyPl0 explicit opt-in for alternate executable registries; the delivered project authority gate must not be replaced by generic maintenance copies.",
       "evidence": "https://github.com/hindermath/TinyPl0/blob/2eb2c8d7a26eb27d4ffac99e137db6ba885fb614/scripts/maintain-agentic-winget-apps.ps1"
+    },
+    {
+      "repositoryPath": "RiderProjects/TinyPl0",
+      "path": "scripts/tests/test_linux_maintenance_hardening.py",
+      "reason": "Preserve TinyPl0's explicit opt-in for temporary CLI and npm test registries. The local fixture helper rejects symlinks and registry overrides before authorizing probes.",
+      "evidence": "https://github.com/hindermath/TinyPl0/blob/719fa8a3a55364e4d42da6ee3ef651a738493a20/scripts/tests/test_linux_maintenance_hardening.py"
     }
   ],
   "files": [
