@@ -195,7 +195,7 @@ try {
         (ConvertTo-Json -InputObject @($statisticsMatrix.presets[0..12]) -Depth 10 -Compress) -cne
         (ConvertTo-Json -InputObject @($assuranceMatrix.presets) -Depth 10 -Compress)) { throw 'Statistics profile changed the thirteen-preset base.' }
     $statisticsPreset = $statisticsMatrix.presets[13]
-    if ($statisticsPreset.id -cne 'project-statistics-governance' -or $statisticsPreset.version -cne 'v0.1.4' -or $statisticsPreset.priority -ne 90) { throw 'Unexpected statistics pilot version or priority.' }
+    if ($statisticsPreset.id -cne 'project-statistics-governance' -or $statisticsPreset.version -cne 'v0.1.5' -or $statisticsPreset.priority -ne 90) { throw 'Unexpected statistics pilot version or priority.' }
     if (@($constitutionMatrix.presets).Count -ne 15 -or
         (ConvertTo-Json -InputObject @($constitutionMatrix.presets[1..14]) -Depth 10 -Compress) -cne
         (ConvertTo-Json -InputObject @($statisticsMatrix.presets) -Depth 10 -Compress)) { throw 'Constitution profile changed the fourteen-preset base.' }

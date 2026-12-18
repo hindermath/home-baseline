@@ -243,7 +243,7 @@ across Spec Kit updates.*
 
 Dieses Projekt verwendet im ausdruecklich freigegebenen Profil das Profil
 `project-statistics-fourteen-governance-presets`: unveraenderte 13er-Basis plus
-`project-statistics-governance` v0.1.4, aktiviert mit Prioritaet 90.
+`project-statistics-governance` v0.1.5, aktiviert mit Prioritaet 90.
 Das Preset dient reproduzierbarer Projekttransparenz, nicht der Bewertung von
 Lernenden, Qualitaet oder KI-Zeitersparnis. Die bestehende Statistik bleibt
 kanonisch. Der kuenftige getrennte Kontext ist `docs/project-statistics-pilot/`;
@@ -263,7 +263,7 @@ weitere Installationen und Community-Einreichung haben eigene Freigaben.
 Nachweis: `docs/maintenance/constitution-governance-installation-v013.md`.
 
 This project's explicitly authorized profile opts into fourteen presets: the unchanged
-thirteen-preset base plus Project Statistics Governance v0.1.4 at priority 90.
+thirteen-preset base plus Project Statistics Governance v0.1.5 at priority 90.
 It provides reproducible project transparency, not learner ratings, quality
 scores or AI time-savings measurements. Existing statistics remain canonical;
 the future pilot context is separate and reference estimates remain off.
