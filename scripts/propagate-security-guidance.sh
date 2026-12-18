@@ -37,13 +37,18 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 . "${SCRIPT_DIR}/lib/secure-development-hardening.sh"
 # shellcheck source=scripts/lib/resolve-home-baseline-source.sh
 source "${SCRIPT_DIR}/lib/resolve-home-baseline-source.sh"
-LEVEL0_DIR="$(resolve_hb_source_repository "${BASH_SOURCE[0]}" 1)"
+if [ "$SCRIPT_DIR" = /opt/home-baseline/scripts ]; then
+  LEVEL0_DIR=/opt/home-baseline
+else
+  LEVEL0_DIR="$(resolve_hb_source_repository "${BASH_SOURCE[0]}" 1)"
+fi
 LEVEL0_CLAUDE="${LEVEL0_DIR}/CLAUDE.md"
 LEVEL0_AGENTS="${LEVEL0_DIR}/AGENTS.md"
 LEVEL0_GEMINI="${LEVEL0_DIR}/GEMINI.md"
 LEVEL0_COPILOT="${LEVEL0_DIR}/.github/copilot-instructions.md"
 LEVEL0_CONST="${LEVEL0_DIR}/constitution.md"
 
+PR_TARGET=""
 DRY_RUN=0
 VERBOSE=0
 ONLY_LEVEL1=0
@@ -57,6 +62,7 @@ CURRENT_REPO=""
 
 while [ $# -gt 0 ]; do
   case "${1:-}" in
+    --pr-target) PR_TARGET="${2:?Fleet-ID erforderlich / required}"; shift ;;
     --dry-run)            DRY_RUN=1 ;;
     --verbose|-v)         VERBOSE=1 ;;
     --only-level1)        ONLY_LEVEL1=1 ;;
@@ -65,6 +71,7 @@ while [ $# -gt 0 ]; do
     --help|-h)
       echo "Verwendung / Usage: $(basename "$0") [OPTIONEN]"
       echo ""
+      echo "  --pr-target ID      Genau ein PR-Ziel / one PR target"
       echo "  --dry-run           Vorschau ohne Schreiben / Preview without writing"
       echo "  --verbose,-v        Auch unveränderte Dateien anzeigen / Show unchanged files too"
       echo "  --only-level1       Nur Level-1-Repos, keine Level-2-Projekte"
@@ -338,9 +345,15 @@ validate_guidance_targets() {
 
 # Bash 3.x-kompatibel: kein mapfile / Bash 3.x compatible: no mapfile
 REPOS=()
-while IFS= read -r _repo_line; do
-  [ -n "$_repo_line" ] && REPOS+=("$_repo_line")
-done < <(discover_repos)
+if [ -n "$PR_TARGET" ]; then
+  [ "$ONLY_LEVEL1" -eq 0 ] || exit 2
+  selected="$(sdh_pr_target "$LEVEL0_DIR" "$PR_TARGET")" || exit 2
+  REPOS+=("$selected")
+else
+  while IFS= read -r _repo_line; do
+    [ -n "$_repo_line" ] && REPOS+=("$_repo_line")
+  done < <(discover_repos)
+fi
 
 if [ "${#REPOS[@]}" -eq 0 ]; then
   warn "Keine Level-1/Level-2-Repos gefunden unter ${HOME_DIR}."

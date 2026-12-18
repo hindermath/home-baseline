@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -96,6 +97,62 @@ def run(home: Path, registry: Path, env: dict[str, str]) -> subprocess.Completed
 
 
 class LearningPropagationTargetSecurityTests(unittest.TestCase):
+    def test_scoped_pr_preserves_newer_and_archived_files_without_git_writes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            source, mount = base / "source", base / "mount"
+            target = mount / "Demo"
+            units = source / "docs/learning-units"
+            config = source / "scripts/config"
+            for folder in (units, config, source / "scripts/lib", target):
+                folder.mkdir(parents=True)
+            helper = Path("lib/secure-development-hardening.sh")
+            shutil.copyfile(SCRIPT, source / "scripts" / SCRIPT.name)
+            shutil.copyfile(SCRIPT.parent / helper, source / "scripts" / helper)
+            registry = {"targets": [dict(id="demo", level=2, active=True, kind="git-repository",
+                                         maintenanceClass="canonical-fleet", defaultBranch="main",
+                                         path="SecureCaseTrackerProjects/Demo", remote="https://example.org/demo.git")]}
+            context = {"source": str(source), "mounts": [
+                {"host": "SecureCaseTrackerProjects", "container": str(mount)}]}
+            (config / "agentic-workspace-fleet.json").write_text(json.dumps(registry))
+            (config / "maintenance-execution-contexts.json").write_text(json.dumps(context))
+            archived = "Lastenheft_Secure-CaseTracker_00_X.md"
+            newer = "Lastenheft_Secure-CaseTracker_04_Y.md"
+            for name in (archived, newer, "Secure-Trader-guide.md"):
+                (units / name).write_bytes(b"shared")
+            (target / newer).write_bytes(b"local")
+            (target / archived.replace(".md", ".100-feature.md")).write_bytes(b"done")
+            git(target, "init", "-q", "-b", "main")
+            git(target, "add", ".")
+            git(target, "-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "base")
+            git(target, "remote", "add", "origin", registry["targets"][0]["remote"])
+            git(target, "update-ref", "refs/remotes/origin/main", "HEAD")
+            inventory = {"docs/learning-units/" + p.name: dict(
+                source=hashlib.sha256(b"shared").hexdigest(), target=None, epoch=1) for p in units.iterdir()}
+            inventory[newer] = dict(source=hashlib.sha256(b"shared").hexdigest(),
+                                    target=hashlib.sha256(b"local").hexdigest(), epoch=1)
+
+            def prepare(*args: str) -> subprocess.CompletedProcess[str]:
+                return subprocess.run(["bash", str(source / "scripts" / SCRIPT.name),
+                                       "--pr-target", "demo", *args], input=json.dumps(inventory),
+                                      text=True, capture_output=True, check=False)
+
+            self.assertNotEqual(prepare().returncode, 0)
+            git(target, "switch", "-qc", "codex/test")
+            preview = prepare("--dry-run")
+            self.assertEqual(preview.returncode, 0, preview.stderr)
+            self.assertFalse((target / "docs").exists())
+            inventory[newer]["target"] = None
+            self.assertNotEqual(prepare().returncode, 0)
+            self.assertFalse((target / "docs").exists())
+            inventory[newer]["target"] = hashlib.sha256(b"local").hexdigest()
+            result = prepare()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((target / newer).read_bytes(), b"local")
+            self.assertFalse((target / archived).exists())
+            self.assertEqual((target / "docs/learning-units" / archived).read_bytes(), b"shared")
+            git(target, "diff", "--cached", "--exit-code", "origin/main")
+
     def test_registry_target_with_linked_parent_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

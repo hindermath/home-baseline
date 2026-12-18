@@ -142,3 +142,15 @@ git push
 - `scripts/propagate-security-guidance.ps1`
 - `docs/man/propagate-security-guidance.1.md`
 - Canonical sources: `~/home-baseline-source/CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `constitution.md`
+
+## Einzelziel für Pull Requests / Single pull request target
+
+DE: `--pr-target ID` oder `-PrTarget ID` wählt genau eine aktive Fleet-ID.
+Vorher den freigegebenen Ausführungskontext und den aktuellen Remote-Stand prüfen.
+Der saubere Zweig `codex/…` muss am lokalen Abbild des Standardzweigs starten.
+Erst mit `--dry-run` prüfen. Der Modus erzeugt weder Commit noch Push.
+
+EN: `--pr-target ID` or `-PrTarget ID` selects one active fleet ID. Verify
+the approved context and live remote first. Start a clean `codex/…` branch at
+the remote-tracking default branch. Preview with `--dry-run`. This mode
+neither commits nor pushes.

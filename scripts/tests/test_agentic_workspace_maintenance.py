@@ -165,6 +165,17 @@ class AgenticWorkspaceMaintenanceTests(unittest.TestCase):
             check=False,
         )
 
+    def test_remote_rejects_even_empty_user_info(self) -> None:
+        spec = importlib.util.spec_from_file_location("agentic_workspace_fleet_test", ENGINE)
+        assert spec is not None and spec.loader is not None
+        engine = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(engine)
+        for prefix in ("@", ":@", "user:@", ":secret@"):
+            with self.subTest(prefix=prefix), self.assertRaises(engine.ContractError):
+                engine.normalize_remote(f"https://{prefix}example.org/org/repo.git")
+        self.assertEqual(engine.normalize_remote("https://example.org/org/repo.git"),
+                         "https://example.org/org/repo")
+
     def test_connection_was_reset_is_transient_but_auth_failure_is_terminal(self) -> None:
         spec = importlib.util.spec_from_file_location("agentic_workspace_fleet_test", ENGINE)
         assert spec is not None and spec.loader is not None

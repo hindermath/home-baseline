@@ -30,7 +30,14 @@ if ! sdh_assert_safe_managed_source "$HOME_ROOT" 'constitution.md'; then
   exit 2
 fi
 
-CONST_VER=$(head -1 "$HOME_CONSTITUTION" | grep -o 'v[0-9]*\.[0-9]*\.[0-9]*' || true)
+# Ignore historical version numbers in leading amendment comments.
+constitution_version() {
+  awk '/^# Constitution v[0-9]+[.][0-9]+[.][0-9]+[[:space:]]*$/ {
+    sub(/[[:space:]]+$/, ""); print $3; exit
+  }' "$1"
+}
+
+CONST_VER=$(constitution_version "$HOME_CONSTITUTION")
 if [ -z "$CONST_VER" ]; then
   echo "ERROR: constitution.md hat keine Versionszeile (erwartet: # Constitution vX.Y.Z)" >&2
   exit 2
@@ -45,7 +52,7 @@ ws_get_status() {
   sdh_assert_safe_managed_destination "$ws" 'constitution.md' || return 1
   if [ -f "$ws_const" ]; then
     local ws_ver
-    ws_ver=$(head -1 "$ws_const" | grep -o 'v[0-9]*\.[0-9]*\.[0-9]*' || true)
+    ws_ver=$(constitution_version "$ws_const")
     if [ "${ws_ver:-}" = "$CONST_VER" ]; then
       echo "ALREADY UP-TO-DATE"
     else

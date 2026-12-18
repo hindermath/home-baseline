@@ -22,12 +22,20 @@ if (-not (Test-Path -LiteralPath $HomeConstitution -PathType Leaf)) {
     exit 2
 }
 
-$firstLine = [IO.File]::ReadLines($HomeConstitution) | Select-Object -First 1
-if ($firstLine -notmatch '(v\d+\.\d+\.\d+)') {
+function Get-ConstitutionVersion([string]$Path) {
+    foreach ($line in [IO.File]::ReadLines($Path)) {
+        if ($line -cmatch '^# Constitution (v[0-9]+\.[0-9]+\.[0-9]+)\s*$') {
+            return $Matches[1]
+        }
+    }
+    return $null
+}
+
+$ConstVer = Get-ConstitutionVersion $HomeConstitution
+if (-not $ConstVer) {
     Write-Error "ERROR: constitution.md hat keine Versionszeile (erwartet: # Constitution vX.Y.Z)"
     exit 2
 }
-$ConstVer = $Matches[1]
 
 Write-Host "Sync constitution $ConstVer -> Level-1-Workspaces"
 Write-Host ('=' * 50)
@@ -54,8 +62,7 @@ foreach ($ws in $Workspaces) {
     $wsShort  = $ws.FullName -replace [regex]::Escape($HomeRoot), '~'
     $wsConst  = Get-HBManagedPath -Root $ws.FullName -RelativePath 'constitution.md' -AllowMissingParent
     if (Test-Path -LiteralPath $wsConst -PathType Leaf) {
-        $wsFirstLine = [IO.File]::ReadLines($wsConst) | Select-Object -First 1
-        if ($wsFirstLine -match '(v\d+\.\d+\.\d+)') { $wsVer = $Matches[1] } else { $wsVer = '?' }
+        $wsVer = (Get-ConstitutionVersion $wsConst) ?? '?'
         if ($wsVer -eq $ConstVer) {
             $WsStatus[$ws.FullName] = 'ALREADY UP-TO-DATE'
         } else {

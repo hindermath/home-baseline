@@ -11,6 +11,10 @@
     Calls the canonical Bash equivalent via WSL2 (recommended on Windows).
     The Bash version `propagate-learning-series.sh` is the authoritative implementation.
 
+.PARAMETER PrTarget
+    Genau ein sauberer codex/-Zweig, kein Commit oder Push.
+    Select one clean codex/ branch without committing or pushing.
+
 .PARAMETER DryRun
     Vorschau ohne Schreiben / Preview without writing.
 
@@ -48,6 +52,8 @@
 
 [CmdletBinding(SupportsShouldProcess)]
 param(
+    [ValidatePattern('^[a-z0-9][a-z0-9-]*$')]
+    [string]$PrTarget,
     [switch]$DryRun,
     [switch]$NoPush,
     [switch]$SharedGuidesOnly,
@@ -84,6 +90,7 @@ Die Bash-Version ist kanonisch / The Bash version is canonical.
 
 # Argumentgrenzen auch beim WSL-Aufruf erhalten / preserve argument boundaries through WSL
 $argsToPass = @()
+if ($PrTarget) { $argsToPass += @('--pr-target', $PrTarget) }
 if ($DryRun) { $argsToPass += '--dry-run' }
 if ($NoPush) { $argsToPass += '--no-push' }
 if ($SharedGuidesOnly) { $argsToPass += '--shared-guides-only' }
@@ -97,5 +104,9 @@ if ($WhatIfPreference) {
     exit 0
 }
 
+if ($PrTarget) {
+    $input | wsl --exec bash -c 'exec bash "$HOME/scripts/propagate-learning-series.sh" "$@"' bash @argsToPass
+    exit $LASTEXITCODE
+}
 wsl --exec bash -c 'exec bash "$HOME/scripts/propagate-learning-series.sh" "$@"' bash @argsToPass
 exit $LASTEXITCODE
