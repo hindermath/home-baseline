@@ -156,6 +156,11 @@ function Register-HBRepository {
         throw "kein Git-Repository / not a Git repository: ${Repository}"
     }
 
+    $repoRel = Get-HomeRelativePath $Repository
+    if ($repoRel -like 'SpecKitPresetProjects/*') {
+        Write-Host "SKIP preset source: $repoRel"
+        return
+    }
     $projectName = Split-Path -Leaf $Repository
     $effectiveLevel = if ($Level) { $Level } else { Get-HBInferredLevel -Repository $Repository }
 
@@ -184,7 +189,6 @@ function Register-HBRepository {
     }
 
     $today = Get-Date -Format 'yyyy-MM-dd'
-    $repoRel = Get-HomeRelativePath $Repository
 
     if (Test-Path $RegistryPath) {
         $data = Get-Content $RegistryPath -Raw | ConvertFrom-Json

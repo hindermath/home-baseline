@@ -198,6 +198,12 @@ register_repository() {
 
   local project_name level language msl_status gsdb_required preset_profile role repo_rel today dry_run
 
+  repo_rel="$(to_home_relative "$repo")"
+  case "$repo_rel" in
+    SpecKitPresetProjects/*)
+      printf 'SKIP preset source: %s\n' "$repo_rel"
+      return 0 ;;
+  esac
   project_name="$(basename "$repo")"
   level="${OPT_LEVEL:-$(infer_level "$repo")}"
   case "$level" in
@@ -266,7 +272,6 @@ PY
     fi
   fi
 
-  repo_rel="$(to_home_relative "$repo")"
   today="$(date +%Y-%m-%d)"
   dry_run="false"
   $OPT_DRY_RUN && dry_run="true"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Optional fifteen-preset constitution pilot: unchanged fourteen-preset statistics matrix plus constitution-governance v0.1.3 at priority 5. Only approved pilots opt in.",
+  "description": "Canonical fleet default for Level 0 and all managed Level 1/2 targets. Excludes preset source repositories.",
   "presets": [
     {
       "id": "constitution-governance",
