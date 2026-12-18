@@ -1874,25 +1874,25 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 816852 lines |
+| Textbasis / Text base | 816881 lines |
 | Textdateien / Text files | 4193 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-21..2026-12-18 |
 | Aktivtage / Active days | 158 |
-| Relevante Commits / Relevant commits | 1133 |
-| Zeilen je Aktivtag / Lines per active day | 5169.9 |
+| Relevante Commits / Relevant commits | 1134 |
+| Zeilen je Aktivtag / Lines per active day | 5170.1 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
 | Speedup vs. 80 lines/day | 64.6x |
 | Speedup vs. 100 lines/day | 51.7x |
-| Methodik / Methodology | v2; source `c153e4f0ace2` |
+| Methodik / Methodology | v2; source `eec61558e9d1` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
 Tests                           [#...................]   4.5% | 36405
-Dokumentation / Documentation   [###########.........]  54.8% | 447243
+Dokumentation / Documentation   [###########.........]  54.8% | 447272
 Skripte / Scripts               [##..................]   8.2% | 66748
 Konfiguration / Configuration   [######..............]  32.3% | 263454
 Daten und Medien / Data and media [....................]   0.0% | 0
@@ -1923,7 +1923,7 @@ Mo/Mo  0 4 4 4 4 3 0 2 1 0 0 3 3 0 3 2 0 4 0 0 2 0 0 2 4 1
 Di/Tu  0 2 4 4 4 4 0 0 0 0 4 2 4 0 0 3 0 4 0 4 0 0 0 2 0 3
 Mi/We  0 4 4 4 4 4 4 0 4 3 0 4 2 0 0 0 0 0 0 0 0 0 0 0 0 3
 Do/Th  0 2 4 3 4 4 0 4 4 0 4 4 0 0 3 0 0 0 2 4 4 0 2 3 0 4
-Fr/Fr  2 3 4 3 4 4 4 3 0 4 0 4 1 0 0 2 0 0 3 0 4 4 0 4 0 3
+Fr/Fr  2 3 4 3 4 4 4 3 0 4 0 4 1 0 0 2 0 0 3 0 4 4 0 4 0 4
 Sa/Sa  4 4 4 4 4 4 4 4 4 4 4 4 4 2 4 3 0 4 0 4 3 3 0 4 0 -
 ```
 
@@ -2173,7 +2173,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [##########..........] 5169.9
+Visible repository [##########..........] 5170.1
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -2199,6 +2199,6 @@ DE: Das Fenster beginnt am 2025-12-21 und endet am 2026-12-18. Es enthaelt 158 a
 | 2026-09 | 144845 |
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
-| 2026-12 | 29721 |
+| 2026-12 | 29996 |
 
 <!-- project-statistics-v2:end -->
