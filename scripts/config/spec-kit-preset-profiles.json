@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "defaultProfile": "standard-eight-governance-presets",
+  "defaultProfile": "constitution-fifteen-governance-presets",
   "description": "Supported registry profile names and their exact Spec Kit preset matrices.",
   "profiles": {
     "standard-eight-governance-presets": {

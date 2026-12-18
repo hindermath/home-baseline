@@ -185,7 +185,7 @@ try {
     Write-Output "PASS scoped Python runtime: $($selectedPython.path) ($($selectedPython.version)); child processes use the verified runtime."
     $lock = Get-Content (Join-Path $repo 'docs/maintenance/preset-source-lock.json') -Raw | ConvertFrom-Json
     $profiles = Get-Content (Join-Path $repo 'scripts/config/spec-kit-preset-profiles.json') -Raw | ConvertFrom-Json
-    if ($profiles.defaultProfile -cne 'standard-eight-governance-presets') { throw 'Statistics pilot must not change the default profile.' }
+    if ($profiles.defaultProfile -cne 'constitution-fifteen-governance-presets') { throw 'Expected the canonical fifteen-preset default.' }
     $assuranceMatrix = Get-Content (Join-Path $repo $profiles.profiles.'secure-development-assurance-thirteen-governance-presets'.presetConfig) -Raw | ConvertFrom-Json
     $statisticsMatrix = Get-Content (Join-Path $repo $profiles.profiles.'project-statistics-fourteen-governance-presets'.presetConfig) -Raw | ConvertFrom-Json
     $constitutionMatrix = Get-Content (Join-Path $repo $profiles.profiles.'constitution-fifteen-governance-presets'.presetConfig) -Raw | ConvertFrom-Json
@@ -202,7 +202,7 @@ try {
     $constitutionPreset = $constitutionMatrix.presets[0]
     if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.1.3' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
     $packages = @{}
-    if (@($lock.presets).Count -ne 15) { throw 'Expected exactly 15 source bindings, including the optional constitution pilot.' }
+    if (@($lock.presets).Count -ne 15) { throw 'Expected exactly 15 source bindings, including the constitution preset.' }
     foreach ($preset in $lock.presets) {
         if ($preset.id -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$' -or $packages.ContainsKey($preset.id)) { throw 'Invalid or duplicate preset ID.' }
         if ($preset.tag -notmatch '^v\d+\.\d+\.\d+$' -or $preset.commit -notmatch '^[a-f0-9]{40}$' -or $preset.archiveSha256 -notmatch '^[a-f0-9]{64}$') { throw 'Invalid source binding.' }

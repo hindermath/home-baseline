@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "fleet-fifteen-presets",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Canonical fifteen-preset fleet profile",
+      "decision": "UpdateRequired",
+      "rationale": "Canonical targets must use identical versions and priorities.",
+      "documents": [
+        "AGENTS.md",
+        "scripts/config/spec-kit-constitution-governance-presets.json"
+      ],
+      "owner": "Thorsten Hindermann",
+      "audiences": [
+        "Workspace maintainers",
+        "Security reviewers"
+      ],
+      "readerPaths": [
+        "Agent guidance -> canonical profile"
+      ],
+      "canonicalSource": "scripts/config/spec-kit-constitution-governance-presets.json",
+      "navigationImpact": "Existing agent guidance and preset matrix",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first and equivalent English second; CEFR B2 and applicable WCAG 2.2 AA.",
+      "languagePartners": [],
+      "platformAndExampleProof": "Local macOS matrix verification. CI validates additional platforms.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "AGENTS.md",
+      "risk": "A stale profile can omit required checks.",
+      "criticality": "Security",
+      "reevaluationTrigger": "Change to the canonical profile or fleet scope."
+    }
+  ]
+}

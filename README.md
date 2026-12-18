@@ -1,5 +1,13 @@
 # home-baseline
 
+## Fleet-Standard / Fleet default
+
+DE: Für Level 0 und alle kanonischen Level-1/2-Ziele gilt die [15er-Matrix](scripts/config/spec-kit-constitution-governance-presets.json). Die Preset-Quellrepos bleiben ausgenommen.
+
+EN: Level 0 and all canonical Level 1/2 targets use the [fifteen-preset matrix](scripts/config/spec-kit-constitution-governance-presets.json). Preset source repositories are excluded.
+
+## Frühere Lieferungen / Previous deliveries
+
 Model Routing Governance **0.2.6** und Autonomous Run Governance **0.4.10**:
 Diese Lieferung aktualisiert die lokale Preset-Integration und den geprüften
 normalen Ausführungspfad. [Nachweis und Grenzen](docs/maintenance/model-routing-v026-installation.md).

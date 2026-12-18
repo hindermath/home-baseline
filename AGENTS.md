@@ -239,45 +239,27 @@ across Spec Kit updates.*
 <!-- END spec-kit-diagrams-completion -->
 
 <!-- project-statistics-pilot:begin -->
-## Optionale Statistik- und Verfassungs-Piloten / Optional Statistics and Constitution Pilots
+## Einheitliches Fleet-Profil / Shared fleet profile
 
-Dieses Projekt verwendet im ausdruecklich freigegebenen Profil das Profil
-`project-statistics-fourteen-governance-presets`: unveraenderte 13er-Basis plus
-`project-statistics-governance` v0.1.5, aktiviert mit Prioritaet 90.
-Das Preset dient reproduzierbarer Projekttransparenz, nicht der Bewertung von
-Lernenden, Qualitaet oder KI-Zeitersparnis. Die bestehende Statistik bleibt
-kanonisch. Der kuenftige getrennte Kontext ist `docs/project-statistics-pilot/`;
-Referenz-Modellrechnungen bleiben ausgeschaltet. Installation startet weder
-Messung noch Spec-Kit-Feature und erteilt keine Commit-/Push-/Mergefreigabe.
-Integrationsnachweis: `docs/maintenance/project-statistics-installation-v010.md`
-relativ zur Repository-Wurzel. Kein impliziter Home-Runtime-Sync und keine globale
-Default-Aenderung. Operative Profilzuordnung erst nach gepruefter Lieferung.
+DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
+`constitution-fifteen-governance-presets`. Die 15 Presets enthalten
+`secure-development-assurance-governance` v0.1.11 (Priorität 15),
+`project-statistics-governance` v0.1.5 (90) und
+`constitution-governance` v0.1.3 (5). Die Quellrepos der Klasse
+`preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
+eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
+Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
+bleibt maßgeblich. Keine Bewertung von Lernenden durch Statistik.
 
-Constitution Governance v0.1.3 ergaenzt Level 0 im optionalen Profil
-`constitution-fifteen-governance-presets` mit Prioritaet 5. Das bestehende
-14er-Profil und die globalen Defaults bleiben verfuegbar. Die vier
-`speckit.constitution-*`-Befehle erstellen, pruefen und aktualisieren
-Verfassungen nur nach ihrem jeweiligen Auftrag. Level 1/2 benoetigen einen
-separat gewaehlten Level-0-Quellklon als Registry-Quelle. Feldtests A–D,
-weitere Installationen und Community-Einreichung haben eigene Freigaben.
-Nachweis: `docs/maintenance/constitution-governance-installation-v013.md`.
-
-This project's explicitly authorized profile opts into fourteen presets: the unchanged
-thirteen-preset base plus Project Statistics Governance v0.1.5 at priority 90.
-It provides reproducible project transparency, not learner ratings, quality
-scores or AI time-savings measurements. Existing statistics remain canonical;
-the future pilot context is separate and reference estimates remain off.
-Installation starts no measurement or Spec Kit feature and grants no delivery
-authority. See the integration record relative to the repository root.
-No implicit Home Runtime sync or global default change; operational assignment follows
-reviewed delivery.
-
-Constitution Governance v0.1.3 adds priority 5 in the optional
-`constitution-fifteen-governance-presets` profile for Level 0. The fourteen
-preset profile and global defaults remain available. Its four commands act
-only on a specific request; Levels 1 and 2 require a separately selected
-trusted Level-0 registry checkout. Scenario A–D field tests, further installs
-and community submission have separate authority. See the integration record.
+EN: Level 0 and all canonical Level 1/2 targets use
+`constitution-fifteen-governance-presets`. The 15 presets include
+`secure-development-assurance-governance` v0.1.11 (priority 15),
+`project-statistics-governance` v0.1.5 (90) and
+`constitution-governance` v0.1.3 (5). Source repositories in the
+`preset` class stay excluded. Select a trusted Level 0 source for
+constitution commands on Levels 1/2. Installation does not change a
+constitution or start measurement or rollout. Existing statistics stay
+authoritative. Never use statistics to rate learners.
 <!-- project-statistics-pilot:end -->
 
 <!-- BEGIN stable-msl-host-toolchains -->

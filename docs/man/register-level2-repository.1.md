@@ -47,7 +47,7 @@ Wurzeln nach Git-Repositories durchsuchen. Das ist fuer Registry-Drift gedacht:
 neu hinzugekommene Level-2-Repositories werden sichtbar und koennen idempotent
 in die lokale GSDB-Registry uebernommen werden. Level-2-Repositories sind
 standardmaessig unabhaengig vom MSL-Status GSDB-pflichtig. Ohne lokale Vorgabe
-verwenden sie das Acht-Preset-Profil; `defaultPresetProfile` laesst eine
+verwenden sie das 15er-Profil; `defaultPresetProfile` laesst eine
 verwaltete Flotte ausdruecklich ein anderes Profil waehlen.
 Ein mit `--preset-profile` beziehungsweise `-PresetProfile` gesetztes Profil
 gilt nur fuer den eingetragenen Repository-Datensatz und aendert diesen
@@ -62,7 +62,7 @@ werden nicht in die Registry geschrieben.
 *With `--scan-root` / `-ScanRoot`, the maintenance round can scan known
 workspace roots for Git repositories. This is intended for registry drift:
 newly added level-2 repositories become visible and can be idempotently added
-to the local GSDB registry. Without a local override they use the eight-preset
+to the local GSDB registry. Without a local override they use the fifteen-preset
 profile; `defaultPresetProfile` lets a managed fleet select another profile.
 An explicit `--preset-profile` or `-PresetProfile` applies only to the
 registered repository entry and does not change that global default.
