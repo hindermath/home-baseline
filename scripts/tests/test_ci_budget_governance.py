@@ -584,11 +584,12 @@ class FleetClassificationTests(_FleetFixtureMixin, unittest.TestCase):
         self.assertEqual(len(self.authoritative), 1 + len(active_git_targets))
         ids = {item["repositoryId"] for item in self.authoritative}
         self.assertIn("home-baseline", ids)
-        self.assertNotIn("spec-kit-preset-projects", ids)
+        self.assertIn("spec-kit-preset-projects", ids)
         assignments = {
             item["repositoryId"]: item["profileId"]
             for item in self.contracts["profiles"]["assignments"]
         }
+        self.assertEqual(assignments["spec-kit-preset-projects"], "private-governance-scaffold")
         self.assertIn("show-commandtui400", ids)
         self.assertEqual(assignments["show-commandtui400"], "public-product")
         self.assertEqual(
@@ -610,7 +611,7 @@ class FleetClassificationTests(_FleetFixtureMixin, unittest.TestCase):
         duplicate[-1] = copy.deepcopy(duplicate[0])
         cases.append(duplicate)
         collection = copy.deepcopy(self.raw_rows)
-        collection[0]["repositoryId"] = "spec-kit-preset-projects"
+        collection[0]["repositoryId"] = "fixture-collection"
         cases.append(collection)
         visibility = copy.deepcopy(self.raw_rows)
         visibility[0]["visibility"] = "public" if visibility[0]["visibility"] == "private" else "private"

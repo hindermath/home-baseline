@@ -201,8 +201,9 @@ Ahead-/Behind-Zustaende fuer beide Einstiegspunkte identisch. Registry-Aufbau
 und Wartungspaket-Propagation werden auf aktive Git-Ziele der Klasse
 `canonical-fleet` begrenzt. Eine Dateisystemsuche darf keine nicht
 deklarierten Legacy-Repositories erneut registrieren oder propagieren.
-Die reine Collection `SpecKitPresetProjects` besitzt selbst weder Remote noch
-Branch. Ihre aktiven, explizit deklarierten Git-Mitglieder entsprechen exakt
+Die private Level-1-Baseline `SpecKitPresetProjects` nutzt den Branch `main`
+von `hindermath/spec-kit-preset-baseline`. Die eigenständigen Unterrepos
+bleiben ausgeschlossen. Die als Presets deklarierten Flottenziele entsprechen
 den zwoelf Repository-Quellen des verwalteten Profils
 `model-routing-twelve-governance-presets`; ein Regressionstest bindet beide
 Vertraege aneinander.
@@ -214,9 +215,9 @@ shared Python standard-library core validates paths, remotes, branches, and
 ahead/behind states identically for both entry points. Registry maintenance
 and maintenance-package propagation are restricted to active Git targets in
 the `canonical-fleet` class. Filesystem discovery cannot re-register or
-propagate undeclared legacy repositories. The directory-only
-`SpecKitPresetProjects` collection has no remote or branch of its own. Its
-active, explicitly declared Git members exactly match the twelve repository
+propagate undeclared legacy repositories. The private Level 1 baseline
+`SpecKitPresetProjects` tracks `main` at `hindermath/spec-kit-preset-baseline`.
+Its child repositories remain separate. The declared preset targets match the twelve repository
 sources of the managed `model-routing-twelve-governance-presets` profile; a
 regression test binds both contracts together.*
 
