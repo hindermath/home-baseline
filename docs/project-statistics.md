@@ -1885,6 +1885,18 @@ Other files retain the 8 MiB limit.
 
 [Handbuch / Manual](man/scan-agent-secrets.1.md)
 
+### 2026-12-19 · Vier Lernprojekte / Four learning projects
+
+Zwei neue lokale C#-Programme tauschen Inventarberichte aus. Die vier
+Lernprojekte enthalten je eine Grundaufgabe und vier Vertiefungen. Die
+Musterlösungen bleiben getrennt. 17 Pester-Tests bestanden.
+
+Two new local C# programs exchange inventory reports. Each of four projects
+includes a core exercise and four extensions. Instructor solutions remain
+separate. All 17 Pester tests passed.
+
+[Prüfumfang / Evidence](examples/repository-templates/qualification-1.1.md)
+
 ## Gesamtstatistik / Overall Statistics
 
 <!-- project-statistics-v2:begin -->
