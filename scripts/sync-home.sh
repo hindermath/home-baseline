@@ -155,6 +155,7 @@ sync_args=(
 )
 $OPT_DRY_RUN && sync_args+=(--dry-run)
 $OPT_CHECK_ONLY && sync_args+=(--check-only)
+$OPT_RUNTIME_ONLY && sync_args+=(--runtime-only)
 $OPT_FORCE && sync_args+=(--force)
 
 set +e

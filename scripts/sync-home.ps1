@@ -180,6 +180,7 @@ $syncArguments = @(
 )
 if ($WhatIfPreference) { $syncArguments += '--dry-run' }
 if ($CheckOnly) { $syncArguments += '--check-only' }
+if ($RuntimeOnly) { $syncArguments += '--runtime-only' }
 if ($Force) { $syncArguments += '--force' }
 $pythonArguments = @($pythonLauncher.PrefixArguments) + @($syncArguments)
 & $pythonLauncher.FilePath @pythonArguments
@@ -250,7 +251,7 @@ if ($DoCommit) {
         }
         $result = Get-Content -Raw -LiteralPath $syncResult | ConvertFrom-Json
         $changedPaths = [System.Collections.Generic.List[string]]::new()
-        foreach ($path in $result.changedPaths) { $changedPaths.Add([string]$path) }
+        foreach ($path in $result.commitPaths) { $changedPaths.Add([string]$path) }
         if (git status --porcelain -- .gitconfig) { $changedPaths.Add('.gitconfig') }
         $commitPaths = [System.Collections.Generic.List[string]]::new()
         foreach ($path in ($changedPaths | Sort-Object -Unique)) {

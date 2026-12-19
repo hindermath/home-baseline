@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -88,6 +90,71 @@ class HomeSyncFilesTests(unittest.TestCase):
             stderr=subprocess.PIPE,
             check=False,
         )
+
+    @unittest.skipIf(os.name == "nt", "Run host CLIs on macOS and Linux")
+    def test_commit_recovers_previous_sync_without_touching_unrelated_index(self) -> None:
+        for name in ("sync-home.sh", "sync-home.ps1", "lib/home-sync-files.py",
+                     "lib/windows-maintenance-hardening.psm1"):
+            target = self.repository / "scripts" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPOSITORY / "scripts" / name, target)
+        config = self.repository / "scripts/config/home-sync-manifest.json"
+        config.parent.mkdir()
+        shutil.copyfile(self.manifest, config)
+
+        def git(*args: str) -> str:
+            return subprocess.check_output(["git", *args], cwd=self.home, env=env, text=True).strip()
+
+        commands = [["bash", "scripts/sync-home.sh", "--no-pull"]]
+        if shutil.which("pwsh"):
+            commands.append(["pwsh", "-NoProfile", "-File", "scripts/sync-home.ps1", "-NoPull"])
+        for command in commands:
+            with self.subTest(shell=command[0]):
+                self.home = self.root / command[0]
+                self.home.mkdir()
+                env = dict(os.environ, HOME=str(self.home))
+                git("init", "-q")
+                git("config", "--global", "user.name", "Home Sync Test")
+                git("config", "--global", "user.email", "home-sync@example.invalid")
+
+                def sync(*args: str, expected: int = 0) -> str:
+                    result = subprocess.run(command + list(args), cwd=self.repository, env=env,
+                                            capture_output=True, text=True)
+                    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                    return result.stdout
+
+                source = self.repository / "runtime.txt"
+                source.write_text("old\n")
+                sync()
+                source.write_text("runtime\n")
+                (self.home / "private.txt").write_text("private\n")
+                git("add", "private.txt")
+                before = git("rev-parse", "HEAD")
+                sync("--no-commit" if command[0] == "bash" else "-NoCommit")
+                self.assertEqual(git("rev-parse", "HEAD"), before)
+                self.assertEqual((self.home / "runtime.txt").read_text(), "runtime\n")
+                check = "--check-only" if command[0] == "bash" else "-CheckOnly"
+                self.assertIn("[COMMIT] runtime.txt", sync(check, expected=1))
+                sync()
+                self.assertEqual(git("diff", "--name-only", "HEAD^", "HEAD"), "runtime.txt")
+                self.assertEqual(git("diff", "--cached", "--name-only"), "private.txt")
+                sync(check)
+                result = json.loads((self.home / ".home-baseline/home-sync-result.json").read_text())
+                self.assertEqual(result["changedPaths"], [])
+                self.assertEqual(result["commitPaths"], ["runtime.txt"])
+
+    def test_pending_commit_preserves_distinct_staged_content(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.home, check=True)
+        target = self.home / "runtime.txt"
+        target.write_text("staged\n")
+        subprocess.run(["git", "add", "runtime.txt"], cwd=self.home, check=True)
+        target.write_text("runtime\n")
+        result = self.run_sync()
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("home-index-conflict", result.stdout)
+        self.assertFalse(self.state.exists())
+        self.assertEqual(subprocess.check_output(["git", "show", ":runtime.txt"], cwd=self.home), b"staged\n")
+        self.assertEqual(self.run_sync("--runtime-only", "--check-only").returncode, 0)
 
     def test_initial_sync_copies_only_home_runtime(self) -> None:
         completed = self.run_sync()

@@ -220,16 +220,39 @@ def source_files(repository: Path, manifest: dict[str, Any]) -> dict[str, dict[s
     return dict(sorted(selected.items()))
 
 
+def pending_home_commits(home: Path, matching: set[str], conflicts: list[dict[str, str]]) -> list[str]:
+    """Recover verified runtime files left behind by an earlier copy-only run."""
+    if not matching or not (home / ".git").exists():
+        return []
+    status = run_git(home, "--no-optional-locks", "status", "--porcelain=v1", "-z",
+                     "--no-renames", "--untracked-files=all")
+    pending = []
+    for record in status.stdout.split(b"\0"):
+        if not record:
+            continue
+        path = os.fsdecode(record[3:])
+        if path not in matching:
+            continue
+        # A distinct staged version must never be replaced by git add.
+        if record[:2] not in (b" M", b"M ", b"A ", b"??"):
+            conflicts.append({"path": path, "reason": "home-index-conflict"})
+        else:
+            pending.append(path)
+    return sorted(pending)
+
+
 def build_plan(
     repository: Path,
     home: Path,
     manifest: dict[str, Any],
     previous: dict[str, Any],
     force: bool,
+    runtime_only: bool,
 ) -> dict[str, Any]:
     sources = source_files(repository, manifest)
     previous_files: dict[str, dict[str, str]] = previous["files"]
     actions: list[dict[str, Any]] = []
+    matching: set[str] = set()
     conflicts: list[dict[str, str]] = []
     preserved: list[dict[str, str]] = []
     released: list[dict[str, str]] = []
@@ -240,7 +263,7 @@ def build_plan(
         if current is None:
             actions.append({"action": "copy", "path": relative_path, "reason": "missing", "expected": None})
         elif identities_equal(current, source_identity):
-            continue
+            matching.add(relative_path)
         elif relative_path in previous_files and identities_equal(current, previous_files[relative_path]):
             actions.append(
                 {"action": "copy", "path": relative_path, "reason": "source-updated", "expected": current}
@@ -290,6 +313,7 @@ def build_plan(
             preserved.append({"path": relative_path, "reason": "legacy-local-or-untracked"})
 
     return {
+        "pending": [] if runtime_only else pending_home_commits(home, matching, conflicts),
         "sources": sources,
         "actions": sorted(actions, key=lambda item: (item["path"], item["action"])),
         "conflicts": sorted(conflicts, key=lambda item: item["path"]),
@@ -298,17 +322,23 @@ def build_plan(
     }
 
 
+def has_drift(plan: dict[str, Any]) -> bool:
+    return any(plan[key] for key in ("actions", "pending", "conflicts", "preserved", "released"))
+
+
 def print_plan(plan: dict[str, Any]) -> None:
     labels = {"copy": "COPY", "delete": "DELETE"}
     for action in plan["actions"]:
         print(f"  [{labels[action['action']]}] {action['path']} ({action['reason']})")
+    for path in plan["pending"]:
+        print(f"  [COMMIT] {path} (ausstehend / pending)")
     for conflict in plan["conflicts"]:
         print(f"  [CONFLICT] {conflict['path']} ({conflict['reason']})")
     for preserved in plan["preserved"]:
         print(f"  [KEEP] {preserved['path']} ({preserved['reason']})")
     for released in plan["released"]:
         print(f"  [RELEASE] {released['path']} ({released['reason']})")
-    if not plan["actions"] and not plan["conflicts"] and not plan["preserved"] and not plan["released"]:
+    if not has_drift(plan):
         print("  [OK] Managed home files are current / Verwaltete Home-Dateien sind aktuell")
 
 
@@ -371,6 +401,7 @@ def write_state(
     source_commit: str,
     sources: dict[str, dict[str, str]],
     changed_paths: list[str],
+    pending: list[str],
     manifest_schema_version: int,
     released_paths: list[str],
 ) -> None:
@@ -395,6 +426,7 @@ def write_state(
             "sourceCommit": source_commit,
             "completedAt": timestamp,
             "changedPaths": sorted(set(changed_paths)),
+            "commitPaths": sorted(set(changed_paths).union(pending)),
             "releasedPaths": sorted(set(released_paths)),
         },
     )
@@ -412,12 +444,11 @@ def sync_command(arguments: argparse.Namespace) -> int:
     manifest = load_manifest(manifest_path)
     previous = load_state(state_path)
     source_commit = run_git(repository, "rev-parse", "HEAD").stdout.decode("ascii").strip()
-    plan = build_plan(repository, home, manifest, previous, arguments.force)
+    plan = build_plan(repository, home, manifest, previous, arguments.force, arguments.runtime_only)
     print_plan(plan)
-    has_drift = bool(plan["actions"] or plan["conflicts"] or plan["preserved"] or plan["released"])
 
     if arguments.check_only:
-        return 1 if has_drift else 0
+        return 1 if has_drift(plan) else 0
     if arguments.dry_run:
         return 0
     if plan["conflicts"]:
@@ -433,6 +464,7 @@ def sync_command(arguments: argparse.Namespace) -> int:
         source_commit,
         plan["sources"],
         changed_paths,
+        plan["pending"],
         manifest["schemaVersion"],
         previous["releasedPaths"] + [item["path"] for item in plan["released"]],
     )
@@ -441,7 +473,7 @@ def sync_command(arguments: argparse.Namespace) -> int:
 
 def emit_changed_command(arguments: argparse.Namespace) -> int:
     result = load_json(Path(arguments.result).expanduser().resolve())
-    paths = result.get("changedPaths")
+    paths = result.get("commitPaths", result.get("changedPaths"))
     if not isinstance(paths, list) or not all(isinstance(path, str) for path in paths):
         raise HomeSyncError("Invalid home-sync result file")
     for relative_path in paths:
@@ -463,9 +495,10 @@ def parse_arguments() -> argparse.Namespace:
     mode = sync_parser.add_mutually_exclusive_group()
     mode.add_argument("--check-only", action="store_true")
     mode.add_argument("--dry-run", action="store_true")
+    sync_parser.add_argument("--runtime-only", action="store_true")
     sync_parser.add_argument("--force", action="store_true")
 
-    emit_parser = subparsers.add_parser("emit-changed", help="emit changed paths as NUL records")
+    emit_parser = subparsers.add_parser("emit-changed", help="emit commit paths as NUL records")
     emit_parser.add_argument("--result", required=True)
     return parser.parse_args()
 

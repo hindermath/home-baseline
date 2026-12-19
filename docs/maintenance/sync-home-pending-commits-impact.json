@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "sync-home-pending-commits",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "home-sync-pending-commits",
+      "decision": "UpdateRequired",
+      "rationale": "Check and commit managed files already matching the source after a previous copy-only run.",
+      "documents": "docs/man/sync-home.1.md",
+      "owner": "Thorsten Hindermann",
+      "audiences": [
+        "Maintainers",
+        "Reviewers"
+      ],
+      "readerPaths": [
+        "Home sync → check-only → pending commit or index conflict"
+      ],
+      "canonicalSource": "scripts/lib/home-sync-files.py",
+      "navigationImpact": "Existing sync-home manual updated in place.",
+      "documentClass": "Manual",
+      "languageStrategy": "German first and English second in the same manual.",
+      "languagePartners": [
+        "docs/man/sync-home.1.md"
+      ],
+      "platformAndExampleProof": "macOS Bash and PowerShell CLI fixtures in scripts/tests/test_home_sync_files.py. Native Windows and Linux remain unverified.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "scripts/tests/test_home_sync_files.py",
+      "risk": "A pending managed file may enter the next Home commit. Review check-only output and resolve divergent staged versions first.",
+      "criticality": "Usage",
+      "reevaluationTrigger": "Git lifecycle, fixture, sync or distribution contract changes."
+    }
+  ]
+}

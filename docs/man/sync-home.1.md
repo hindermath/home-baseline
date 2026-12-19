@@ -33,6 +33,21 @@ Home Sync v2 manifest from `~/home-baseline-source` into the local runtime copy
 first and creates a path-limited Home commit afterwards; both steps are
 optional. A real no-op creates no commit and succeeds under macOS Bash 3.2.*
 
+Nach einem Lauf ohne Commit kann eine Datei bereits mit der Quelle
+übereinstimmen, obwohl sie im letzten Home-Commit noch fehlt oder abweicht.
+Die Prüfung meldet solche verwalteten Dateien mit `[COMMIT]` und Exitcode 1.
+Der nächste normale Lauf nimmt sie ohne erneutes Kopieren in den Commit auf.
+Weicht eine vorgemerkte Version zusätzlich vom Inhalt auf der Festplatte ab,
+stoppt der Lauf mit `home-index-conflict`. Prüfe dann `git diff --cached` und
+`git diff`. Der Modus `--runtime-only` überspringt diese Commit-Prüfung.
+
+*After a run without a commit, a managed file may already match the source
+while still missing or different in the last Home commit. Check mode reports
+these files with `[COMMIT]` and exit code 1. The next normal run includes them
+without copying again. If a staged version also differs from the working
+file, sync stops with `home-index-conflict`. Review `git diff --cached` and
+`git diff`. Runtime-only mode skips this commit check.*
+
 Der Klon bleibt dauerhaft die versionierte Level-0-Quelle. SHA-256, Dateimodus
 und Quell-Commit werden unter `~/.home-baseline/home-sync-state.json`
 protokolliert. Lokale Konflikte stoppen den Lauf vor dem ersten Schreibzugriff.
