@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "snapshot-scan-limit",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Secret scan limit for the Spec Kit snapshot",
+      "decision": "UpdateRequired",
+      "rationale": "Explain the exact path and size limits of the full text scan.",
+      "documents": [
+        "docs/man/scan-agent-secrets.1.md",
+        "docs/project-statistics.md"
+      ],
+      "owner": "Level-0 Maintainer",
+      "audiences": [
+        "Maintainers",
+        "AI agents",
+        "Reviewers"
+      ],
+      "readerPaths": [
+        "Scanner help -> scan-agent-secrets manual"
+      ],
+      "canonicalSource": "scripts/scan-agent-secrets.sh and scripts/scan-agent-secrets.ps1",
+      "navigationImpact": "Existing scanner manual and command help",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German then English within each document",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS Bash and PowerShell boundary tests for a clean snapshot, a final secret pattern and an oversized snapshot",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "scripts/tests/test_security_script_fixes.py",
+      "risk": "Additional memory and time bounded by 16 MiB of input at one Git path.",
+      "criticality": "Normal",
+      "reevaluationTrigger": "New source commit, feature promotion, policy or payload change; before review/merge"
+    }
+  ]
+}
