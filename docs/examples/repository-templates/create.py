@@ -103,7 +103,8 @@ updates:
     else:
         prefix = f"apps/{kind}/"
         files["Program.cs"] = read(prefix + "Program.cs.txt").replace("__NS__", ns).replace("__NAME__", name)
-        files["README.md"] = read(prefix + "README.md").replace("__NAME__", name)
+        files["README.md"] = (read(prefix + "README.md").replace("__NAME__", name)
+                              .replace("](../../learning/", "](learning/"))
         workflow = ".github/workflows/test.yml"
         files[workflow] = files[workflow].replace("--test", "--self-test")
         for path in ("examples/report.json", "examples/report.schema.json", "tests/check.py"):
@@ -113,7 +114,7 @@ updates:
             files[".gitignore"] += "/report.json\n"
     for number in range(1, 6):
         path = f"{LESSONS[kind]}-{number:02}/README.md"
-        files["learning/" + path] = read(f"lessons/{kind}/{path}").replace("__NAME__", name)
+        files["learning/" + path] = read("learning/" + path).replace("__NAME__", name)
     schema = "scripts/config/project-statistics.schema.json"
     files[schema] = (BASE / schema).read_text(encoding="utf-8")
     config = (BASE / "scripts/templates/project-statistics.config.json.tmpl").read_text(encoding="utf-8")

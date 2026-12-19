@@ -22,11 +22,11 @@ Nutze nur fiktive Daten in lokalen JSON-Dateien bis 65536 Bytes. Für bis zu 128
 
 Teste im Projektordner mit `dotnet run -- --self-test`. Für weitere Tests führe `dotnet build` und dann `python3 tests/check.py` mit Python ab 3.11 aus. Der Rückgabewert 0 bedeutet Erfolg.
 
-- [Aufgabe 1](learning/TL-01/README.md)
-- [Aufgabe 2](learning/TL-02/README.md)
-- [Aufgabe 3](learning/TL-03/README.md)
-- [Aufgabe 4](learning/TL-04/README.md)
-- [Aufgabe 5](learning/TL-05/README.md)
+- [Aufgabe 1](../../learning/TL-01/README.md)
+- [Aufgabe 2](../../learning/TL-02/README.md)
+- [Aufgabe 3](../../learning/TL-03/README.md)
+- [Aufgabe 4](../../learning/TL-04/README.md)
+- [Aufgabe 5](../../learning/TL-05/README.md)
 
 </div>
 
@@ -52,10 +52,10 @@ Use only fictional data in local JSON files up to 65536 bytes. Use up to 128 dev
 
 Test from the project folder with `dotnet run -- --self-test`. For more tests run `dotnet build`, then `python3 tests/check.py` with Python 3.11 or later. Exit code 0 means success.
 
-- [Task 1](learning/TL-01/README.md)
-- [Task 2](learning/TL-02/README.md)
-- [Task 3](learning/TL-03/README.md)
-- [Task 4](learning/TL-04/README.md)
-- [Task 5](learning/TL-05/README.md)
+- [Task 1](../../learning/TL-01/README.md)
+- [Task 2](../../learning/TL-02/README.md)
+- [Task 3](../../learning/TL-03/README.md)
+- [Task 4](../../learning/TL-04/README.md)
+- [Task 5](../../learning/TL-05/README.md)
 
 </div>

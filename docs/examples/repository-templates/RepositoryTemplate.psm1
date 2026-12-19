@@ -161,7 +161,7 @@ updates:
     } else {
         $app = "$PSScriptRoot/apps/$($c.kind)"
         $files['Program.cs']=(Read-Text "$app/Program.cs.txt").Replace('__NS__',$ns).Replace('__NAME__',$name)
-        $files['README.md']=(Read-Text "$app/README.md").Replace('__NAME__',$name)
+        $files['README.md']=(Read-Text "$app/README.md").Replace('__NAME__',$name).Replace('](../../learning/','](learning/')
         $workflow = '.github/workflows/test.yml'
         $files[$workflow]=$files[$workflow].Replace('--test','--self-test')
         $assets = @('examples/report.json','examples/report.schema.json','tests/check.py')
@@ -173,7 +173,7 @@ updates:
     }
     foreach ($index in 1..5) {
         $id = "$($source.Prefix)-0$index"
-        $lesson = Read-Text "$PSScriptRoot/lessons/$($c.kind)/$id/README.md"
+        $lesson = Read-Text "$PSScriptRoot/learning/$id/README.md"
         $files["learning/$id/README.md"]=$lesson.Replace('__NAME__',$name)
     }
     foreach ($file in 'App.csproj' ,'.github/dependabot.yml') { $files[$file]=$files[$file].Replace("`r`n","`n") }
