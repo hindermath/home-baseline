@@ -1864,6 +1864,17 @@ reanalysis and one consolidated dismissal approval. No Spec Kit run is added.
 
 Documentation Impact: UpdateRequired; [Nachweis / evidence](maintenance/level0-codeql-remediation-batch-2026-11-14.md).
 
+### 2026-12-19 · Private Vorlagen und Statistik / Private templates and statistics
+
+StackLab und SheetLab sind als private GitHub-Vorlagen freigegeben und aktiv.
+Bei gleicher Sekunde bestimmt die Git-Reihenfolge den gezählten Quellstand.
+Beide Statistiken blieben unverändert.
+
+StackLab and SheetLab are approved and active as private GitHub templates.
+Git order resolves ties within a second. Both statistics reports stayed current.
+
+[Abnahme / Acceptance](examples/repository-templates/acceptance.md)
+
 ## Gesamtstatistik / Overall Statistics
 
 <!-- project-statistics-v2:begin -->
