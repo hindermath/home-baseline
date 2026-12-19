@@ -92,6 +92,10 @@ scripts/config/*repository-registry.local.json
 !.claude/skills/speckit-*/
 !.claude/skills/speckit-*/**
 
+# Automatisch synchronisierte Claude-Skills bleiben lokal.
+# Automatically synchronized Claude skills remain local.
+/.claude/skills/synced/
+
 # Spec-Kit Verfassung (Duplikat-Eintrag entfernt — bereits oben definiert)
 
 # --- Kritische Verzeichnisse / Dateien (niemals tracken) ----------------------
