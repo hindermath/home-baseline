@@ -1864,6 +1864,17 @@ reanalysis and one consolidated dismissal approval. No Spec Kit run is added.
 
 Documentation Impact: UpdateRequired; [Nachweis / evidence](maintenance/level0-codeql-remediation-batch-2026-11-14.md).
 
+### 2026-12-19 · Private Vorlagen und Statistik / Private templates and statistics
+
+StackLab und SheetLab sind als private GitHub-Vorlagen freigegeben und aktiv.
+Bei gleicher Sekunde bestimmt die Git-Reihenfolge den gezählten Quellstand.
+Beide Statistiken blieben unverändert.
+
+StackLab and SheetLab are approved and active as private GitHub templates.
+Git order resolves ties within a second. Both statistics reports stayed current.
+
+[Abnahme / Acceptance](examples/repository-templates/acceptance.md)
+
 ## Gesamtstatistik / Overall Statistics
 
 <!-- project-statistics-v2:begin -->
@@ -1874,26 +1885,26 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 817262 lines |
-| Textdateien / Text files | 4195 |
+| Textbasis / Text base | 817329 lines |
+| Textdateien / Text files | 4196 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-21..2026-12-19 |
 | Aktivtage / Active days | 159 |
-| Relevante Commits / Relevant commits | 1138 |
-| Zeilen je Aktivtag / Lines per active day | 5140.0 |
+| Relevante Commits / Relevant commits | 1139 |
+| Zeilen je Aktivtag / Lines per active day | 5140.4 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
 | Speedup vs. 80 lines/day | 64.3x |
 | Speedup vs. 100 lines/day | 51.4x |
-| Methodik / Methodology | v2; source `ee22a8598bf3` |
+| Methodik / Methodology | v2; source `f59715f0df89` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
 Tests                           [#...................]   4.5% | 36498
-Dokumentation / Documentation   [###########.........]  54.7% | 447383
-Skripte / Scripts               [##..................]   8.2% | 66925
+Dokumentation / Documentation   [###########.........]  54.7% | 447426
+Skripte / Scripts               [##..................]   8.2% | 66949
 Konfiguration / Configuration   [######..............]  32.2% | 263454
 Daten und Medien / Data and media [....................]   0.0% | 0
 Sonstiger Text / Other text     [#...................]   0.1% | 688
@@ -1924,7 +1935,7 @@ Di/Tu  0 2 4 4 4 4 0 0 0 0 4 2 4 0 0 3 0 4 0 4 0 0 0 2 0 3
 Mi/We  0 4 4 4 4 4 4 0 4 3 0 4 2 0 0 0 0 0 0 0 0 0 0 0 0 3
 Do/Th  0 2 4 3 4 4 0 4 4 0 4 4 0 0 3 0 0 0 2 4 4 0 2 3 0 4
 Fr/Fr  2 3 4 3 4 4 4 3 0 4 0 4 1 0 0 2 0 0 3 0 4 4 0 4 0 4
-Sa/Sa  4 4 4 4 4 4 4 4 4 4 4 4 4 2 4 3 0 4 0 4 3 3 0 4 0 1
+Sa/Sa  4 4 4 4 4 4 4 4 4 4 4 4 4 2 4 3 0 4 0 4 3 3 0 4 0 2
 ```
 
 DE: 0 = keine Aenderung; 1 = 1..79; 2 = 80..399; 3 = 400..1599; 4 = 1600+ geaenderte Textzeilen; - = noch nicht abgelaufen.
@@ -2173,7 +2184,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [##########..........] 5140.0
+Visible repository [##########..........] 5140.4
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -2199,6 +2210,6 @@ DE: Das Fenster beginnt am 2025-12-21 und endet am 2026-12-19. Es enthaelt 159 a
 | 2026-09 | 144845 |
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
-| 2026-12 | 30437 |
+| 2026-12 | 30522 |
 
 <!-- project-statistics-v2:end -->
