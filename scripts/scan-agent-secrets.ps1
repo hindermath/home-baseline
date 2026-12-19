@@ -4,7 +4,8 @@
     Prüft git-getrackte Dateien auf Secret-Muster.
 .DESCRIPTION
     Scannt ausschließlich Dateien, die 'git ls-files' kennt (.gitignore wird respektiert).
-    Verweigert Links, Reparse Points, Spezialdateien und getrackte Dateien über 8 MiB.
+    Verweigert Links, Reparse Points und Spezialdateien.
+    Grenze / Limit: 8 MiB, nur für / only for docs/spec-kit-runs/snapshot.json: 16 MiB.
     Kann manuell oder als Bestandteil eines CI-Checks aufgerufen werden.
 
     Verwendung:
@@ -60,7 +61,6 @@ $PythonCommand = Get-Command python3 -ErrorAction Stop
 $SafeTrackedScanProgram = @'
 import json, os, pathlib, re, stat, subprocess, sys
 root = pathlib.Path(sys.argv[1]).resolve(strict=True)
-limit = 8 * 1024 * 1024
 patterns = (
     re.compile(r"(?:id_token|access_token|refresh_token|api[_-]?key|client[_-]?secret|password)\s*[:=]\s*[\"']?[A-Za-z0-9._~+/=-]{8,}", re.I),
     re.compile(r"--api-key\s+\S{8,}", re.I),
@@ -75,6 +75,7 @@ patterns = (
 )
 
 def read_safe(relative_text):
+    limit = (16 if relative_text == "docs/spec-kit-runs/snapshot.json" else 8) * 1024 * 1024
     relative = pathlib.PurePath(relative_text)
     parts = relative.parts
     if not parts or relative.is_absolute() or ".." in parts:

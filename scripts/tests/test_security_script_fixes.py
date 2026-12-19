@@ -491,6 +491,41 @@ class PushHookHistoryTests(unittest.TestCase):
                 self.assertEqual(dangling.returncode, 2, dangling.stdout + dangling.stderr)
                 self.assertIn("konnten nicht gelesen", dangling.stdout)
 
+    def test_snapshot_scan_limit_and_tail_detection(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            self.run_git(repo, "init", "-b", "main")
+            path = "docs/spec-kit-runs/snapshot.json"
+            snapshot = repo / path
+            snapshot.parent.mkdir(parents=True)
+            snapshot.write_bytes(b"{}")
+            self.run_git(repo, "add", path)
+            self.run_git(repo, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                         "commit", "-m", "clean fixture")
+            scanners = [
+                (["bash", str(ROOT / "scripts/scan-agent-secrets.sh"), "--fail-on-high", str(repo)],
+                 "possible secret in tracked file", "tracked file could not be read")
+            ]
+            if shutil.which("pwsh"):
+                scanners.append((
+                    ["pwsh", "-NoProfile", "-File", str(ROOT / "scripts/scan-agent-secrets.ps1"),
+                     "-WorkspaceRoot", str(repo), "-FailOnHigh"],
+                    "Secret-Muster im Dateiinhalt", "konnten nicht gelesen werden",
+                ))
+            limit = 16 * 1024 * 1024
+            marker = b"ghp_" + b"A" * 24
+            for size, value, expected in ((limit, b"clean", 0), (limit, marker, 2), (limit + 1, b"clean", 2)):
+                tail = b'{"value":"' + value + b'"}'
+                snapshot.write_bytes(b" " * (size - len(tail)) + tail)
+                for command, hit, error in scanners:
+                    with self.subTest(scanner=command[0], size=size, expected=expected):
+                        result = subprocess.run(command, capture_output=True, text=True)
+                        self.assertNotIn(marker.decode(), result.stdout + result.stderr)
+                        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                        if expected:
+                            self.assertIn("snapshot.json", result.stdout)
+                            self.assertIn(error if size > limit else hit, result.stdout)
+
     @unittest.skipIf(os.name == "nt", "Sparse-file fixture")
     def test_bash_fallback_rejects_oversized_tracked_file(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
