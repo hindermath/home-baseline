@@ -7,21 +7,23 @@ $ProfileId = 'standard-eight-governance-presets'
 $Agents = 'AGENTS.md','CLAUDE.md','GEMINI.md','.github/copilot-instructions.md','.github/agents/copilot-instructions.md'
 $Sources = @{
     compiler = @{
-        Type='TokenKind'; Old='Pl0.Core'; Example='2+3'; Answer='5'
+        Prefix='SL'; Type='TokenKind'; Old='Pl0.Core'; Example='2+3'; Answer='5'
         Repo='TinyPl0'; Revision='57bef4054aac10c95b00480de3b30f3e8152ec3a'; Path='src/Pl0.Core/TokenKind.cs'
         Hash='313011769b1f6517d9ddd0d144a4222a9158850f33a5a71990357e61660b70bb'
-        Digest='1bea141ed074a7b2e33ad76fed4adc4ac3d6bd797f6660c8d5729b40f6953da9'
+        Digest='125891e7bc52671baba36d86b0f8807e125dc44941cc314df2e07980ce00e516'
         Lab='LabTokens'; LabDigest='836812585253ff8dbb5d510ff73a9d25ee549eb38cf0e682ee251bf08473e2b1'
         Test='System.Enum.GetName(TokenKind.Plus) == "Plus" && TokenKind.Plus != TokenKind.Number'
     }
     calculator = @{
-        Type='EvaluationResult'; Old='MicroCalc.Core.Formula'; Example='=A1+3'; Answer='13'
+        Prefix='SH'; Type='EvaluationResult'; Old='MicroCalc.Core.Formula'; Example='=A1+3'; Answer='13'
         Repo='TinyCalc'; Revision='702c328ef7d63078ca8f5ccb65fca5f54705d2b3'; Path='src/MicroCalc.Core/Formula/EvaluationResult.cs'
         Hash='b0c3d690cc06f447521831acb5bed93779fd7e8294f9e0bdfae2dd66a834d329'
-        Digest='4b161086bb7708c4d8d969a1ad42888f5eba7bca367ea16479e05cdd91060401'
+        Digest='8b065298ab0102800cd9e5947fefc0b5c3eba33dc72e2019871c6071ec9bf642'
         Lab='LabResults'; LabDigest='57c47e79d0589183c9313dbc365bb6341bbc04369d80f9162cc59b64b0257e49'
         Test='EvaluationResult.Ok(7,true) is { Success:true, Value:7, IsFormula:true } && EvaluationResult.Failed("x",2) is { Success:false, ErrorPosition:2 }'
     }
+    inventory = @{ Prefix='IL'; Digest='5c7da742c0635da181b91c2301c25e55fb2f4bdf7aad74a5c1b3d99cbc51e145' }
+    terminal = @{ Prefix='TL'; Digest='778f98ed8d907eb292935f198d63a3a24757e248ebb412e6a0b7dea449df5217' }
 }
 $LicenseHash = '2ecf86f5810129473ca5b336dec69decfe9ec0686ff6d0a3d995e30357b99591'
 
@@ -100,15 +102,11 @@ function Get-Payload($Config) {
     $name = $c.name
     $ns = $c.namespace
     $license = Read-Text "$PSScriptRoot/LICENSE"
-    $code = Read-Text "$PSScriptRoot/$($source.Type).cs.txt"
     Assert-Hash $license $LicenseHash
-    Assert-Hash $code $source.Hash
-    $metadata = [ordered]@{parameters=$c; version='1.0.1'} | ConvertTo-Json -Depth 4
+    $metadata = [ordered]@{parameters=$c; version='1.1.0'} | ConvertTo-Json -Depth 4
     $schema = 'scripts/config/project-statistics.schema.json'
     $files = @{
         LICENSE=$license
-        'Module.cs'=$code.Replace("namespace $($source.Old);","namespace $ns;")
-        'Program.cs'=(Read-Text "$PSScriptRoot/$($c.kind).txt").Replace('__NS__',$ns)
         'global.json'='{"sdk":{"version":"11.0.101","rollForward":"disable","allowPrerelease":false}}'+"`n"
         'NuGet.Config'="<configuration><packageSources><clear/></packageSources></configuration>`n"
         '.gitignore'="bin/`nobj/`n.env`n"
@@ -143,16 +141,40 @@ updates:
       interval: weekly
 
 '@
-        'README.md'=(Read-Text "$PSScriptRoot/guide.md").Replace('__NAME__',$name).Replace('__INPUT__',$source.Example).Replace('__ANSWER__',$source.Answer)
         'docs/project-statistics.md'="# $name`n`n## Gesamtstatistik / Overall Statistics`n`n<!-- project-statistics-v2:begin -->`n<!-- project-statistics-v2:end -->`n"
         'docs/security/README.md'=Read-Text "$PSScriptRoot/security.md"
         'constitution.md'="# $name`n`nC# / .NET 11 · $ns`n`n"+(Read-Text "$PSScriptRoot/security.md")
         $schema=Read-Text "$Base/$schema"
         'docs/project-statistics.config.json'=(Read-Text "$Base/scripts/templates/project-statistics.config.json.tmpl").Replace('__REPOSITORY_NAME__',$name).Replace('__THORSTEN_LINES_PER_DAY__','125')
     }
-    foreach ($lang in 'de','en') {
-        $rule = (Read-Text "$PSScriptRoot/$($c.kind).$lang.txt").Trim()
-        $files['README.md'] = $files['README.md'].Replace("__RULE_$($lang.ToUpperInvariant())__",$rule)
+    if ($source.ContainsKey('Type')) {
+        $code = Read-Text "$PSScriptRoot/$($source.Type).cs.txt"
+        Assert-Hash $code $source.Hash
+        $files['Module.cs']=$code.Replace("namespace $($source.Old);","namespace $ns;")
+        $files['Program.cs']=(Read-Text "$PSScriptRoot/$($c.kind).txt").Replace('__NS__',$ns)
+        $guide = (Read-Text "$PSScriptRoot/guide.md").Replace('__NAME__',$name).Replace('__INPUT__',$source.Example).Replace('__ANSWER__',$source.Answer)
+        foreach ($lang in 'de','en') {
+            $rule = (Read-Text "$PSScriptRoot/$($c.kind).$lang.txt").Trim()
+            $guide = $guide.Replace("__RULE_$($lang.ToUpperInvariant())__",$rule)
+        }
+        $files['README.md'] = $guide
+    } else {
+        $app = "$PSScriptRoot/apps/$($c.kind)"
+        $files['Program.cs']=(Read-Text "$app/Program.cs.txt").Replace('__NS__',$ns).Replace('__NAME__',$name)
+        $files['README.md']=(Read-Text "$app/README.md").Replace('__NAME__',$name).Replace('](../../learning/','](learning/')
+        $workflow = '.github/workflows/test.yml'
+        $files[$workflow]=$files[$workflow].Replace('--test','--self-test')
+        $assets = @('examples/report.json','examples/report.schema.json','tests/check.py')
+        if ($c.kind -ceq 'inventory') {
+            $assets += 'examples/devices.json'
+            $files['.gitignore'] += "/report.json`n"
+        }
+        foreach ($relative in $assets) { $files[$relative]=Read-Text "$app/$relative" }
+    }
+    foreach ($index in 1..5) {
+        $id = "$($source.Prefix)-0$index"
+        $lesson = Read-Text "$PSScriptRoot/learning/$id/README.md"
+        $files["learning/$id/README.md"]=$lesson.Replace('__NAME__',$name)
     }
     foreach ($file in 'App.csproj' ,'.github/dependabot.yml') { $files[$file]=$files[$file].Replace("`r`n","`n") }
     foreach ($file in $Agents) { $files[$file]="# $name`n`n"+(Read-Text "$PSScriptRoot/agent.md") }
@@ -262,7 +284,7 @@ param(
 )
     $root = (Get-Item -LiteralPath $Target -Force).FullName
     $meta = Read-Text "$root/template.json" | ConvertFrom-Json
-    if ($meta.parameters.profile -cne $ProfileId -or $meta.version -cnotin @('1.0.0','1.0.1')) { throw $ProfileId }
+    if ($meta.parameters.profile -cne $ProfileId -or $meta.version -cnotin @('1.0.0','1.0.1','1.1.0')) { throw $ProfileId }
     foreach ($dir in '.specify','docs/secure-development') {
         if (Test-Path -LiteralPath "$root/$dir") { throw "Bereits vorhanden / exists: $dir" }
     }
@@ -332,14 +354,46 @@ function Test-InstanceGovernance($Root) {
         (Invoke-Tool $Root @('git','status','--porcelain'))) { throw 'Statistik / statistics' }
 }
 
-function Test-Build($Root,$Project) {
+function Test-Build($Root,$Project,$TestArgument='--test') {
     if ((Invoke-Tool $Root @('dotnet','--version')) -cne '11.0.101') { throw 'SDK 11.0.101' }
-    $null = Invoke-Tool $Root @('dotnet','run','--disable-build-servers','--project',$Project,'-c','Release','--','--test')
+    $null = Invoke-Tool $Root @('dotnet','run','--disable-build-servers','--project',$Project,'-c','Release','--',$TestArgument)
+}
+
+function Get-ReportSamples($Root,$App) {
+    $null = Invoke-Tool $Root ($App+@('examples/devices.json','report.json'))
+    $duplicate = [IO.File]::ReadAllBytes("$Root/report.json")
+    $report = $Utf8.GetString($duplicate) | ConvertFrom-Json
+    if ($report.schemaVersion -ne 1 -or $report.findings.Count -ne 1 -or
+        $report.findings[0].inventoryNumber -cne 'INV-104' -or
+        $report.findings[0].reason -cne 'duplicate' -or
+        ($report.findings[0].serialNumbers -join ',') -cne 'SN-1001,SN-1002') {
+        throw 'Doppelte Nummer / duplicate ID'
+    }
+    [IO.File]::WriteAllText("$Root/empty.json",'{"devices":[]}', $Utf8)
+    $null = Invoke-Tool $Root ($App+@('empty.json','report.json'))
+    return @{ Duplicate=$duplicate; Empty=[IO.File]::ReadAllBytes("$Root/report.json") }
+}
+
+function Test-ReportImport($Root,$App,$Reports) {
+    $sample = Invoke-Tool $Root ($App+@('--text','examples/report.json'))
+    if ($sample -cnotmatch 'INV-104\s+SN-1001, SN-1002') { throw 'Beispiel / example' }
+    # With -Confirm a user can decline the export and test the reader alone.
+    if ($null -eq $Reports) {
+        Write-Warning 'Kein Export, Austausch ungeprüft / No export, exchange unverified'
+        return
+    }
+    foreach ($case in 'Duplicate','Empty') {
+        [IO.File]::WriteAllBytes("$Root/import.json",$Reports[$case])
+        $actual = Invoke-Tool $Root ($App+@('--text','import.json'))
+        $expected = if ($case -eq 'Duplicate') { $sample } else { 'Treffer / Matches: 0' }
+        if ($actual -cne $expected) { throw "JSON-Austausch / JSON exchange: $case" }
+    }
 }
 
 <#
 .SYNOPSIS
-Beide Vorlagen in temporären Ordnern prüfen. / Verify both starters in temporary directories.
+Vier Vorlagen und JSON-Austausch in temporären Ordnern prüfen.
+Verify four starters and JSON exchange in temporary directories.
 .DESCRIPTION
 DE: -WhatIf zeigt den geplanten Lauf ohne Änderungen. Fehler beenden den Lauf.
 EN: -WhatIf previews the run without changes. Errors stop execution.
@@ -353,7 +407,8 @@ function Test-RepositoryTemplate {
 param(
     [switch]$Full
 )
-    foreach ($kind in 'compiler','calculator') {
+    $exports = @{}
+    foreach ($kind in 'compiler','calculator','inventory','terminal') {
         $config = "$PSScriptRoot/$kind.json"
         $source = $Sources[$kind]
         $files = Get-Payload $config
@@ -367,14 +422,21 @@ param(
                 $root = $result.Target
                 Assert-Payload $root $files
                 if ($Full -and $attempt -eq 1) { Test-InstanceGovernance $root }
-                Test-Build $root 'App.csproj'
+                $testFlag = if ($source.ContainsKey('Type')) { '--test' } else { '--self-test' }
+                Test-Build -Root $root -Project 'App.csproj' -TestArgument $testFlag
                 $name = [IO.Path]::GetFileName($root)
                 $app = @('dotnet',"$root/bin/Release/net11.0/$name.dll")
-                if ((Invoke-Tool $root ($app+$source.Example)) -cne $source.Answer) { throw $kind }
-                $null = Invoke-Tool $root $app 2
-                $null = Invoke-Tool $root ($app+'?') 2
-                $null = Invoke-Tool $root ($app+('x'*65)) 2
-                $null = Invoke-Tool $root ($app+@('1','2')) 2
+                if ($kind -ceq 'inventory') {
+                    $exports[$attempt] = Get-ReportSamples $root $app
+                } elseif ($kind -ceq 'terminal') {
+                    Test-ReportImport $root $app $exports[$attempt]
+                } else {
+                    if ((Invoke-Tool $root ($app+$source.Example)) -cne $source.Answer) { throw $kind }
+                    $null = Invoke-Tool $root $app 2
+                    $null = Invoke-Tool $root ($app+'?') 2
+                    $null = Invoke-Tool $root ($app+('x'*65)) 2
+                    $null = Invoke-Tool $root ($app+@('1','2')) 2
+                }
                 "$kind $attempt $digest"
             } finally { Remove-Scratch $work }
         }
@@ -428,6 +490,7 @@ param(
 )
     if (-not $SourceParent) { $SourceParent = Split-Path -Parent $Base }
     foreach ($s in $Sources.Values) {
+        if (-not $s.ContainsKey('Lab')) { continue }
         $repo = (Resolve-Path -LiteralPath (Join-Path $SourceParent $s.Repo)).ProviderPath
         $license = Invoke-Tool $repo @('git','show',"$($s.Revision):LICENSE") -Exact
         $code = Invoke-Tool $repo @('git','show',"$($s.Revision):$($s.Path)") -Exact

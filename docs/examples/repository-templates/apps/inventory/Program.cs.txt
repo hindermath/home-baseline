@@ -1,0 +1,118 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+static bool ValidId(string? id) =>
+    id is { Length: >= 1 and <= 32 } &&
+    id.All(c => c is >= 'A' and <= 'Z' or >= '0' and <= '9' or '-');
+
+static T Load<T>(string path) where T : class
+{
+    if (!path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+        throw new InvalidDataException("Wähle eine JSON-Datei. / Choose a JSON file.");
+    using var file = File.OpenRead(path);
+    var bytes = new byte[65537];
+    int count = file.ReadAtLeast(bytes, bytes.Length, throwOnEndOfStream: false);
+    if (count == bytes.Length)
+        throw new InvalidDataException("Zu groß. Höchstens 65536 Bytes. / Too large. Use at most 65536 bytes.");
+    var data = bytes.AsSpan(0, count);
+    if (data.StartsWith(System.Text.Encoding.UTF8.Preamble)) data = data[3..];
+    return JsonSerializer.Deserialize<T>(data, new JsonSerializerOptions
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        AllowDuplicateProperties = false,
+        RespectNullableAnnotations = true,
+        RespectRequiredConstructorParameters = true,
+        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+        MaxDepth = 8
+    }) ?? throw new JsonException();
+}
+
+static bool Expected(Exception e) =>
+    e is InvalidDataException or IOException or UnauthorizedAccessException or JsonException or ArgumentException or NotSupportedException;
+
+static void Explain(Exception e) => Console.Error.WriteLine(e switch
+{
+    InvalidDataException => e.Message,
+    FileNotFoundException or DirectoryNotFoundException =>
+        "Datei oder Ordner fehlt. Prüfe den Pfad. / File or folder missing. Check the path.",
+    JsonException => "Ungültige JSON-Daten. Vergleiche die Felder mit dem Beispiel. / Invalid JSON data. Compare fields with the example.",
+    _ => "Dateizugriff fehlgeschlagen. Prüfe Pfad und Rechte. / File access failed. Check path and permissions."
+});
+
+static Report Inspect(Inventory inventory)
+{
+    var serials = new HashSet<string>();
+    if (inventory.Devices.Length > 128 ||
+        inventory.Devices.Any(d => d is null || !ValidId(d.InventoryNumber) ||
+                                   !ValidId(d.SerialNumber) || !serials.Add(d.SerialNumber)))
+        throw new InvalidDataException("Prüfe Kennungen und eindeutige Seriennummern für bis zu 128 Geräte. / Check IDs and unique serial numbers for up to 128 devices.");
+
+    var duplicates = inventory.Devices
+        .GroupBy(d => d.InventoryNumber)
+        .Where(group => group.Count() > 1)
+        .OrderBy(group => group.Key, StringComparer.Ordinal)
+        .Select(group => new Finding(group.Key, "duplicate",
+            group.Select(d => d.SerialNumber).Order(StringComparer.Ordinal).ToArray()));
+    return new Report(1, duplicates.ToArray());
+}
+
+static void Save(Report report, string input, string output)
+{
+    string target = Path.GetFullPath(output);
+    if (!target.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(Path.GetFullPath(input), target, StringComparison.OrdinalIgnoreCase))
+        throw new InvalidDataException("Wähle eine eigene JSON-Zieldatei. / Choose a separate JSON output file.");
+
+    string temp = target + "." + Guid.NewGuid().ToString("N") + ".tmp";
+    var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+    try
+    {
+        using (stream)
+        {
+            JsonSerializer.Serialize(stream, report, new JsonSerializerOptions
+            {
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                WriteIndented = true
+            });
+        }
+        File.Move(temp, target, overwrite: true);
+    }
+    finally { File.Delete(temp); }
+}
+
+if (args is ["--self-test" or "--test"])
+{
+    var sample = Inspect(new Inventory([new("A", "B"), new("A", "C")]));
+    return sample.Findings is [{ InventoryNumber: "A", SerialNumbers: ["B", "C"] }] &&
+           Inspect(new Inventory([new("A", "B")])).Findings.Length == 0 ? 0 : 1;
+}
+if (args.Length != 0 && args.Length != 2)
+{
+    Console.Error.WriteLine("Aufruf / Usage: dotnet run -- examples/devices.json report.json");
+    return 2;
+}
+
+try
+{
+    string input = args.Length == 0 ? "examples/devices.json" : args[0];
+    string output = args.Length == 0 ? "report.json" : args[1];
+    Report report = Inspect(Load<Inventory>(input));
+    Save(report, input, output);
+    Console.WriteLine($"Doppelte Nummern / Duplicate IDs: {report.Findings.Length}");
+    foreach (var item in report.Findings)
+        Console.WriteLine($"{item.InventoryNumber}  {string.Join(", ", item.SerialNumbers)}");
+    return 0;
+}
+catch (Exception e) when (Expected(e))
+{
+    Explain(e);
+    return 2;
+}
+
+record Device(string InventoryNumber, string SerialNumber);
+record Inventory(Device[] Devices);
+
+record Finding(string InventoryNumber, string Reason, string[] SerialNumbers);
+record Report(int SchemaVersion, Finding[] Findings);

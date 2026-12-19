@@ -1885,6 +1885,18 @@ Other files retain the 8 MiB limit.
 
 [Handbuch / Manual](man/scan-agent-secrets.1.md)
 
+### 2026-12-19 · Vier Lernprojekte / Four learning projects
+
+Zwei neue lokale C#-Programme tauschen Inventarberichte aus. Die vier
+Lernprojekte enthalten je eine Grundaufgabe und vier Vertiefungen. Die
+Musterlösungen bleiben getrennt. 17 Pester-Tests bestanden.
+
+Two new local C# programs exchange inventory reports. Each of four projects
+includes a core exercise and four extensions. Instructor solutions remain
+separate. All 17 Pester tests passed.
+
+[Prüfumfang / Evidence](examples/repository-templates/qualification-1.1.md)
+
 ## Gesamtstatistik / Overall Statistics
 
 <!-- project-statistics-v2:begin -->
@@ -1895,25 +1907,25 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 817407 lines |
-| Textdateien / Text files | 4197 |
+| Textbasis / Text base | 818903 lines |
+| Textdateien / Text files | 4232 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-21..2026-12-19 |
 | Aktivtage / Active days | 159 |
-| Relevante Commits / Relevant commits | 1140 |
-| Zeilen je Aktivtag / Lines per active day | 5140.9 |
+| Relevante Commits / Relevant commits | 1143 |
+| Zeilen je Aktivtag / Lines per active day | 5150.3 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
-| Speedup vs. 80 lines/day | 64.3x |
-| Speedup vs. 100 lines/day | 51.4x |
-| Methodik / Methodology | v2; source `03232747ad23` |
+| Speedup vs. 80 lines/day | 64.4x |
+| Speedup vs. 100 lines/day | 51.5x |
+| Methodik / Methodology | v2; source `03fdee35a972` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
-Tests                           [#...................]   4.5% | 36533
-Dokumentation / Documentation   [###########.........]  54.7% | 447467
+Tests                           [#...................]   4.5% | 36631
+Dokumentation / Documentation   [###########.........]  54.8% | 448865
 Skripte / Scripts               [##..................]   8.2% | 66951
 Konfiguration / Configuration   [######..............]  32.2% | 263454
 Daten und Medien / Data and media [....................]   0.0% | 0
@@ -1945,7 +1957,7 @@ Di/Tu  0 2 4 4 4 4 0 0 0 0 4 2 4 0 0 3 0 4 0 4 0 0 0 2 0 3
 Mi/We  0 4 4 4 4 4 4 0 4 3 0 4 2 0 0 0 0 0 0 0 0 0 0 0 0 3
 Do/Th  0 2 4 3 4 4 0 4 4 0 4 4 0 0 3 0 0 0 2 4 4 0 2 3 0 4
 Fr/Fr  2 3 4 3 4 4 4 3 0 4 0 4 1 0 0 2 0 0 3 0 4 4 0 4 0 4
-Sa/Sa  4 4 4 4 4 4 4 4 4 4 4 4 4 2 4 3 0 4 0 4 3 3 0 4 0 2
+Sa/Sa  4 4 4 4 4 4 4 4 4 4 4 4 4 2 4 3 0 4 0 4 3 3 0 4 0 4
 ```
 
 DE: 0 = keine Aenderung; 1 = 1..79; 2 = 80..399; 3 = 400..1599; 4 = 1600+ geaenderte Textzeilen; - = noch nicht abgelaufen.
@@ -2180,8 +2192,8 @@ Die festen Slots halten den Phasenvergleich auch bei fehlenden oder spaeter erga
 
 ```text
 Scale: 0..100x
-80 lines/day       [#############.......] 64.3x
-100 lines/day      [##########..........] 51.4x
+80 lines/day       [#############.......] 64.4x
+100 lines/day      [##########..........] 51.5x
 ```
 
 Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen Referenzen. Sie messen keine Arbeitszeit.
@@ -2194,7 +2206,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [##########..........] 5140.9
+Visible repository [##########..........] 5150.3
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -2220,6 +2232,6 @@ DE: Das Fenster beginnt am 2025-12-21 und endet am 2026-12-19. Es enthaelt 159 a
 | 2026-09 | 144845 |
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
-| 2026-12 | 30618 |
+| 2026-12 | 32284 |
 
 <!-- project-statistics-v2:end -->

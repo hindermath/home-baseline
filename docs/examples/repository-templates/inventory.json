@@ -1,0 +1,11 @@
+{
+  "kind": "inventory",
+  "name": "InventoryLab",
+  "namespace": "School.InventoryLab",
+  "package": "School.InventoryLab.Core",
+  "owner": "example",
+  "remote": "https://github.com/example/InventoryLab",
+  "visibility": "private",
+  "platform": "net11.0",
+  "profile": "standard-eight-governance-presets"
+}

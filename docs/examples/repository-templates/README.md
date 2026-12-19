@@ -1,4 +1,4 @@
-# StackLab und SheetLab / StackLab and SheetLab · 1.0.1
+# Vier Lernprojekte / Four learning projects · 1.1.0
 
 [Qualifikationsvertrag / Qualification contract](../../architecture/absdd-repository-template-ecosystem.md) · [Vorversuch / Earlier experiment](../../architecture/absdd-template-lab.md) · [Tests / Tests](qualify.py)
 
@@ -7,6 +7,14 @@
 [Technische Abnahme 1.0.1 / Technical acceptance 1.0.1](acceptance.md)
 
 ## Deutsch
+
+[Aufbau, Prüfungen und Grenzen der Version 1.1.0](qualification-1.1.md)
+
+- **InventoryLab** liest eine fiktive Geräteliste und schreibt einen Bericht über doppelte Inventarnummern. Nutze `inventory.json`.
+- **TerminalLab** zeigt solche Berichte an. Die Textoberfläche startet mit einem eigenen Beispiel. Nutze `terminal.json`.
+
+Alle vier Projekte enthalten in `learning/` eine Grundaufgabe (01) und vier Vertiefungen (02–05). Starte im erzeugten Projekt mit der README. Du brauchst keinen Zugriff auf die Lösungen.
+
 
 Diese lokalen Vorlagen richten sich ab dem ersten Ausbildungsjahr an Fachinformatiker*innen, IT-System-Elektroniker*innen, Kaufleute für IT-System-Management und Kaufleute für Digitalisierungsmanagement.
 
@@ -27,9 +35,17 @@ Kopiere [compiler.json](compiler.json) oder [calculator.json](calculator.json) f
 
 Level 0 pflegt Generator, Regeln und Tests. Die jeweiligen Projektverantwortlichen prüfen die Herkunft. Vor einem Update den alten Stand samt lokalen Änderungen sichern, eine neue Instanz daneben erzeugen und Änderungen an Lizenz, Code, Presets und Aktionsversionen einzeln vergleichen. Wiederhole die Vollprüfung. Bei Abweichung die alte Instanz weiterverwenden. Kopiere keine Arbeitsaufträge oder alten Prüfergebnisse über den neuen Stand. Die erzeugte Statistik wird nach dem ersten lokalen Commit mit dem zentralen [Renderer](../../../scripts/render-project-statistics.sh) erstellt. Die Vollprüfung zeigt die Reihenfolge in Wegwerfkopien.
 
-Die beiden privaten Prüf-Instanzen haben die Zielprüfungen und den unabhängigen technischen Review bestanden. Der Eigentümer hat beide freigegeben. Seit dem 19.12.2026 sind StackLab und SheetLab als private GitHub-Vorlagen aktiv.
+Die beiden bisherigen Prüf-Instanzen der Version 1.0.1 haben die Zielprüfungen und den unabhängigen technischen Review bestanden. Der Eigentümer hat beide freigegeben. Seit dem 19.12.2026 sind StackLab und SheetLab als private GitHub-Vorlagen aktiv.
 
 ## English
+
+[Structure, checks and limits of version 1.1.0](qualification-1.1.md)
+
+- **InventoryLab** reads fictional device records and reports duplicate inventory numbers. Use `inventory.json`.
+- **TerminalLab** displays reports. Its text interface starts with its own example. Use `terminal.json`.
+
+Each project contains a core exercise (01) and four extensions (02–05) under `learning/`. Start with the generated README. You do not need access to the solutions.
+
 
 These local templates serve first-year apprentices in IT specialisation, IT systems electronics, IT systems management and digitalisation management.
 
@@ -50,14 +66,14 @@ Open each generated README. Use the keyboard to try the example, enter an invali
 
 Level 0 maintains the generator, rules and tests. Project owners check provenance. Before upgrading, save the old version and local changes, create a sibling instance and compare licences, code, presets and action versions individually. Repeat full checks. Keep the old instance if results differ. Never overwrite new intake or evidence with old records. Generate statistics with the central renderer after the first local commit. The full test demonstrates this sequence in disposable copies.
 
-Both private instances passed target checks and independent technical review. The owner approved both. StackLab and SheetLab have been active as private GitHub templates since 19 December 2026.
+Both private 1.0.1 instances passed target checks and independent technical review. The owner approved both. StackLab and SheetLab have been active as private GitHub templates since 19 December 2026.
 
 ## Commands
 
 ```bash
 mkdir ../starter-lab
 python3 -B docs/examples/repository-templates/qualify.py --full
-for kind in compiler calculator; do
+for kind in compiler calculator inventory terminal; do
   python3 -B docs/examples/repository-templates/create.py "docs/examples/repository-templates/$kind.json" ../starter-lab --governance
   python3 -B docs/examples/repository-templates/create.py "docs/examples/repository-templates/$kind.json" ../starter-lab --governance --write
 done

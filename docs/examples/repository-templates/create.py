@@ -14,6 +14,7 @@ SOURCES = {
     "calculator": ("EvaluationResult", "MicroCalc.Core.Formula", "=A1+3", "13",
                    "b0c3d690cc06f447521831acb5bed93779fd7e8294f9e0bdfae2dd66a834d329"),
 }
+LESSONS = {"compiler": "SL", "calculator": "SH", "inventory": "IL", "terminal": "TL"}
 AGENTS = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",
           ".github/agents/copilot-instructions.md")
 
@@ -23,7 +24,7 @@ def validate(c):
     if not isinstance(c, dict) or set(c) != set(keys) or any(type(c[k]) is not str for k in keys):
         raise ValueError("Parameter / parameters")
     name, owner = c["name"], c["owner"]
-    if (c["kind"] not in SOURCES or c["platform"] != "net11.0"
+    if (c["kind"] not in LESSONS or c["platform"] != "net11.0"
             or c["profile"] != PROFILE or c["visibility"] != "private"
             or not re.fullmatch(r"[A-Z][A-Za-z0-9]{2,31}", name)
             or not re.fullmatch(r"[A-Z][A-Za-z0-9]{1,30}(\.[A-Z][A-Za-z0-9]{1,30}){1,2}", c["namespace"])
@@ -47,16 +48,13 @@ def read(file, expected=None):
 def payload(c):
     validate(c)
     name, ns = c["name"], c["namespace"]
-    source, old, sample, answer, expected = SOURCES[c["kind"]]
-    code = read(source + ".cs.txt", expected)
+    kind = c["kind"]
     files = {
         "LICENSE": read("LICENSE", "2ecf86f5810129473ca5b336dec69decfe9ec0686ff6d0a3d995e30357b99591"),
-        "Module.cs": code.replace("namespace " + old + ";", "namespace " + ns + ";"),
-        "Program.cs": read(c["kind"] + ".txt").replace("__NS__", ns),
         "global.json": '{"sdk":{"version":"11.0.101","rollForward":"disable","allowPrerelease":false}}\n',
         "NuGet.Config": "<configuration><packageSources><clear/></packageSources></configuration>\n",
         ".gitignore": "bin/\nobj/\n.env\n",
-        "template.json": json.dumps({"version": "1.0.1", "parameters": c}, sort_keys=True, indent=2) + "\n",
+        "template.json": json.dumps({"version": "1.1.0", "parameters": c}, sort_keys=True, indent=2) + "\n",
         "App.csproj": f"""<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -83,9 +81,6 @@ updates:
     schedule:
       interval: weekly
 """,
-        "README.md": read("guide.md").replace("__NAME__", name).replace("__INPUT__", sample).replace("__ANSWER__", answer)
-                     .replace("__RULE_DE__", read(c["kind"] + ".de.txt").strip())
-                     .replace("__RULE_EN__", read(c["kind"] + ".en.txt").strip()),
         "docs/project-statistics.md": f"""# {name}
 
 ## Gesamtstatistik / Overall Statistics
@@ -96,6 +91,30 @@ updates:
         "docs/security/README.md": read("security.md"),
         "constitution.md": f"# {name}\n\nC# / .NET 11 · {ns}\n\n" + read("security.md"),
     }
+    if kind in SOURCES:
+        source, old, sample, answer, expected = SOURCES[kind]
+        code = read(source + ".cs.txt", expected)
+        files["Module.cs"] = code.replace("namespace " + old + ";", "namespace " + ns + ";")
+        files["Program.cs"] = read(kind + ".txt").replace("__NS__", ns)
+        files["README.md"] = (read("guide.md").replace("__NAME__", name)
+                              .replace("__INPUT__", sample).replace("__ANSWER__", answer)
+                              .replace("__RULE_DE__", read(kind + ".de.txt").strip())
+                              .replace("__RULE_EN__", read(kind + ".en.txt").strip()))
+    else:
+        prefix = f"apps/{kind}/"
+        files["Program.cs"] = read(prefix + "Program.cs.txt").replace("__NS__", ns).replace("__NAME__", name)
+        files["README.md"] = (read(prefix + "README.md").replace("__NAME__", name)
+                              .replace("](../../learning/", "](learning/"))
+        workflow = ".github/workflows/test.yml"
+        files[workflow] = files[workflow].replace("--test", "--self-test")
+        for path in ("examples/report.json", "examples/report.schema.json", "tests/check.py"):
+            files[path] = read(prefix + path)
+        if kind == "inventory":
+            files["examples/devices.json"] = read(prefix + "examples/devices.json")
+            files[".gitignore"] += "/report.json\n"
+    for number in range(1, 6):
+        path = f"{LESSONS[kind]}-{number:02}/README.md"
+        files["learning/" + path] = read("learning/" + path).replace("__NAME__", name)
     schema = "scripts/config/project-statistics.schema.json"
     files[schema] = (BASE / schema).read_text(encoding="utf-8")
     config = (BASE / "scripts/templates/project-statistics.config.json.tmpl").read_text(encoding="utf-8")

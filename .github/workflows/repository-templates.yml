@@ -26,7 +26,7 @@ jobs:
       - run: python docs/examples/repository-templates/qualify.py
       - name: Install pinned Spec Kit for instance checks
         run: python -m pip install 'git+https://github.com/github/spec-kit.git@464d57fe30c72e9a88d279cc49834539ec989c03'
-      - name: Check both new repositories, presets, GSDB and statistics
+      - name: Check all four repositories, presets, GSDB and statistics
         if: runner.os == 'Linux'
         run: python docs/examples/repository-templates/qualify.py --full
       - name: Compare PowerShell and Python starters
@@ -36,8 +36,8 @@ jobs:
           Save-PSResource -Name Pester -Version 5.7.1 -Path $env:RUNNER_TEMP -TrustRepository
           Import-Module "$env:RUNNER_TEMP/Pester/5.7.1/Pester.psd1"
           $result = Invoke-Pester ./docs/examples/repository-templates/RepositoryTemplate.Tests.ps1 -PassThru
-          if ($result.Result -ne 'Passed' -or $result.PassedCount -lt 9) { throw 'Pester' }
-      - name: Verify native PowerShell governance and both applications
+          if ($result.Result -ne 'Passed' -or $result.PassedCount -lt 17) { throw 'Pester' }
+      - name: Verify native PowerShell governance and all four applications
         shell: pwsh
         env:
           PYTHONUTF8: '1'

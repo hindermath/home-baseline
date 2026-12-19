@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-Beide Vorlagen in temporären Ordnern prüfen. / Verify both starters in temporary directories.
+Vier Vorlagen und JSON-Austausch in temporären Ordnern prüfen.
+Verify four starters and JSON exchange in temporary directories.
 .DESCRIPTION
 DE: -WhatIf zeigt den geplanten Lauf ohne Änderungen. Fehler beenden den Lauf.
 EN: -WhatIf previews the run without changes. Errors stop execution.

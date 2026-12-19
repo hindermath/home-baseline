@@ -4,6 +4,8 @@
 
 ## Deutsch
 
+[Aufgaben öffnen](learning/). Beginne mit 01. Wähle anschließend eine Vertiefung von 02 bis 05.
+
 Für alle vier IT-Berufe ab dem ersten Lehrjahr. Du brauchst das .NET SDK 11.0.101, also die Werkzeuge zum Übersetzen und Starten des Programms. Öffne das Terminal im Projektordner. Gib jeden Befehl einzeln ein und drücke die Eingabetaste.
 
 1. Starte die Selbstprüfung mit `dotnet run -c Release -- --test`. Bei Erfolg endet sie ohne Meldung mit dem Rückgabewert 0.
@@ -17,6 +19,8 @@ Ausbildende lassen das Ergebnis vorhersagen und die Fehlermeldung erklären. Bew
 <div lang="en">
 
 ## English
+
+[Open the exercises](learning/). Start with 01. Then choose an extension from 02 to 05.
 
 For all four IT occupations from the first training year. The .NET SDK 11.0.101 contains the tools to compile and run the program. Open a terminal in the project folder. Enter one command at a time and press Enter.
 
