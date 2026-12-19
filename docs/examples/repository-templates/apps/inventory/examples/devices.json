@@ -1,0 +1,7 @@
+{
+  "devices": [
+    {"inventoryNumber": "INV-104", "serialNumber": "SN-1001"},
+    {"inventoryNumber": "INV-104", "serialNumber": "SN-1002"},
+    {"inventoryNumber": "INV-105", "serialNumber": "SN-1003"}
+  ]
+}

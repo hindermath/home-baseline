@@ -1,0 +1,11 @@
+{
+  "kind": "terminal",
+  "name": "TerminalLab",
+  "namespace": "School.TerminalLab",
+  "package": "School.TerminalLab.Core",
+  "owner": "example",
+  "remote": "https://github.com/example/TerminalLab",
+  "visibility": "private",
+  "platform": "net11.0",
+  "profile": "standard-eight-governance-presets"
+}

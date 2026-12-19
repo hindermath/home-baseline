@@ -5,13 +5,16 @@ from pathlib import Path
 import re
 import subprocess
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 
-from create import AGENTS, BASE, HERE, PROFILE, SOURCES, create, fingerprint, payload, validate
+from create import AGENTS, BASE, HERE, PROFILE, SOURCES, LESSONS, create, fingerprint, payload, validate
 
 EXPECTED = {
-    "compiler": "1bea141ed074a7b2e33ad76fed4adc4ac3d6bd797f6660c8d5729b40f6953da9",
-    "calculator": "4b161086bb7708c4d8d969a1ad42888f5eba7bca367ea16479e05cdd91060401",
+    "compiler": "125891e7bc52671baba36d86b0f8807e125dc44941cc314df2e07980ce00e516",
+    "calculator": "8b065298ab0102800cd9e5947fefc0b5c3eba33dc72e2019871c6071ec9bf642",
+    "inventory": "5c7da742c0635da181b91c2301c25e55fb2f4bdf7aad74a5c1b3d99cbc51e145",
+    "terminal": "778f98ed8d907eb292935f198d63a3a24757e248ebb412e6a0b7dea449df5217"
 }
 
 
@@ -75,7 +78,7 @@ def governance(root):
     print(root.name, "GSDB OK, statistics CURRENT", run(root, "git", "rev-parse", "HEAD")[0], flush=True)
 
 
-def qualify(kind, full):
+def qualify(kind, full, exchange):
     c = json.loads((HERE / (kind + ".json")).read_text(encoding="utf-8"))
     require(c["kind"] == kind, "kind")
     for key in c:
@@ -93,8 +96,12 @@ def qualify(kind, full):
     renamed = dict(c, name="LabNext", namespace="Learning.LabNext", package="Learning.LabNext.Core",
                    owner="school-team", remote="https://github.com/school-team/LabNext")
     renamed_files = payload(renamed)
-    require(c["name"] not in str(renamed_files) and "Learning.LabNext" in renamed_files["Module.cs"],
+    require(c["name"] not in str(renamed_files) and "Learning.LabNext" in renamed_files["App.csproj"],
             "stale name")
+    for index in range(1, 6):
+        lesson = f"learning/{LESSONS[kind]}-{index:02}/README.md"
+        require(lesson in files and len(files[lesson].strip()) > 100, lesson)
+        rejects(RuntimeError, verify, {k: v for k, v in files.items() if k != lesson}, kind)
     for attempt in range(2):
         with TemporaryDirectory() as temp:
             root = Path(temp, c["name"])
@@ -105,6 +112,27 @@ def qualify(kind, full):
             if full and attempt == 0:
                 governance(root)
             require(run(root, "dotnet", "--version")[0] == "11.0.101", "SDK")
+            if kind not in SOURCES:
+                run(root, "dotnet", "build", "--disable-build-servers", "App.csproj")
+                run(root, sys.executable, "tests/check.py")
+                app = ["dotnet", root / "bin/Debug/net11.0" / (c["name"] + ".dll")]
+                report = exchange / f"report-{attempt}.json"
+                empty = exchange / f"empty-{attempt}.json"
+                if kind == "inventory":
+                    run(root, *app, "examples/devices.json", report)
+                    sample_data = json.loads(files["examples/devices.json"])
+                    sample_data["devices"] = sample_data["devices"][:1]
+                    (root / "one.json").write_text(json.dumps(sample_data), encoding="utf-8")
+                    run(root, *app, "one.json", empty)
+                else:
+                    require(json.loads(report.read_bytes()) == json.loads(files["examples/report.json"]),
+                            "export differs from sample")
+                    out, err = run(root, *app, "--text", report)
+                    require(not err and all(k in out for k in ("INV-104", "SN-1001", "SN-1002")), "import")
+                    out, err = run(root, *app, "--text", empty)
+                    require(not err and "Matches: 0" in out and "INV-104" not in out, "empty import")
+                print(kind, attempt + 1, fingerprint(actual), flush=True)
+                continue
             run(root, "dotnet", "run", "--disable-build-servers", "--project", "App.csproj",
                 "-c", "Release", "--", "--test")
             app = ["dotnet", root / "bin/Release/net11.0" / (c["name"] + ".dll")]
@@ -120,5 +148,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Spec Kit, GSDB, Git, statistics (macOS/Linux)")
     options = parser.parse_args()
-    for pilot in SOURCES:
-        qualify(pilot, options.full)
+    with TemporaryDirectory() as exchange:
+        for pilot in LESSONS:
+            qualify(pilot, options.full, Path(exchange))

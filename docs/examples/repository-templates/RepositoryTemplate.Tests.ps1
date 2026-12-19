@@ -6,8 +6,10 @@ BeforeAll {
 }
 
 Describe 'Startprojekte / starter projects' -ForEach @(
-    @{Kind='compiler'; Project='StackLab'; Digest='1bea141ed074a7b2e33ad76fed4adc4ac3d6bd797f6660c8d5729b40f6953da9'}
-    @{Kind='calculator'; Project='SheetLab'; Digest='4b161086bb7708c4d8d969a1ad42888f5eba7bca367ea16479e05cdd91060401'}
+    @{Kind='compiler'; Project='StackLab'; Digest='125891e7bc52671baba36d86b0f8807e125dc44941cc314df2e07980ce00e516'}
+    @{Kind='calculator'; Project='SheetLab'; Digest='8b065298ab0102800cd9e5947fefc0b5c3eba33dc72e2019871c6071ec9bf642'}
+    @{Kind='inventory'; Project='InventoryLab'; Digest='5c7da742c0635da181b91c2301c25e55fb2f4bdf7aad74a5c1b3d99cbc51e145'}
+    @{Kind='terminal'; Project='TerminalLab'; Digest='778f98ed8d907eb292935f198d63a3a24757e248ebb412e6a0b7dea449df5217'}
 ) {
     BeforeEach {
         $config = "$PSScriptRoot/$Kind.json"
@@ -27,6 +29,9 @@ Describe 'Startprojekte / starter projects' -ForEach @(
         { New-RepositoryTemplate $config $parent -Write } | Should -Throw
         $module = Get-Module RepositoryTemplate
         $files = & $module { param($Path) Get-Payload $Path } $config
+        @(Get-ChildItem "$target/learning" -Directory).Count | Should -Be 5
+        (Get-Content "$target/template.json" -Raw | ConvertFrom-Json).version | Should -BeExactly '1.1.0'
+        (Test-Path "$target/Module.cs") | Should -Be ($Kind -in 'compiler','calculator')
         foreach ($file in 'LICENSE','.github/dependabot.yml','.github/workflows/test.yml','AGENTS.md') {
             $path = Join-Path $target $file
             [IO.File]::Move($path,"$parent/saved")
@@ -34,10 +39,10 @@ Describe 'Startprojekte / starter projects' -ForEach @(
             [IO.File]::Move("$parent/saved",$path)
         }
         foreach ($bad in 'SECRET_TEST','Pl0.Core','MicroCalc.Core.Formula') {
-            [IO.File]::WriteAllText("$target/Module.cs",$bad)
+            [IO.File]::WriteAllText("$target/Program.cs",$bad)
             { & $module { param($T,$F) Assert-Payload $T $F } $target $files } | Should -Throw
         }
-        [IO.File]::WriteAllText("$target/Module.cs",$files['Module.cs'])
+        [IO.File]::WriteAllText("$target/Program.cs",$files['Program.cs'])
         [IO.File]::WriteAllText("$target/extra",'x')
         { & $module { param($T,$F) Assert-Payload $T $F } $target $files } | Should -Throw
     }

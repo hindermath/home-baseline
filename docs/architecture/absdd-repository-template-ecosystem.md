@@ -1,5 +1,7 @@
 # ABS-DD Repository Template Ecosystem
 
+[Vier Lernprojekte und JSON-Austausch 1.1 / Four starters and JSON exchange 1.1](../examples/repository-templates/qualification-1.1.md)
+
 [Zielprüfungen und VoiceOver 1.0.1 / Target checks and VoiceOver 1.0.1](../examples/repository-templates/acceptance.md)
 
 [Startprojekte erzeugen und prüfen / Generate and test starters](../examples/repository-templates/README.md) · [Python und PowerShell 7 / Python and PowerShell 7](../examples/repository-templates/powershell.md)
