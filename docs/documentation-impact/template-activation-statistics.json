@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "template-activation-statistics",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Private template activation and statistics timestamp ties",
+      "decision": "UpdateRequired",
+      "rationale": "Record owner acceptance and the corrected source selection rule.",
+      "documents": [
+        "docs/examples/repository-templates/README.md",
+        "docs/examples/repository-templates/acceptance.md",
+        "docs/man/render-project-statistics.1.md",
+        "docs/project-statistics.md"
+      ],
+      "owner": "Level-0 Maintainer",
+      "audiences": [
+        "Maintainers",
+        "AI agents",
+        "Reviewers"
+      ],
+      "readerPaths": [
+        "Architecture -> template starters -> tests"
+      ],
+      "canonicalSource": "Owner approval, GitHub repository settings and scripts/render-project-statistics.ps1",
+      "navigationImpact": "Acceptance record links to the statistics manual",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German then English within each document",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS, PowerShell and Bash, 153 assertions and two clean target checks",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "docs/examples/repository-templates/acceptance.md",
+      "risk": "Only the two approved private templates. Source order changes for tied timestamps.",
+      "criticality": "Normal",
+      "reevaluationTrigger": "New source commit, feature promotion, policy or payload change; before review/merge"
+    }
+  ]
+}

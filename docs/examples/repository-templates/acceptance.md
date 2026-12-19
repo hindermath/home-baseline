@@ -6,7 +6,7 @@
 
 ## Deutsch
 
-Am 17.12.2026 hat ein zweiter Codex-Prüfer beide Konsolenprojekte technisch angenommen. Er arbeitete ohne Copilot in getrennten Kopien. Die menschliche Freigabe steht aus. Beide Prüf-Repositories sind privat. Die GitHub-Vorlagenfunktion ist aus. Der vollständige Prüfbericht mit Commit-IDs und Laufverweisen liegt jeweils im privaten Pull Request 1. Die ursprünglichen Projekte TinyPl0 und TinyCalc gehören nicht zum Prüfumfang.
+Am 17.12.2026 hat ein zweiter Codex-Prüfer beide Konsolenprojekte technisch angenommen. Er arbeitete ohne Copilot in getrennten Kopien. Am 19.12.2026 hat der Eigentümer beide Vorlagen freigegeben. GitHub bestätigt für beide die private Sichtbarkeit und die aktive Vorlagenfunktion. Der vollständige Prüfbericht mit Commit-IDs und Laufverweisen liegt jeweils im privaten Pull Request 1. Die ursprünglichen Projekte TinyPl0 und TinyCalc gehören nicht zum Prüfumfang.
 
 ### VoiceOver mit Safari und Terminal (Q06)
 
@@ -23,7 +23,7 @@ Die Stichprobe prüft Struktur, Reihenfolge, Tastaturbedienung und Sprachwechsel
 
 Pro Ziel bestanden drei Prüfungen beim Hochladen und drei beim Pull Request. Nach dem Merge bestanden die drei Tests auf dem Hauptzweig erneut. Jede Runde nutzte Windows Server 2022, macOS 15 und Ubuntu 22.04. Dependabot hat NuGet und GitHub Actions in beiden Zielen erfolgreich geprüft. Kein fehlgeschlagener Test wurde übergangen. GitHub hatte keine Pflichtprüfungen für diese neuen Ziele eingerichtet. Die Überprüfung der Ergebnisse erfolgte vor dem Merge. Beide Hauptzweige wurden danach zusätzlich in ABS-DD ohne Netzwerk geprüft. Die Selbsttests und die Vorprüfung zur sicheren Entwicklung (GSDB) bestanden. Die Statistik war aktuell.
 
-Der separate Prüfer bestätigte nach den Korrekturen die Wertebereiche, die Sprachkennzeichnung und die richtige Quellrevision der Statistik. Bei zwei Commits in derselben Sekunde kann der Statistik-Renderer die falsche Quelle wählen. Vergleiche deshalb die angegebene Revision mit dem letzten inhaltlichen Commit. Der allgemeine Gleichstandsfall ist offen. Der technische Bericht ersetzt keine menschliche Zustimmung. Bei Änderungen an Inhalt, Werkzeugen oder Workflows die betroffenen Prüfungen wiederholen.
+Der separate Prüfer bestätigte nach den Korrekturen die Wertebereiche, die Sprachkennzeichnung und die richtige Quellrevision der Statistik. Seit der Korrektur nutzt das [Statistikskript](../../man/render-project-statistics.1.md) bei gleicher Sekunde die Git-Reihenfolge. Beide Vorlagen bestanden die erneute Statistikprüfung ohne Änderungen. Bei Änderungen an Inhalt, Werkzeugen oder Workflows die betroffenen Prüfungen wiederholen.
 
 </div>
 
@@ -31,7 +31,7 @@ Der separate Prüfer bestätigte nach den Korrekturen die Wertebereiche, die Spr
 
 ## English
 
-On 17 December 2026 a separate Codex reviewer accepted both console starters technically. The reviewer used isolated copies without Copilot. Human acceptance is pending. Both test repositories are private with template mode off. Each private pull request 1 holds the detailed review, commit IDs and run references. The original TinyPl0 and TinyCalc products are outside this scope.
+On 17 December 2026 a separate Codex reviewer accepted both console starters technically. The reviewer used isolated copies without Copilot. The owner approved both templates on 19 December 2026. GitHub confirmed private visibility and active template mode for both. Each private pull request 1 holds the detailed review, commit IDs and run references. The original TinyPl0 and TinyCalc products are outside this scope.
 
 ### VoiceOver with Safari and Terminal (Q06)
 
@@ -48,7 +48,7 @@ This sample covers structure, reading order, keyboard use and language switching
 
 Each repository passed three push checks and three pull request checks. The three tests passed again on the merged main branch. Every round covered Windows Server 2022, macOS 15 and Ubuntu 22.04. GitHub had no mandatory checks configured for the new targets. Results were checked before merging. Dependabot checked NuGet and GitHub Actions successfully in both repositories. No failed test was bypassed. Both merged trees also passed self-tests and secure development preflight (GSDB) in offline ABS-DD. Statistics were current.
 
-After corrections the separate reviewer verified numeric limits, language markup and the statistics source revision. If two commits share a timestamp, the renderer may select the wrong source. Compare its revision with the last content commit. The general tie case remains open. Human acceptance is separate. Repeat affected checks when content, tools or workflows change.
+After corrections the separate reviewer verified numeric limits, language markup and the statistics source revision. The corrected [statistics script](../../man/render-project-statistics.1.md) uses Git order for matching timestamps. Both templates passed the new statistics check without changes. Repeat affected checks when content, tools or workflows change.
 
 </div>
 

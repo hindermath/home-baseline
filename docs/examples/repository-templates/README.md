@@ -27,7 +27,7 @@ Kopiere [compiler.json](compiler.json) oder [calculator.json](calculator.json) f
 
 Level 0 pflegt Generator, Regeln und Tests. Die jeweiligen Projektverantwortlichen prüfen die Herkunft. Vor einem Update den alten Stand samt lokalen Änderungen sichern, eine neue Instanz daneben erzeugen und Änderungen an Lizenz, Code, Presets und Aktionsversionen einzeln vergleichen. Wiederhole die Vollprüfung. Bei Abweichung die alte Instanz weiterverwenden. Kopiere keine Arbeitsaufträge oder alten Prüfergebnisse über den neuen Stand. Die erzeugte Statistik wird nach dem ersten lokalen Commit mit dem zentralen [Renderer](../../../scripts/render-project-statistics.sh) erstellt. Die Vollprüfung zeigt die Reihenfolge in Wegwerfkopien.
 
-Die beiden privaten Prüf-Instanzen haben die Zielprüfungen und den unabhängigen technischen Review bestanden. Die menschliche Freigabe und die Aktivierung als GitHub-Vorlage stehen aus.
+Die beiden privaten Prüf-Instanzen haben die Zielprüfungen und den unabhängigen technischen Review bestanden. Der Eigentümer hat beide freigegeben. Seit dem 19.12.2026 sind StackLab und SheetLab als private GitHub-Vorlagen aktiv.
 
 ## English
 
@@ -50,7 +50,7 @@ Open each generated README. Use the keyboard to try the example, enter an invali
 
 Level 0 maintains the generator, rules and tests. Project owners check provenance. Before upgrading, save the old version and local changes, create a sibling instance and compare licences, code, presets and action versions individually. Repeat full checks. Keep the old instance if results differ. Never overwrite new intake or evidence with old records. Generate statistics with the central renderer after the first local commit. The full test demonstrates this sequence in disposable copies.
 
-Both private instances passed target checks and independent technical review. Human approval and template activation are pending.
+Both private instances passed target checks and independent technical review. The owner approved both. StackLab and SheetLab have been active as private GitHub templates since 19 December 2026.
 
 ## Commands
 

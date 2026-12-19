@@ -373,6 +373,29 @@ try {
         $currentPreviewPowerShell.StdOut -ceq $currentPreviewBash.StdOut
     ) -Message 'current Bash and PowerShell dry-run output is byte-identical'
 
+    # Force a parent whose hash sorts above its child, regardless of Git settings.
+    $tieRepo = Initialize-TestRepository -Name 'same-second'
+    $child = Invoke-TestGit -Repository $tieRepo -Arguments @('rev-parse', 'HEAD')
+    for ($i = 1; $i -le 32; $i++) {
+        $parent = $child
+        [IO.File]::AppendAllText((Join-Path $tieRepo 'README.md'), "Line $i`n")
+        Add-TestCommit -Repository $tieRepo -Message "test: same second $i" `
+            -Date '2026-07-18T12:00:00+02:00'
+        $child = Invoke-TestGit -Repository $tieRepo -Arguments @('rev-parse', 'HEAD')
+        if ([string]::CompareOrdinal($parent, $child) -gt 0) { break }
+    }
+    Confirm-TestCondition -Condition ($i -le 32) -Message 'parent hash sorts above child'
+    $result = Invoke-TestRenderer -Repository $tieRepo -Options @('--json')
+    Confirm-TestCondition -Condition (
+        $result.ExitCode -eq 0 -and
+        ($result.StdOut | ConvertFrom-Json).sourceRevision -ceq $child.Substring(0, 12)
+    ) -Message 'same-second content uses the child even when its hash sorts lower'
+    Add-TestCommit -Repository $tieRepo -Message 'docs: same second ledger' `
+        -Date '2026-07-18T12:00:00+02:00'
+    $result = Invoke-TestRenderer -Repository $tieRepo -EntryPoint bash -Options @('--check-only', '--json')
+    Confirm-TestCondition -Condition ($result.ExitCode -eq 0) `
+        -Message 'same-second ledger is excluded through the Bash entry point'
+
     $commitDateRepo = Initialize-TestRepository -Name 'commit-date'
     $result = Invoke-TestRenderer -Repository $commitDateRepo -UseCommitDate -Options @('--json')
     Confirm-TestCondition -Condition ($result.ExitCode -eq 0) -Message 'commit-date render succeeds'
