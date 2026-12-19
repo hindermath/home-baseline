@@ -36,12 +36,16 @@ consumes Git's NUL-delimited names literally through Python 3, so a clean
 checkout without a local diff is still covered.*
 
 Getrackte Inhalte werden nur aus regulaeren, nicht verlinkten Dateien gelesen.
-Symbolische Links, Reparse Points, Spezialdateien und Dateien ueber 8 MiB gelten
-als unvollstaendig pruefbar und erzeugen einen HIGH-Befund, ohne Zielinhalt
-auszugeben. *Tracked content is read only from regular, unlinked files.
-Symbolic links, reparse points, special files, and files larger than 8 MiB are
-treated as incomplete scans and produce a HIGH finding without printing target
-content.*
+Die Grenze pro Datei beträgt 8 MiB (Mebibyte). Nur für den genauen Git-Pfad
+`docs/spec-kit-runs/snapshot.json` beträgt sie 16 MiB. Der Scanner prüft den
+gesamten Text mit denselben Regeln. Bei größeren Dateien, symbolischen Links,
+Reparse Points oder Spezialdateien meldet er HIGH (hohes Risiko), ohne Inhalte
+auszugeben.
+
+*The per-file limit is 8 MiB (mebibytes). Only the exact Git path
+`docs/spec-kit-runs/snapshot.json` has a 16 MiB limit. The scanner checks
+the entire text with the same rules. Larger files, symbolic links, reparse
+points and special files produce a HIGH finding without printing content.*
 
 Der gemeinsame `pre-push`-Hook nutzt `gitleaks` separat fuer die zu pushenden
 Commit-Ranges. Fehlt `gitleaks`, prueft der Regex-Fallback auch die Blob-Inhalte

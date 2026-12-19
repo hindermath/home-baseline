@@ -12,6 +12,7 @@ while [ "$#" -gt 0 ]; do
       ;;
     -h|--help)
       echo "Usage: $0 [--fail-on-high] [workspace-root]"
+      echo "Grenze / Limit: 8 MiB, nur für / only for docs/spec-kit-runs/snapshot.json: 16 MiB."
       exit 0
       ;;
     *)
@@ -97,7 +98,6 @@ import subprocess
 import sys
 
 root = pathlib.Path(sys.argv[1]).resolve(strict=True)
-maximum_tracked_file_bytes = 8 * 1024 * 1024
 listed = subprocess.run(
     ["git", "-C", os.fspath(root), "ls-files", "-z"],
     stdout=subprocess.PIPE,
@@ -183,6 +183,7 @@ hits = set()
 errors = set()
 
 def read_tracked_regular_file(relative: str) -> bytes:
+    maximum_tracked_file_bytes = (16 if relative == "docs/spec-kit-runs/snapshot.json" else 8) * 1024 * 1024
     candidate = root / relative
     parts = pathlib.PurePath(relative).parts
     if not parts or pathlib.PurePath(relative).is_absolute() or ".." in parts:
