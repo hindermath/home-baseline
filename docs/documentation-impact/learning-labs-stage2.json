@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "learning-labs-stage2",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "CommandLab, PresetLab, SandboxLab and HandoffLab 1.0.0",
+      "decision": "UpdateRequired",
+      "rationale": "Document twenty new exercises, platform selection, isolation and evidence limits.",
+      "documents": [
+        "docs/examples/repository-templates/README.md",
+        "docs/examples/repository-templates/qualification-stage2.md",
+        "docs/examples/repository-templates/powershell.md",
+        "docs/examples/repository-templates/security-labs.md",
+        "docs/architecture/absdd-repository-template-ecosystem.md",
+        "docs/architecture/absdd-template-lab.md",
+        "docs/scripts/embedded-scripts.md",
+        "docs/project-statistics.md"
+      ],
+      "owner": "Level-0 Maintainer",
+      "audiences": [
+        "Maintainers",
+        "AI agents",
+        "Reviewers"
+      ],
+      "readerPaths": [
+        "Architecture -> template starters -> tests"
+      ],
+      "canonicalSource": "docs/examples/repository-templates and the qualification contract",
+      "navigationImpact": "Architecture, lab and starter index link to the current checks.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German then English within each document",
+      "languagePartners": [],
+      "platformAndExampleProof": "Use the pinned checks on fresh targets. SandboxLab needs a separate native Podman run. Review evidence is recorded per PR.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/examples/repository-templates/qualification-stage2.md",
+      "risk": "Teacher solutions remain private. Activation requires owner approval.",
+      "criticality": "Normal",
+      "reevaluationTrigger": "New source commit, feature promotion, policy or payload change; before review/merge"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # ABS-DD Repository Template Ecosystem
 
+[Vier weitere Startprojekte / Four additional starters](../examples/repository-templates/qualification-stage2.md)
+
 [Vier Lernprojekte und JSON-Austausch 1.1 / Four starters and JSON exchange 1.1](../examples/repository-templates/qualification-1.1.md)
 
 [Zielprüfungen und VoiceOver 1.0.1 / Target checks and VoiceOver 1.0.1](../examples/repository-templates/acceptance.md)
@@ -33,10 +35,10 @@ flowchart TD
       TC["TinyCalc<br/>Interpreter – PILOT B"]
       INV["InventarWorkerService<br/>.NET Worker Services"]
       TUI["TuiVision<br/>Text User Interfaces"]
-      PS["Show-CommandTui400<br/>PowerShell-Module"]
-      IMG["absdd-image-sandbox<br/>Container & Build-Umgebungen"]
-      AOC["Agent Operations Cockpit<br/>Agenten-Orchestrierung"]
-      PRE["Spec-Kit-Presets<br/>Governance-Erweiterungen"]
+      PS["CommandLab · Show-CommandTui400<br/>PowerShell-Module"]
+      IMG["SandboxLab · absdd-image-sandbox<br/>Container & Build-Umgebungen"]
+      AOC["HandoffLab · Agent Operations Cockpit<br/>Agenten-Orchestrierung"]
+      PRE["PresetLab · Spec-Kit-Presets<br/>Governance-Erweiterungen"]
     end
     COMMON --> CAND
     CAND --> NEW["Neue ABS-DD-Projekte<br/>Passende Bausteine und einheitliche Governance"]

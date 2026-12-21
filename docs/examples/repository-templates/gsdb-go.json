@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "path": ".",
+      "level": 2,
+      "primaryLanguage": "Go",
+      "mslStatus": "msl",
+      "gsdbRequired": true,
+      "presetProfile": "standard-eight-governance-presets"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Vier Lernprojekte / Four learning projects · 1.1.0
+# Acht Lernprojekte / Eight learning projects
 
 [Qualifikationsvertrag / Qualification contract](../../architecture/absdd-repository-template-ecosystem.md) · [Vorversuch / Earlier experiment](../../architecture/absdd-template-lab.md) · [Tests / Tests](qualify.py)
 
@@ -8,12 +8,14 @@
 
 ## Deutsch
 
+[CommandLab, PresetLab, SandboxLab und HandoffLab](qualification-stage2.md) benötigen für die gemeinsame Prüfung PowerShell ab 7.4 und Spec Kit.
+
 [Aufbau, Prüfungen und Grenzen der Version 1.1.0](qualification-1.1.md)
 
 - **InventoryLab** liest eine fiktive Geräteliste und schreibt einen Bericht über doppelte Inventarnummern. Nutze `inventory.json`.
 - **TerminalLab** zeigt solche Berichte an. Die Textoberfläche startet mit einem eigenen Beispiel. Nutze `terminal.json`.
 
-Alle vier Projekte enthalten in `learning/` eine Grundaufgabe (01) und vier Vertiefungen (02–05). Starte im erzeugten Projekt mit der README. Du brauchst keinen Zugriff auf die Lösungen.
+Alle acht Projekte enthalten in `learning/` eine Grundaufgabe (01) und vier Vertiefungen (02–05). Starte im erzeugten Projekt mit der README. Du brauchst keinen Zugriff auf die Lösungen.
 
 
 Diese lokalen Vorlagen richten sich ab dem ersten Ausbildungsjahr an Fachinformatiker*innen, IT-System-Elektroniker*innen, Kaufleute für IT-System-Management und Kaufleute für Digitalisierungsmanagement.
@@ -27,7 +29,7 @@ Beide starten als kleine Konsolenprogramme. Der vollständige PL/0-Compiler, der
 
 Nutze einen geprüften, sauberen Home-Baseline-Klon, Git, Python ab 3.11 und das .NET SDK 11.0.101. Für die Vollprüfung auf macOS oder Linux brauchst du zusätzlich Bash, PowerShell 7, Spec Kit und für den Geheimnisscan Gitleaks. Spec Kit verwaltet Vorlagen und Regeln für die Projektplanung. Ein Preset bündelt solche Regeln. Starte die [Befehle](#commands) in der Wurzel des Klons. Das Beispiel nutzt einen neuen Ordner außerhalb des Klons. Die Vorschau zeigt den Zielpfad und eine Prüfsumme. Nur `--write` erzeugt das Projekt. Bei einem Fehler den unvollständigen Ordner getrennt lassen und in einem neuen Ziel beginnen.
 
-Kopiere [compiler.json](compiler.json) oder [calculator.json](calculator.json) für eigene Einstellungen. Alle neun Werte sind Pflicht. Die Art wählt das Programm. Der Name beginnt mit einem Großbuchstaben und enthält 3 bis 32 Buchstaben oder Ziffern. Der Namensraum gruppiert Code und endet mit dem Namen. Die Paketkennung ergänzt `.Core`. Verwende für den Besitzer einen GitHub-Namen und für die geplante Adresse `https://github.com/Besitzer/Name`. Die Angaben sind Planungswerte. Es wird keine Verbindung eingerichtet. Nur private Ziele, net11.0 und das [Standardprofil mit acht Presets](../../../scripts/config/spec-kit-governance-presets.json) sind vorgesehen. Die Installation liest die Presets aus dem aktuellen Git-Commit der Quelle. Sie startet keine Lernreihe.
+Kopiere [compiler.json](compiler.json) oder [calculator.json](calculator.json) für eigene Einstellungen. Alle neun Werte sind Pflicht. Die Art wählt das Programm. Der Name beginnt mit einem Großbuchstaben und enthält 3 bis 32 Buchstaben oder Ziffern. Der Namensraum gruppiert Code und endet mit dem Namen. Die Paketkennung ergänzt `.Core`. Verwende für den Besitzer einen GitHub-Namen und für die geplante Adresse `https://github.com/Besitzer/Name`. Die Angaben sind Planungswerte. Es wird keine Verbindung eingerichtet. Nur private Ziele, die jeweilige Plattform aus der Konfiguration und das [Standardprofil mit acht Presets](../../../scripts/config/spec-kit-governance-presets.json) sind vorgesehen. Die Installation liest die Presets aus dem aktuellen Git-Commit der Quelle. Sie startet keine Lernreihe.
 
 Öffne nach der Erzeugung die README im jeweiligen Ziel. Die Beispielrechnung, eine falsche Eingabe und der nächste Versuch sind mit der Tastatur ausführbar. Ausbildende prüfen, ob Lernende den Fehler erklären und das Ergebnis selbst korrigieren können.
 
@@ -38,6 +40,8 @@ Level 0 pflegt Generator, Regeln und Tests. Die jeweiligen Projektverantwortlich
 Die beiden bisherigen Prüf-Instanzen der Version 1.0.1 haben die Zielprüfungen und den unabhängigen technischen Review bestanden. Der Eigentümer hat beide freigegeben. Seit dem 19.12.2026 sind StackLab und SheetLab als private GitHub-Vorlagen aktiv.
 
 ## English
+
+[CommandLab, PresetLab, SandboxLab and HandoffLab](qualification-stage2.md) require PowerShell 7.4 or later and Spec Kit for combined checks.
 
 [Structure, checks and limits of version 1.1.0](qualification-1.1.md)
 
@@ -58,7 +62,7 @@ Both are small console programs. The full PL/0 compiler, editor and interactive 
 
 Use a trusted clean Home Baseline clone, Git, Python 3.11 or later and .NET SDK 11.0.101. Full checks on macOS or Linux also need Bash, PowerShell 7, Spec Kit and Gitleaks for secret scanning. Spec Kit manages planning templates and rules. A preset groups related rules. Run the [commands](#commands) at the root of the clone. The example uses a new folder outside the clone. Preview prints the target and checksum. Only `--write` creates the project. On failure keep partial output separate and start again in a new location.
 
-Copy compiler.json or calculator.json to customise all nine required fields. Kind selects the program. Start the name with an uppercase letter and use 3 to 32 letters or digits. A namespace groups code and ends with the name. Append `.Core` for the package ID. Use a GitHub owner and a planned address of `https://github.com/owner/name`. These values do not connect to a remote. Only private targets, net11.0 and the linked eight-preset profile are supported. Presets come from the source Git commit. Installation starts no training series.
+Copy compiler.json or calculator.json to customise all nine required fields. Kind selects the program. Start the name with an uppercase letter and use 3 to 32 letters or digits. A namespace groups code and ends with the name. Append `.Core` for the package ID. Use a GitHub owner and a planned address of `https://github.com/owner/name`. These values do not connect to a remote. Only private targets, the configured platform and the linked eight-preset profile are supported. Presets come from the source Git commit. Installation starts no training series.
 
 Open each generated README. Use the keyboard to try the example, enter an invalid value and retry. Trainers check that learners can explain and correct the error.
 
@@ -73,7 +77,7 @@ Both private 1.0.1 instances passed target checks and independent technical revi
 ```bash
 mkdir ../starter-lab
 python3 -B docs/examples/repository-templates/qualify.py --full
-for kind in compiler calculator inventory terminal; do
+for kind in compiler calculator inventory terminal command preset sandbox handoff; do
   python3 -B docs/examples/repository-templates/create.py "docs/examples/repository-templates/$kind.json" ../starter-lab --governance
   python3 -B docs/examples/repository-templates/create.py "docs/examples/repository-templates/$kind.json" ../starter-lab --governance --write
 done

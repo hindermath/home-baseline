@@ -1,0 +1,16 @@
+schema_version: "1.0"
+preset:
+  id: "inventory-review"
+  name: "Inventarprüfung / Inventory review"
+  version: "1.0.0"
+  description: "Inventar im Vier-Augen-Prinzip prüfen. / Check inventory with a second reviewer."
+  author: "Training team"
+  license: "MIT"
+requires:
+  speckit_version: ">=0.12.11"
+provides:
+  templates:
+    - type: "template"
+      name: "inventory-checklist"
+      file: "templates/inventory-checklist.md"
+      description: "Prüfliste / Checklist"

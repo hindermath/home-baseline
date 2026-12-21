@@ -1,0 +1,11 @@
+{
+  "kind": "command",
+  "name": "CommandLab",
+  "namespace": "School.CommandLab",
+  "package": "School.CommandLab.Core",
+  "owner": "example",
+  "remote": "https://github.com/example/CommandLab",
+  "visibility": "private",
+  "platform": "pwsh7",
+  "profile": "standard-eight-governance-presets"
+}
