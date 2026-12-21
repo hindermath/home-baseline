@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Bis 65536 Bytes, eindeutige Inventarnummern und höchstens 128 verschiedene Seriennummern insgesamt. / Up to 65536 bytes, unique inventory numbers and at most 128 distinct serial numbers overall.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "findings"],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "findings": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["inventoryNumber", "reason", "serialNumbers"],
+        "properties": {
+          "inventoryNumber": {"$ref": "#/$defs/id"},
+          "reason": {"const": "duplicate"},
+          "serialNumbers": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 2,
+            "maxItems": 128,
+            "items": {"$ref": "#/$defs/id"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {"id": {"type": "string", "pattern": "^[A-Z0-9-]{1,32}$", "not": {"pattern": "[^A-Z0-9-]"}}}
+}

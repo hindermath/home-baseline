@@ -1,0 +1,11 @@
+{
+  "kind": "sandbox",
+  "name": "SandboxLab",
+  "namespace": "School.SandboxLab",
+  "package": "School.SandboxLab.Core",
+  "owner": "example",
+  "remote": "https://github.com/example/SandboxLab",
+  "visibility": "private",
+  "platform": "podman",
+  "profile": "standard-eight-governance-presets"
+}

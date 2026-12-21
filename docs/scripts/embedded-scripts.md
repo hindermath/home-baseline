@@ -164,7 +164,11 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/scripts/bash/create-new-feature.sh` | `.specify` |
 | `.specify/scripts/bash/setup-plan.sh` | `.specify` |
 | `.specify/scripts/bash/update-agent-context.sh` | `.specify` |
+| `docs/examples/repository-templates/apps/command/Inventory.Tests.ps1` | `docs` |
+| `docs/examples/repository-templates/apps/command/Test-Inventory.ps1` | `docs` |
 | `docs/examples/repository-templates/apps/inventory/tests/check.py` | `docs` |
+| `docs/examples/repository-templates/apps/preset/Test-Preset.ps1` | `docs` |
+| `docs/examples/repository-templates/apps/sandbox/Test-Sandbox.ps1` | `docs` |
 | `docs/examples/repository-templates/apps/terminal/tests/check.py` | `docs` |
 | `docs/examples/repository-templates/create.py` | `docs` |
 | `docs/examples/repository-templates/governance.py` | `docs` |

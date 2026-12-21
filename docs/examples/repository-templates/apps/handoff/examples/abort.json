@@ -1,0 +1,7 @@
+{
+  "task": "INV-104",
+  "steps": [
+    { "role": "operator", "action": "submit" },
+    { "role": "operator", "action": "abort" }
+  ]
+}

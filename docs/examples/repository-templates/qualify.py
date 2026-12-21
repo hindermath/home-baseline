@@ -8,9 +8,10 @@ import shutil
 import sys
 from tempfile import TemporaryDirectory
 
-from create import AGENTS, BASE, HERE, PROFILE, SOURCES, LESSONS, create, fingerprint, payload, validate
+from create import AGENTS, BASE, HERE, PROFILE, SOURCES, STARTERS, LESSONS, create, fingerprint, payload, validate
 
 EXPECTED = {
+    **{kind: spec["digest"] for kind, spec in STARTERS.items()},
     "compiler": "125891e7bc52671baba36d86b0f8807e125dc44941cc314df2e07980ce00e516",
     "calculator": "8b065298ab0102800cd9e5947fefc0b5c3eba33dc72e2019871c6071ec9bf642",
     "inventory": "5c7da742c0635da181b91c2301c25e55fb2f4bdf7aad74a5c1b3d99cbc51e145",
@@ -28,7 +29,7 @@ def verify(files, kind):
     require(len({files[path] for path in AGENTS}) == 1, "agent parity")
     require(not re.search(r"TinyPl0|TinyCalc|MicroCalc|Pl0\.|SECRET_TEST|/Users/", str(files), re.I), "identity")
     pins = re.findall(r"uses:\s+(.+)", files[".github/workflows/test.yml"])
-    require(len(pins) == 2 and all(re.fullmatch(r"actions/[\w-]+@[0-9a-f]{40}", x) for x in pins), "pins")
+    require(len(pins) == (1 if kind in ("command", "sandbox") else 2) and all(re.fullmatch(r"actions/[\w-]+@[0-9a-f]{40}", x) for x in pins), "pins")
 
 
 def rejects(error, fn, *args):
@@ -54,6 +55,8 @@ def governance(root):
             "dependency-audit-template")
     gsdb = ["bash", BASE / "scripts/check-gsdb-self-assessment.sh", "--repo", root,
             "--preset-profile", PROFILE, "--check-only", "--fail-on-open"]
+    if (root / "gsdb.json").is_file():
+        gsdb.extend(["--registry", root / "gsdb.json", "--home-dir", root])
     run(root, *gsdb)
     registry = root / ".specify/presets/.registry"
     registry.rename(root / "registry.backup")
@@ -96,7 +99,7 @@ def qualify(kind, full, exchange):
     renamed = dict(c, name="LabNext", namespace="Learning.LabNext", package="Learning.LabNext.Core",
                    owner="school-team", remote="https://github.com/school-team/LabNext")
     renamed_files = payload(renamed)
-    require(c["name"] not in str(renamed_files) and "Learning.LabNext" in renamed_files["App.csproj"],
+    require(c["name"] not in str(renamed_files) and "Learning.LabNext" in renamed_files["constitution.md"],
             "stale name")
     for index in range(1, 6):
         lesson = f"learning/{LESSONS[kind]}-{index:02}/README.md"
@@ -111,6 +114,10 @@ def qualify(kind, full, exchange):
             verify(actual, kind)
             if full and attempt == 0:
                 governance(root)
+            if kind in STARTERS:
+                run(root, *STARTERS[kind]["test"].split())
+                print(kind, attempt + 1, fingerprint(actual), flush=True)
+                continue
             require(run(root, "dotnet", "--version")[0] == "11.0.101", "SDK")
             if kind not in SOURCES:
                 run(root, "dotnet", "build", "--disable-build-servers", "App.csproj")

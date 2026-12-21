@@ -1,0 +1,61 @@
+{
+  "command": {
+    "name": "CommandLab",
+    "prefix": "CL",
+    "platform": "pwsh7",
+    "test": "pwsh -NoProfile -File ./Test-Inventory.ps1",
+    "files": [
+      "Inventory.Tests.ps1",
+      "Inventory.psd1",
+      "Inventory.psm1",
+      "README.md",
+      "Test-Inventory.ps1",
+      "examples/empty.json",
+      "examples/invalid.json",
+      "examples/report.json",
+      "examples/report.schema.json"
+    ],
+    "digest": "ed1dc1d27c232a0eb61f98a13145cfa4de1fefad192a58f536883f56b82af81f"
+  },
+  "preset": {
+    "name": "PresetLab",
+    "prefix": "PL",
+    "platform": "spec-kit",
+    "test": "pwsh -NoProfile -File ./Test-Preset.ps1",
+    "files": [
+      "README.md",
+      "Test-Preset.ps1",
+      "preset/preset.yml",
+      "preset/templates/inventory-checklist.md"
+    ],
+    "digest": "7794f40db0795b00a0d9dde0e9ced539d14d7141ee522a42bb081dbc4f5f6167"
+  },
+  "sandbox": {
+    "name": "SandboxLab",
+    "prefix": "SB",
+    "platform": "podman",
+    "test": "pwsh -NoProfile -File ./Test-Sandbox.ps1 -CheckOnly",
+    "files": [
+      "Containerfile",
+      "README.md",
+      "Test-Sandbox.ps1",
+      "probe.go"
+    ],
+    "digest": "33c30db495cee1455199b5f3695bf7ed97ff203952707fa87323b7238eec364a"
+  },
+  "handoff": {
+    "name": "HandoffLab",
+    "prefix": "HL",
+    "platform": "net11.0",
+    "test": "dotnet run --project App.csproj -c Release -- --self-test",
+    "files": [
+      "Program.cs",
+      "README.md",
+      "examples/abort.json",
+      "examples/accept.json",
+      "examples/invalid.json",
+      "examples/reject.json"
+    ],
+    "digest": "3c0e13b79369e52715201c43814867cb9cc793160fdb19d532e58141f8549e8a"
+  }
+}
