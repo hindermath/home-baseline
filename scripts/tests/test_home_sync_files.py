@@ -205,6 +205,64 @@ class HomeSyncFilesTests(unittest.TestCase):
         self.assertIn("STATS.md", manifest["machineLocal"]["rootFiles"])
         self.assertNotIn("STATS.md", manifest["homeRuntime"]["rootFiles"])
 
+    def test_agent_allowlist_controls_new_files_in_home_and_source(self) -> None:
+        allowed = {
+            ".agents/skills/speckit-plan/SKILL.md",
+            ".claude/skills/speckit-constitution-review/SKILL.md",
+            ".claude/commands/speckit.plan.md",
+            ".opencode/command/speckit.git.commit.md",
+            ".github/agents/speckit.plan.agent.md",
+            ".github/prompts/speckit.plan.prompt.md",
+            ".github/agents/copilot-instructions.md",
+            ".github/copilot-instructions.md",
+            ".github/workflows/check.yml",
+            "scripts/templates/.github/agents/custom.agent.md",
+        }
+        local = {
+            ".agents/skills/synced/example/SKILL.md",
+            ".agents/skills/microsoft-foundry/SKILL.md",
+            ".agents/skills/speckit-plan/cache.json",
+            ".agents/skills.disabled/speckit-plan/SKILL.md",
+            ".agents/.skill-lock.json",
+            ".claude/skills/synced/account/SKILL.md",
+            ".claude/skills/external/SKILL.md",
+            ".claude/skills/speckit-test/session.json",
+            ".claude/commands/local.md",
+            ".claude/commands/cache/speckit.plan.md",
+            ".opencode/command/local.md",
+            ".opencode/command/speckit.cache.md/state.json",
+            ".claude/skills/speckit-extra/SKILL.md/cache.json",
+            ".opencode/command/cache/speckit.plan.md",
+            ".opencode/node_modules/pkg/README.md",
+            ".github/skills/synced/example/SKILL.md",
+            ".github/agents/custom.agent.md",
+            ".github/prompts/local.prompt.md",
+            ".gemini/commands/speckit.plan.toml",
+            ".codex/skills/synced/example/SKILL.md",
+        }
+        shutil.copyfile(REPOSITORY / ".gitignore", self.repository / ".gitignore")
+        for path in allowed | local:
+            target = self.repository / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("fixture\n", encoding="utf-8")
+        visible = subprocess.check_output(
+            ["git", "-c", f"core.excludesFile={os.devnull}", "ls-files", "--others", "--exclude-standard"],
+            cwd=self.repository, text=True,
+        ).splitlines()
+        self.assertEqual(set(visible), allowed | {".gitignore"})
+
+    def test_agent_allowlist_keeps_tracked_spec_kit_integrations_visible(self) -> None:
+        paths = subprocess.check_output([
+            "git", "ls-files", "-z", "--", ".agents/skills/speckit-*", ".claude/skills/speckit-*",
+            ".claude/commands", ".opencode/command", ".github/agents", ".github/prompts",
+        ], cwd=REPOSITORY)
+        self.assertTrue(paths)
+        result = subprocess.run(
+            ["git", "check-ignore", "--no-index", "--stdin", "-z"],
+            cwd=REPOSITORY, input=paths, capture_output=True,
+        )
+        self.assertEqual(result.returncode, 1, result.stdout or result.stderr)
+
     def test_gitignore_source_update_is_not_a_local_stats_conflict(self) -> None:
         canonical_ignore = "/*\n/.*\n!.gitignore\n"
         (self.repository / ".gitignore").write_text(canonical_ignore, encoding="utf-8")

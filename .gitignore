@@ -73,30 +73,45 @@ scripts/config/*repository-registry.local.json
 # Machine-local autonomous run and acceptance evidence
 .specify/runtime/
 
-# Antigravity-/Codex-Agenten-Skills (keine Credentials)
-!.agents/
-.agents/*
-!.agents/skills/
-!.agents/skills/**
+# Nur Spec-Kit-Skills und -Befehle sowie die gemeinsame Copilot-Anleitung.
+# Allow only Spec Kit skills and commands plus shared Copilot guidance.
+!/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/speckit-?*/
+/.agents/skills/speckit-?*/*
+!/.agents/skills/speckit-?*/SKILL.md
+/.agents/skills/speckit-?*/*/
 
-# Lokal installierte externe Skills und Installationszustand bleiben unversioniert.
-# Locally installed external skills and installation state remain untracked.
-/.agents/skills/microsoft-foundry/
-/.agents/.skill-lock.json
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/speckit-?*/
+/.claude/skills/speckit-?*/*
+!/.claude/skills/speckit-?*/SKILL.md
+/.claude/skills/speckit-?*/*/
+!/.claude/commands/
+/.claude/commands/*
+!/.claude/commands/speckit.?*.md
+/.claude/commands/*/
 
-# Claude Spec-Kit Commands (nur commands/, NICHT root — root enthält history, sessions, cache)
-!.claude/
-.claude/*
-!.claude/commands/
-!.claude/skills/
-!.claude/skills/speckit-*/
-!.claude/skills/speckit-*/**
+!/.opencode/
+/.opencode/*
+!/.opencode/command/
+/.opencode/command/*
+!/.opencode/command/speckit.?*.md
+/.opencode/command/*/
 
-# Automatisch synchronisierte Claude-Skills bleiben lokal.
-# Automatically synchronized Claude skills remain local.
-/.claude/skills/synced/
-
-# Spec-Kit Verfassung (Duplikat-Eintrag entfernt — bereits oben definiert)
+/.github/skills/
+/.github/agents/*
+!/.github/agents/copilot-instructions.md
+!/.github/agents/speckit.?*.agent.md
+/.github/agents/*/
+/.github/prompts/*
+!/.github/prompts/speckit.?*.prompt.md
+/.github/prompts/*/
 
 # --- Kritische Verzeichnisse / Dateien (niemals tracken) ----------------------
 # .aws/          – AWS-Credentials
@@ -111,12 +126,6 @@ scripts/config/*repository-registry.local.json
 # .gradle/       – ggf. Signing-Keys
 # .npmrc         – npm-Auth-Tokens
 # .pypirc        – PyPI-Credentials
-
-# opencode Spec-Kit Commands (nur commands/, NICHT root — root kann Cache enthalten)
-!.opencode/
-.opencode/*
-!.opencode/command/
-!.opencode/command/*.md
 
 # macOS Finder metadata must never override the whitelist.
 **/.DS_Store
