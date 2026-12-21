@@ -1,0 +1,11 @@
+{
+  "kind": "preset",
+  "name": "PresetLab",
+  "namespace": "School.PresetLab",
+  "package": "School.PresetLab.Core",
+  "owner": "example",
+  "remote": "https://github.com/example/PresetLab",
+  "visibility": "private",
+  "platform": "spec-kit",
+  "profile": "standard-eight-governance-presets"
+}

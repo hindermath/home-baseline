@@ -25,6 +25,10 @@ $Sources = @{
     inventory = @{ Prefix='IL'; Digest='5c7da742c0635da181b91c2301c25e55fb2f4bdf7aad74a5c1b3d99cbc51e145' }
     terminal = @{ Prefix='TL'; Digest='778f98ed8d907eb292935f198d63a3a24757e248ebb412e6a0b7dea449df5217' }
 }
+$Starters = Get-Content -LiteralPath "$PSScriptRoot/starters.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable
+foreach ($kind in $Starters.Keys) {
+    $Sources[$kind] = @{ Prefix=$Starters[$kind].prefix; Digest=$Starters[$kind].digest }
+}
 $LicenseHash = '2ecf86f5810129473ca5b336dec69decfe9ec0686ff6d0a3d995e30357b99591'
 
 function Invoke-Tool($Root, [string[]]$Command, $Expected=0, [switch]$Exact) {
@@ -82,7 +86,8 @@ function Get-Settings($Config) {
         $sorted[$key]=$c[$key]
     }
     $name=$c.name
-    if ($Sources.Keys -cnotcontains $c.kind -or $c.platform -cne 'net11.0' -or
+    $platform = if ($Starters.Keys -ccontains $c.kind) { $Starters[$c.kind].platform } else { 'net11.0' }
+    if ($Sources.Keys -cnotcontains $c.kind -or $c.platform -cne $platform -or
         $c.profile -cne $ProfileId -or $c.visibility -cne 'private' -or
         $name -cnotmatch '\A[A-Z][A-Za-z0-9]{2,31}\z' -or
         $c.namespace -cnotmatch '\A[A-Z][A-Za-z0-9]{1,30}(\.[A-Z][A-Za-z0-9]{1,30}){1,2}\z' -or
@@ -103,7 +108,9 @@ function Get-Payload($Config) {
     $ns = $c.namespace
     $license = Read-Text "$PSScriptRoot/LICENSE"
     Assert-Hash $license $LicenseHash
-    $metadata = [ordered]@{parameters=$c; version='1.1.0'} | ConvertTo-Json -Depth 4
+    $version = if ($Starters.Keys -ccontains $c.kind) { '1.0.0' } else { '1.1.0' }
+    $metadata = [ordered]@{parameters=$c; version=$version} | ConvertTo-Json -Depth 4
+    $rate = if ($c.platform -ceq 'net11.0') { '125' } else { '80' }
     $schema = 'scripts/config/project-statistics.schema.json'
     $files = @{
         LICENSE=$license
@@ -145,9 +152,42 @@ updates:
         'docs/security/README.md'=Read-Text "$PSScriptRoot/security.md"
         'constitution.md'="# $name`n`nC# / .NET 11 · $ns`n`n"+(Read-Text "$PSScriptRoot/security.md")
         $schema=Read-Text "$Base/$schema"
-        'docs/project-statistics.config.json'=(Read-Text "$Base/scripts/templates/project-statistics.config.json.tmpl").Replace('__REPOSITORY_NAME__',$name).Replace('__THORSTEN_LINES_PER_DAY__','125')
+        'docs/project-statistics.config.json'=(Read-Text "$Base/scripts/templates/project-statistics.config.json.tmpl").Replace('__REPOSITORY_NAME__',$name).Replace('__THORSTEN_LINES_PER_DAY__',$rate)
     }
-    if ($source.ContainsKey('Type')) {
+    $agent = Read-Text "$PSScriptRoot/agent.md"
+    if ($Starters.Keys -ccontains $c.kind) {
+        $spec = $Starters[$c.kind]
+        $files['.gitattributes'] = "* text=auto eol=lf`n"
+        $security = Read-Text "$PSScriptRoot/security-labs.md"
+        $files['docs/security/README.md'] = $security
+        $files['constitution.md'] = "# $name`n`n$($c.platform) · $ns`n`n$security"
+        $registry = switch ($c.kind) {
+            sandbox { 'go' }
+            handoff { 'dotnet' }
+            default { 'pwsh' }
+        }
+        $files['gsdb.json'] = Read-Text "$PSScriptRoot/gsdb-$registry.json"
+        if ($registry -eq 'pwsh') { $files['constitution.md'] += "`n" + (Read-Text "$PSScriptRoot/pwsh-controls.md") }
+        $workflow = '.github/workflows/test.yml'
+        $agent = $agent.Replace('dotnet run -c Release -- --test',$spec.test)
+        if ($c.kind -cne 'handoff') {
+            foreach ($key in 'App.csproj','global.json','NuGet.Config') { $files.Remove($key) }
+            $dependabot = '.github/dependabot.yml'
+            $files[$dependabot] = ($files[$dependabot] -split '  - package-ecosystem: nuget')[0]
+            $files[$workflow] = ($files[$workflow] -split '      - uses: actions/setup-dotnet')[0]
+            if ($c.kind -ceq 'preset') { $files[$workflow] += Read-Text "$PSScriptRoot/setup-spec-kit.txt" }
+            $files[$workflow] += "      - run: $($spec.test)`n"
+        } else {
+            $files[$workflow] = $files[$workflow].Replace('--test','--self-test')
+        }
+        foreach ($path in $spec.files) {
+            if ($files.ContainsKey($path) -or $path -cnotmatch '\A[a-zA-Z0-9_-][a-zA-Z0-9._-]*(/[a-zA-Z0-9_-][a-zA-Z0-9._-]*)*\z') {
+                throw "Pfad / path: $path"
+            }
+            $text = Read-Text "$PSScriptRoot/apps/$($c.kind)/$path"
+            $files[$path] = $text.Replace($spec.name,$name).Replace('__NAME__',$name).Replace('](../../learning/','](learning/')
+        }
+    } elseif ($source.ContainsKey('Type')) {
         $code = Read-Text "$PSScriptRoot/$($source.Type).cs.txt"
         Assert-Hash $code $source.Hash
         $files['Module.cs']=$code.Replace("namespace $($source.Old);","namespace $ns;")
@@ -176,8 +216,8 @@ updates:
         $lesson = Read-Text "$PSScriptRoot/learning/$id/README.md"
         $files["learning/$id/README.md"]=$lesson.Replace('__NAME__',$name)
     }
-    foreach ($file in 'App.csproj' ,'.github/dependabot.yml') { $files[$file]=$files[$file].Replace("`r`n","`n") }
-    foreach ($file in $Agents) { $files[$file]="# $name`n`n"+(Read-Text "$PSScriptRoot/agent.md") }
+    foreach ($file in 'App.csproj' ,'.github/dependabot.yml') { if ($files.ContainsKey($file)) { $files[$file]=$files[$file].Replace("`r`n","`n") } }
+    foreach ($file in $Agents) { $files[$file]="# $name`n`n"+$agent }
     $tasks = @(
         @('RL-SE-Checklist-Selbstpruefung','Prüfe die Checklisten CL_01 bis CL_12 und belege jede Entscheidung.','Check CL_01 through CL_12 and document each decision.'),
         @('Secure-Development-Hardening','Teste Längen- und Zahlengrenzen sowie fehlerhafte Eingaben.','Test length and number limits as well as invalid input.'),
@@ -333,6 +373,9 @@ function Test-InstanceGovernance($Root) {
     if (Invoke-Tool $Root @('git','remote')) { throw 'Remote' }
     $gsdb = @('pwsh','-NoProfile','-File',"$Base/scripts/check-gsdb-self-assessment.ps1",
         '-Repo',$Root,'-PresetProfile',$ProfileId,'-CheckOnly','-FailOnOpen')
+    if (Test-Path -LiteralPath "$Root/gsdb.json") {
+        $gsdb += @('-Registry',"$Root/gsdb.json",'-HomeDir',$Root)
+    }
     $null = Invoke-Tool $Root $gsdb
     $registry = "$Root/.specify/presets/.registry"
     [IO.File]::Move($registry,"$Root/backup")
@@ -392,8 +435,8 @@ function Test-ReportImport($Root,$App,$Reports) {
 
 <#
 .SYNOPSIS
-Vier Vorlagen und JSON-Austausch in temporären Ordnern prüfen.
-Verify four starters and JSON exchange in temporary directories.
+Acht Vorlagen und JSON-Austausch in temporären Ordnern prüfen.
+Verify eight starters and JSON exchange in temporary directories.
 .DESCRIPTION
 DE: -WhatIf zeigt den geplanten Lauf ohne Änderungen. Fehler beenden den Lauf.
 EN: -WhatIf previews the run without changes. Errors stop execution.
@@ -408,7 +451,7 @@ param(
     [switch]$Full
 )
     $exports = @{}
-    foreach ($kind in 'compiler','calculator','inventory','terminal') {
+    foreach ($kind in 'compiler','calculator','inventory','terminal','command','preset','sandbox','handoff') {
         $config = "$PSScriptRoot/$kind.json"
         $source = $Sources[$kind]
         $files = Get-Payload $config
@@ -422,6 +465,11 @@ param(
                 $root = $result.Target
                 Assert-Payload $root $files
                 if ($Full -and $attempt -eq 1) { Test-InstanceGovernance $root }
+                if ($Starters.Keys -ccontains $kind) {
+                    $null = Invoke-Tool $root ($Starters[$kind].test.Split(' '))
+                    "$kind $attempt $digest"
+                    continue
+                }
                 $testFlag = if ($source.ContainsKey('Type')) { '--test' } else { '--self-test' }
                 Test-Build -Root $root -Project 'App.csproj' -TestArgument $testFlag
                 $name = [IO.Path]::GetFileName($root)

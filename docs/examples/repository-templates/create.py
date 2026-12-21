@@ -15,6 +15,8 @@ SOURCES = {
                    "b0c3d690cc06f447521831acb5bed93779fd7e8294f9e0bdfae2dd66a834d329"),
 }
 LESSONS = {"compiler": "SL", "calculator": "SH", "inventory": "IL", "terminal": "TL"}
+STARTERS = json.loads((HERE / "starters.json").read_text(encoding="utf-8"))
+LESSONS.update({kind: spec["prefix"] for kind, spec in STARTERS.items()})
 AGENTS = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md",
           ".github/agents/copilot-instructions.md")
 
@@ -24,7 +26,7 @@ def validate(c):
     if not isinstance(c, dict) or set(c) != set(keys) or any(type(c[k]) is not str for k in keys):
         raise ValueError("Parameter / parameters")
     name, owner = c["name"], c["owner"]
-    if (c["kind"] not in LESSONS or c["platform"] != "net11.0"
+    if (c["kind"] not in LESSONS or c["platform"] != STARTERS.get(c["kind"], {}).get("platform", "net11.0")
             or c["profile"] != PROFILE or c["visibility"] != "private"
             or not re.fullmatch(r"[A-Z][A-Za-z0-9]{2,31}", name)
             or not re.fullmatch(r"[A-Z][A-Za-z0-9]{1,30}(\.[A-Z][A-Za-z0-9]{1,30}){1,2}", c["namespace"])
@@ -45,6 +47,36 @@ def read(file, expected=None):
     return text
 
 
+def starter(files, c):
+    kind, name = c["kind"], c["name"]
+    spec = STARTERS[kind]
+    files[".gitattributes"] = "* text=auto eol=lf\n"
+    security = read("security-labs.md")
+    files["docs/security/README.md"] = security
+    files["constitution.md"] = f"# {name}\n\n{c['platform']} · {c['namespace']}\n\n" + security
+    registry = {"sandbox": "go", "handoff": "dotnet"}.get(kind, "pwsh")
+    files["gsdb.json"] = read(f"gsdb-{registry}.json")
+    if registry == "pwsh":
+        files["constitution.md"] += "\n" + read("pwsh-controls.md")
+    workflow = ".github/workflows/test.yml"
+    if kind != "handoff":
+        for key in ("App.csproj", "global.json", "NuGet.Config"):
+            del files[key]
+        dependabot = ".github/dependabot.yml"
+        files[dependabot] = files[dependabot].split("  - package-ecosystem: nuget")[0]
+        files[workflow] = files[workflow].split("      - uses: actions/setup-dotnet")[0]
+        if kind == "preset":
+            files[workflow] += read("setup-spec-kit.txt")
+        files[workflow] += "      - run: " + spec["test"] + "\n"
+    else:
+        files[workflow] = files[workflow].replace("--test", "--self-test")
+    for path in spec["files"]:
+        if path in files or not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9._-]*(/[a-zA-Z0-9_-][a-zA-Z0-9._-]*)*", path):
+            raise ValueError(path)
+        text = read(f"apps/{kind}/{path}").replace(spec["name"], name).replace("__NAME__", name)
+        files[path] = text.replace("](../../learning/", "](learning/")
+
+
 def payload(c):
     validate(c)
     name, ns = c["name"], c["namespace"]
@@ -54,7 +86,7 @@ def payload(c):
         "global.json": '{"sdk":{"version":"11.0.101","rollForward":"disable","allowPrerelease":false}}\n',
         "NuGet.Config": "<configuration><packageSources><clear/></packageSources></configuration>\n",
         ".gitignore": "bin/\nobj/\n.env\n",
-        "template.json": json.dumps({"version": "1.1.0", "parameters": c}, sort_keys=True, indent=2) + "\n",
+        "template.json": json.dumps({"version": "1.0.0" if kind in STARTERS else "1.1.0", "parameters": c}, sort_keys=True, indent=2) + "\n",
         "App.csproj": f"""<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -91,7 +123,9 @@ updates:
         "docs/security/README.md": read("security.md"),
         "constitution.md": f"# {name}\n\nC# / .NET 11 · {ns}\n\n" + read("security.md"),
     }
-    if kind in SOURCES:
+    if kind in STARTERS:
+        starter(files, c)
+    elif kind in SOURCES:
         source, old, sample, answer, expected = SOURCES[kind]
         code = read(source + ".cs.txt", expected)
         files["Module.cs"] = code.replace("namespace " + old + ";", "namespace " + ns + ";")
@@ -119,9 +153,12 @@ updates:
     files[schema] = (BASE / schema).read_text(encoding="utf-8")
     config = (BASE / "scripts/templates/project-statistics.config.json.tmpl").read_text(encoding="utf-8")
     files["docs/project-statistics.config.json"] = config.replace(
-        "__REPOSITORY_NAME__", name).replace("__THORSTEN_LINES_PER_DAY__", "125")
+        "__REPOSITORY_NAME__", name).replace("__THORSTEN_LINES_PER_DAY__", "125" if c["platform"] == "net11.0" else "80")
+    agent = read("agent.md")
+    if kind in STARTERS:
+        agent = agent.replace("dotnet run -c Release -- --test", STARTERS[kind]["test"])
     for path in AGENTS:
-        files[path] = f"# {name}\n\n" + read("agent.md")
+        files[path] = f"# {name}\n\n" + agent
     for number, (task, de, en) in enumerate([
         ("RL-SE-Checklist-Selbstpruefung", "Prüfe die Checklisten CL_01 bis CL_12 und belege jede Entscheidung.",
          "Check CL_01 through CL_12 and document each decision."),

@@ -1,0 +1,11 @@
+{
+  "kind": "handoff",
+  "name": "HandoffLab",
+  "namespace": "School.HandoffLab",
+  "package": "School.HandoffLab.Core",
+  "owner": "example",
+  "remote": "https://github.com/example/HandoffLab",
+  "visibility": "private",
+  "platform": "net11.0",
+  "profile": "standard-eight-governance-presets"
+}

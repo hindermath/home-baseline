@@ -1,5 +1,7 @@
 # Vorlagenlabor / Template lab · 1.0
 
+[Vier weitere Startprojekte / Four additional starters](../examples/repository-templates/qualification-stage2.md)
+
 [Vier Lernprojekte und JSON-Austausch 1.1 / Four starters and JSON exchange 1.1](../examples/repository-templates/qualification-1.1.md)
 
 [Zielprüfungen und VoiceOver 1.0.1 / Target checks and VoiceOver 1.0.1](../examples/repository-templates/acceptance.md)
