@@ -48,6 +48,24 @@ without copying again. If a staged version also differs from the working
 file, sync stops with `home-index-conflict`. Review `git diff --cached` and
 `git diff`. Runtime-only mode skips this commit check.*
 
+### Agentendateien / Agent files
+
+Die gemeinsame `.gitignore` lässt unter `.agents/skills/` und `.claude/skills/`
+nur `speckit-<name>/SKILL.md` als neue Dateien zu. In `.claude/commands/` und
+`.opencode/command/` gilt `speckit.<name>.md`. Für Copilot bleiben
+`.github/agents/speckit.<name>.agent.md`, `.github/prompts/speckit.<name>.prompt.md`
+und beide Anleitungsdateien sichtbar. `.github/skills/` bleibt lokal.
+Prüfe neue Begleitdateien mit `git check-ignore -v --no-index -- PFAD`.
+Die Regeln ändern keine bereits versionierten Dateien. Welche Dateien ins
+Home-Verzeichnis gelangen, bestimmt weiterhin `scripts/config/home-sync-manifest.json`.
+
+*The shared Git rules admit new files under the two skill roots only as
+`speckit-<name>/SKILL.md`. Claude and OpenCode commands use `speckit.<name>.md`.
+Copilot keeps the agent and prompt patterns above and both instruction files.
+Git ignores new files under `.github/skills/`. Check new supporting files with
+`git check-ignore -v --no-index -- PATH`. Already tracked files stay tracked.
+The Home sync manifest still determines which files reach Home.*
+
 Der Klon bleibt dauerhaft die versionierte Level-0-Quelle. SHA-256, Dateimodus
 und Quell-Commit werden unter `~/.home-baseline/home-sync-state.json`
 protokolliert. Lokale Konflikte stoppen den Lauf vor dem ersten Schreibzugriff.
