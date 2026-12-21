@@ -35,8 +35,12 @@ jobs:
           $ErrorActionPreference = 'Stop'
           Save-PSResource -Name Pester -Version 5.7.1 -Path $env:RUNNER_TEMP -TrustRepository
           Import-Module "$env:RUNNER_TEMP/Pester/5.7.1/Pester.psd1"
-          $result = Invoke-Pester ./docs/examples/repository-templates/RepositoryTemplate.Tests.ps1 -PassThru
-          if ($result.Result -ne 'Passed' -or $result.PassedCount -lt 33) { throw 'Pester' }
+          $tests = @(
+            './docs/examples/repository-templates/RepositoryTemplate.Tests.ps1'
+            './docs/examples/repository-templates/apps/command/Inventory.Tests.ps1'
+          )
+          $result = Invoke-Pester -Path $tests -PassThru
+          if ($result.Result -ne 'Passed' -or $result.PassedCount -lt 45) { throw 'Pester' }
       - name: Verify native PowerShell governance and all eight applications
         shell: pwsh
         env:
