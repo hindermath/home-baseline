@@ -1907,29 +1907,29 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 821158 lines |
+| Textbasis / Text base | 821160 lines |
 | Textdateien / Text files | 4289 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-28..2026-12-21 |
 | Aktivtage / Active days | 161 |
-| Relevante Commits / Relevant commits | 1149 |
+| Relevante Commits / Relevant commits | 1150 |
 | Zeilen je Aktivtag / Lines per active day | 5100.4 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
 | Speedup vs. 80 lines/day | 63.8x |
 | Speedup vs. 100 lines/day | 51.0x |
-| Methodik / Methodology | v2; source `69853c41218a` |
+| Methodik / Methodology | v2; source `1eb9479fb2e5` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
-Tests                           [#...................]   4.5% | 36811
+Tests                           [#...................]   4.5% | 36814
 Dokumentation / Documentation   [###########.........]  54.9% | 450888
 Skripte / Scripts               [##..................]   8.2% | 66986
 Konfiguration / Configuration   [######..............]  32.1% | 263458
 Daten und Medien / Data and media [....................]   0.0% | 0
-Sonstiger Text / Other text     [#...................]   0.1% | 701
+Sonstiger Text / Other text     [#...................]   0.1% | 700
 ```
 
 Die Balken teilen die aktuelle getrackte Textbasis in stabile Kategorien. Prozent und Zeilenwert sind die genaue, textorientierte Aussage.
@@ -2232,6 +2232,6 @@ DE: Das Fenster beginnt am 2025-12-28 und endet am 2026-12-21. Es enthaelt 161 a
 | 2026-09 | 144845 |
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
-| 2026-12 | 34709 |
+| 2026-12 | 34725 |
 
 <!-- project-statistics-v2:end -->
