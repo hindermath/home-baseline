@@ -193,15 +193,18 @@ class HomeSyncFilesTests(unittest.TestCase):
             self.assertNotIn(relative, state["files"])
 
     def test_canonical_stats_history_remains_local_and_ignored(self) -> None:
-        ignored = subprocess.run(
-            ["git", "check-ignore", "--quiet", "--no-index", "--", "STATS.md"],
-            cwd=REPOSITORY,
-            check=False,
-        )
+        for name in ("STATS.md", "STATS-archive-2026.md", "STATS-archive-2027.md"):
+            with self.subTest(name=name):
+                ignored = subprocess.run(
+                    ["git", "check-ignore", "--quiet", "--no-index", "--", name],
+                    cwd=REPOSITORY,
+                    check=False,
+                )
+                self.assertEqual(ignored.returncode, 0, f"{name} must remain local and ignored")
+
         manifest_path = REPOSITORY / "scripts" / "config" / "home-sync-manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
-        self.assertEqual(ignored.returncode, 0, "STATS.md must remain local and ignored")
         self.assertIn("STATS.md", manifest["machineLocal"]["rootFiles"])
         self.assertNotIn("STATS.md", manifest["homeRuntime"]["rootFiles"])
 
