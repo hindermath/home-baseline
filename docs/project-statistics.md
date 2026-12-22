@@ -1907,25 +1907,25 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 821189 lines |
-| Textdateien / Text files | 4289 |
+| Textbasis / Text base | 821220 lines |
+| Textdateien / Text files | 4290 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-28..2026-12-22 |
 | Aktivtage / Active days | 162 |
-| Relevante Commits / Relevant commits | 1151 |
-| Zeilen je Aktivtag / Lines per active day | 5069.1 |
+| Relevante Commits / Relevant commits | 1152 |
+| Zeilen je Aktivtag / Lines per active day | 5069.3 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
 | Speedup vs. 80 lines/day | 63.4x |
 | Speedup vs. 100 lines/day | 50.7x |
-| Methodik / Methodology | v2; source `b98331feece2` |
+| Methodik / Methodology | v2; source `284140433767` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
 Tests                           [#...................]   4.5% | 36830
-Dokumentation / Documentation   [###########.........]  54.9% | 450896
+Dokumentation / Documentation   [###########.........]  54.9% | 450927
 Skripte / Scripts               [##..................]   8.2% | 66991
 Konfiguration / Configuration   [######..............]  32.1% | 263458
 Daten und Medien / Data and media [....................]   0.0% | 0
@@ -2206,7 +2206,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [##########..........] 5069.1
+Visible repository [##########..........] 5069.3
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -2232,6 +2232,6 @@ DE: Das Fenster beginnt am 2025-12-28 und endet am 2026-12-22. Es enthaelt 162 a
 | 2026-09 | 144845 |
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
-| 2026-12 | 34754 |
+| 2026-12 | 34797 |
 
 <!-- project-statistics-v2:end -->
