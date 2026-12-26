@@ -1,8 +1,8 @@
 # Leere Berichtsvorlage: Preset-Praxistest / Blank report: preset end-to-end test
 
-Diese Vorlage bleibt leer, bis ein Maintainer einen konkreten Lauf beauftragt. Der ausgefüllte Bericht wird **außerhalb des Test-HOME** gespeichert. Vor öffentlicher Veröffentlichung werden Personen-, Geräte- und lokale Pfadangaben sowie Logs geprüft und bereinigt. Nach einer gesondert beauftragten Bereinigung bleibt nur dieser selbstständig lesbare Bericht.
+Diese Vorlage bleibt leer, bis ein Maintainer einen konkreten Lauf beauftragt. Der ausgefüllte Bericht wird **außerhalb des Test-HOME** gespeichert. Vor öffentlicher Veröffentlichung werden Personen-, Geräte- und lokale Pfadangaben sowie Logs geprüft und bereinigt. Vor den Restarbeiten auf die [persönliche Abnahme](acceptance.md) warten. Aufbewahrung gesondert festlegen.
 
-Keep this template blank until a maintainer requests an exact run. Save the completed report **outside the test HOME**. Before public release, review and remove personal, device and local-path details and unsafe log content. After separately requested cleanup, only this self-contained report remains.
+Keep this template blank until a maintainer requests an exact run. Save the completed report **outside the test HOME**. Before public release, review and remove personal, device and local-path details and unsafe log content. Wait for [personal acceptance](acceptance.md#english) before closeout. Agree on retention separately.
 
 ## Deutsch: Auftrag und Quellenstand
 
@@ -11,7 +11,7 @@ Keep this template blank until a maintainer requests an exact run. Save the comp
 | Run-ID, Szenario, Start und Abschluss | _auszufüllen_ |
 | Maintainer und Startfreigabe | _auszufüllen_ |
 | Host oder Sandbox; OS, Architektur, Image falls benutzt | _auszufüllen_ |
-| Level-0-Commit und 14-Preset-Matrix-Hash | _auszufüllen_ |
+| Level-0-Commit und 15-Preset-Matrix-Hash | _auszufüllen_ |
 | Modell-/Runner-Profil und Vorprüfung | _auszufüllen_ |
 | Shell, Version und tatsächliche Aufrufe | _auszufüllen; [Beispiele](shell-examples.md) sind kein Ausführungsnachweis_ |
 | Laufzeitgrenze, Abbruchregel, tatsächliche Dauer | _auszufüllen_ |
@@ -21,26 +21,27 @@ Keep this template blank until a maintainer requests an exact run. Save the comp
 
 ## Deutsch: Level-1/2-Aufbau
 
-| Ebene | Sprache | Commit oder Stand | 14 Presets: Versionen und Hashes | Ergebnis |
+| Ebene | Sprache | Commit oder Stand | 15 Presets: Versionen und Hashes | Ergebnis |
 |---|---|---|---|---|
 | Level 1 – genau ein Repo | Koordination | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
 | Level 2 – eine Zeile je Sprache | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
 
 ## Deutsch: Features und Tests
 
-Für **jede Sprache** und jede der vier Positionen eine eigene Zeile anlegen. Bei uncommittierter Arbeit Basiscommit und Hash-Inventar des geprüften lokalen Stands angeben. Befehle, aktuelle Zahlen, Fehler und Skips stammen aus diesem Lauf. Frühere Tests ausdrücklich als historisch markieren, statt sie mitzuzählen. Runner-Selbsttests, Produktfälle und unabhängige Abnahme getrennt ausweisen.
+Für **jede Sprache** und jede Position (A/B 1–5, C/D 1–4) eine eigene Zeile anlegen. Bei uncommittierter Arbeit Basiscommit und Hash-Inventar des geprüften lokalen Stands angeben. Befehle, aktuelle Zahlen, Fehler und Skips stammen aus diesem Lauf. Frühere Tests ausdrücklich als historisch markieren, statt sie mitzuzählen. Runner-Selbsttests, Produktfälle und unabhängige Abnahme getrennt ausweisen.
 
 | Sprache | Position und Lastenheft | Commit oder geprüfter lokaler Stand | Testbefehl und Anzahl | Bestanden / Fehlgeschlagen / Blockiert | Wichtiger Belegauszug und Hash |
 |---|---|---|---|---|---|
 | _auszufüllen_ | 1 – Anwendung | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
 | _auszufüllen_ | 2 – Tests | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
-| _auszufüllen_ | 3 – Oberfläche | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
-| _auszufüllen_ | 4 – Handbuch | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
+| _auszufüllen_ | 3 – A/B Dialog, C/D Weboberfläche | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
+| _auszufüllen_ | 4 – A/B TUI, C/D Handbuch | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
+| _auszufüllen_ | 5 – Handbuch (nur A/B) | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
 
 ## Deutsch: Preset-Abdeckung
 
 Die vollständige [Abdeckungsmatrix](preset-coverage-template.md#preset-evidence-fields)
-mit Laufkontext und allen 14 Zeilen je Level-2-Sprachpfad hier einfügen.
+mit Laufkontext und allen 15 Zeilen je Level-2-Sprachpfad hier einfügen.
 Gemeinsame Level-1-Kampagnenbelege einmal aufnehmen und je betroffenem
 Sprachpfad über ihre Beleg-ID referenzieren. Versions- und Funktionsnachweise
 im Bericht zusammenfassen oder dauerhaft erreichbar referenzieren, damit sie
@@ -54,8 +55,12 @@ Status und belegte Versionsbeziehung für Katalogeinreichungen aus dem
 | Prüfpunkt | Tatsächliche Beobachtung, Hilfsmittel und Grenze |
 |---|---|
 | Persönliche Lernprüfung: Status, Rolle, selbst geprüfte Schritte und Abweichungen | _ausstehend oder mit Beobachtung und Beleg ausgefüllt_ |
-| CLI/TUI oder HTTP/Web: Tastatur, Text und Fehler | _auszufüllen_ |
+| A/B je Sprache, Feature 4 | _Framework und Version, Terminal, Fenstergrößen, Fokus, Korrektur, Wiederherstellung_ |
+| CLI/Dialog/TUI oder HTTP/Web: Tastatur, Text und Fehler | _auszufüllen_ |
 | Screenreader, Braille und ggf. Textbrowser | _jeweils getrennt ausfüllen oder begründet nicht geprüft_ |
+| Start aus dem übergebenen Paket, beide Sprachen | _PDF-Prüfsumme, pwsh zuerst, je Shell Version, Start- und Zielordner, Dateiprüfung, Soll und Ist, Beenden_ |
+| [WebCalc C3](scenario-c-webcalc.md) | _Gestaltung, schmale Ansicht, Fokus und Ansagen. Falls WAVE genutzt wurde, Browser, Versionen, Fehler, Kontrastfehler, Warnungen und AIM Score je geprüftem Zustand (Start, Ergebnis, Fehler, Korrektur) angeben._ |
+| Web-API (C/D) aus dem PDF | _pwsh und Bash mit curl, lokale Portwahl, Erfolg, Fehler und Korrektur mit HTTP-Status und Inhalt je Sprache_ |
 | PDF: Quelle, Hash, Struktur, Sprache, Reihenfolge, Links, Textalternativen | _automatische Strukturprüfung, Sichtprüfung und praktische Tastaturprüfung getrennt zur selben PDF-Fassung_ |
 | Nicht geprüfte WCAG-2.2-AA-Kriterien und Grund | _auszufüllen_ |
 
@@ -79,9 +84,11 @@ Status und belegte Versionsbeziehung für Katalogeinreichungen aus dem
 
 **Nächste vorgeschlagene Aktion:** _auszufüllen; keine automatische Autorisierung_
 
-**Bereinigung:** _Nicht beauftragt / beauftragt mit Datum und Identität; nur nach abgeschlossener Lernprüfung und gesichertem Bericht. Echte Home-Dateien/Registry/Volumes unverändert? Beleg eintragen._
+**Persönliche Abnahme vor Restarbeiten** · _Ausstehend / Änderungen gewünscht / abgenommen. Person, Datum, Szenarien, Sprachen, Fassung, Prüfsummen und Rückmeldung._
 
-**Nach einer Bereinigung:** Der damalige Quellstand und Rohbelege sind nicht mehr vorhanden und können nicht erneut geprüft werden. Die versionierten Vorlagen ermöglichen nur einen **neuen** Lauf.
+**Bereinigung** · _Ohne eigenen Auftrag alles aufbewahren. Auftrag, Datum, Person, Zielpfade, aufbewahrte Dateien, Berichtskontrolle und Home-/Registry-Prüfsummen vor und nach dem Aufräumen eintragen._
+
+**Abschluss** · _Absoluter Berichtspfad, tatsächlich entfernte Ressourcen und Grenzen der Nachprüfung. Bei reiner Berichtsablage entfallene Links ersetzen und auf den erforderlichen neuen Lauf hinweisen._
 
 ---
 
@@ -92,7 +99,7 @@ Status und belegte Versionsbeziehung für Katalogeinreichungen aus dem
 | Run ID, scenario, start and finish | _to fill_ |
 | Maintainer and start approval | _to fill_ |
 | Host or Sandbox; OS, architecture, image if used | _to fill_ |
-| Level 0 commit and 14-preset matrix hash | _to fill_ |
+| Level 0 commit and 15-preset matrix hash | _to fill_ |
 | Model/runner profile and preflight | _to fill_ |
 | Shell, version and actual invocations | _to fill; [examples](shell-examples.md#english) are not evidence of execution_ |
 | Time limit, stop rule, actual duration | _to fill_ |
@@ -102,26 +109,27 @@ Status und belegte Versionsbeziehung für Katalogeinreichungen aus dem
 
 ## English: Level 1/2 layout
 
-| Level | Language | Commit or state | 14 presets: versions and hashes | Result |
+| Level | Language | Commit or state | 15 presets: versions and hashes | Result |
 |---|---|---|---|---|
 | Level 1 – exactly one repository | Coordination | _to fill_ | _to fill_ | _to fill_ |
 | Level 2 – one row per language | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
 
 ## English: features and tests
 
-Add a separate row for **every language** and all four positions. For uncommitted work, state the base commit and hash inventory of the verified local state. Commands, current counts, errors and skips come from this run. Mark earlier tests as historical rather than counting them again. Distinguish runner self-tests, product cases and independent acceptance.
+Add a separate row for **every language** and each position (A/B 1–5, C/D 1–4). For uncommitted work, state the base commit and hash inventory of the verified local state. Commands, current counts, errors and skips come from this run. Mark earlier tests as historical rather than counting them again. Distinguish runner self-tests, product cases and independent acceptance.
 
 | Language | Position and intake | Commit or verified local state | Test command and count | Passed / Failed / Blocked | Key evidence excerpt and hash |
 |---|---|---|---|---|---|
 | _to fill_ | 1 – application | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
 | _to fill_ | 2 – tests | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
-| _to fill_ | 3 – UI | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
-| _to fill_ | 4 – handbook | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
+| _to fill_ | 3 – A/B dialogue, C/D web UI | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
+| _to fill_ | 4 – A/B TUI, C/D handbook | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
+| _to fill_ | 5 – handbook (A/B only) | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
 
 ## English: preset coverage
 
 Insert the complete [coverage matrix](preset-coverage-template.md#preset-evidence-fields)
-with its run context and all 14 rows for each Level 2 language track. Include
+with its run context and all 15 rows for each Level 2 language track. Include
 shared Level 1 campaign evidence once and cite its evidence ID from each
 affected track. Summarize version and functional evidence in the report or link
 to a durable copy so it remains understandable after cleanup of the test HOME.
@@ -134,8 +142,12 @@ using the [runbook](README.md#community-submission-evidence).
 | Check | Observed result, assistive tools and limit |
 |---|---|
 | Personal learner review: status, role, steps personally reviewed and differences | _pending or completed with observations and evidence_ |
-| CLI/TUI or HTTP/web: keyboard, text and errors | _to fill_ |
+| A/B per language, feature 4 | _framework and version, terminal, sizes, focus, recovery and restoration_ |
+| CLI/dialogue/TUI or HTTP/web: keyboard, text and errors | _to fill_ |
 | Screen reader, Braille and text browser where applicable | _record separately, or give a reason for not testing each_ |
+| Launch from the delivered package in both languages | _PDF digest, pwsh first, each shell version, initial and target folders, file check, expected and actual output, exit_ |
+| [WebCalc C3](scenario-c-webcalc.md) | _Design, narrow layout, focus and announcements. If using WAVE, record browser, versions, errors, contrast errors, alerts and AIM Score for each tested state (initial, success, error, correction)._ |
+| Web API (C/D) from the PDF | _pwsh and Bash with curl, local port selection, success, error and correction with HTTP status and body per language_ |
 | PDF: source, hash, structure, language, order, links, alternatives | _separate automated structure, visual and practical keyboard checks against the same PDF version_ |
 | Untested WCAG 2.2 AA criteria and reason | _to fill_ |
 
@@ -159,6 +171,8 @@ At scenario closeout, combine [the retrospectives from all language tracks](READ
 
 **Proposed next action:** _to fill; no automatic authority_
 
-**Cleanup:** _Not requested / requested with date and identity; only after learner review and report preservation. Record evidence that real home files, registry and volumes are unchanged._
+**Personal acceptance before closeout** · _Pending / changes requested / accepted. Reviewer, date, scenarios, languages, edition, digests and feedback._
 
-**After cleanup:** That source state and raw evidence no longer exist and cannot be rechecked. The versioned templates permit only a **new** run.
+**Cleanup** · _Keep everything without a separate request. Record request, date, requester, target paths, retained files, report check and home/registry digests before and after cleanup._
+
+**Closeout** · _Absolute report path, actual removals and limits on rechecking. For report-only retention, replace obsolete links and explain the need for a fresh run._

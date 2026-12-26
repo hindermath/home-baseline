@@ -29,6 +29,7 @@ installed state.
 
 | Preset-ID | Soll-Version / Planned version | Installierte Version, Hash und Quelle / Installed version, hash and source | Geprüfter Aufruf oder Schritt / Tested invocation or step | Erwartete Wirkung / Expected behavior | Beobachtete Wirkung und Ergebnis / Observed behavior and result | Funktionsbeleg / Functional evidence | Prüfgrenze / Evidence boundary |
 |---|---|---|---|---|---|---|---|
+| constitution-governance | — | — | — | Verfassung und Elternbindung / Constitution and parent binding | — | — | — |
 | security-governance | — | — | — | Eingabe-/Ausführungsgrenzen | — | — | — |
 | secure-development-assurance-governance | — | — | — | Assurance-Entscheidung | — | — | — |
 | architecture-governance | — | — | — | Architekturentscheidung | — | — | — |
@@ -37,7 +38,7 @@ installed state.
 | cross-platform-governance | — | — | — | Plattform-/Testvertrag | — | — | — |
 | agent-parity-governance | — | — | — | Agentenflächen-Vergleich | — | — | — |
 | model-routing-governance | — | — | — | gebundene Vorprüfung | — | — | — |
-| intake-authoring-governance | — | — | — | vier erstellte Lastenhefte | — | — | — |
+| intake-authoring-governance | — | — | — | A/B 5, C/D 4 Lastenhefte / intakes | — | — | — |
 | intake-review-governance | — | — | — | semantische Review | — | — | — |
 | intake-sequencing-governance | — | — | — | validierte Serie | — | — | — |
 | autonomous-run-governance | — | — | — | Featurezustand | — | — | — |
@@ -70,6 +71,6 @@ EN: The [Bash and PowerShell 7 examples](shell-examples.md#english) show read-on
 |---|---|---|---|
 | _auszufüllen / to fill_ | _auszufüllen / to fill_ | _auszufüllen / to fill_ | _auszufüllen / to fill_ |
 
-**DE:** Pro Preset sind Aufruf, Wirkung und Beleg nötig. Ein `blockiert`, `fehlgeschlagen` oder unbegründetes `nicht anwendbar` verhindert die Aussage „alle 14 bestanden“. Beschädige für Negativtests keinen aktiven Lauf.
+**DE:** Pro Preset sind Aufruf, Wirkung und Beleg nötig. Ein `blockiert`, `fehlgeschlagen` oder unbegründetes `nicht anwendbar` verhindert die Aussage „alle 15 bestanden“. Beschädige für Negativtests keinen aktiven Lauf.
 
-**EN:** Each preset needs an invocation, observed behavior and evidence. `Blocked`, `failed` or unjustified `not applicable` prevents a claim that all 14 passed. Never damage an active run for a negative test.
+**EN:** Each preset needs an invocation, observed behavior and evidence. `Blocked`, `failed` or unjustified `not applicable` prevents a claim that all 15 passed. Never damage an active run for a negative test.
