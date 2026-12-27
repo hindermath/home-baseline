@@ -1,3 +1,7 @@
+<!-- 2026-12-27 1.24.2 to 1.24.3 (patch).
+DE: Drei Versionsbindungen nachgeführt. Prinzip XX bleibt unverändert.
+EN: Aligned three release targets. Principle XX remains unchanged.
+Impact: Agent Parity 0.5.0, Autonomous Run 0.6.0 and Parallel Autonomous Run 0.4.1. -->
 <!-- 2026-12-27 1.24.1 to 1.24.2 (patch).
 DE: Zwei Pins aktualisiert. Der optionale Pilot lässt den Flottenstandard unverändert.
 EN: Updated two pins. The optional pilot retains the existing fleet default.
@@ -44,7 +48,7 @@ Follow-up TODOs:
 - None.
 -->
 
-# Constitution v1.24.2
+# Constitution v1.24.3
 
 # home-baseline Constitution
 
@@ -1262,7 +1266,7 @@ Community/catalog coordination is tracked in `github/spec-kit#2362`.
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.24.2 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-27
+**Version**: 1.24.3 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-27
 
 <!-- EN: constitution.md placeholder
 [DE-Zusammenfassung: constitution.md beschreibt die Prinzipien und Standards für alle home-baseline Workspaces.]

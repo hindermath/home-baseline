@@ -85,7 +85,7 @@
   deviation.
 - **Spec-Kit presets**: List installed governance presets and confirm their
   applicability. Registered Level-0, Level-1, and Level-2 repositories default
-  to the fifteen-preset home-baseline default unless a justified exception
+  to the fifteen-preset home-baseline profile unless a justified exception
   is documented.
 - **Security-first**: Confirm no credential files, agent state, logs, history,
   or SQLite state are planned for tracking.

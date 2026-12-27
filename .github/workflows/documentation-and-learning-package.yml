@@ -102,8 +102,7 @@ jobs:
           --migration specs/021-level0-documentation-architecture/documentation-migration.json
 
       - name: Test documentation diff, evidence and examples
-        shell: bash
-        run: python3 -B scripts/tests/test_documentation_impact_diff.py
+        run: python -B scripts/tests/test_documentation_impact_diff.py
 
       - name: Test Documentation Impact contract with Bash
         if: runner.os != 'Windows'
