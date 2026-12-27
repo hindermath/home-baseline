@@ -141,8 +141,9 @@
   governance location.
 - **CR-012**: The feature MUST state which installed Spec-Kit governance
   presets apply. Registered Level-0, Level-1, and Level-2 repositories default
-  to the exact eight-preset home-baseline matrix unless a justified exception
+  to the fifteen-preset home-baseline default unless a justified exception
   is documented.
+- Where Documentation Impact CI is enabled, require version 1.2 evidence tied to the final Git diff.
 - **CR-013**: The feature MUST record exactly one Documentation Impact
   decision: `UpdateRequired`, `NoUpdateRequired`, `GeneratedUpdate`, or
   `FollowUp`. It MUST name affected audiences and documentation families.

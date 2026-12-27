@@ -40,6 +40,7 @@
 - Compare the planning review with the final diff. Verify each affected
   language version and any updates in this change. For `NoUpdateRequired`,
   check the list of areas reviewed and the rationale.
+- Where enabled, confirm current 1.2 evidence, matching PR selections and a successful Documentation Impact check.
 - Confirm exactly one Documentation Impact decision for the change:
   `UpdateRequired`, `NoUpdateRequired`, `GeneratedUpdate`, or `FollowUp`.
 - Confirm audience and reader path, source and owner, navigation, document

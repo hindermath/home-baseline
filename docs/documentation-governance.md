@@ -147,6 +147,81 @@ Review und ausführbare Nachweise erforderlich.
 They cannot prove that a statement is professionally true; review and
 executable evidence remain necessary.*
 
+## Pflichtprüfung im Pull Request / Required pull request check
+
+**DE** Starte im Stammverzeichnis des Quellklons. Prüfe während der Planung
+Einstiege, Beispiele, Sprachpartner und Vorlagen. Committe die fachlichen
+Änderungen und die betroffenen Dokumente. Erzeuge danach das Inventar mit
+Git, Python 3 und der unten gezeigten Shell. Übernimm aus dem Inventar
+`changedPaths` und `changeSetSha256` in `.github/documentation-impact.json`.
+Verwende das [Beispiel für Schema 1.2](../scripts/tests/documentation-impact/fixtures/current.json)
+als Struktur und ersetze die Beispieldaten durch Deine Prüfung. Ergänze alle
+`reviewCandidates` aus der Zuordnung in `.github/documentation-paths.json`
+und weitere geprüfte Dokumente in `reviewedDocuments`. Halte Planung und
+abschließende Prüfung getrennt fest. Committe den Nachweis, lasse beim
+erneuten Aufruf den Inventarschalter weg und markiere im PR pro Änderung
+genau die passende Entscheidung. Wiederhole dies bei jedem neuen Diff.
+
+**EN** Start at the source checkout root. Review entry points, examples,
+translations and templates during planning. Commit work and affected guides.
+Use Git and Python 3 to inventory the changes. Copy the path list and digest
+into the evidence file above. Replace fixture values with actual results.
+Review mapped candidates plus any additional guides and compare the final
+diff with the plan. Commit evidence, rerun without the inventory flag and
+check one matching decision per change in the PR. Repeat after any new change.
+
+```powershell
+$base = git rev-parse origin/main
+pwsh -NoProfile -File scripts/validate-documentation-impact.ps1 -Base $base -Head (git rev-parse HEAD) -Inventory
+```
+
+```bash
+bash scripts/validate-documentation-impact.sh --base "$(git rev-parse origin/main)" --head "$(git rev-parse HEAD)" --inventory
+```
+
+**DE** Bei mehreren Änderungen bekommt jeder Eintrag eine eigene Liste
+`changedPaths`. Zusammen müssen sie alle geänderten Pfade abdecken.
+Die Prüfsumme bindet Pfade und Inhalte vor und nach der Änderung ab dem
+gemeinsamen Git-Vorfahren. Der Nachweis selbst ist ausgenommen. Der Check
+`Documentation Impact` prüft auch nach einer Änderung am PR-Text erneut.
+Er liest Git-Objekte und prüft relative Markdown-Dateilinks. Für konkrete
+Beispiele kann jeder Eintrag zusätzlich `exampleChecks` enthalten, etwa
+wie unten. Die Prüfung vergleicht Text und Dateipfad. Führe echte
+Beispielaufrufe getrennt aus und dokumentiere Plattform und Ergebnis.
+Die fachliche Bewertung bleibt Aufgabe des Reviews.
+
+**EN** For multiple changes, use per-entry path lists covering the entire
+diff. The digest covers names and before/after content since the merge base,
+excluding the record itself. PR edits also trigger validation. The check
+reads Git objects and verifies relative Markdown file links. Optional
+`exampleChecks` verify literal text and the referenced file relative to the
+declared working directory. Run examples separately, record platform and
+result, and review the meaning of the text.
+
+```json
+{
+  "exampleChecks": [{
+    "document": "docs/documentation-governance.md",
+    "contains": ["-Inventory", "--inventory"],
+    "workingDirectory": ".",
+    "file": "scripts/validate-documentation-impact.ps1"
+  }]
+}
+```
+
+**DE** Alte Nachweise 1.0 und 1.1 bleiben über den Dateimodus lesbar.
+Für reine Aktualisierungen bestehender Sperrdateien durch Dependabot und
+für das Paar aus Changelog und Release-Manifest durch den Release-Please-Bot
+dokumentiert die CI die Entscheidung direkt im Prüflog. Ein alter Nachweis
+gilt dabei nie für den neuen Diff. Die Statistik lässt die Nachweisdatei
+aus, um einen Zirkelschluss zwischen Bericht und Prüfsumme zu vermeiden.
+
+**EN** File mode still reads historical 1.0 and 1.1 records. CI records
+decisions directly for Dependabot updates limited to existing lockfiles and
+for the Release Please bot updating only the changelog and release manifest
+together. Old evidence never covers a new diff. Statistics exclude the
+evidence file to avoid a cycle between the report and its digest.
+
 ## Portable Testdaten / Portable Test Data
 
 Die positiven und negativen Vertragsbeispiele liegen unter

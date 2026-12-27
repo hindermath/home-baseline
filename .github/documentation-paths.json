@@ -1,0 +1,19 @@
+{
+  "scripts/validate-documentation-impact.*": [
+    "docs/man/validate-documentation-impact.1.md",
+    "docs/documentation-governance.md"
+  ],
+  "scripts/lib/documentation_*.py": [
+    "docs/documentation-governance.md"
+  ],
+  "scripts/templates/agent-guidance.md.tmpl": [
+    "AGENTS.md"
+  ],
+  "scripts/config/spec-kit-*governance-presets.json": [
+    "README.md",
+    "README.en.md"
+  ],
+  "scripts/sync-home.*": [
+    "docs/maintenance/README.md"
+  ]
+}

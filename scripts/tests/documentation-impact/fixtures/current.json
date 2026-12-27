@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.2",
+  "feature": "fixture",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "README",
+      "decision": "NoUpdateRequired",
+      "rationale": "The command and public behavior are unchanged.",
+      "documents": [],
+      "owner": "Maintainer",
+      "audiences": [
+        "Maintainers"
+      ],
+      "readerPaths": [
+        "MaintainerAgent"
+      ],
+      "canonicalSource": "README.md",
+      "navigationImpact": "No entry point changes.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first and English second in one file.",
+      "languagePartners": [],
+      "platformAndExampleProof": "No command or platform behavior changed.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "README.md",
+      "risk": "N/A",
+      "criticality": "Normal",
+      "reevaluationTrigger": "A public command or reader path changes.",
+      "planningReview": "Check README from setup",
+      "finalReview": "Reviewed final diff, no user-facing change",
+      "affectedDocuments": [],
+      "reviewedDocuments": [
+        "README.md"
+      ],
+      "validationResults": [
+        "PASS manual README comparison"
+      ],
+      "exampleVerification": "No changed examples",
+      "languageParity": "Shared bilingual file"
+    }
+  ],
+  "changedPaths": [
+    "src.txt"
+  ],
+  "changeSetSha256": "271fba76c7cf36ff42dd939762edbdad95d289cc4b2cf8d071291333451fc8a3"
+}

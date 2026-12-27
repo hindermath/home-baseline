@@ -8,6 +8,12 @@ Prueft die vier verbindlichen Dokumentationsentscheidungen und ihre
 deterministischen Evidence-Grenzen. Validates the four binding documentation
 decisions and their deterministic evidence boundaries.
 
+.PARAMETER Base
+Basis-Commit / Full base SHA for evidence 1.2.
+.PARAMETER Head
+Ziel-Commit / Full head SHA for evidence 1.2.
+.PARAMETER Inventory
+Nur Inventar / Report paths and digest only.
 .PARAMETER Evidence
 Repository-relative or absolute path to the JSON evidence file.
 
@@ -16,12 +22,27 @@ pwsh -NoProfile -File scripts/validate-documentation-impact.ps1 -Evidence specs/
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)]
-    [string]$Evidence
+    [string]$Evidence,
+    [string]$Base,
+    [string]$Head,
+    [switch]$Inventory
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+if ($Base -or $Head -or $Inventory) {
+    if ($Base -cnotmatch '^[0-9a-f]{40}$' -or $Head -cnotmatch '^[0-9a-f]{40}$') {
+        throw 'Full Base and Head commit hashes are required.'
+    }
+    $runtime = if ($IsWindows) { 'python' } else { 'python3' }
+    $arguments = @('-B', (Join-Path $PSScriptRoot 'lib/documentation_ci.py'), '--base', $Base, '--head', $Head)
+    if ($Evidence) { $arguments += @('--evidence', $Evidence) }
+    if ($Inventory) { $arguments += '--inventory' }
+    & $runtime @arguments
+    exit $LASTEXITCODE
+}
+if (-not $Evidence) { throw 'Specify Evidence or Base and Head.' }
 
 function Test-TextValue {
     param([object]$Value)

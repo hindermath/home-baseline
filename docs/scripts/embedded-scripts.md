@@ -28,12 +28,18 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/extensions/git/scripts/powershell/initialize-repo.ps1` | `.specify` |
 | `.specify/presets/a11y-governance/tests/test-documentation-closeout.ps1` | `.specify` |
 | `.specify/presets/a11y-governance/tests/test-release-status.ps1` | `.specify` |
+| `.specify/presets/agent-parity-governance/.github/documentation_ci.py` | `.specify` |
+| `.specify/presets/agent-parity-governance/.github/documentation_impact.py` | `.specify` |
+| `.specify/presets/agent-parity-governance/scripts/check-documentation-parity.py` | `.specify` |
 | `.specify/presets/agent-parity-governance/tests/test-documentation-closeout.ps1` | `.specify` |
+| `.specify/presets/agent-parity-governance/tests/test-documentation-parity.py` | `.specify` |
 | `.specify/presets/agent-parity-governance/tests/test-release-status.ps1` | `.specify` |
 | `.specify/presets/architecture-governance/tests/test-cloud-contract.py` | `.specify` |
 | `.specify/presets/architecture-governance/tests/test-documentation-closeout.ps1` | `.specify` |
 | `.specify/presets/architecture-governance/tests/test-release-status.ps1` | `.specify` |
+| `.specify/presets/autonomous-run-governance/.github/documentation_ci.py` | `.specify` |
 | `.specify/presets/autonomous-run-governance/scripts/autonomous-evidence-core.py` | `.specify` |
+| `.specify/presets/autonomous-run-governance/scripts/documentation_impact.py` | `.specify` |
 | `.specify/presets/autonomous-run-governance/scripts/invoke-autonomous-model-phase.ps1` | `.specify` |
 | `.specify/presets/autonomous-run-governance/scripts/invoke-autonomous-model-phase.sh` | `.specify` |
 | `.specify/presets/autonomous-run-governance/scripts/validate-autonomous-delivery-set.ps1` | `.specify` |
@@ -45,6 +51,7 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/presets/autonomous-run-governance/scripts/validate-autonomous-run-state.ps1` | `.specify` |
 | `.specify/presets/autonomous-run-governance/scripts/validate-autonomous-run-state.sh` | `.specify` |
 | `.specify/presets/autonomous-run-governance/tests/fixture-model-runner.ps1` | `.specify` |
+| `.specify/presets/autonomous-run-governance/tests/test_documentation_impact.py` | `.specify` |
 | `.specify/presets/autonomous-run-governance/tests/test_handoff.py` | `.specify` |
 | `.specify/presets/autonomous-run-governance/tests/test-autonomous-evidence-integrity.ps1` | `.specify` |
 | `.specify/presets/autonomous-run-governance/tests/test-autonomous-evidence-integrity.sh` | `.specify` |
@@ -128,6 +135,8 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/presets/model-routing-governance/tests/test-paired-validation.ps1` | `.specify` |
 | `.specify/presets/model-routing-governance/tests/test-release-status.ps1` | `.specify` |
 | `.specify/presets/model-routing-governance/tests/test-validation-hardening.ps1` | `.specify` |
+| `.specify/presets/parallel-autonomous-run-governance/.github/documentation_ci.py` | `.specify` |
+| `.specify/presets/parallel-autonomous-run-governance/.github/documentation_impact.py` | `.specify` |
 | `.specify/presets/parallel-autonomous-run-governance/scripts/orchestrate-parallel-autonomous-runs.ps1` | `.specify` |
 | `.specify/presets/parallel-autonomous-run-governance/scripts/orchestrate-parallel-autonomous-runs.sh` | `.specify` |
 | `.specify/presets/parallel-autonomous-run-governance/tests/fixture-post-merge.ps1` | `.specify` |

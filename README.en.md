@@ -42,13 +42,13 @@ The [default profile](scripts/config/spec-kit-constitution-governance-presets.js
 | `isaqb-architecture-governance` | v0.2.6 | 30 |
 | `a11y-governance` | v0.4.8 | 40 |
 | `cross-platform-governance` | v0.2.7 | 50 |
-| `agent-parity-governance` | v0.4.7 | 60 |
+| `agent-parity-governance` | v0.5.0 | 60 |
 | `model-routing-governance` | v0.3.0 | 61 |
 | `intake-authoring-governance` | v0.3.15 | 64 |
 | `intake-review-governance` | v0.2.10 | 65 |
 | `intake-sequencing-governance` | v0.3.0 | 66 |
-| `autonomous-run-governance` | v0.5.1 | 70 |
-| `parallel-autonomous-run-governance` | v0.3.2 | 80 |
+| `autonomous-run-governance` | v0.6.0 | 70 |
+| `parallel-autonomous-run-governance` | v0.4.1 | 80 |
 | `project-statistics-governance` | v0.1.6 | 90 |
 
 The [optional 16-preset profile](docs/man/install-spec-kit-governance-presets.1.md#pilot-16) adds Security Scan Governance v0.1.0 at priority 16 in an isolated test copy. The default stays at 15. Three commands handle approved evidence. Installation starts no external checks.
