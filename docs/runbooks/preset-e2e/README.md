@@ -41,6 +41,12 @@ Ein Nachfolger beginnt erst, wenn der Vorgänger mit seinen tatsächlichen Tests
 
 ## Auftrag und isolierter Aufbau
 
+Für jeden Feldtest ab dem ersten belegten Feature-Start die
+[Laufstatistik](../../spec-kit-runs/README.md#field-runs) im Gesamtbericht führen.
+Je Sprachpfad eine eigene Serien-ID verwenden. Bei einer Kampagne die tatsächliche
+Zuordnung jedes Features zu Kampagne und Worker sichern. Vor der Bereinigung
+nach persönlicher Abnahme einmal zentral auswerten, auch bei Teilergebnissen.
+
 Die [leere Auftragsvorlage](maintainer-order-template.md) nennt Szenario, Ausführungsort `Host` oder `Sandbox`, Plattform, Sprache für A/C, Test-HOME, vorhandenes Modell-/Runner-Profil, Laufzeit- und Abbruchgrenze sowie den verantwortlichen Maintainer. Fehlt ein Pflichtwert, bleibt der Lauf blockiert. Der DeliveryMode der Test-Repositories ist fest `LocalImplementation`; es gibt keine Pushes, PRs oder Merges für sie.
 
 Lege zuerst den [Dokumente-Ordner und den Halt zur persönlichen Abnahme](acceptance.md) für A–D fest.
@@ -243,6 +249,8 @@ use in a repository are not combined into a functional pass.*
 
 ## Aus dem Lauf lernen
 
+Für alle aktuellen und künftigen Feldtests gilt dieselbe Zuordnung. Prüfe für jede Erkenntnis, ob die Regel auch in anderen Projekten ohne Kenntnis des Tests sinnvoll ist. Ordne solche Regeln dem zuständigen Preset als Verbesserungsvorschlag zu. Halte Vorgaben zu Szenarien, konkreten Werkzeugen, Ablageorten und persönlichen Abnahmeschritten im Level-0-Runbook oder seinen Vorlagen fest. Trenne bei gemischten Beobachtungen die allgemeine Regel vom konkreten Beispiel und benenne beide Ziele im Laufbericht.
+
 - **Nach jedem technisch abgeschlossenen Feature:** Eine Zeile pro relevanter Beobachtung in den bestehenden Rückblick schreiben. Benenne Problem, nachvollziehbaren Beleg, übertragbare Regel, Geltungsbereich, Entscheidung und nächste Gegenprobe. „Keine neue Beobachtung“ genügt, wenn nichts hinzugekommen ist. Mache bei einer Wiederaufnahme den kleinsten betroffenen Prüfbereich kenntlich. Ein Rückblick ersetzt keinen Pflichtnachweis.
 - **Beim Szenarioabschluss nach persönlicher Abnahme:** Der Maintainer führt alle Sprachpfade im [Laufbericht](run-report-template.md#deutsch-verbesserungen-für-den-nächsten-lauf) zusammen, entfernt Doppelungen und entscheidet, was für welchen Folgelauf übernommen wird. Ein einmalig reproduzierbarer Korrektheits-, Sicherheits-, Berechtigungs- oder Nachweisfehler kann für `Promote` genügen. Effizienzvorschläge bleiben `ObserveAgain`, bis zwei unabhängige Feldbeobachtungen vorliegen; mehrere Features desselben Laufs zählen nicht als unabhängig. Für offene Punkte Verantwortliche und Auslöser für die nächste Prüfung nennen. Blockierte Pflichtnachweise bleiben blockiert, auch wenn andere Sprachpfade fertig sind.
 - **Vor dem nächsten Start:** Die [Auftragsvorlage](maintainer-order-template.md) bindet die übernommenen Regeln an Szenario und Sprache. Rückmeldungen aus dem [Lernprüfblatt](learner-review-template.md) werden als eigene Beobachtungen ergänzt, nicht als automatische Ergebnisse. Ausstehende persönliche Prüfungen ausdrücklich so markieren. Das Verfahren startet keinen weiteren Lauf und erlaubt keine Änderung zentraler Regeln, Veröffentlichung oder Bereinigung ohne den jeweiligen Auftrag.
@@ -324,6 +332,12 @@ For C3, the [WebCalc reference](scenario-c-webcalc.md) covers the form, narrow s
 A successor starts only after its predecessor has completed with real tests and evidence. On a later request, turn the matching templates into actual language-specific intakes in each Level 2 repository, review them semantically, and use the existing Intake Authoring, Review and Sequencing workflows to create the active series. Nothing in this package does that automatically.
 
 ## Request and isolated setup
+
+Maintain [run statistics](../../spec-kit-runs/README.md#field-runs) in the final
+report from the first evidenced start of every field test. Assign a separate
+series ID per language track. For a campaign, retain each executed feature's
+campaign and worker assignment. Aggregate centrally after personal review and
+before cleanup, including partial results.
 
 The [blank request template](maintainer-order-template.md) records scenario, `Host` or `Sandbox`, platform, language for A/C, test HOME, existing model/runner profile, time and stop limits, and responsible maintainer. A missing required value blocks the run. Test repositories use fixed `LocalImplementation`: no pushes, PRs or merges.
 
@@ -408,6 +422,8 @@ Across A and B, every preset needs at least one positive functional result; C an
 6. **Compare ways to use the calculator.** In A/B explain the difference between a single command (`calc`), a line-based dialogue (`calc-dlg`) and a form (`calc-tui`). In C/D show [API calls](shell-examples.md#http-example) in a second terminal using the current local port. Run success, invalid input and correction in PowerShell 7 first and then with curl in Bash. Check status and body against the contract.
 
 ## Learn from each run
+
+Apply the same rule to all current and future field tests. For each lesson, ask whether other projects could use the rule without knowing the test. Propose such rules for the relevant preset. Keep scenario instructions, specific tools, storage locations and personal acceptance steps in the Level 0 runbook or its templates. For mixed observations, separate the general rule from the concrete example and name both destinations in the run report.
 
 - **After each technically completed feature:** Add one row per relevant observation to the existing retrospective. Record problem, traceable evidence, reusable rule, scope, decision and next check. If nothing new was observed, one sentence is enough. On resume, identify the smallest affected check scope. A retrospective is not a substitute for required evidence.
 - **At scenario closeout after personal acceptance:** The maintainer combines every language track in the [run report](run-report-template.md#english-improvements-for-the-next-run), removes duplicates and decides what to carry into which next run. One reproducible correctness, security, permission or evidence defect can justify `Promote`. Efficiency suggestions remain `ObserveAgain` until there are two independent field observations; different features of one run are not independent. Name the owner and recheck trigger for open items. Blocked required evidence stays blocked even when other language tracks are complete.

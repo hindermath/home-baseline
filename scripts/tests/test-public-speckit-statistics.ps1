@@ -170,6 +170,49 @@ Assert-Test ($htmlDocument.SelectNodes('//tbody/tr')[-1].InnerText.Contains('9,2
 Assert-Test ($html3 -ceq (Get-HBStatisticsTable (Copy-Fixture $v3) de (Copy-Fixture $agg3) -TableFormat AccessibleHtml)) 'accessible output is deterministic'
 Assert-Test ((Get-HBStatisticsTable $v3 en $agg3 -TableFormat AccessibleHtml).Contains('<div lang="en">')) 'English accessible language partner'
 Assert-Test ($out3 -ceq (Get-HBStatisticsTable $v3 de $agg3 -TableFormat Markdown)) 'explicit Markdown replay preserves older exports'
+
+# Reviewed, local-only features. Keep old replays and Git-based factors unchanged.
+$one = @{run='r1';series='s1';feature='f1';stage='completed';mode='serial';sha256=('a'*64)}
+$two = @{run='r1';series='s2';feature='f1';stage='executed';mode='parallel';sha256=('b'*64);campaign='c1';worker='w2'}
+$three = @{run='r2';series='s1';feature='f1';stage='started';mode='unknown';sha256=('c'*64)}
+$batch = @{schemaVersion=1;reviewed=$true;localOnly=$true;asOf='2026-12-27';features=@($one,$two,$three)}
+$field = Get-HBFieldAggregate @($batch,(Copy-Fixture $batch))
+Assert-Test ($field.started -eq 3 -and $field.executed -eq 2 -and $field.completed -eq 1 -and $field.serial -eq 1 -and $field.parallel -eq 1) 'copies do not increase counts and campaign workers count once per feature'
+$combined = Get-HBStatisticsTable $v3 en $agg3 -FieldAggregate $field
+Assert-Test ($combined.Contains('**8** | **6** | **4** | **1** | **2** | **2** | **0** | **1**') -and $combined.Contains('9.2× (3/5 Repos)') -and -not $combined.Contains('w2')) 'field runs included once, repository basis preserved and no worker identifier'
+$both = [xml](Get-HBStatisticsTable $v3 de $agg3 -FieldAggregate $field -TableFormat AccessibleHtml)
+Assert-Test ($both.SelectNodes('//tbody/tr').Count -eq 8 -and $both.SelectNodes('//tbody/tr[last()]/td')[1].InnerText -eq '8') 'accessible field and grand total rows'
+$clash = Copy-Fixture $batch; $clash.features[0].stage='executed'
+Assert-Rejected { Get-HBFieldAggregate @($batch,$clash) } 'conflicting copies require review'
+$badField = Copy-Fixture $field; $badField['reportPath']='private'
+Assert-Rejected { Get-HBStatisticsTable $v3 en $agg3 -FieldAggregate $badField } 'field disclosure blocked'
+$badField = Copy-Fixture $field; $badField.parallel++
+Assert-Rejected { Assert-HBFieldAggregate $badField } 'inconsistent field modes rejected'
+$badField = Copy-Fixture $batch; $badField.features[1].Remove('worker')
+Assert-Rejected { Get-HBFieldAggregate @($badField) } 'planned campaign is insufficient'
+$badField = Copy-Fixture $batch; $badField.localOnly=$false
+Assert-Rejected { Get-HBFieldAggregate @($badField) } 'GitHub overlap excluded'
+$badField = Copy-Fixture $batch; $badField.reviewed=$false
+Assert-Rejected { Get-HBFieldAggregate @($badField) } 'unreviewed execution excluded'
+$report = @"
+FIELD-REVIEW v1 local-only reviewed 2026-12-27
+Standalone $($one.sha256)
+Worker c1/w2 $($two.sha256)
+| FIELD | r1 | s1 | f1 | completed | serial | - | $($one.sha256) |
+| FIELD | r1 | s2 | f1 | executed | parallel | c1/w2 | $($two.sha256) |
+"@
+$records = ConvertFrom-HBFieldReport $report @{}
+$sample = Get-HBFieldAggregate @($records)
+Assert-Test ($sample.parallel -eq 1 -and $sample.serial -eq 1 -and $sample.completed -eq 1) 'mixed campaign and standalone evidence in a single report'
+Assert-Rejected { ConvertFrom-HBFieldReport ($report.Replace('Worker c1/w2','Planned')) @{} } 'missing worker proof'
+Assert-Rejected { ConvertFrom-HBFieldReport ($report.Replace("Standalone $($one.sha256)",'')) @{} } 'missing proof outside table'
+Assert-Rejected { ConvertFrom-HBFieldReport ($report.Replace('reviewed','pending')) @{} } 'pending field review'
+$legacy = @{(Get-HBTextHash $report)=$records}
+Assert-Rejected { ConvertFrom-HBFieldReport ($report.Replace('reviewed','pending')) $legacy } 'historical source drift'
+$duplicate = Copy-Fixture $records; $duplicate.features[1].sha256 = $one.sha256
+Assert-Rejected { Get-HBFieldAggregate @($duplicate) } 'copied proof under another key'
+$single = $report.Split("`n")[0..3] -join "`r`n"
+Assert-Test ((Get-HBFieldAggregate @((ConvertFrom-HBFieldReport $single @{}))).serial -eq 1) 'single feature report and Windows line breaks'
 Assert-Rejected { ConvertTo-HBAccessibleStatisticsTable '| broken |' } 'incomplete accessible table rejected'
 $bad=Copy-Fixture $agg3;$bad.acceleration['privateName']='example/private'
 Assert-Rejected {Assert-HBPrivateAggregate $bad} 'nested private metadata rejected'

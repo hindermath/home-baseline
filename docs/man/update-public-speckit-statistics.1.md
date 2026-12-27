@@ -6,7 +6,7 @@ update-public-speckit-statistics — öffentliche Spec-Kit-Läufe erheben und re
 
 ## SYNOPSIS
 
-`bash scripts/update-public-speckit-statistics.sh [--action Collect|Validate|Render] [--repo PATH] [--check-only|--dry-run]`
+`bash scripts/update-public-speckit-statistics.sh [--action Collect|CollectField|Validate|Render] [--field-reports PATH] [--repo PATH] [--check-only|--dry-run]`
 
 ## DESCRIPTION
 
@@ -18,6 +18,17 @@ markierte README-Blöcke und generierte Dateien. Keine Git-Schreiboperationen.
 *PowerShell 7 is the canonical engine. Collect reads public GitHub evidence with gh
 and writes a snapshot only for changed evidence. Validate and Render work offline;
 Render replaces marked README blocks and generated files. No Git writes.*
+
+`CollectField` liest offline das vollständige, geprüfte Berichtsarchiv über
+`--field-reports` / `-FieldReports` (absoluter Ordner). Es schreibt ausschließlich
+Datum und Summen nach `docs/spec-kit-runs/field-aggregate.json`. Erst prüfen,
+dann neu rendern. Fehlende Freigaben, widersprüchliche Belege oder rückläufige
+Statuszahlen stoppen den Import. Der GitHub-Sammler liest keine lokalen Berichte.
+
+*CollectField reads the full reviewed report archive offline using an absolute
+directory. It writes only the date and counts to field-aggregate.json. Preview,
+then render. Missing reviews, conflicting evidence and decreasing status totals
+stop the import. GitHub collection never reads personal reports.*
 
 ## OPTIONS
 
@@ -40,7 +51,7 @@ individual evidence stays private; only validated aggregates are imported.*
 - `--dry-run`: Schreibvorschau; bei Collect mit Remote-Lesezugriff. / Write preview; Collect still reads remote evidence.
 - `--help`: Hilfe. / Help.
 
-PowerShell: `-Action`, `-Repo`, `-CheckOnly`, `-WhatIf`.
+PowerShell: `-Action`, `-FieldReports`, `-Repo`, `-CheckOnly`, `-WhatIf`.
 
 `-TableFormat` wählt ausschließlich die Darstellung. Daten-/Regelschema,
 Quellstände und Zählungen bleiben erhalten; `publication.json` kennzeichnet HTML
@@ -57,12 +68,12 @@ profile importer before publishing HTML.*
 
 Regelversion 2 benötigt das freigegebene `private-aggregate.json` neben dem
 öffentlichen Snapshot. Jede öffentliche Repository-Zeile erhält eigene
-Ausführungsarten; private Einzelbelege werden von diesem Werkzeug nicht gelesen.
+Ausführungsarten; private GitHub-Einzelbelege bleiben im privaten System.
 Fehlende oder unzulässige Summen verhindern Validate und Render.
 
 *Rule version 2 requires the sanitized private-aggregate.json beside the public
 snapshot. Each public repository has individual execution-mode counts. This
-tool never reads private individual evidence. Missing or invalid totals fail
+tool never reads private GitHub feature records. Missing or invalid totals fail
 Validate and Render.*
 
 `0`: Erfolg/aktuell; `1`: Drift; `2`: Aufruf-, Quellen- oder Validierungsfehler.
@@ -70,6 +81,10 @@ Validate and Render.*
 *0: success/current; 1: drift; 2: invocation, source or validation error.*
 
 ## EXAMPLES
+
+`pwsh -NoProfile -File scripts/update-public-speckit-statistics.ps1 -Action CollectField -FieldReports "$HOME/Documents/Preset-E2E-Berichte" -WhatIf`
+
+`bash scripts/update-public-speckit-statistics.sh --action CollectField --field-reports "$HOME/Documents/Preset-E2E-Berichte" --dry-run`
 
 `bash scripts/update-public-speckit-statistics.sh --action Collect --dry-run`
 

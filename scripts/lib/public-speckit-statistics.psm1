@@ -1,4 +1,4 @@
-# Public evidence only. Collection never executes code from inspected repositories.
+# Public output contains only aggregates for non-public sources. Never execute evidence.
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
@@ -387,14 +387,19 @@ function Get-HBStatisticsFingerprint {
 
 function Get-HBStatisticsTable {
     param([System.Collections.IDictionary]$Snapshot, [ValidateSet('de', 'en')][string]$Language = 'de', [System.Collections.IDictionary]$PrivateAggregate,
-        [ValidateSet('Markdown', 'AccessibleHtml')][string]$TableFormat = 'Markdown')
+        [ValidateSet('Markdown', 'AccessibleHtml')][string]$TableFormat = 'Markdown',
+        [System.Collections.IDictionary]$FieldAggregate)
     Test-HBStatisticsSnapshot $Snapshot
+    if ($null -ne $FieldAggregate) {
+        if ($Snapshot.ruleVersion -ne 3) { throw 'Field totals require repository rule version 3.' }
+        Assert-HBFieldAggregate $FieldAggregate
+    }
     # Keep the historical Markdown replay byte-identical. Presentation does not
     # change data schemas, evidence dates, counting rules or private aggregation.
     if ($TableFormat -eq 'AccessibleHtml') {
-        return ConvertTo-HBAccessibleStatisticsTable (Get-HBStatisticsTable $Snapshot $Language $PrivateAggregate) $Language
+        return ConvertTo-HBAccessibleStatisticsTable (Get-HBStatisticsTable $Snapshot $Language $PrivateAggregate -FieldAggregate $FieldAggregate) $Language
     }
-    if ($Snapshot.ruleVersion -ge 2) { return Get-HBExtendedStatisticsTable $Snapshot $Language $PrivateAggregate }
+    if ($Snapshot.ruleVersion -ge 2) { return Get-HBExtendedStatisticsTable $Snapshot $Language $PrivateAggregate $FieldAggregate }
     $rows = [Collections.Generic.List[string]]::new()
     $method = 'https://github.com/hindermath/home-baseline/blob/main/docs/spec-kit-runs/README.md'
     if ($Language -eq 'de') {
@@ -534,6 +539,108 @@ function Assert-HBPrivateAggregate {
     }
 }
 
+# The public side accepts only a date and cumulative counts, never report details.
+function Assert-HBFieldAggregate {
+    param([System.Collections.IDictionary]$Aggregate)
+    $keys = @('started','executed','completed','manual','serial','parallel','mixed','unknown')
+    if ($null -eq $Aggregate -or $Aggregate.Count -ne 10 -or
+        ($Aggregate.schemaVersion -isnot [int] -and $Aggregate.schemaVersion -isnot [long]) -or
+        $Aggregate.schemaVersion -ne 1 -or $Aggregate.asOf -isnot [string]) { throw 'Invalid field aggregate.' }
+    foreach ($key in $Aggregate.Keys) {
+        if ($key -cnotin ($keys + @('schemaVersion','asOf'))) { throw 'Unexpected field aggregate property.' }
+    }
+    $null = [datetime]::ParseExact($Aggregate.asOf,'yyyy-MM-dd',[cultureinfo]::InvariantCulture)
+    foreach ($key in $keys) {
+        $n = $Aggregate[$key]
+        if (($n -isnot [long] -and $n -isnot [int]) -or $n -lt 0 -or $n -gt 10000000) { throw 'Invalid field count.' }
+    }
+    if ($Aggregate.started -lt 1 -or $Aggregate.completed -gt $Aggregate.executed -or
+        $Aggregate.executed -gt $Aggregate.started -or
+        ($Aggregate.manual+$Aggregate.serial+$Aggregate.parallel+$Aggregate.mixed+$Aggregate.unknown) -ne $Aggregate.executed) {
+        throw 'Field counts disagree.'
+    }
+}
+
+function Get-HBFieldAggregate {
+    param([object[]]$Batches)
+    $seen = @{}
+    $proofs = @{}
+    $result = [ordered]@{schemaVersion=1;asOf='';started=0;executed=0;completed=0;manual=0;serial=0;parallel=0;mixed=0;unknown=0}
+    foreach ($batch in $Batches) {
+        if ($batch -isnot [System.Collections.IDictionary] -or $batch.Count -ne 5 -or
+            ($batch.schemaVersion -isnot [int] -and $batch.schemaVersion -isnot [long]) -or
+            $batch.schemaVersion -ne 1 -or $batch.localOnly -isnot [bool] -or -not $batch.localOnly -or
+            $batch.reviewed -isnot [bool] -or -not $batch.reviewed -or
+            $batch.features -isnot [array] -or !$batch.features.Count) { throw 'Reviewed local-only feature records required.' }
+        if ($batch.asOf -isnot [string]) { throw 'Field report date required.' }
+        $null = [datetime]::ParseExact($batch.asOf,'yyyy-MM-dd',[cultureinfo]::InvariantCulture)
+        if ($batch.asOf -gt $result.asOf) { $result.asOf = $batch.asOf }
+        foreach ($item in $batch.features) {
+            if ($item -isnot [System.Collections.IDictionary]) { throw 'Invalid feature record.' }
+            $worker = $item.mode -ceq 'parallel'
+            $ids = @('run','series','feature')
+            if ($worker) { $ids += @('campaign','worker') }
+            foreach ($id in $ids) {
+                if ($item[$id] -isnot [string] -or $item[$id] -cnotmatch '\A[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\z') { throw 'Invalid field run identity.' }
+            }
+            if ($item.Count -ne ($ids.Count + 3) -or $item.stage -isnot [string] -or
+                $item.stage -cnotin @('started','executed','completed') -or $item.mode -isnot [string] -or
+                $item.mode -cnotin @('manual','serial','parallel','mixed','unknown') -or
+                ($item.stage -eq 'started' -and $item.mode -ne 'unknown') -or
+                $item.sha256 -isnot [string] -or $item.sha256 -cnotmatch '\A[a-f0-9]{64}\z') { throw 'Invalid field evidence.' }
+            $key = "$($item.run)/$($item.series)/$($item.feature)"
+            $value = "$($item.stage)/$($item.mode)/$($item.sha256)/$($item['campaign'])/$($item['worker'])"
+            if ($seen.ContainsKey($key)) {
+                if ($seen[$key] -cne $value) { throw 'Conflicting feature records. Reconcile before collecting.' }
+                continue
+            }
+            if ($proofs.ContainsKey($item.sha256)) { throw 'Same feature evidence under different IDs.' }
+            $seen[$key] = $value
+            $proofs[$item.sha256] = $true
+            $result.started++
+            if ($item.stage -ne 'started') { $result.executed++; $result[$item.mode]++ }
+            if ($item.stage -eq 'completed') { $result.completed++ }
+        }
+    }
+    Assert-HBFieldAggregate $result
+    return $result
+}
+
+function ConvertFrom-HBFieldReport {
+    param([string]$Text, [System.Collections.IDictionary]$Historical)
+    $hash = Get-HBTextHash $Text
+    if ($Historical.Contains($hash)) {
+        $record = $Historical[$hash]
+        foreach ($item in $record.features) {
+            if (!$Text.Contains([string]$item.sha256)) { throw 'Historical digest absent from report.' }
+        }
+        return $record
+    }
+    # New reports use one human-readable table, never heuristics over narrative text.
+    $markers = @($Text.Split("`n") | Where-Object { $_ -match '^\s*FIELD-REVIEW' })
+    if ($markers.Count -ne 1 -or $markers[0].TrimEnd() -cnotmatch '^FIELD-REVIEW v1 local-only reviewed ([0-9]{4}-[0-9]{2}-[0-9]{2})$') {
+        throw 'Expected one reviewed, local-only report marker or a verified historical report.'
+    }
+    $date = $Matches[1]
+    $evidence = ($Text.Split("`n") | Where-Object { $_ -notmatch '^\s*\|\s*FIELD\b' }) -join "`n"
+    $features = foreach ($line in $Text.Split("`n")) {
+        if ($line -notmatch '^\s*\|\s*FIELD\b') { continue }
+        $cells = @($line.Trim().Split('|') | ForEach-Object { $_.Trim() })
+        if ($cells.Count -ne 10 -or $cells[1] -cne 'FIELD' -or $cells[9]) { throw 'Invalid FIELD row.' }
+        $row = @{run=$cells[2];series=$cells[3];feature=$cells[4];stage=$cells[5];mode=$cells[6];sha256=$cells[8]}
+        if (!$evidence.Contains($row.sha256)) { throw 'Feature evidence digest absent from report body.' }
+        if ($row.mode -ceq 'parallel') {
+            $parts = $cells[7].Split('/')
+            if ($parts.Count -ne 2) { throw 'Parallel field evidence requires campaign/worker.' }
+            $row['campaign']=$parts[0]; $row['worker']=$parts[1]
+            if (!$evidence.Contains($cells[7])) { throw 'No corresponding worker result in the report.' }
+        } elseif ($cells[7] -cne '-') { throw 'Unexpected assignment for non-parallel feature.' }
+        $row
+    }
+    $record = @{schemaVersion=1;reviewed=$true;localOnly=$true;asOf=$date;features=@($features)}
+    return $record
+}
+
 function Get-HBExecutionCounts {
     param([object[]]$Reviews)
     $counts = @(0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L)
@@ -548,7 +655,7 @@ function Get-HBExecutionCounts {
 }
 
 function Get-HBExtendedStatisticsTable {
-    param([System.Collections.IDictionary]$Snapshot, [string]$Language, [System.Collections.IDictionary]$PrivateAggregate)
+    param([System.Collections.IDictionary]$Snapshot, [string]$Language, [System.Collections.IDictionary]$PrivateAggregate, [System.Collections.IDictionary]$FieldAggregate)
     Assert-HBPrivateAggregate $PrivateAggregate
     if ($PrivateAggregate.ruleVersion -ne $Snapshot.ruleVersion) { throw 'Public/private rule versions differ.' }
     $rows = [Collections.Generic.List[string]]::new()
@@ -588,6 +695,18 @@ function Get-HBExtendedStatisticsTable {
     for ($i = 0; $i -lt 4; $i++) {
         $rows.Add("| | **$($labels[$i])** | $(($values[$i] | ForEach-Object { "**$_**" }) -join ' | ') |")
         if ($v3) { $rows[$rows.Count - 1] += " **$(Format-HBAcceleration $bases[$i] $Language)** |" }
+    }
+    if ($null -ne $FieldAggregate) {
+        $fields = @('started','executed','completed','manual','serial','parallel','mixed','unknown')
+        $fieldCounts = foreach ($key in $fields) { $FieldAggregate[$key] }
+        for ($i = 0; $i -lt $fields.Count; $i++) { $all[$i] += $fieldCounts[$i] }
+        $label = if ($de) { 'Lokale Feldtests' } else { 'Local field tests' }
+        $grand = if ($de) { 'Alle Feature-Läufe gesamt' } else { 'All feature runs total' }
+        $rows.Add("| | **$label ($($FieldAggregate.asOf))** | $(($fieldCounts | ForEach-Object { "**$_**" }) -join ' | ') | N/A |")
+        $rows.Add("| | **$grand** | $(($all | ForEach-Object { "**$_**" }) -join ' | ') | N/A |")
+        $rows.Add('')
+        $rows.Add($(if ($de) { 'Feldtests zählen pro Feature einmal. Der Beschleunigungsfaktor gilt nur für die Repository-Zeilen.' }
+            else { 'Field tests count once per feature. The acceleration factor applies only to repository rows.' }))
     }
     $rows.Add('')
     $rows.Add($(if ($de) { "Ausführungsarten teilen ausschließlich Ausgeführt auf. Private ungeprüfte Kandidaten: $($PrivateAggregate.needsReview); nicht mitgezählt." }

@@ -202,8 +202,36 @@ Public data as of: 2026-12-07T12:39:02Z; private: 2026-12-07T12:27:25Z · [Metho
 <td align="right"><strong>46</strong></td>
 <td align="right"><strong>69.1&#215; (44/122 Repos)</strong></td>
 </tr>
+<tr>
+<td></td>
+<th scope="row"><strong>Local field tests (2026-12-27)</strong></th>
+<td align="right"><strong>12</strong></td>
+<td align="right"><strong>12</strong></td>
+<td align="right"><strong>12</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>12</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right">N/A</td>
+</tr>
+<tr>
+<td></td>
+<th scope="row"><strong>All feature runs total</strong></th>
+<td align="right"><strong>139</strong></td>
+<td align="right"><strong>138</strong></td>
+<td align="right"><strong>110</strong></td>
+<td align="right"><strong>1</strong></td>
+<td align="right"><strong>67</strong></td>
+<td align="right"><strong>24</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>46</strong></td>
+<td align="right">N/A</td>
+</tr>
 </tbody>
 </table>
+
+Field tests count once per feature. The acceleration factor applies only to repository rows.
 
 Execution modes partition Executed only. Unreviewed private candidates: 0; excluded from counts.
 

@@ -11,7 +11,10 @@ Regelversion 2 prüft zusätzlich freigegebene private Summen und die Ausführun
 Version 3 adds source-bound repository acceleration estimates against 80 text lines/workday.
 Version 3 ergänzt quellgebundene Repo-Schätzungen gegenüber 80 Textzeilen/Arbeitstag.
 .PARAMETER Action
-Collect, Validate or Render. / Erheben, prüfen oder erzeugen.
+Collect, CollectField, Validate or Render. / GitHub oder Feldtests erheben, prüfen oder erzeugen.
+.PARAMETER FieldReports
+CollectField only. Full path to the host report archive. Read reviewed reports offline.
+Nur CollectField. Absoluter Pfad zum Berichtsarchiv auf dem Host. Nur Summen übernehmen.
 .PARAMETER Repo
 Level-0 checkout; defaults to the shared source resolver. / Gemeinsame Level-0-Quellauflösung.
 .PARAMETER CheckOnly
@@ -27,8 +30,9 @@ pwsh -NoProfile -File scripts/update-public-speckit-statistics.ps1 -Action Rende
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [ValidateSet('Collect', 'Validate', 'Render')][string]$Action = 'Validate',
+    [ValidateSet('Collect', 'CollectField', 'Validate', 'Render')][string]$Action = 'Validate',
     [string]$Repo,
+    [string]$FieldReports,
     [ValidateSet('Markdown', 'AccessibleHtml')][string]$TableFormat = 'AccessibleHtml',
     [switch]$CheckOnly
 )
@@ -43,12 +47,58 @@ try {
     }
     $root = [IO.Path]::GetFullPath($Repo)
     $data = Join-Path $root 'docs/spec-kit-runs'
+    $fieldRelative = 'docs/spec-kit-runs/field-aggregate.json'
+    if ($Action -eq 'CollectField') {
+        if (!$FieldReports -or ![IO.Path]::IsPathFullyQualified($FieldReports)) { throw 'Supply an absolute -FieldReports archive directory.' }
+        $folder = Get-Item -LiteralPath $FieldReports -Force
+        if (!$folder.PSIsContainer -or ($folder.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Regular report directory required.' }
+        $legacy = Get-HBManagedPath -Root $root -RelativePath '.local/field-statistics/reviewed.json' -AllowMissingParent
+        $historical = if (Test-Path -LiteralPath $legacy) { Read-HBJson $legacy } else { @{} }
+        $found = @{}
+        $batches = foreach ($entry in Get-ChildItem -LiteralPath $folder.FullName) {
+            if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Linked archive entry rejected.' }
+            if ($entry.PSIsContainer) {
+                $relative = $entry.Name + '/Gesamtbericht.md'
+            } elseif ($entry.Extension -eq '.md') {
+                $relative = $entry.Name
+            } else { continue }
+            $report = Read-HBManagedText -Root $folder.FullName -RelativePath $relative
+            $found[(Get-HBTextHash $report)] = $true
+            ConvertFrom-HBFieldReport $report $historical
+        }
+        foreach ($hash in $historical.Keys) {
+            if (!$found.ContainsKey($hash)) { throw 'A bound historical report is missing or changed.' }
+        }
+        $candidate = Get-HBFieldAggregate @($batches)
+        $fieldPath = Get-HBManagedPath -Root $root -RelativePath $fieldRelative
+        $content = ConvertTo-HBJson $candidate
+        Write-Host $content
+        if (Test-Path -LiteralPath $fieldPath) {
+            $oldField = Read-HBJson $fieldPath
+            Assert-HBFieldAggregate $oldField
+            foreach ($key in @('asOf','started','executed','completed')) {
+                if ($candidate[$key] -lt $oldField[$key]) { throw 'Field archive regressed. Check for missing reports.' }
+            }
+            if ($content -ceq (ConvertTo-HBJson $oldField)) { Write-Host 'CURRENT: field totals.'; exit 0 }
+        }
+        if ($CheckOnly) { Write-Host 'DRIFT: field totals.'; exit 1 }
+        if ($PSCmdlet.ShouldProcess($fieldPath, 'Write only reviewed field totals')) {
+            Write-HBManagedTextAtomic -Root $root -RelativePath $fieldRelative -Content $content
+        }
+        exit 0
+    }
+    if ($PSBoundParameters.ContainsKey('FieldReports')) { throw 'Only CollectField reads local reports.' }
     $registryRelative = 'docs/spec-kit-runs/registry.json'
     $snapshotRelative = 'docs/spec-kit-runs/snapshot.json'
     $registryPath = Get-HBManagedPath -Root $root -RelativePath $registryRelative
     $snapshotPath = Get-HBManagedPath -Root $root -RelativePath $snapshotRelative
     $registry = Read-HBJson $registryPath
     Assert-HBRegistry $registry
+    $field = $null
+    if ($registry.ruleVersion -eq 3) {
+        $field = Read-HBJson (Get-HBManagedPath -Root $root -RelativePath $fieldRelative)
+        Assert-HBFieldAggregate $field
+    }
     if ($Action -eq 'Collect') {
         $previous = if (Test-Path -LiteralPath $snapshotPath) { Read-HBJson $snapshotPath } else { @{} }
         $snapshot = Get-HBStatisticsSnapshot $registry $previous
@@ -77,9 +127,9 @@ try {
         Read-HBJson $aggregatePath
     } else { $null }
     if ($snapshot.ruleVersion -ge 2) { Assert-HBPrivateAggregate $aggregate }
-    if ($Action -eq 'Validate') { Write-Host 'PASS: public snapshot, register and applicable private aggregate.'; exit 0 }
-    $de = Get-HBStatisticsTable $snapshot de $aggregate -TableFormat $TableFormat
-    $en = Get-HBStatisticsTable $snapshot en $aggregate -TableFormat $TableFormat
+    if ($Action -eq 'Validate') { Write-Host 'PASS: public snapshot, register and applicable private and field aggregates.'; exit 0 }
+    $de = Get-HBStatisticsTable $snapshot de $aggregate -TableFormat $TableFormat -FieldAggregate $field
+    $en = Get-HBStatisticsTable $snapshot en $aggregate -TableFormat $TableFormat -FieldAggregate $field
     $outputs = [ordered]@{}
     $managedOutputs = @(
         'README.md',
