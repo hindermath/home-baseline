@@ -168,6 +168,25 @@ die abhängige Übergabe. Das Projekt verantwortet Quellen und Ausführung.
 [Bedienung und Grenzen](https://github.com/hindermath/spec-kit-preset-security-scan-governance/blob/v0.1.0/docs/guide.md).
 Der Pilot bleibt bis zur persönlichen Abnahme erhalten.
 
+**Agenten prüfen.** Wechsle im Terminal in den Stamm der Pilotkopie.
+Führe dort die folgenden Tests aus. Sie prüfen für jeden Agenten auch den
+Kern sowie beide Ergänzungen von `plan` und `implement`. Bei einem
+Platzhalter `{CORE_TEMPLATE}` in Claude die oben beschriebene Neuerzeugung
+für den betroffenen Skill ausführen und erneut prüfen. Die vollständige
+Prüfung der 15er-Installationsbindung läuft im unveränderten Quellklon.
+Ihre Registry-Prüfsumme darf nicht an den Pilot angepasst werden.
+
+**Check agents.** From the pilot root run the following tests. For each
+agent, check the core and both contributions to `plan` and `implement`.
+If Claude contains an unresolved `{CORE_TEMPLATE}`, regenerate the affected
+skill as documented above and repeat the checks. Run the full 15-preset
+installation lock check in the unchanged source checkout. Keep its registry
+digest unchanged.
+
+```text
+python3 -B scripts/tests/test_spec_kit_agent_surface_parity.py -k pilot -k single_owner -k composed_governance -k registered_commands -k scan_wrapper
+```
+
 **Rückkehr zu 15.** Sichere vor der Installation die vollständigen Ordner
 `.specify`, `.agents`, `.claude`, `.github`, `.opencode` und weitere aktive
 Agentenordner. Verwende eine zweite Testkopie. Der Befehl
