@@ -60,9 +60,11 @@ Die [Standardmatrix](scripts/config/spec-kit-constitution-governance-presets.jso
 | `intake-authoring-governance` | v0.3.15 | 64 |
 | `intake-review-governance` | v0.2.10 | 65 |
 | `intake-sequencing-governance` | v0.3.0 | 66 |
-| `autonomous-run-governance` | v0.5.0 | 70 |
-| `parallel-autonomous-run-governance` | v0.3.1 | 80 |
+| `autonomous-run-governance` | v0.5.1 | 70 |
+| `parallel-autonomous-run-governance` | v0.3.2 | 80 |
 | `project-statistics-governance` | v0.1.6 | 90 |
+
+Das [optionale 16er-Profil](docs/man/install-spec-kit-governance-presets.1.md#pilot-16) ergänzt Security Scan Governance v0.1.0 mit Priorität 16 in einer isolierten Testkopie. Der Standard bleibt bei 15. Die drei neuen Befehle werten freigegebene Prüfberichte aus. Die Installation startet keine externen Prüfungen.
 
 Für die Verfassungsprüfung müssen lokale Projekte ohne Remote ausdrücklich registriert sein. In einer lokalen Serie arbeitet ein Worker im selben Arbeitsordner weiter und prüft jede Übergabe. Die Laufstatistik ist optional. Eine zugeordnete Rolle allein belegt keinen Modellzugriff.
 

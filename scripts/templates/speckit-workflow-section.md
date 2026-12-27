@@ -7,6 +7,18 @@ EN: Version references describe the central release target, not installation
 state. Source binding updates install no presets and sync no Home Runtime.
 Rollout and community submission require separate requests.
 
+DE: Nur für isolierte Tests mit Freigabe ist `security-scan-sixteen-governance-presets`
+verfügbar. Es ergänzt `security-scan-governance` v0.1.0 (Priorität 16).
+Nach Funktionstests benötigt jedes Feature vor der Übergabe ein aktuelles
+`Pass` aus `speckit.security-scan-review`. Prüfberichte stellt das Projekt bereit.
+Installation startet keinen Cloud-Auftrag. Das 15er-Profil bleibt Standard.
+
+EN: For approved isolated tests only, `security-scan-sixteen-governance-presets`
+adds `security-scan-governance` v0.1.0 (priority 16). After functional tests
+each feature needs a current `Pass` from `speckit.security-scan-review`
+before handoff. Projects supply the reports. Installation starts no cloud
+job. The fifteen-preset profile remains the default.
+
 Neue Features in diesem Workspace werden nach dem **Specification-Driven Development (SDD)**-Workflow entwickelt.
 Der Workflow verwendet das `speckit`-CLI-Tool (GitHub Copilot Skill).
 
@@ -43,8 +55,8 @@ Workspace-Familie ist:
 | `intake-authoring-governance` | Intake Authoring Governance | `v0.3.15` | `64` |
 | `intake-review-governance` | Intake Review Governance | `v0.2.10` | `65` |
 | `intake-sequencing-governance` | Intake Sequencing Governance | `v0.3.0` | `66` |
-| `autonomous-run-governance` | Autonomous Run Governance | `v0.5.0` | `70` |
-| `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.3.1` | `80` |
+| `autonomous-run-governance` | Autonomous Run Governance | `v0.5.1` | `70` |
+| `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.3.2` | `80` |
 | `project-statistics-governance` | Project Statistics Governance | `v0.1.6` | `90` |
 
 
@@ -158,7 +170,7 @@ begründete Ausnahme dokumentiert ist. Nach Installation oder Update prüfen:
 `specify preset info <id>` und bei Template-Fragen `specify preset resolve
 <template>`. `.specify/presets/` wird committed, `.specify/presets/.cache/`
 nicht. Alle 15 Presets erzeugen oder verlangen audit-ready Spec-Kit-Run-Evidenz mit `Applicable` / `N/A` / `Open`, Begruendung, Evidenzpfad, Reviewer, Restrisiko und Follow-up.
-`parallel-autonomous-run-governance` v0.3.1 ist eigenstaendig veroeffentlicht;
+`parallel-autonomous-run-governance` v0.3.2 ist eigenstaendig veroeffentlicht;
 v0.2.2 wurde mit `github/spec-kit#3591` fuer den Community-Katalog eingereicht.
 Bei jeder Preset-Version oder Prioritätsänderung zuerst die zentrale Matrix
 aktualisieren und danach README-Tabellen, Constitution, Agenten-Dateien und
@@ -230,8 +242,8 @@ zero-write values. A partial proof is not a full regression pass.
 | `intake-authoring-governance` | Intake Authoring Governance | `v0.3.15` | `64` |
 | `intake-review-governance` | Intake Review Governance | `v0.2.10` | `65` |
 | `intake-sequencing-governance` | Intake Sequencing Governance | `v0.3.0` | `66` |
-| `autonomous-run-governance` | Autonomous Run Governance | `v0.5.0` | `70` |
-| `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.3.1` | `80` |
+| `autonomous-run-governance` | Autonomous Run Governance | `v0.5.1` | `70` |
+| `parallel-autonomous-run-governance` | Parallel Autonomous Run Governance | `v0.3.2` | `80` |
 | `project-statistics-governance` | Project Statistics Governance | `v0.1.6` | `90` |
 
 For isolated Level 1/2 projects without a remote, `LocalRegistered` requires
@@ -334,7 +346,7 @@ update, verify with `install-spec-kit-governance-presets.* --check-only` /
 `-CheckOnly`, `specify preset list`, `specify preset info <id>`, and for template questions
 `specify preset resolve <template>`. Commit `.specify/presets/`, but not
 `.specify/presets/.cache/`. All 15 presets produce or require audit-ready Spec-Kit run evidence with `Applicable` / `N/A` / `Open`, rationale, evidence path, reviewer, residual risk, and follow-up.
-`parallel-autonomous-run-governance` v0.3.1 is published independently;
+`parallel-autonomous-run-governance` v0.3.2 is published independently;
 v0.2.2 was submitted to the community catalog as `github/spec-kit#3591`.
 For every preset version or priority change, update the central matrix first,
 then review README tables, constitution, agent guidance files, and templates

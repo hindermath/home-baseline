@@ -1,3 +1,7 @@
+<!-- 2026-12-27 1.24.1 to 1.24.2 (patch).
+DE: Zwei Pins aktualisiert. Der optionale Pilot lässt den Flottenstandard unverändert.
+EN: Updated two pins. The optional pilot retains the existing fleet default.
+Impact: profile matrices, provenance, both mirrors, guidance and generated commands. -->
 <!-- 2026-12-27 1.24.0 to 1.24.1 (patch).
 DE: 13 Preset-Versionen aktualisiert. Prioritäten und Freigabegrenzen bleiben gleich.
 EN: Aligned 13 preset pins. Priorities and approval boundaries are unchanged.
@@ -40,7 +44,7 @@ Follow-up TODOs:
 - None.
 -->
 
-# Constitution v1.24.1
+# Constitution v1.24.2
 
 # home-baseline Constitution
 
@@ -1075,6 +1079,18 @@ Rollout und Community-Einreichung brauchen getrennte Auftraege.
 EN: Version references describe the central release target, not installation
 state. Source binding updates install no presets and sync no Home Runtime.
 Rollout and community submission require separate requests.
+
+DE: Nur für isolierte Tests mit Freigabe ist `security-scan-sixteen-governance-presets`
+verfügbar. Es ergänzt `security-scan-governance` v0.1.0 (Priorität 16).
+Nach Funktionstests benötigt jedes Feature vor der Übergabe ein aktuelles
+`Pass` aus `speckit.security-scan-review`. Prüfberichte stellt das Projekt bereit.
+Installation startet keinen Cloud-Auftrag. Das 15er-Profil bleibt Standard.
+
+EN: For approved isolated tests only, `security-scan-sixteen-governance-presets`
+adds `security-scan-governance` v0.1.0 (priority 16). After functional tests
+each feature needs a current `Pass` from `speckit.security-scan-review`
+before handoff. Projects supply the reports. Installation starts no cloud
+job. The fifteen-preset profile remains the default.
 **Spec Kit preset governance**: The standard governance preset set for this
 workspace family consists of:
 
@@ -1092,8 +1108,8 @@ workspace family consists of:
 | `intake-authoring-governance` | `v0.3.15` | `64` | bounded intake creation and maintenance |
 | `intake-review-governance` | `v0.2.10` | `65` | intake review and acceptance gates |
 | `intake-sequencing-governance` | `v0.3.0` | `66` | intake ordering and dependencies |
-| `autonomous-run-governance` | `v0.5.0` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
-| `parallel-autonomous-run-governance` | `v0.3.1` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
+| `autonomous-run-governance` | `v0.5.1` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
+| `parallel-autonomous-run-governance` | `v0.3.2` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
 | `project-statistics-governance` | `v0.1.6` | `90` | reproducible project statistics and optional separate run counts |
 
 Architecture v0.6.6 separates C5 Type 1 point-in-time evidence from Type 2
@@ -1246,7 +1262,7 @@ Community/catalog coordination is tracked in `github/spec-kit#2362`.
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.24.1 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-27
+**Version**: 1.24.2 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-27
 
 <!-- EN: constitution.md placeholder
 [DE-Zusammenfassung: constitution.md beschreibt die Prinzipien und Standards für alle home-baseline Workspaces.]

@@ -4,9 +4,9 @@ Prueft veroeffentlichte Preset-Pakete in temporaeren Projekten.
 Tests published preset packages in temporary projects.
 .DESCRIPTION
 Laedt ausschliesslich die hashgebundenen GitHub-Archive der Quellenliste,
-prueft Tag/Commit-Bindung, Profile 8 bis 15 und die Assurance-Vertraege. Bestehende Installationen
+prueft Tag/Commit-Bindung, Profile 8 bis 16 und die Assurance-Vertraege. Bestehende Installationen
 werden weder gelesen noch veraendert. Temporaere Projekte werden entfernt.
-Downloads only hash-bound GitHub archives, verifies tag/commit bindings, tests profiles 8 through 15 and
+Downloads only hash-bound GitHub archives, verifies tag/commit bindings, tests profiles 8 through 16 and
 assurance contracts, and removes temporary projects without touching installations.
 .EXAMPLE
 pwsh -NoProfile -File scripts/tests/test-preset-sources.ps1
@@ -227,7 +227,23 @@ try {
     $constitutionPreset = $constitutionMatrix.presets[0]
     if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.2.0' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
     $packages = @{}
-    if (@($lock.presets).Count -ne 15) { throw 'Expected exactly 15 source bindings, including the constitution preset.' }
+    # DE: Der Pilot ergänzt exakt eine Quelle. Die Standardmatrix bleibt unverändert.
+    # EN: The pilot adds exactly one source and retains the complete default matrix.
+    $pilotName = 'security-scan-sixteen-governance-presets'
+    $pilot = Get-Content (Join-Path $repo $profiles.profiles.$pilotName.presetConfig) -Raw | ConvertFrom-Json
+    $scan = $pilot.presets[3]
+    $base = @($pilot.presets | Where-Object { $_.id -cne 'security-scan-governance' })
+    if (@($pilot.presets).Count -ne 16 -or $scan.id -cne 'security-scan-governance' -or
+        $scan.priority -ne 16 -or $scan.version -cne 'v0.1.0' -or
+        (ConvertTo-Json -InputObject $base -Depth 10 -Compress) -cne
+        (ConvertTo-Json -InputObject @($constitutionMatrix.presets) -Depth 10 -Compress)) {
+        throw 'Security Scan profile must preserve the fifteen-preset base.'
+    }
+    $expectedIds = @($pilot.presets.id | Sort-Object -Unique)
+    if ($expectedIds.Count -ne 16 -or @($lock.presets).Count -ne $expectedIds.Count -or
+        (Compare-Object -ReferenceObject $expectedIds -DifferenceObject @($lock.presets.id) -CaseSensitive)) {
+        throw 'Release sources must exactly cover the union of supported profiles.'
+    }
     foreach ($preset in $lock.presets) {
         if ($preset.id -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$' -or $packages.ContainsKey($preset.id)) { throw 'Invalid or duplicate preset ID.' }
         if ($preset.tag -notmatch '^v\d+\.\d+\.\d+$' -or $preset.commit -notmatch '^[a-f0-9]{40}$' -or $preset.archiveSha256 -notmatch '^[a-f0-9]{64}$') { throw 'Invalid source binding.' }
@@ -273,6 +289,9 @@ try {
         $null = New-Item -ItemType Directory -Path (Join-Path $project '.specify'), (Join-Path $project '.agents/skills') -Force
         Set-Location $project
         $null = Invoke-PresetTestCommand git @('init','--quiet')
+        if ($presetProfile.Name -ceq $pilotName) {
+            $null = Invoke-PresetTestCommand specify @('init','--here','--force','--integration','codex','--integration-options=--skills','--ignore-agent-tools')
+        }
         foreach ($preset in $matrix.presets) {
             $package = $packages[$preset.id]
             if (-not $package -or $preset.version -cne $package.binding.tag -or $preset.archiveUrl -cne $package.binding.archiveUrl) { throw "Profile source drift: $($preset.id)" }
@@ -293,6 +312,16 @@ try {
         }
         if ($registry.presets.ContainsKey('project-statistics-governance')) {
             $null = Invoke-PresetTestCommand specify @('preset','resolve','project-statistics-contract')
+        }
+        if ($presetProfile.Name -ceq $pilotName) {
+            $resolution = Invoke-PresetTestCommand specify @('preset','resolve','security-scan-policy')
+            if (($resolution -join ' ') -notmatch 'security-scan-governance') { throw 'Unresolved scan policy.' }
+            foreach ($name in @('security-scan','security-scan-status','security-scan-review','plan','implement',
+                    'autonomous','autonomous-resume','parallel-autonomous','parallel-autonomous-resume','parallel-autonomous-consolidate')) {
+                $body = Get-Content -LiteralPath ".agents/skills/speckit-$name/SKILL.md" -Raw
+                $marker = if ($name.StartsWith('security-scan')) { 'Test-FeatureEvidence' } else { 'speckit.security-scan-review' }
+                if (-not $body.Contains($marker) -or $body.Contains('{CORE_TEMPLATE}')) { throw "Missing scan contract in $name." }
+            }
         }
         $matrixPath = Join-Path $repo $presetProfile.Value.presetConfig
         $bashArgs = @((Join-Path $repo 'scripts/install-spec-kit-governance-presets.sh'),'--repo',$project,'--preset-config',$matrixPath,'--check-only')
@@ -315,7 +344,7 @@ try {
     $statisticsRoot = $packages['project-statistics-governance'].root
     $output = Invoke-PresetTestCommand pwsh @('-NoProfile','-File',(Join-Path $statisticsRoot 'tests/test-installed-preset.ps1'),'-Package',$statisticsRoot)
     Write-Output $output
-    Write-Output 'PASS: 15 verified packages; profiles 8-15; assurance and statistics generated commands.'
+    Write-Output 'PASS: 16 verified packages; profiles 8-16; assurance and statistics generated commands.'
 } finally {
     $env:PATH = $originalPath
     Set-Location $originalLocation

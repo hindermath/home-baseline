@@ -88,17 +88,21 @@ def validate_release_sources(config: Path, lock: dict) -> None:
     sources = {entry["id"]: entry for entry in entries}
     if len(sources) != len(entries):
         raise ValueError("duplicate release source ID")
+    expected_ids = set()
     for path in config.glob("*governance-presets.json"):
         profile = read_json(path)["presets"]
         if len({entry["id"] for entry in profile}) != len(profile):
             raise ValueError("duplicate profile preset ID")
         for entry in profile:
+            expected_ids.add(entry["id"])
             if entry["id"] not in sources:
                 raise ValueError(f"missing release source: {entry['id']}")
             source = sources[entry["id"]]
             if (entry["version"] != source["tag"] or entry["archiveUrl"] != source["archiveUrl"]
                     or entry["repository"] != source["repository"]):
                 raise ValueError(f"release source drift: {entry['id']}")
+    if set(sources) != expected_ids:
+        raise ValueError("unreferenced source in release lock")
 
 
 def strip_frontmatter(text: str) -> str:
@@ -313,6 +317,10 @@ class SpecKitAgentSurfaceParityTests(unittest.TestCase):
         duplicate["presets"].append(duplicate["presets"][0])
         with self.assertRaises(ValueError):
             validate_release_sources(CONFIG, duplicate)
+        extra = deepcopy(source)
+        extra["presets"].append(dict(extra["presets"][0], id="unregistered-preset"))
+        with self.assertRaises(ValueError):
+            validate_release_sources(CONFIG, extra)
         missing = deepcopy(source)
         missing["presets"].pop(0)
         with self.assertRaises(ValueError):

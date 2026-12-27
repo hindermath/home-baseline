@@ -27,6 +27,9 @@
     "constitution-fifteen-governance-presets": {
       "presetConfig": "scripts/config/spec-kit-constitution-governance-presets.json"
     },
+    "security-scan-sixteen-governance-presets": {
+      "presetConfig": "scripts/config/spec-kit-security-scan-governance-presets.json"
+    },
     "none": {
       "presetConfig": null
     }

@@ -33,9 +33,11 @@ Target repository. Can be passed multiple times. Defaults to the current
 directory.
 
 .PARAMETER PresetConfig
-Pfad zur Preset-Matrix als JSON.
+Pfad zur Preset-Matrix als JSON. Optionaler isolierter Pilot mit
+scripts/config/spec-kit-security-scan-governance-presets.json.
 
-Path to the preset matrix JSON.
+Path to the preset matrix JSON. For an isolated pilot choose
+scripts/config/spec-kit-security-scan-governance-presets.json.
 
 .PARAMETER Force
 Vorhandene Presets zuerst entfernen und danach die konfigurierten Versionen

@@ -24,6 +24,7 @@ Usage:
 Options:
   --repo PATH             Target repository; repeatable. Default: current directory.
   --preset-config PATH    Preset matrix JSON. Default: scripts/config/spec-kit-constitution-governance-presets.json.
+                          Optional pilot / optionaler Pilot: scripts/config/spec-kit-security-scan-governance-presets.json.
   --check-only           Validate the exact installed matrix without writing.
   --force                 Remove existing presets first, then install configured versions.
   --dry-run               Show actions only.

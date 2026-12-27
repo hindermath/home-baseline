@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "optional-security-scan-profile",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Optional sixteen-preset profile and two shared workflow pins",
+      "decision": "UpdateRequired",
+      "rationale": "Document explicit opt-in, project evidence, isolated validation and rollback.",
+      "documents": [
+        "README.md",
+        "README.en.md",
+        "constitution.md",
+        ".specify/memory/constitution.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".github/agents/copilot-instructions.md",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        "scripts/templates/agent-guidance.md.tmpl",
+        "scripts/templates/speckit-workflow-section.md",
+        "docs/maintenance/agent-guidance-reference.md",
+        "docs/maintenance/agent-guidance-harness-notes.md",
+        "docs/man/install-spec-kit-governance-presets.1.md",
+        "docs/project-statistics.md"
+      ],
+      "owner": "Thorsten Hindermann",
+      "audiences": [
+        "Maintainers",
+        "Contributors",
+        "Reviewers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "README -> installer manual -> isolated pilot and rollback",
+        "Agent guidance -> plan and implementation -> evidence review"
+      ],
+      "canonicalSource": "scripts/config/spec-kit-security-scan-governance-presets.json",
+      "navigationImpact": "Link both introductions to pilot-16 in the existing installer manual.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German and English guidance with paired README files and bilingual operational sections.",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS, Bash and PowerShell matrix checks, generated surface parity and offline routing fixtures. Native Linux and Windows results require separate CI confirmation.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "docs/maintenance/preset-source-lock.json",
+      "risk": "CLI removal may drop, change or retain commands. Restore complete pre-install directories in an isolated copy and verify byte parity.",
+      "criticality": "Normal",
+      "reevaluationTrigger": "New preset versions, priority changes, CLI or agent generator changes. Distribution follows the Home manifest."
+    }
+  ]
+}
