@@ -91,10 +91,20 @@ and the reference for your task below.
   Dokumentiere beabsichtigte Abweichungen mit der Änderung.
   Shared changes cover all five files above. Document intentional differences
   with the change.
-- DE: Erfasse pro Änderung genau eine Dokumentationsauswirkung und pflege das
-  Statistik-Ledger bei Abschluss eines Features oder einer Spec-Kit-Phase.
-  EN: Record exactly one documentation impact decision for each change and
-  update the statistics ledger after a feature or Spec Kit phase closes.
+- DE: Prüfe bei jeder Änderung schon bei der Planung und erneut am fertigen
+  Diff, welche Dokumente betroffen sind. Verfolge Verweise vom Einstieg bis
+  zu Anleitungen, Beispielen, Vorlagen und Sprachfassungen. Aktualisiere und
+  prüfe betroffene Dokumentation in derselben Änderung. Erfasse genau eine
+  Dokumentationsauswirkung gemäß Prinzip XX. Bleibt die Dokumentation aktuell,
+  nenne die geprüften Bereiche und begründe dies kurz. Pflege das Statistik-Ledger
+  bei Abschluss eines Features oder einer Spec-Kit-Phase.
+  EN: For every change, identify affected documents during planning and check
+  again against the final diff. Follow links from entry points to guides,
+  examples, templates and language versions. Update and verify affected
+  documentation in the same change. Record exactly one documentation impact
+  decision under Principle XX. If the documentation remains accurate, name
+  the areas checked and briefly explain why. Update the statistics ledger
+  after a feature or Spec Kit phase closes.
 
 ## Vertiefung / References
 

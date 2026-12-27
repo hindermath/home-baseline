@@ -54,7 +54,9 @@ or are generated deterministically.*
 
 ## Durchführung / Procedure
 
-1. Geänderte Pfade und benannte Flows erfassen.
+1. Schon bei der Planung betroffene Abläufe und Dokumente ermitteln.
+   Vom Einstieg aus Verweisen zu Anleitungen, Beispielen, Vorlagen,
+   generierten Referenzen und allen Sprachfassungen folgen.
 2. Zielgruppen bestimmen: Lernende, tägliche Nutzende,
    Maintainer/KI-Agenten oder Prüfung/Fehleranalyse. Zusätzlich mindestens einen
    betroffenen Leserpfad benennen, zum Beispiel Einstieg, Voraussetzungen,
@@ -66,10 +68,17 @@ or are generated deterministically.*
    Home Baseline verwendet beispielsweise `homeRuntime`, `sourceOnly` und
    `machineLocal`; andere Repositories behalten ihren eigenen Vertrag.
 7. Quellen statt generierter Ableitungen ändern.
-8. Link-, Renderer-, A11Y-, Plattform- und Fachprüfungen ausführen.
+8. Vor Abschluss den vollständigen Diff mit der Planung abgleichen. Auch
+   ungeplant betroffene Dokumente in derselben Änderung aktualisieren.
+   Link-, Renderer-, A11Y-, Plattform- und Fachprüfungen für den endgültigen
+   Umfang ausführen. Bleibt alles aktuell, geprüfte Bereiche und Grund nennen.
 9. Evidence und Re-Evaluation-Trigger festhalten und im Pull Request prüfen.
 
-*Record the affected audience and at least one concrete reader path, canonical
+*During planning, follow links from entry points to guides, examples, templates,
+generated references and all language versions. Repeat this review against
+the final diff, including unplanned changes. Update and verify affected documents
+in the same change. If they remain accurate, name the areas checked and explain why.
+Record the affected audience and at least one concrete reader path, canonical
 source and owner, navigation impact, document class, language strategy and
 partner, platform and example proof, repository-specific distribution and sync
 need, evidence, and reevaluation trigger. Keep semantic review separate from
