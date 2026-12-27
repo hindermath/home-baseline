@@ -38,6 +38,24 @@ Für **jede Sprache** und jede Position (A/B 1–5, C/D 1–4) eine eigene Zeile
 | _auszufüllen_ | 4 – A/B TUI, C/D Handbuch | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
 | _auszufüllen_ | 5 – Handbuch (nur A/B) | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
 
+## Laufstatistik / Feature run counts
+
+Einmal pro Gesamtbericht ausfüllen. Je Feature den Beleg mit SHA-256 oben
+angeben. Bei Kampagnen dort auch das Worker-Ergebnis mit `Kampagne/Worker`
+nennen. Nach Prüfung die folgende Zeile durch den [Prüfvermerk](../../spec-kit-runs/README.md#field-runs)
+ersetzen und eine Zeile je gestartetem Feature eintragen. Platzhalter entfernen.
+
+Complete once per report. Cite the feature proof and its SHA-256 above. For
+campaigns also identify the worker result as `campaign/worker` there. After
+review replace the next marker with the [review record](../../spec-kit-runs/README.md#field-runs)
+and enter one row per started feature. Remove placeholders.
+
+FIELD-REVIEW pending
+
+| Typ / Type | Lauf / Run | Serie / Series | Feature | Stand / Stage | Modus / Mode | Kampagne/Worker oder / or - | SHA-256 |
+|---|---|---|---|---|---|---|---|
+| FIELD | _run_ | _series_ | _feature_ | _stage_ | _mode_ | - | _hash_ |
+
 ## Deutsch: Preset-Abdeckung
 
 Die vollständige [Abdeckungsmatrix](preset-coverage-template.md#preset-evidence-fields)
@@ -65,6 +83,8 @@ Status und belegte Versionsbeziehung für Katalogeinreichungen aus dem
 | Nicht geprüfte WCAG-2.2-AA-Kriterien und Grund | _auszufüllen_ |
 
 ## Deutsch: Verbesserungen für den nächsten Lauf
+
+Gib je Beobachtung das [Ziel der Verbesserung](README.md#aus-dem-lauf-lernen) an. Nenne das zuständige Preset für projektübergreifende Regeln und den Runbook-Abschnitt oder die Vorlage für feldtestspezifische Details.
 
 Übernimm beim Szenarioabschluss die [Rückblicke aller Sprachpfade](README.md#aus-dem-lauf-lernen), fasse doppelte Beobachtungen zusammen und behalte blockierte Pflichtnachweise im Ergebnis sichtbar. Frühere Logpfade sind optional; der gekürzte, bereinigte Belegauszug muss ohne Test-HOME verständlich sein. Eine Zeile pro relevanter Beobachtung, sonst „keine neue Beobachtung“. Persönliche Rückmeldungen als solche kennzeichnen; ausstehende Prüfung nicht als Ergebnis ausgeben.
 
@@ -152,6 +172,8 @@ using the [runbook](README.md#community-submission-evidence).
 | Untested WCAG 2.2 AA criteria and reason | _to fill_ |
 
 ## English: improvements for the next run
+
+Record [where each improvement belongs](README.md#learn-from-each-run). Name the relevant preset for rules that apply across projects and the runbook section or template for field test details.
 
 At scenario closeout, combine [the retrospectives from all language tracks](README.md#learn-from-each-run), merge duplicate observations and keep blocked required evidence visible. Old log paths are optional; the short, sanitized excerpt must make sense without the test HOME. Add one row per relevant observation, or write “no new observation.” Label personal feedback as such and never report a pending review as a result.
 

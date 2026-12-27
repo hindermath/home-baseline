@@ -146,6 +146,9 @@
 - **CR-013**: The feature MUST record exactly one Documentation Impact
   decision: `UpdateRequired`, `NoUpdateRequired`, `GeneratedUpdate`, or
   `FollowUp`. It MUST name affected audiences and documentation families.
+  Identify these during planning and recheck all affected documents and
+  language versions against the final diff. For `NoUpdateRequired`, name
+  the areas checked and explain why they remain accurate.
   It MUST also name affected reader paths, canonical source and owner,
   navigation impact, document class, language strategy and partner,
   platform/example proof, distribution class, Home-sync need, evidence, and

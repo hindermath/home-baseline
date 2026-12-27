@@ -1,5 +1,121 @@
 # Spec-Kit-Läufe und Ausführungsarten / Spec Kit runs and execution modes
 
+<a id="field-runs"></a>
+## Lokale Feldtests / Local field tests
+
+Die letzte Zeile addiert alle erfassten GitHub-Features und die
+[geprüften Feldtestsummen](field-aggregate.json). Die Repository-Summen
+und der Beschleunigungsfaktor bleiben eigenständig. Der Monatssammler
+übernimmt beim Rendern den zuletzt gelieferten Feldstand. Er hat keinen
+Zugriff auf persönliche Berichte. Für neue Zahlen nach jedem Feldtest
+den folgenden lokalen Schritt im Level-0-Quellklon ausführen.
+
+*The final row adds all included GitHub features and the [reviewed field
+totals](field-aggregate.json). Repository subtotals and acceleration remain
+separate. Monthly rendering uses the latest delivered field totals and has
+no access to personal reports. Run the following local step in the Level 0
+source checkout after every field test.*
+
+### Nachweis / Evidence
+
+1. Im [Gesamtbericht](../runbooks/preset-e2e/run-report-template.md) pro
+   tatsächlich gestartetem Feature eine `FIELD`-Zeile pflegen. Die stabile
+   Kombination aus Lauf, Serie und Feature bleibt bei jedem Versuch gleich.
+   Verwende für jede Sprache eine eigene Serie. IDs beginnen mit Buchstabe
+   oder Ziffer und enthalten höchstens 128 ASCII-Zeichen aus Buchstaben,
+   Ziffern, Punkt, Bindestrich und Unterstrich.
+2. Den höchsten belegten Stand `started`, `executed` oder `completed`
+   eintragen. Zu jeder Zeile einen eigenen Nachweis mit SHA-256 (64 kleine
+   Hexadezimalzeichen) im Bericht erläutern. Vor dem Aufräumen am Original
+   prüfen. Der Import prüft die Übereinstimmung mit dem Bericht, die
+   fachliche Prüfung der Aussage erfolgt durch die prüfende Person.
+3. Verwende die [Ausführungsarten](#execution-modes)
+   `manual`, `serial`, `parallel`, `mixed`, `unknown`. Bei bloßem Start
+   immer `unknown`. Nur bei ausgeführtem Kampagnenauftrag `parallel`
+   und die belegte Zuordnung `Kampagne/Worker` im Bericht und in der Zeile
+   angeben, sonst `-`. Ein Worker kann nacheinander mehrere Features
+   ausführen. Gleichzeitig laufende unabhängige Serien sind keine Kampagne.
+4. Erst nach fachlicher Prüfung genau einmal die Zeile
+   `FIELD-REVIEW v1 local-only reviewed YYYY-MM-DD` mit echtem Prüftag
+   einsetzen. Die Kennung darf nur einmal im Bericht stehen. Bestätige damit auch, dass keine dieser Leistungen bereits
+   einem öffentlichen oder privaten GitHub-Feature zugerechnet wird.
+   Bei späterer Übernahme desselben Laufs nach GitHub zuerst die Zuordnung
+   abgleichen. Eine reine Produktabnahme ersetzt diese Prüfung nicht.
+
+*Keep one FIELD row per actual feature start. Reuse run, series and feature
+IDs across retries, with distinct series per language. Use up to 128 ASCII
+letters, digits, dots, underscores or hyphens starting with a letter or digit.
+Record the highest proven stage and the execution mode listed above. Use
+unknown for start-only records. Explain each unique SHA-256 digest in the
+report and verify it against the original before cleanup. For parallel runs
+also record the executed campaign/worker pair in the narrative and row,
+otherwise use a dash. Concurrent standalone series do not imply a campaign.
+After semantic review, replace the pending marker once with the dated marker
+above, confirming no overlap with GitHub features. Reconcile before any later
+transfer to GitHub. The importer checks report consistency, not product acceptance.*
+
+### Erhebung auf dem Host / Collection on the host
+
+Verwende ein vollständiges privates [Berichtsarchiv](../runbooks/preset-e2e/acceptance.md)
+mit `<Run-ID>/Gesamtbericht.md` je Lauf. Führe die Berichte aller Plattformen
+auf einem autorisierten Host zusammen. Bei alten Berichten ohne Tabelle
+liest der Sammler die vorab geprüften Zuordnungen aus
+`.local/field-statistics/reviewed.json` im Quellklon. Der Schlüssel ist
+der SHA-256 des Berichtstextes in UTF-8, der Wert enthält `schemaVersion: 1`,
+`asOf`, `reviewed: true`, `localOnly: true` und `features` mit den Feldern
+`run`, `series`, `feature`, `stage`, `mode`, `sha256` und bei Bedarf
+`campaign`, `worker`. Diese private Datei beim Hostwechsel geschützt
+übernehmen. Keine Einzelbelege in Git aufnehmen. Die Ersterfassung umfasst
+vier Features vom 21. November und acht vom 26.–27. Dezember 2026.
+Die [November-Referenz](../runbooks/preset-e2e/evidence/scenario-a-mac-b-csharp.md)
+belegt denselben Lauf und wird nicht erneut addiert.
+
+*Use a single complete private archive across platforms on an authorized host.
+Each run supplies a report at the path above. Keep the local, Git-ignored
+review map for historical reports without tables when moving hosts. It maps
+each reviewed UTF-8 report digest to the fields above. The initial import
+counts four November features and eight December features. The published
+November reference is a duplicate. Never add private records to Git.*
+
+Vom Level-0-Quellordner aus den tatsächlichen Dokumente-Ordner einsetzen.
+Die Beispiele verwenden den macOS-Standard. / *From the Level 0 checkout,
+use the actual Documents directory. Examples use the macOS default.*
+
+```powershell
+$archive = Join-Path $HOME 'Documents/Preset-E2E-Berichte'
+$tool = './scripts/update-public-speckit-statistics.ps1'
+pwsh -NoProfile -File $tool -Action CollectField -FieldReports $archive -WhatIf
+# Vorschau prüfen / Review preview
+pwsh -NoProfile -File $tool -Action CollectField -FieldReports $archive &&
+  pwsh -NoProfile -File $tool -Action Render -WhatIf
+# Vorschau prüfen / Review preview
+pwsh -NoProfile -File $tool -Action Render &&
+  pwsh -NoProfile -File $tool -Action Render -CheckOnly
+```
+
+```bash
+archive="$HOME/Documents/Preset-E2E-Berichte"
+tool=scripts/update-public-speckit-statistics.sh
+bash "$tool" --action CollectField --field-reports "$archive" --dry-run
+# Vorschau prüfen / Review preview
+bash "$tool" --action CollectField --field-reports "$archive" &&
+  bash "$tool" --action Render --dry-run
+# Vorschau prüfen / Review preview
+bash "$tool" --action Render && bash "$tool" --action Render --check-only
+```
+
+Identische Kopien zählen einmal. Bei Konflikten, fehlenden Berichten oder
+sinkenden Statuszahlen den Bestand prüfen und die letzte gültige Fassung
+behalten. Der Vergleich der Summen allein erkennt keine gleich großen
+Ersetzungen. Der vollständige Archivabgleich bleibt Teil der Prüfung. Bei Exitcode 1
+weist der Prüfmodus auf Unterschiede hin. Bei Exitcode 2 Fehler klären
+und nicht mit dem nächsten Schritt fortfahren.
+
+*Identical copies count once. Investigate conflicts, missing reports or lower
+status counts and retain the last valid version. Comparing totals alone
+cannot detect equal-size replacements. Review the full archive. Exit 1 means
+drift in check mode. On exit 2, resolve the error before continuing.*
+
 ## Repo-Beschleunigungsfaktor, Version 3 / Repository acceleration factor, version 3
 
 Die zusätzliche Spalte **Beschleunigungsfaktor (Repo-Schätzung)** vergleicht
@@ -88,6 +204,7 @@ Versions 1 and 2 retain byte-identical replay. Unchanged numbers and coverage
 do not create date-only commits. Failures retain the last publication. Monthly
 CI schedules remain unchanged.*
 
+<a id="execution-modes"></a>
 ## Regelversion 2 / Rule version 2
 
 Version 2 ergänzt jede öffentliche Repository-Zeile um die Ausführungsarten
@@ -165,11 +282,11 @@ Laufartefakte werden durch die Migration nicht verändert.
 version 2 additionally requires the validated private aggregate; missing data
 fails rather than inventing zeros. Migration does not rewrite historical runs.*
 
-Diese Statistik zählt belegte Feature-Läufe in registrierten öffentlichen
+Der öffentliche GitHub-Anteil zählt belegte Feature-Läufe in registrierten öffentlichen
 GitHub-Repositories der Level 0 und 2. Sie misst weder Produktqualität noch
 Arbeitszeit. Ein abgeschlossener Governance-Lauf ist keine Produktabnahme.
 
-*This statistic counts evidenced feature runs in registered public GitHub
+*The public GitHub subtotal counts evidenced feature runs in registered public GitHub
 level-0 and level-2 repositories. It measures neither product quality nor
 working time. A completed governance run is not product acceptance.*
 
@@ -274,15 +391,15 @@ artifacts are never rewritten by this statistic.*
 Neue Exporte verwenden `tableFormat: accessible-html-v1` in `publication.json`.
 Der benannte HTML-Tabellenblock setzt `lang="de"` beziehungsweise `lang="en"`,
 `th scope="col"` für Spalten und `th scope="row"` für Repository-/Gruppennamen.
-Die elf Spalten, vier Summenzeilen und alle Zähl-/Datenschutzverträge bleiben
-erhalten. GitHub verschiebt `caption` vor die Tabelle; `aria-label` erhält den
+Die elf Spalten und vier Repository-Summen bleiben erhalten. Feldtests
+und die Gesamtsumme ergänzen zwei Zeilen. GitHub verschiebt `caption` vor die Tabelle; `aria-label` erhält den
 Tabellennamen für assistive Technik. Der deutsche Block wird unverändert ins
 Profil importiert. Die Darstellung verändert keine historische Evidence und
 erfindet keinen neuen Datenstand.
 
 *New exports declare accessible-html-v1 with German/English language boundaries,
-a table name and explicit column/row headers. The eleven columns, four totals
-and counting/privacy rules remain unchanged. GitHub moves captions before the
+a table name and explicit column/row headers. The eleven columns and four repository totals
+remain. Field tests and the overall total add two rows. GitHub moves captions before the
 table; aria-label preserves its accessible name. The profile imports the exact
 German block. Presentation changes neither historical evidence nor source dates.*
 

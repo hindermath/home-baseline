@@ -106,7 +106,9 @@
   commit, command, runner/platform, exit code, payload SHA-256, decision
   SHA-256, and zero-write values. State which partial proofs cannot establish
   a full regression pass.
-- **Documentation Impact**: Select exactly one of `UpdateRequired`,
+- **Documentation Impact**: During planning, trace affected reader paths,
+  including examples, templates and all language versions. Plan a second
+  review against the final diff. Select exactly one of `UpdateRequired`,
   `NoUpdateRequired`, `GeneratedUpdate`, or `FollowUp`. Identify source of
   truth, owner, affected documents, generated derivations, validation, and
   review evidence. Record audience and reader path, navigation impact, document

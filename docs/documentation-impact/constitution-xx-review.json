@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.1",
+  "feature": "constitution-xx-review",
+  "entries": [
+    {
+      "changeId": "CHG001",
+      "scope": "Level 0 constitution v1.24.0, Principle XX",
+      "decision": "UpdateRequired",
+      "rationale": "Define planning and final diff reviews together in policy, agent guidance and working templates.",
+      "documents": [
+        "constitution.md",
+        ".specify/memory/constitution.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".github/agents/copilot-instructions.md",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        ".specify/templates/spec-template.md",
+        ".specify/templates/plan-template.md",
+        ".specify/templates/tasks-template.md",
+        ".specify/templates/checklist-template.md",
+        ".github/pull_request_template.md",
+        "docs/documentation-governance.md"
+      ],
+      "owner": "Thorsten Hindermann",
+      "audiences": [
+        "Maintainers",
+        "Contributors",
+        "Reviewers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "Agent guidance -> Principle XX -> documentation governance",
+        "Specification and plan -> tasks -> checklist -> pull request"
+      ],
+      "canonicalSource": "constitution.md",
+      "navigationImpact": "Existing Principle XX and documentation impact sections retain their anchors.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German and English guidance in shared files. Spec Kit templates retain their English working language.",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS: compare both constitution copies and shared agent guidance, check the final diff and validate this record. No platform commands changed.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "docs/documentation-governance.md",
+      "risk": "A scope change after planning can leave instructions or translations stale.",
+      "criticality": "Normal",
+      "reevaluationTrigger": "Changes to the documentation decision, review stages or dependent templates. Home sync follows the manifest. Source-only documents stay in Level 0."
+    }
+  ]
+}

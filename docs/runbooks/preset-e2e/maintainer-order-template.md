@@ -23,6 +23,7 @@ This template is **not an approved request**. Fill all required fields, check cu
 | Festgelegter DeliveryMode / Fixed delivery mode | `LocalImplementation` |
 | Erlaubte Testdaten und lokale Ports / Allowed test data and local ports | _auszufüllen / to fill_ |
 | [Berichtsablage / Report location](acceptance.md) | _Host-Dokumente, absoluter Laufpfad außerhalb des Test-HOME und Sync-Status / host Documents, absolute run path outside test HOME and sync status_ |
+| [Laufstatistik / Run counts](../../spec-kit-runs/README.md#field-runs) | _zentrales Berichtsarchiv, verantwortliche Person, stabile Serien-ID je Sprache / central report archive, reviewer, stable series ID per language_ |
 | Persönliche Abnahme A–D / Personal acceptance A–D | _prüfende Person und Übergabeumfang planen, vor Restarbeiten anhalten / plan reviewer and handoff scope, pause before closeout_ |
 | Übernommene Regeln für diesen Lauf / Adopted rules for this run | _ID, Szenario/Sprache und geplante Gegenprobe; falls keine passen: kurz begründen / ID, scenario/language and planned check; if none apply, briefly explain_ |
 | Bereinigung beauftragt? / Cleanup authorized? | _Nein; eigener späterer Auftrag / No; separate later request_ |

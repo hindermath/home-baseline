@@ -1,5 +1,24 @@
 # Validierungsgrenze / Validation boundary
 
+## Lokale Feldtests / Local field tests
+
+DE: Der Offline-Test prüft die getrennte Zählung, Sprachfassungen, identische
+Wiederholungen, widersprüchliche Belege, fehlende Worker-Ergebnisse und die
+Begrenzung auf Summen. Der Import liest die geprüften Zeilen. Er kann die
+fachliche Richtigkeit nach dem Löschen des Testbereichs nicht erneut belegen.
+Das Beispiel A–D mit 9 seriellen und 54 parallelen Features ist synthetisch.
+Es zählt nicht zum Feldstand. Die echten Zwölf stammen aus drei abgenommenen
+Serien. Die Einstufung beruht auf den Einzel- und Seriennachweisen ohne
+Kampagnenausführung. Lokale Adapter begrenzen die Aussage über die Presets.
+
+EN: Offline tests cover separate totals, both languages, exact replays,
+conflicting records, missing worker results and aggregate-only output.
+The importer reads reviewed rows. It cannot verify the original implementation
+after cleanup. The synthetic A–D example with 9 serial and 54 parallel features
+is excluded. The twelve real features come from three accepted series. Their
+classification uses standalone and series evidence outside campaigns. Local
+adapters limit claims about preset functionality.
+
 ## Erweiterung Version 3 / Version 3 extension
 
 Die zusätzliche Repo-Schätzung verwendet 80 Textzeilen/Arbeitstag für alle

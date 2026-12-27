@@ -1,3 +1,8 @@
+<!-- 2026-12-27 1.23.2 to 1.24.0 (minor), Principle XX. No sections added or removed.
+DE: Dokumentation bei der Planung und am endgültigen Diff prüfen.
+EN: Review documentation at planning and against the final diff.
+UpdateRequired: both constitution copies, shared guidance, scripts/templates,
+.specify/templates/{spec,plan,tasks,checklist}-template.md, PR template and documentation governance. -->
 <!-- 2026-12-18 1.23.1 to 1.23.2. DE: Aktives InventarDb im Umgebungsregister ergänzt.
 EN: Restored active InventarDb in the environment registry. Impact: project context. -->
 <!-- 2026-12-18 1.23.0 to 1.23.1. DE: Geprüfte Dateizugriffe in Constitution Governance.
@@ -31,7 +36,7 @@ Follow-up TODOs:
 - None.
 -->
 
-# Constitution v1.23.2
+# Constitution v1.24.0
 
 # home-baseline Constitution
 
@@ -902,13 +907,26 @@ required by Principles XII–XIX.
 
 ### XX. Documentation Impact & Source-of-Truth Governance
 
+DE: Prüfe bei jeder Änderung schon in der Planung, welche Dokumentation
+betroffen ist. Wiederhole die Prüfung vor Abschluss anhand des vollständigen
+Änderungsvergleichs (Diff). Folge den Verweisen vom Einstieg bis zu den
+betroffenen Anleitungen, Beispielen, Vorlagen und allen Sprachfassungen.
+Aktualisiere und prüfe sie mit derselben Änderung. Wenn alles aktuell bleibt,
+nenne die geprüften Bereiche und begründe dies kurz.
+
 Every technical or professional change MUST record exactly one documentation
 impact decision: `UpdateRequired`, `NoUpdateRequired`, `GeneratedUpdate`, or
 `FollowUp`.
 
 Mandatory rules:
-- `UpdateRequired` updates every affected current document in the same change.
-- `NoUpdateRequired` records a short, evidence-based rationale.
+- During planning, identify affected documentation. Before completion, repeat
+  the review against the full final diff, including changes outside the plan.
+  At both stages, follow reader paths from entry points through all affected
+  guides, examples, templates, generated references and language versions.
+  Reconcile the single impact decision with the final scope.
+- `UpdateRequired` updates and verifies every affected current document in the same change.
+- `NoUpdateRequired` names the areas checked and briefly explains, with evidence,
+  why the existing documentation remains accurate.
 - `GeneratedUpdate` changes the canonical source and runs the documented
   renderer; generated output is never edited as an independent source.
 - `FollowUp` is allowed only when immediate work exceeds the accepted scope.
@@ -1224,7 +1242,7 @@ Community/catalog coordination is tracked in `github/spec-kit#2362`.
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.23.2 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-18
+**Version**: 1.24.0 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-27
 
 <!-- EN: constitution.md placeholder
 [DE-Zusammenfassung: constitution.md beschreibt die Prinzipien und Standards für alle home-baseline Workspaces.]

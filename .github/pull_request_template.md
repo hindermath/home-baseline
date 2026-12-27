@@ -5,7 +5,10 @@ Beschreibe die Änderung und ihre fachliche Grenze.
 
 ## Documentation Impact
 
-Wähle genau eine Entscheidung. / *Select exactly one decision.*
+Gleiche die Planung mit dem finalen Diff ab. Prüfe alle betroffenen Dokumente
+und Sprachfassungen. Wähle genau eine Entscheidung.
+*Compare the plan with the final diff. Review all affected documents and
+language versions. Select exactly one decision.*
 
 - [ ] `UpdateRequired`: Betroffene Dokumente sind in diesem PR aktualisiert.
 - [ ] `NoUpdateRequired`: Begründung und geprüfte Flächen stehen unten.
