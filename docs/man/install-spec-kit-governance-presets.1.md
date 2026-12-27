@@ -123,3 +123,94 @@ Installation requires `specify`. Also verify generated commands. Spec Kit
 using `CommandRegistrar.register_commands` with the complete files under
 `.specify/presets/security-governance/.composed/`. Repeat the parity check.
 Keep package sources unchanged.
+
+## Pilot 16
+
+**Optionales 16er-Profil / Optional 16-preset profile**
+
+Vom Wurzelordner des Level-0-Quellklons aus arbeiten. Benutze eine eigene
+Git-Testkopie im Nachbarordner `pilot`, initialisiert mit Spec Kit 0.12.11,
+und einem geprüften 15er-Ausgangsstand. Vorher Registry, Presets und
+generierte Befehle außerhalb der Testkopie sichern. Die Vorschau darf
+nur Security Scan Governance v0.1.0 mit Priorität 16 ergänzen. Bei Drift
+der anderen 15 Einträge anhalten. Die Beispiele verändern keine Installation.
+
+Start in the Level 0 source root. Use a separate Git copy in the sibling
+directory `pilot`, initialized with Spec Kit 0.12.11 and a verified 15-preset
+baseline. Save the registry, presets and commands outside the pilot first.
+Expect only Security Scan Governance v0.1.0 at priority 16 in the preview.
+Stop on any other drift. The examples below are read-only.
+
+### PowerShell 7
+
+```powershell
+$matrix = 'scripts/config/spec-kit-security-scan-governance-presets.json'
+$installer = './scripts/install-spec-kit-governance-presets.ps1'
+& $installer -Repo ../pilot -CheckOnly
+& $installer -Repo ../pilot -PresetConfig $matrix -WhatIf
+```
+
+### Bash
+
+```bash
+matrix=scripts/config/spec-kit-security-scan-governance-presets.json
+installer=scripts/install-spec-kit-governance-presets.sh
+bash "$installer" --repo ../pilot --check-only
+bash "$installer" --repo ../pilot --preset-config "$matrix" --dry-run
+```
+
+Nur im freigegebenen Pilot die letzte Zeile ohne Vorschauoption ausführen.
+Danach mit derselben Matrix und `-CheckOnly` oder `--check-only` prüfen.
+Erwartet werden genau 16 Einträge. `speckit.security-scan-status` liest den Stand,
+`speckit.security-scan` erstellt den Auftrag und `speckit.security-scan-review`
+wertet unabhängig bestätigte Berichte aus. Nur ein aktuelles `Pass` erlaubt
+die abhängige Übergabe. Das Projekt verantwortet Quellen und Ausführung.
+[Bedienung und Grenzen](https://github.com/hindermath/spec-kit-preset-security-scan-governance/blob/v0.1.0/docs/guide.md).
+Der Pilot bleibt bis zur persönlichen Abnahme erhalten.
+
+**Agenten prüfen.** Wechsle im Terminal in den Stamm der Pilotkopie.
+Führe dort die folgenden Tests aus. Sie prüfen für jeden Agenten auch den
+Kern sowie beide Ergänzungen von `plan` und `implement`. Bei einem
+Platzhalter `{CORE_TEMPLATE}` in Claude die oben beschriebene Neuerzeugung
+für den betroffenen Skill ausführen und erneut prüfen. Die vollständige
+Prüfung der 15er-Installationsbindung läuft im unveränderten Quellklon.
+Ihre Registry-Prüfsumme darf nicht an den Pilot angepasst werden.
+
+**Check agents.** From the pilot root run the following tests. For each
+agent, check the core and both contributions to `plan` and `implement`.
+If Claude contains an unresolved `{CORE_TEMPLATE}`, regenerate the affected
+skill as documented above and repeat the checks. Run the full 15-preset
+installation lock check in the unchanged source checkout. Keep its registry
+digest unchanged.
+
+```text
+python3 -B scripts/tests/test_spec_kit_agent_surface_parity.py -k pilot -k single_owner -k composed_governance -k registered_commands -k scan_wrapper
+```
+
+**Rückkehr zu 15.** Sichere vor der Installation die vollständigen Ordner
+`.specify`, `.agents`, `.claude`, `.github`, `.opencode` und weitere aktive
+Agentenordner. Verwende eine zweite Testkopie. Der Befehl
+`specify preset remove security-scan-governance` allein genügt mit CLI
+0.12.11 nicht. Er kann den Implementierungs-Skill entfernen, andere
+Befehle ändern und Scan-Skills zurücklassen. Bei eigenen Änderungen
+anhalten. Bewahre die betroffenen Ordner separat auf und stelle die
+gesicherten Ordner vollständig in leeren Zielpfaden wieder her. Prüfe
+Dateiliste und Inhalte auf Gleichheit. Wiederhole die erste Prüfung ohne
+Pilotmatrix und erwarte 15 Einträge. Behalte den Pilot bis zur Abnahme.
+
+Only in the authorized pilot, rerun the last command without its preview
+flag. Then select the same matrix and use `-CheckOnly` or `--check-only`.
+Expect exactly 16 entries. The status command reads the current state,
+the request prepares the subject and review evaluates independently approved
+evidence. Only a current Pass permits dependent handoff. The project owns
+sources and execution. Retain the pilot until personal acceptance.
+
+**Return to 15.** Before installation back up the complete `.specify`,
+`.agents`, `.claude`, `.github`, `.opencode` and any other active agent
+directories. Use a second test copy. With CLI 0.12.11, running
+`specify preset remove security-scan-governance` alone may drop the
+implementation skill, change other commands and leave scan skills behind.
+Stop if there are unrelated edits. Set the affected directories aside and
+restore the full backups into empty destinations. Verify identical file
+lists and contents. Repeat the initial check without the pilot matrix
+and expect 15 entries. Keep the pilot until personal acceptance.

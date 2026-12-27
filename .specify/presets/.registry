@@ -570,9 +570,9 @@
       "installed_at": "2026-12-27T11:35:37.140609+00:00"
     },
     "autonomous-run-governance": {
-      "version": "0.5.0",
+      "version": "0.5.1",
       "source": "local",
-      "manifest_hash": "sha256:671ddaaa70bb2c4aa6267fb343801749621275e1edcffc94fd20d1a38ea1a4fe",
+      "manifest_hash": "sha256:2e9167a7445f0288190b76bd66ef05db45237d46cff1068993612e6f87ee53a1",
       "enabled": true,
       "priority": 70,
       "registered_commands": {
@@ -626,12 +626,12 @@
         "speckit-autonomous-stop",
         "speckit-autonomous-resume"
       ],
-      "installed_at": "2026-12-27T11:35:39.235258+00:00"
+      "installed_at": "2026-12-27T14:32:21.560422+00:00"
     },
     "parallel-autonomous-run-governance": {
-      "version": "0.3.1",
+      "version": "0.3.2",
       "source": "local",
-      "manifest_hash": "sha256:cfe92fb7c2b471e9efb7bdf919882f28100941c77f40eb38d360c0c1c9cff471",
+      "manifest_hash": "sha256:50d958a5c7378751040afb6c807b9a53b4388194fd9a03e379c8850f14df2c4e",
       "enabled": true,
       "priority": 80,
       "registered_commands": {
@@ -685,7 +685,7 @@
         "speckit-parallel-autonomous-resume",
         "speckit-parallel-autonomous-consolidate"
       ],
-      "installed_at": "2026-12-27T11:52:39.421655+00:00"
+      "installed_at": "2026-12-27T14:32:22.498422+00:00"
     },
     "project-statistics-governance": {
       "version": "0.1.6",

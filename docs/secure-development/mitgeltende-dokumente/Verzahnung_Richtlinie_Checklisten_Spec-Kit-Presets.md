@@ -128,6 +128,7 @@ Kanonische Quelle / canonical source: `scripts/config/spec-kit-preset-profiles.j
 | `secure-development-assurance-thirteen-governance-presets` | 13 | Secure Development Assurance, Priorität / priority 15 |
 | `project-statistics-fourteen-governance-presets` | 14 | Project Statistics |
 | `constitution-fifteen-governance-presets` | 15 | Constitution Governance, Fleet-Standard / fleet default |
+| `security-scan-sixteen-governance-presets` | 16 | Security Scan Governance, optionaler Pilot mit Priorität 16 / optional pilot at priority 16 |
 | `none` | 0 | Explizite Profilentscheidung, kein stiller Fallback / explicit decision, no silent fallback |
 
 DE: Level 0 und die kanonischen Ziele auf Level 1 und 2 verwenden das 15er-Profil. Die Klasse `preset` ist ausgenommen. Die Registrierung allein beweist keine Installation. Eine höhere Profilzahl ist keine höhere Sicherheitsbewertung.
@@ -140,6 +141,7 @@ EN: Level 0 and canonical Level 1 and 2 targets use the fifteen-preset profile. 
 | `security-governance` | Sicherheitsanforderungen in Spec-Kit-Artefakten / security in Spec Kit artefacts | Keine vollständige GSDB-Abnahme / no full GSDB acceptance |
 | `secure-development-assurance-governance` | Manifest-, Versions-, Hash- und Evidence-Bindung; Baseline, Delta, Closure, Image Impact / manifest, version, hash and evidence binding; four gates | Besitzt oder aktualisiert die GSDB nicht; kein menschlicher Freigabeersatz / does not own or update GSDB or replace human approval |
 | `constitution-governance` | Verfassungen prüfen / Review constitutions | Keine automatische Änderung / No automatic edits |
+| `security-scan-governance` | Bestätigte Nachweise pro Feature prüfen / Verify approved evidence per feature | Installation startet keinen externen Scan / Installation starts no external scan |
 | `project-statistics-governance` | Reproduzierbare Statistik und Methodik / reproducible statistics and methodology | Aktivität ist kein Sicherheitsnachweis / activity is not security proof |
 
 DE: Der quartalsweise GSDB-Review prüft alle aktiven Presets auf Bezug und Aktualität. Die jährliche vertiefte Preset-Prüfung am 3. Oktober bleibt zusätzlich bestehen. Ein technischer Pass ohne semantischen Review ist kein fachlicher Pass. Der aktuelle Befundstand steht im [unabhängigen Korrekturbericht](../../maintenance/gsdb-p3-followup-2026-10-20.md); der [Bericht vom 19.10.](../../maintenance/gsdb-level0-review-2026-10-19.md) bleibt historisch.

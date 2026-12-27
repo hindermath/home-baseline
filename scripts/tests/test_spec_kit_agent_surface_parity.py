@@ -88,17 +88,21 @@ def validate_release_sources(config: Path, lock: dict) -> None:
     sources = {entry["id"]: entry for entry in entries}
     if len(sources) != len(entries):
         raise ValueError("duplicate release source ID")
+    expected_ids = set()
     for path in config.glob("*governance-presets.json"):
         profile = read_json(path)["presets"]
         if len({entry["id"] for entry in profile}) != len(profile):
             raise ValueError("duplicate profile preset ID")
         for entry in profile:
+            expected_ids.add(entry["id"])
             if entry["id"] not in sources:
                 raise ValueError(f"missing release source: {entry['id']}")
             source = sources[entry["id"]]
             if (entry["version"] != source["tag"] or entry["archiveUrl"] != source["archiveUrl"]
                     or entry["repository"] != source["repository"]):
                 raise ValueError(f"release source drift: {entry['id']}")
+    if set(sources) != expected_ids:
+        raise ValueError("unreferenced source in release lock")
 
 
 def strip_frontmatter(text: str) -> str:
@@ -108,6 +112,18 @@ def strip_frontmatter(text: str) -> str:
         if end >= 0:
             normalized = normalized[end + 5 :]
     return normalized.strip()
+
+
+def verify_scan_wrapper(source: str, rendered: str, core: str) -> None:
+    # DE: Beide Beiträge müssen den aufgelösten Kern genau einmal umschließen.
+    # EN: The two contributions must surround the resolved core exactly once.
+    left, right = (part.strip() for part in source.split("{CORE_TEMPLATE}"))
+    if not left or not right or "{CORE_TEMPLATE}" in rendered:
+        raise ValueError("unresolved scan wrapper")
+    if any(rendered.count(part) != 1 for part in (left, right)):
+        raise ValueError("missing or duplicate scan contribution")
+    if core not in rendered.partition(left)[2].partition(right)[0] or rendered.index(right) < rendered.index(left):
+        raise ValueError("missing wrapped workflow")
 
 
 def opencode_directory(manifest: dict) -> Path:
@@ -154,6 +170,25 @@ class SpecKitAgentSurfaceParityTests(unittest.TestCase):
                     self.assertIn(f"apply the {wrapper} Governance preset:", body,
                                   f"missing wrapper: {wrapper}/{surface}/{command}")
                 self.assertIn("C3A-/C5-Evidence-Vertrag", body, f"missing architecture contract: {surface}/{command}")
+
+    def test_scan_wrapper_requires_the_core_and_both_contributions_once(self) -> None:
+        source = "before{CORE_TEMPLATE}after"
+        verify_scan_wrapper(source, "before workflow after", "workflow")
+        for invalid in (source, "before after", "workflow after", "before workflow",
+                        "after workflow before", "before before workflow after"):
+            with self.assertRaises(ValueError):
+                verify_scan_wrapper(source, invalid, "workflow")
+
+    def test_pilot_wrappers_on_installed_surfaces(self) -> None:
+        if "security-scan-governance" not in self.registry:
+            self.assertFalse((PRESETS / "security-scan-governance").exists(), "unregistered pilot payload")
+            return
+        for command, core in (("speckit.plan", "C3A-/C5-Evidence-Vertrag"),
+                              ("speckit.implement", "hooks.after_implement")):
+            source = (PRESETS / "security-scan-governance" / "commands" / f"{command}.md").read_text(encoding="utf-8")
+            for surface in ("agy", "codex", "claude", "copilot", "opencode"):
+                with self.subTest(surface=surface, command=command):
+                    verify_scan_wrapper(source, command_path(surface, command).read_text(encoding="utf-8"), core)
 
     def test_payload_inventory_has_host_independent_case_sensitive_order(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -225,6 +260,9 @@ class SpecKitAgentSurfaceParityTests(unittest.TestCase):
                     if not target.is_file():
                         continue
                     rendered = strip_frontmatter(target.read_text(encoding="utf-8"))
+                    if (preset_id, command) == ("security-scan-governance", "speckit.implement"):
+                        verify_scan_wrapper(body, rendered, "hooks.after_implement")
+                        continue
                     self.assertIn(
                         body,
                         rendered,
@@ -313,6 +351,10 @@ class SpecKitAgentSurfaceParityTests(unittest.TestCase):
         duplicate["presets"].append(duplicate["presets"][0])
         with self.assertRaises(ValueError):
             validate_release_sources(CONFIG, duplicate)
+        extra = deepcopy(source)
+        extra["presets"].append(dict(extra["presets"][0], id="unregistered-preset"))
+        with self.assertRaises(ValueError):
+            validate_release_sources(CONFIG, extra)
         missing = deepcopy(source)
         missing["presets"].pop(0)
         with self.assertRaises(ValueError):

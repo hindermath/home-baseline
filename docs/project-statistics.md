@@ -237,6 +237,7 @@
 | 2026-12-06 | Feature 033: Lokale ARM64-Baseline / Local ARM64 baseline | N/A | N/A | N/A | UpdateRequired: Lokaler Dokumentationsabschluss mit 6/6 Aufgaben und neun validierten Phasen. Übernahme offen, Übergabe gesperrt und Position 8 Blocked. Keine Commit- oder Laufzeitänderung. [Abschlussbericht / Completion report](../specs/033-absdd-arm64-baseline/completion-report.md). / Local documentary closeout; baseline adoption pending, handoff held and position 8 blocked. |
 | 2026-12-07 | Gemeinsame Spec-Kit-Statistik: Dezemberprüfung / Joint statistics December review | N/A | N/A | N/A | GeneratedUpdate: AOC 005 manuell abgeschlossen und Home Baseline 033 als autonom seriell abgeschlossene Dokumentbewertung registriert; TinyCalc 007 nur gestartet, Feature 030 technisch unbelegt. Gemeinsame CI-Erhebung, gepaarte Tabellen und Profilimport nach technischen Gates. [Prüfnachweis / Evidence](maintenance/spec-kit-statistics-review-2026-12-07.md). / Evidence-bound decisions; no runtime adoption or new product acceptance. |
 | 2026-12-27 | Level 0 · 15 Presets / 15 presets | N/A | N/A | N/A | [UpdateRequired](documentation-impact/level0-preset-refresh-20261227.json) · 13 neue Versionen, unveränderte Prioritäten, fünf Agentenoberflächen geprüft. / 13 new versions, unchanged priorities, five agent surfaces checked. |
+| 2026-12-27 | Optionales 16er-Profil / Optional 16-preset profile | N/A | N/A | N/A | [UpdateRequired](documentation-impact/optional-security-scan-profile.json) · 15 bleiben Standard. Isolierter Pilot und Rückkehr aus Sicherung geprüft. / 15 remain the default. Verified isolated pilot and restoration from backup. |
 
 ## Gesamtstand des Repositories / Repository Snapshot
 
@@ -1908,27 +1909,27 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 828226 lines |
-| Textdateien / Text files | 4328 |
+| Textbasis / Text base | 829829 lines |
+| Textdateien / Text files | 4334 |
 | Beobachtbarer Zeitraum / Observable period | 2026-01-04..2026-12-27 |
 | Aktivtage / Active days | 163 |
-| Relevante Commits / Relevant commits | 1159 |
-| Zeilen je Aktivtag / Lines per active day | 5081.1 |
+| Relevante Commits / Relevant commits | 1163 |
+| Zeilen je Aktivtag / Lines per active day | 5091.0 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
-| Speedup vs. 80 lines/day | 63.5x |
-| Speedup vs. 100 lines/day | 50.8x |
-| Methodik / Methodology | v2; source `7dcf70db2d32` |
+| Speedup vs. 80 lines/day | 63.6x |
+| Speedup vs. 100 lines/day | 50.9x |
+| Methodik / Methodology | v2; source `bc4321ed0a0c` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
-Tests                           [#...................]   4.5% | 36903
-Dokumentation / Documentation   [###########.........]  55.3% | 457634
-Skripte / Scripts               [##..................]   8.1% | 67217
-Konfiguration / Configuration   [######..............]  31.8% | 263458
+Tests                           [#...................]   4.5% | 36990
+Dokumentation / Documentation   [###########.........]  55.3% | 458962
+Skripte / Scripts               [##..................]   8.1% | 67405
+Konfiguration / Configuration   [######..............]  31.7% | 263458
 Daten und Medien / Data and media [....................]   0.0% | 0
 Sonstiger Text / Other text     [#...................]   0.1% | 700
 ```
@@ -2193,8 +2194,8 @@ Die festen Slots halten den Phasenvergleich auch bei fehlenden oder spaeter erga
 
 ```text
 Scale: 0..100x
-80 lines/day       [#############.......] 63.5x
-100 lines/day      [##########..........] 50.8x
+80 lines/day       [#############.......] 63.6x
+100 lines/day      [##########..........] 50.9x
 ```
 
 Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen Referenzen. Sie messen keine Arbeitszeit.
@@ -2207,7 +2208,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [##########..........] 5081.1
+Visible repository [##########..........] 5091.0
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -2233,6 +2234,6 @@ DE: Das Fenster beginnt am 2026-01-04 und endet am 2026-12-27. Es enthaelt 163 a
 | 2026-09 | 144845 |
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
-| 2026-12 | 44677 |
+| 2026-12 | 46584 |
 
 <!-- project-statistics-v2:end -->

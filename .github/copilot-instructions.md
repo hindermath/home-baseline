@@ -279,6 +279,18 @@ constitution or start measurement or rollout. Existing statistics stay
 authoritative. Never use statistics to rate learners.
 <!-- project-statistics-pilot:end -->
 
+DE: Nur für isolierte Tests mit Freigabe ist `security-scan-sixteen-governance-presets`
+verfügbar. Es ergänzt `security-scan-governance` v0.1.0 (Priorität 16).
+Nach Funktionstests benötigt jedes Feature vor der Übergabe ein aktuelles
+`Pass` aus `speckit.security-scan-review`. Prüfberichte stellt das Projekt bereit.
+Installation startet keinen Cloud-Auftrag. Das 15er-Profil bleibt Standard.
+
+EN: For approved isolated tests only, `security-scan-sixteen-governance-presets`
+adds `security-scan-governance` v0.1.0 (priority 16). After functional tests
+each feature needs a current `Pass` from `speckit.security-scan-review`
+before handoff. Projects supply the reports. Installation starts no cloud
+job. The fifteen-preset profile remains the default.
+
 <!-- BEGIN stable-msl-host-toolchains -->
 ## Stabile MSL-Host-Toolchains / Stable MSL host toolchains
 

@@ -47,9 +47,11 @@ The [default profile](scripts/config/spec-kit-constitution-governance-presets.js
 | `intake-authoring-governance` | v0.3.15 | 64 |
 | `intake-review-governance` | v0.2.10 | 65 |
 | `intake-sequencing-governance` | v0.3.0 | 66 |
-| `autonomous-run-governance` | v0.5.0 | 70 |
-| `parallel-autonomous-run-governance` | v0.3.1 | 80 |
+| `autonomous-run-governance` | v0.5.1 | 70 |
+| `parallel-autonomous-run-governance` | v0.3.2 | 80 |
 | `project-statistics-governance` | v0.1.6 | 90 |
+
+The [optional 16-preset profile](docs/man/install-spec-kit-governance-presets.1.md#pilot-16) adds Security Scan Governance v0.1.0 at priority 16 in an isolated test copy. The default stays at 15. Three commands handle approved evidence. Installation starts no external checks.
 
 Local projects without a remote require explicit registration for constitution checks. Local worker series retain one worktree and verify each handoff. Run statistics are optional. A role assignment alone does not demonstrate model access.
 

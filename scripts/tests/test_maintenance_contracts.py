@@ -294,6 +294,21 @@ class MaintenanceContractTests(unittest.TestCase):
                 with self.assertRaises(module.ContractError):
                     module.load_manifest(path)
 
+    def test_security_scan_profile_is_strictly_additive(self) -> None:
+        catalog = read_json(CONFIG / "spec-kit-preset-profiles.json")
+        original = catalog["profiles"]["constitution-fifteen-governance-presets"]
+        pilot = catalog["profiles"]["security-scan-sixteen-governance-presets"]
+        base = read_json(REPOSITORY / original["presetConfig"])["presets"]
+        expanded = read_json(REPOSITORY / pilot["presetConfig"])["presets"]
+        self.assertEqual(expanded[:3] + expanded[4:], base)
+        self.assertEqual(len({entry["priority"] for entry in expanded}), 16)
+        additional = expanded[3]
+        self.assertEqual((additional["id"], additional["version"], additional["priority"]),
+                         ("security-scan-governance", "v0.1.0", 16))
+        registry = read_json(REPOSITORY / ".specify/presets/.registry")["presets"]
+        self.assertEqual(set(registry), {entry["id"] for entry in base})
+        self.assertNotIn(additional["id"], registry)
+
     def test_preset_profile_catalog_resolves_exact_matrices(self) -> None:
         catalog = read_json(CONFIG / "spec-kit-preset-profiles.json")
         expected = {
@@ -305,6 +320,7 @@ class MaintenanceContractTests(unittest.TestCase):
             "secure-development-assurance-thirteen-governance-presets": 13,
             "project-statistics-fourteen-governance-presets": 14,
             "constitution-fifteen-governance-presets": 15,
+            "security-scan-sixteen-governance-presets": 16,
         }
         self.assertEqual(catalog["defaultProfile"], "constitution-fifteen-governance-presets")
         self.assertIsNone(catalog["profiles"]["none"]["presetConfig"])

@@ -818,6 +818,10 @@
       "executable": false
     },
     {
+      "path": "scripts/config/spec-kit-security-scan-governance-presets.json",
+      "executable": false
+    },
+    {
       "path": "scripts/config/spec-kit-preset-profiles.json",
       "executable": false
     },
