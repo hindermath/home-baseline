@@ -12,15 +12,18 @@ This template is **not an approved request**. Fill all required fields, check cu
 | Ausführungsort Host oder Sandbox / Execution location Host or Sandbox | _auszufüllen / to fill_ |
 | Host-Plattform, Version, Architektur / Host platform, version, architecture | _auszufüllen / to fill_ |
 | Sprache bei A oder C / Language for A or C | _auszufüllen oder B/D: alle sechs / to fill or B/D: all six_ |
+| Serie je Sprache / Series per language | A/B 1–5 · C/D 1–4 |
+| A/B [TUI-Framework](tui-frameworks.md) | _je Sprache Paket, Version, Quelle, Lizenz, Zielterminal und Prüfnachweis / per language package, version, source, licence, target terminal and evidence. C# · Terminal.Gui v2. C/D · N/A_ |
 | Level-0-Revision und Preset-Matrix-Hash / Level 0 commit and preset matrix hash | _auszufüllen / to fill_ |
 | Ablage des Installationsnachweises / Location for installation evidence | _außerhalb des Test-HOME, A/C je Lauf, B/D je Sprachpfad plus gemeinsamer Level-1-Beleg / outside the test HOME, per run for A/C, per track plus shared Level 1 evidence for B/D. [Abdeckungsmatrix / Coverage matrix](preset-coverage-template.md#preset-evidence-fields)_ |
 | Geprüftes Modell-/Runner-Profil / Checked model/runner profile | _auszufüllen / to fill_ |
-| Shell und Version / Shell and version | _Bash oder PowerShell 7; [Beispiele](shell-examples.md) / Bash or PowerShell 7; [examples](shell-examples.md#english)_ |
+| Shell und Version / Shell and version | _PowerShell 7, zusätzlich Bash auf macOS/Linux; [Beispiele](shell-examples.md) / PowerShell 7, also Bash on macOS/Linux; [examples](shell-examples.md#english)_ |
 | Laufzeitgrenze und Abbruchregel / Time limit and stop rule | _auszufüllen / to fill_ |
 | Maximal gleichzeitige Worker / Maximum concurrent workers | _A/C: 1; B/D: höchstens 3 / A/C: 1; B/D: at most 3_ |
 | Festgelegter DeliveryMode / Fixed delivery mode | `LocalImplementation` |
 | Erlaubte Testdaten und lokale Ports / Allowed test data and local ports | _auszufüllen / to fill_ |
-| Ergebnisbericht außerhalb des Test-HOME / Report outside test HOME | _auszufüllen / to fill_ |
+| [Berichtsablage / Report location](acceptance.md) | _Host-Dokumente, absoluter Laufpfad außerhalb des Test-HOME und Sync-Status / host Documents, absolute run path outside test HOME and sync status_ |
+| Persönliche Abnahme A–D / Personal acceptance A–D | _prüfende Person und Übergabeumfang planen, vor Restarbeiten anhalten / plan reviewer and handoff scope, pause before closeout_ |
 | Übernommene Regeln für diesen Lauf / Adopted rules for this run | _ID, Szenario/Sprache und geplante Gegenprobe; falls keine passen: kurz begründen / ID, scenario/language and planned check; if none apply, briefly explain_ |
 | Bereinigung beauftragt? / Cleanup authorized? | _Nein; eigener späterer Auftrag / No; separate later request_ |
 

@@ -2,13 +2,13 @@
 
 ## Deutsch
 
-Diese Schritte ergänzen den [Feldtest](README.md) für das optionale 15er-Profil.
-Ein erfolgreicher Modellabruf allein genügt nicht. Das 14er-Profil bleibt unverändert.
+Diese Schritte ergänzen den [Feldtest](README.md) für das 15er-Profil.
+Ein erfolgreicher Modellabruf allein genügt nicht. Die frühere Viererserie bleibt historisch.
 
 1. Wähle eine vertrauenswürdige Installation und prüfe die Paketstände gegen
    die freigegebene Matrix. Der unveränderte Katalog von Constitution Governance
-   v0.1.2 scheitert an fehlenden Routingfeldern. Für v0.1.3 zuerst die
-   veröffentlichte Installation prüfen. Eine geänderte Testkopie getrennt ausweisen.
+   v0.1.2 scheitert an fehlenden Routingfeldern. Prüfe die veröffentlichte Version der
+   aktuellen Matrix. Eine geänderte Testkopie getrennt ausweisen.
 2. Erzeuge das lokale Modellprofil mit dem gewählten Katalog über
    `resolve-model-routing.sh -Action Refresh -RoutingRoot …` oder PowerShell.
    Prüfe zunächst mit `-WhatIf`. Verwende für Profil, Prüfskript und Ausgabe einen
@@ -44,12 +44,11 @@ Ein erfolgreicher Modellabruf allein genügt nicht. Das 14er-Profil bleibt unver
 
 ## English
 
-These steps cover the optional fifteen-preset field test. Keep the existing
-fourteen-preset profile unchanged.
+These steps cover the fifteen-preset field test. The earlier four-feature series remains historical.
 
 1. Check the trusted installation against the approved matrix. The original
-   Constitution Governance v0.1.2 catalog lacks required fields. Verify the
-   published v0.1.3 installation separately from any test candidate.
+   Constitution Governance v0.1.2 catalog lacks required fields. Check the published
+   version in the current matrix separately from any test candidate.
 2. Preview Refresh with `-WhatIf` and pass the same routing root to discovery
    and validation. Keep the trusted profile, validator and output in a private
    directory outside the worker. Use physical paths without links and protect

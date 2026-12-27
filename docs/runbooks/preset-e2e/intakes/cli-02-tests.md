@@ -10,7 +10,7 @@
 
 **Abnahme:** Tests laufen ohne Benutzereingriff und vergleichen Ergebnis, Text-Fehler und Exit-Code. Dokumentiere Befehle, Anzahl, Plattform und fehlgeschlagene oder übersprungene Tests. Ein grüner Build ohne ausgeführte Tests genügt nicht.
 
-**Abhängigkeit:** Bindend nach CLI-Vorlage 1. Nachfolger ist die TUI.
+**Abhängigkeit:** Bindend nach CLI-Vorlage 1. Danach folgt der [Terminaldialog](cli-03-dialog.md).
 
 ## English
 
@@ -18,4 +18,4 @@
 
 **Acceptance:** Tests run without user interaction and compare result, text error and exit code. Record commands, counts, platform, failures and skips. A green build without executed tests is insufficient.
 
-**Dependency:** Binding after CLI template 1. The TUI follows.
+**Dependency:** Binding after CLI template 1. The [terminal dialogue](cli-03-dialog.md) follows.
