@@ -152,7 +152,7 @@ Examples of foundational tasks (adjust based on your project):
 
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX [P] Verify the implementation against the matching Level-2 Project Environment Registry row in `constitution.md`
-- [ ] TXXX [P] Verify the exact eight-preset matrix with `install-spec-kit-governance-presets.* --check-only` / `-CheckOnly`; document any justified repository exception
+- [ ] TXXX [P] Verify the selected matrix (15 by default, 16 for an explicit pilot) with `install-spec-kit-governance-presets.* --check-only` / `-CheckOnly`; document any justified repository exception
 - [ ] TXXX [P] Verify primary implementation language against the MSL allow-list in `constitution.md`, Principle XI; cite the Level-2 non-MSL justification if applicable
 - [ ] TXXX [P] Run the required A11Y/text-first review path for affected user-facing artefacts
 - [ ] TXXX [P] Verify learner-facing content is DE-first/EN-second at CEFR B2, explains technical terms at first use, assumes no prior Spec Kit experience, and provides text-first explanations for dependencies, states, and decisions
@@ -169,6 +169,7 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Verify audience/reader path, canonical source/owner, navigation,
   document class, language partner, platform/example proof, distribution class,
   Home-sync need, and re-evaluation trigger
+- [ ] TXXX Where enabled, inventory the final Git diff, commit current 1.2 evidence and match each decision in the PR.
 - [ ] TXXX Validate Documentation Impact evidence with
   `validate-documentation-impact.*` when the repository provides that contract
 - [ ] TXXX Code cleanup and refactoring

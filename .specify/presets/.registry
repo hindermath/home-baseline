@@ -51,7 +51,7 @@
         "speckit-constitution-update",
         "speckit-constitution-status"
       ],
-      "installed_at": "2026-12-27T11:35:14.235672+00:00"
+      "installed_at": "2026-12-27T15:19:13.864018+00:00"
     },
     "security-governance": {
       "version": "0.7.6",
@@ -96,7 +96,7 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-27T11:35:16.155700+00:00"
+      "installed_at": "2026-12-27T15:19:16.149100+00:00"
     },
     "secure-development-assurance-governance": {
       "version": "0.1.12",
@@ -134,7 +134,7 @@
         "speckit-secure-development-status",
         "speckit-secure-development-review"
       ],
-      "installed_at": "2026-12-27T11:35:18.184414+00:00"
+      "installed_at": "2026-12-27T15:19:18.422294+00:00"
     },
     "architecture-governance": {
       "version": "0.6.6",
@@ -179,7 +179,7 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-27T11:35:20.613369+00:00"
+      "installed_at": "2026-12-27T15:19:20.141098+00:00"
     },
     "isaqb-architecture-governance": {
       "version": "0.2.6",
@@ -224,7 +224,7 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-27T11:35:23.010988+00:00"
+      "installed_at": "2026-12-27T15:19:22.262537+00:00"
     },
     "a11y-governance": {
       "version": "0.4.8",
@@ -269,7 +269,7 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-27T11:35:24.962836+00:00"
+      "installed_at": "2026-12-27T15:19:24.392191+00:00"
     },
     "cross-platform-governance": {
       "version": "0.2.7",
@@ -314,12 +314,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-27T11:35:27.111934+00:00"
+      "installed_at": "2026-12-27T15:19:26.561913+00:00"
     },
     "agent-parity-governance": {
-      "version": "0.4.7",
+      "version": "0.5.0",
       "source": "local",
-      "manifest_hash": "sha256:84c76f314f1f386c8fd1d219699246be405059d802e55253f7959a0a7355b84b",
+      "manifest_hash": "sha256:fbfd7db573fb91e9954ea378dd96eea3140cf6713233b32c9943b79e187abca3",
       "enabled": true,
       "priority": 60,
       "registered_commands": {
@@ -359,7 +359,7 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-27T11:35:29.085909+00:00"
+      "installed_at": "2026-12-27T15:19:29.295328+00:00"
     },
     "model-routing-governance": {
       "version": "0.3.0",
@@ -397,7 +397,7 @@
         "speckit-model-routing-status",
         "speckit-model-routing-refresh"
       ],
-      "installed_at": "2026-12-27T11:35:31.070713+00:00"
+      "installed_at": "2026-12-27T15:19:31.689071+00:00"
     },
     "intake-authoring-governance": {
       "version": "0.3.15",
@@ -456,7 +456,7 @@
         "speckit-intake-delete",
         "speckit-intake-create-status"
       ],
-      "installed_at": "2026-12-27T11:35:33.092622+00:00"
+      "installed_at": "2026-12-27T15:19:33.557123+00:00"
     },
     "intake-review-governance": {
       "version": "0.2.10",
@@ -501,7 +501,7 @@
         "speckit-intake-repair",
         "speckit-intake-review-status"
       ],
-      "installed_at": "2026-12-27T11:35:35.198720+00:00"
+      "installed_at": "2026-12-27T15:19:35.672820+00:00"
     },
     "intake-sequencing-governance": {
       "version": "0.3.0",
@@ -567,12 +567,12 @@
         "speckit-intake-series-status",
         "speckit-intake-series-next"
       ],
-      "installed_at": "2026-12-27T11:35:37.140609+00:00"
+      "installed_at": "2026-12-27T15:19:37.606101+00:00"
     },
     "autonomous-run-governance": {
-      "version": "0.5.1",
+      "version": "0.6.0",
       "source": "local",
-      "manifest_hash": "sha256:2e9167a7445f0288190b76bd66ef05db45237d46cff1068993612e6f87ee53a1",
+      "manifest_hash": "sha256:a4cc3a8e6332fdabe8c68ed51f63b38536bbf9f9203e07611949e73737fda51a",
       "enabled": true,
       "priority": 70,
       "registered_commands": {
@@ -626,12 +626,57 @@
         "speckit-autonomous-stop",
         "speckit-autonomous-resume"
       ],
-      "installed_at": "2026-12-27T14:32:21.560422+00:00"
+      "installed_at": "2026-12-27T15:19:39.549928+00:00"
+    },
+    "project-statistics-governance": {
+      "version": "0.1.6",
+      "source": "local",
+      "manifest_hash": "sha256:7ab98d742864c1e0b4ce11988aa0ba4093413d3b7401a6d341cfbe600f26298e",
+      "enabled": true,
+      "priority": 90,
+      "registered_commands": {
+        "agy": [
+          "speckit.statistics-init",
+          "speckit.statistics-status",
+          "speckit.statistics-update"
+        ],
+        "claude": [
+          "speckit.statistics-init",
+          "speckit.statistics-status",
+          "speckit.statistics-update"
+        ],
+        "codex": [
+          "speckit.statistics-init",
+          "speckit.statistics-status",
+          "speckit.statistics-update"
+        ],
+        "copilot": [
+          "speckit.statistics-init",
+          "speckit.statistics-status",
+          "speckit.statistics-update"
+        ],
+        "opencode": [
+          "speckit.statistics-init",
+          "speckit.statistics-status",
+          "speckit.statistics-update"
+        ],
+        "zed": [
+          "speckit.statistics-init",
+          "speckit.statistics-status",
+          "speckit.statistics-update"
+        ]
+      },
+      "registered_skills": [
+        "speckit-statistics-init",
+        "speckit-statistics-status",
+        "speckit-statistics-update"
+      ],
+      "installed_at": "2026-12-27T15:19:43.602713+00:00"
     },
     "parallel-autonomous-run-governance": {
-      "version": "0.3.2",
+      "version": "0.4.1",
       "source": "local",
-      "manifest_hash": "sha256:50d958a5c7378751040afb6c807b9a53b4388194fd9a03e379c8850f14df2c4e",
+      "manifest_hash": "sha256:3d2fd03ff82d12091345e0154f04b124c0f5aa6f9493bfb20ee61b8b7ddf92b0",
       "enabled": true,
       "priority": 80,
       "registered_commands": {
@@ -685,52 +730,7 @@
         "speckit-parallel-autonomous-resume",
         "speckit-parallel-autonomous-consolidate"
       ],
-      "installed_at": "2026-12-27T14:32:22.498422+00:00"
-    },
-    "project-statistics-governance": {
-      "version": "0.1.6",
-      "source": "local",
-      "manifest_hash": "sha256:7ab98d742864c1e0b4ce11988aa0ba4093413d3b7401a6d341cfbe600f26298e",
-      "enabled": true,
-      "priority": 90,
-      "registered_commands": {
-        "agy": [
-          "speckit.statistics-init",
-          "speckit.statistics-status",
-          "speckit.statistics-update"
-        ],
-        "claude": [
-          "speckit.statistics-init",
-          "speckit.statistics-status",
-          "speckit.statistics-update"
-        ],
-        "codex": [
-          "speckit.statistics-init",
-          "speckit.statistics-status",
-          "speckit.statistics-update"
-        ],
-        "copilot": [
-          "speckit.statistics-init",
-          "speckit.statistics-status",
-          "speckit.statistics-update"
-        ],
-        "opencode": [
-          "speckit.statistics-init",
-          "speckit.statistics-status",
-          "speckit.statistics-update"
-        ],
-        "zed": [
-          "speckit.statistics-init",
-          "speckit.statistics-status",
-          "speckit.statistics-update"
-        ]
-      },
-      "registered_skills": [
-        "speckit-statistics-init",
-        "speckit-statistics-status",
-        "speckit-statistics-update"
-      ],
-      "installed_at": "2026-12-27T11:35:43.083600+00:00"
+      "installed_at": "2026-12-27T15:31:43.864022+00:00"
     }
   }
 }

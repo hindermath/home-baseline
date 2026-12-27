@@ -5,6 +5,11 @@ Beschreibe die Änderung und ihre fachliche Grenze.
 
 ## Documentation Impact
 
+Je Änderung einen Block ausfüllen und mit dem aktuellen Nachweis in
+`.github/documentation-impact.json` (1.2) abgleichen. Hinweise stehen in
+`docs/documentation-governance.md`.
+*Repeat this section per change and match current committed evidence.*
+
 Gleiche die Planung mit dem finalen Diff ab. Prüfe alle betroffenen Dokumente
 und Sprachfassungen. Wähle genau eine Entscheidung.
 *Compare the plan with the final diff. Review all affected documents and

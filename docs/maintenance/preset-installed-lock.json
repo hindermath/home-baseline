@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "purpose": "Verified Level 0 installation of the fifteen-preset profile, including three composed commands. No downstream rollout.",
-  "baselineCommit": "c955c1c3d497c14c94b40b34c444b46e7a8ea066",
+  "baselineCommit": "a6abb99939b94fef5df42b5029e2f645dccc1aa8",
   "hashContract": "sha256-utf8-lf-bom-or-raw-v1",
-  "registrySha256": "ea4b6a9f77a19aeb1f5321d2ea5064397141135709f80bd81cec078b0987aa8b",
+  "registrySha256": "406145587fa31645204132e5d8ab48a36eb0d8a22f9cf6bb82ced0a21d268774",
   "presets": [
     {
       "id": "constitution-governance",
@@ -21,7 +21,7 @@
       "enabled": true,
       "manifest_hash": "sha256:c2edcd6504d0359dbfd35b9e9e1c0e05f585da37977cc1940ea9c83f450db438",
       "fileCount": 55,
-      "contentSha256": "521ecd885c156b34308053256c5182d25e0850df9067887fbef6d70ebd4682fd"
+      "contentSha256": "4493aacac4ffbab892231e91311d82c93f1c7020ec9d836889b28fe9fe716e01"
     },
     {
       "id": "secure-development-assurance-governance",
@@ -70,12 +70,12 @@
     },
     {
       "id": "agent-parity-governance",
-      "version": "0.4.7",
+      "version": "0.5.0",
       "priority": 60,
       "enabled": true,
-      "manifest_hash": "sha256:84c76f314f1f386c8fd1d219699246be405059d802e55253f7959a0a7355b84b",
-      "fileCount": 35,
-      "contentSha256": "682b0577cd19ab2cfbeebfde4012511375107c1c2a4bff9713a8770445a024de"
+      "manifest_hash": "sha256:fbfd7db573fb91e9954ea378dd96eea3140cf6713233b32c9943b79e187abca3",
+      "fileCount": 51,
+      "contentSha256": "c7d08c9636140d23b72d4ecc131847aeb7159fd490b08de2a61bce6ecaa9f7a2"
     },
     {
       "id": "model-routing-governance",
@@ -115,21 +115,21 @@
     },
     {
       "id": "autonomous-run-governance",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "priority": 70,
       "enabled": true,
-      "manifest_hash": "sha256:2e9167a7445f0288190b76bd66ef05db45237d46cff1068993612e6f87ee53a1",
-      "fileCount": 91,
-      "contentSha256": "9dca7336ea60b6fafc5257d7a6a1dd3d145026a62d4ce11fb5c3b0f2a3ba5e22"
+      "manifest_hash": "sha256:a4cc3a8e6332fdabe8c68ed51f63b38536bbf9f9203e07611949e73737fda51a",
+      "fileCount": 102,
+      "contentSha256": "85f6c91383043efd211c35080eb765af9c4ec95fb7d6f36b75120db3bfee1bf2"
     },
     {
       "id": "parallel-autonomous-run-governance",
-      "version": "0.3.2",
+      "version": "0.4.1",
       "priority": 80,
       "enabled": true,
-      "manifest_hash": "sha256:50d958a5c7378751040afb6c807b9a53b4388194fd9a03e379c8850f14df2c4e",
-      "fileCount": 80,
-      "contentSha256": "ca41f12f08d0bb92e49d8d9b16db69851811a2c09ebf253bf9520474fa7a3ca0"
+      "manifest_hash": "sha256:3d2fd03ff82d12091345e0154f04b124c0f5aa6f9493bfb20ee61b8b7ddf92b0",
+      "fileCount": 91,
+      "contentSha256": "b1c7056a4bc810f70c3ffbc4455f55a8af99222f57ec8fb6af10abc6e35d67b8"
     },
     {
       "id": "project-statistics-governance",

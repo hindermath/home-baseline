@@ -707,6 +707,6 @@
       "activeDays": 1
     }
   ],
-  "excludedPaths": ["docs/project-statistics-pilot/*"],
+  "excludedPaths": ["docs/project-statistics-pilot/*", ".github/documentation-impact.json"],
   "categoryOverrides": []
 }

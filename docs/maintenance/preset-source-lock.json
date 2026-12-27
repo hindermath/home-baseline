@@ -68,11 +68,11 @@
     },
     {
       "id": "agent-parity-governance",
-      "tag": "v0.4.7",
-      "commit": "2609fb97e663257939a7ce1364a9b372a2b60e06",
+      "tag": "v0.5.0",
+      "commit": "974e6d128a1f4f1562bcb6c9ccb065089414cb80",
       "repository": "https://github.com/hindermath/spec-kit-preset-agent-parity-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-agent-parity-governance/archive/refs/tags/v0.4.7.zip",
-      "archiveSha256": "adb0598deff94171f60a450399e3138671d8d8243bf88028a68f9bb04aa24451"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-agent-parity-governance/archive/refs/tags/v0.5.0.zip",
+      "archiveSha256": "ff110da3bd9c1e57ee2949da93b19e94abaef671fe24920ec1e3e310e1e76496"
     },
     {
       "id": "model-routing-governance",
@@ -108,19 +108,19 @@
     },
     {
       "id": "autonomous-run-governance",
-      "tag": "v0.5.1",
-      "commit": "c00751d0a128b0fc209bccd66e18c4b6fad1ffe7",
+      "tag": "v0.6.0",
+      "commit": "a32ad188964431b80289500a34af5f4cf5523dee",
       "repository": "https://github.com/hindermath/spec-kit-preset-autonomous-run-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.5.1.zip",
-      "archiveSha256": "aadda47f1b2c8cf07e73f0a38d00fb048dc239550f6cbac02aa7543f5e54d1d6"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.6.0.zip",
+      "archiveSha256": "3b7cb67e67523d6b3c98275ec4ae3ea41f9ce1b81b90f18f34b425fe3199774c"
     },
     {
       "id": "parallel-autonomous-run-governance",
-      "tag": "v0.3.2",
-      "commit": "112e21de5594414f2b489a516a0f176d5bb6663b",
+      "tag": "v0.4.1",
+      "commit": "b8c68196fdbbdd5efb571d3cb29326b5ab218541",
       "repository": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.2.zip",
-      "archiveSha256": "36cc178506fbe3b107004a7c5d2ec4173e7411f183d73494edbf73826c1047ee"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.4.1.zip",
+      "archiveSha256": "09f764724cf242912e564f569478ab2ccef090335fc6525ee42a879f9ca538dd"
     },
     {
       "id": "project-statistics-governance",

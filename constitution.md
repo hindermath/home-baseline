@@ -1,3 +1,7 @@
+<!-- 2026-12-27 1.24.2 to 1.24.3 (patch).
+DE: Drei Versionsbindungen nachgeführt. Prinzip XX bleibt unverändert.
+EN: Aligned three release targets. Principle XX remains unchanged.
+Impact: Agent Parity 0.5.0, Autonomous Run 0.6.0 and Parallel Autonomous Run 0.4.1. -->
 <!-- 2026-12-27 1.24.1 to 1.24.2 (patch).
 DE: Zwei Pins aktualisiert. Der optionale Pilot lässt den Flottenstandard unverändert.
 EN: Updated two pins. The optional pilot retains the existing fleet default.
@@ -44,7 +48,7 @@ Follow-up TODOs:
 - None.
 -->
 
-# Constitution v1.24.2
+# Constitution v1.24.3
 
 # home-baseline Constitution
 
@@ -1103,13 +1107,13 @@ workspace family consists of:
 | `isaqb-architecture-governance` | `v0.2.6` | `30` | general iSAQB/arc42 architecture governance |
 | `a11y-governance` | `v0.4.8` | `40` | WCAG 2.2 AA, bilingual DE/EN, CEFR B2, inclusive artefacts, didactic inline-code-comment review |
 | `cross-platform-governance` | `v0.2.7` | `50` | Bash/PowerShell parity, macOS/Linux/Windows script governance |
-| `agent-parity-governance` | `v0.4.7` | `60` | synchronized agent guidance, fleet-completion evidence, and agent-neutral Spec-Kit model routing |
+| `agent-parity-governance` | `v0.5.0` | `60` | synchronized agent guidance, fleet-completion evidence, and agent-neutral Spec-Kit model routing |
 | `model-routing-governance` | `v0.3.0` | `61` | local model discovery, role mapping and separate access evidence |
 | `intake-authoring-governance` | `v0.3.15` | `64` | bounded intake creation and maintenance |
 | `intake-review-governance` | `v0.2.10` | `65` | intake review and acceptance gates |
 | `intake-sequencing-governance` | `v0.3.0` | `66` | intake ordering and dependencies |
-| `autonomous-run-governance` | `v0.5.1` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
-| `parallel-autonomous-run-governance` | `v0.3.2` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
+| `autonomous-run-governance` | `v0.6.0` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
+| `parallel-autonomous-run-governance` | `v0.4.1` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
 | `project-statistics-governance` | `v0.1.6` | `90` | reproducible project statistics and optional separate run counts |
 
 Architecture v0.6.6 separates C5 Type 1 point-in-time evidence from Type 2
@@ -1262,7 +1266,7 @@ Community/catalog coordination is tracked in `github/spec-kit#2362`.
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.24.2 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-27
+**Version**: 1.24.3 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-27
 
 <!-- EN: constitution.md placeholder
 [DE-Zusammenfassung: constitution.md beschreibt die Prinzipien und Standards für alle home-baseline Workspaces.]

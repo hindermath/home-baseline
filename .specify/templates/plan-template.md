@@ -85,7 +85,7 @@
   deviation.
 - **Spec-Kit presets**: List installed governance presets and confirm their
   applicability. Registered Level-0, Level-1, and Level-2 repositories default
-  to the exact eight-preset home-baseline matrix unless a justified exception
+  to the fifteen-preset home-baseline profile unless a justified exception
   is documented.
 - **Security-first**: Confirm no credential files, agent state, logs, history,
   or SQLite state are planned for tracking.
@@ -106,6 +106,7 @@
   commit, command, runner/platform, exit code, payload SHA-256, decision
   SHA-256, and zero-write values. State which partial proofs cannot establish
   a full regression pass.
+- Plan checks for affected command names, example files and working directories.
 - **Documentation Impact**: During planning, trace affected reader paths,
   including examples, templates and all language versions. Plan a second
   review against the final diff. Select exactly one of `UpdateRequired`,

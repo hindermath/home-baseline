@@ -106,6 +106,12 @@ and the reference for your task below.
   the areas checked and briefly explain why. Update the statistics ledger
   after a feature or Spec Kit phase closes.
 
+- DE: Bei Level-0-PRs die Prüfung `Documentation Impact` mit einem aktuellen
+  Nachweis 1.2 in `.github/documentation-impact.json` und einer passenden
+  Auswahl je Änderung im PR belegen. Siehe `docs/documentation-governance.md`.
+  EN: For Level 0 PRs, supply current 1.2 evidence and match each decision
+  in the PR body. Follow the documented exceptions for automated updates.
+
 ## Vertiefung / References
 
 DE: In einer Home-Runtime-Kopie öffnest du `docs/` im Level-0-Quellklon.

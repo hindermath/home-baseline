@@ -15,6 +15,26 @@ bash scripts/validate-documentation-impact.sh --evidence FILE
 pwsh -NoProfile -File scripts/validate-documentation-impact.ps1 -Evidence FILE
 ```
 
+## Git-Prüfung / Git validation
+
+Im Quellstamm mit Git und Python 3 zuerst das Inventar erstellen.
+Nach dem Commit von `.github/documentation-impact.json` den Aufruf ohne
+Inventarschalter wiederholen. Basis und Ziel sind vollständige Commit-IDs.
+Die Option für die Nachweisdatei erwartet hier einen Pfad im Repository.
+Siehe [Anleitung](../documentation-governance.md).
+
+*From the source root, inventory the diff with Git and Python 3. Commit
+the 1.2 evidence and repeat without the inventory switch. Supply full
+commit IDs and use repository-relative paths for evidence in Git mode.*
+
+```powershell
+pwsh -NoProfile -File scripts/validate-documentation-impact.ps1 -Base (git rev-parse origin/main) -Head (git rev-parse HEAD) -Inventory
+```
+
+```bash
+bash scripts/validate-documentation-impact.sh --base "$(git rev-parse origin/main)" --head "$(git rev-parse HEAD)" --inventory
+```
+
 ## Description
 
 Der Validator akzeptiert genau `UpdateRequired`, `NoUpdateRequired`,
