@@ -3,7 +3,7 @@
   "purpose": "Verified Level 0 installation of the fifteen-preset profile, including three composed commands. No downstream rollout.",
   "baselineCommit": "8bbccf16e524fe8055d372ebcdd4f5c25a39d673",
   "hashContract": "sha256-utf8-lf-bom-or-raw-v1",
-  "registrySha256": "6ddaae079544cc7e5671b00f2e504c53ab3b4fbd85a0368c488fd605fc8393ef",
+  "registrySha256": "0b0ed43e5648f932248163a7ac6b490ce669c07f718c1d229d6c74fb12231206",
   "presets": [
     {
       "id": "constitution-governance",
@@ -124,12 +124,12 @@
     },
     {
       "id": "parallel-autonomous-run-governance",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "priority": 80,
       "enabled": true,
-      "manifest_hash": "sha256:0d33650b4fd997634700d2f5c1bd0247b204ba32c244ee234e5cfbb13e33ecea",
-      "fileCount": 76,
-      "contentSha256": "5003454637ae3e546dcd22f1a15e2fcdcdb770dc086024de2fdbd9f8e43244b3"
+      "manifest_hash": "sha256:cfe92fb7c2b471e9efb7bdf919882f28100941c77f40eb38d360c0c1c9cff471",
+      "fileCount": 78,
+      "contentSha256": "fe457fa86174744d5d5b6aea3b1becd9fa8ea426c577f6f593f10d938a8c60ba"
     },
     {
       "id": "project-statistics-governance",

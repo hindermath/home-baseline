@@ -61,7 +61,7 @@ Die [Standardmatrix](scripts/config/spec-kit-constitution-governance-presets.jso
 | `intake-review-governance` | v0.2.10 | 65 |
 | `intake-sequencing-governance` | v0.3.0 | 66 |
 | `autonomous-run-governance` | v0.5.0 | 70 |
-| `parallel-autonomous-run-governance` | v0.3.0 | 80 |
+| `parallel-autonomous-run-governance` | v0.3.1 | 80 |
 | `project-statistics-governance` | v0.1.6 | 90 |
 
 Für die Verfassungsprüfung müssen lokale Projekte ohne Remote ausdrücklich registriert sein. In einer lokalen Serie arbeitet ein Worker im selben Arbeitsordner weiter und prüft jede Übergabe. Die Laufstatistik ist optional. Eine zugeordnete Rolle allein belegt keinen Modellzugriff.

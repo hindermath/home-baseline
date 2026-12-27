@@ -48,7 +48,7 @@ The [default profile](scripts/config/spec-kit-constitution-governance-presets.js
 | `intake-review-governance` | v0.2.10 | 65 |
 | `intake-sequencing-governance` | v0.3.0 | 66 |
 | `autonomous-run-governance` | v0.5.0 | 70 |
-| `parallel-autonomous-run-governance` | v0.3.0 | 80 |
+| `parallel-autonomous-run-governance` | v0.3.1 | 80 |
 | `project-statistics-governance` | v0.1.6 | 90 |
 
 Local projects without a remote require explicit registration for constitution checks. Local worker series retain one worktree and verify each handoff. Run statistics are optional. A role assignment alone does not demonstrate model access.

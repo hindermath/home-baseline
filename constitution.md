@@ -1093,7 +1093,7 @@ workspace family consists of:
 | `intake-review-governance` | `v0.2.10` | `65` | intake review and acceptance gates |
 | `intake-sequencing-governance` | `v0.3.0` | `66` | intake ordering and dependencies |
 | `autonomous-run-governance` | `v0.5.0` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
-| `parallel-autonomous-run-governance` | `v0.3.0` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
+| `parallel-autonomous-run-governance` | `v0.3.1` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
 | `project-statistics-governance` | `v0.1.6` | `90` | reproducible project statistics and optional separate run counts |
 
 Architecture v0.6.6 separates C5 Type 1 point-in-time evidence from Type 2

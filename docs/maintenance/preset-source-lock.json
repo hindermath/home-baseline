@@ -108,11 +108,11 @@
     },
     {
       "id": "parallel-autonomous-run-governance",
-      "tag": "v0.3.0",
-      "commit": "604568c7c1cf87c11e7005a693afdf9f79fc2230",
+      "tag": "v0.3.1",
+      "commit": "5fe8d1f3983634fd2b3e609167791f15bfc5e5d9",
       "repository": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.0.zip",
-      "archiveSha256": "606a96fda69c4987965e803f4937f765adcc5853a0bd3196abbfbc54a0344f9a"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.3.1.zip",
+      "archiveSha256": "7ff2fe4893307d2d55223edca20e10636f3a33c2557a9bad9e06f464d09e8159"
     },
     {
       "id": "project-statistics-governance",
