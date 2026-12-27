@@ -1,10 +1,20 @@
 # Intake Sequencing Governance
 
-<!-- current-package: 0.2.14 -->
+<!-- current-package: 0.3.0 -->
 
-Paketkennung: **v0.2.14**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.2.14-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+**Geprüfte Vorgängerergebnisse / Verified predecessor outputs**
 
-<span lang="en">Package identity: v0.2.14. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+Prüfe vor jedem Wechsel und nach Unterbrechungen erneut die freigegebene Reihenfolge, verbindliche Vorgänger und Ergebnisse. Für geprüfte Übergaben im Manifest requireHandoffs auf true setzen. Binde je abgeschlossenem Ziel eine eigene Ergebnisdatei mit handoffPath relativ zum Repository und handoffSha256 über die Originalbytes. Bei ISG010 anhalten. Die Anzeige des nächsten Ziels erteilt keine Startfreigabe.
+
+<span lang="en">Before every transition and after interruptions revalidate approved order, binding predecessors and outputs. Set requireHandoffs to true in the manifest for verified handoffs. Bind a distinct output per completed target using repository-relative handoffPath and handoffSha256 over raw bytes. Stop on ISG010. Showing the next eligible target never authorizes starting it.</span>
+
+DE: Das Installationsbeispiel gilt nach bestätigter Veröffentlichung.
+
+EN: Use the installation example after publication is verified.
+
+Paketkennung: **v0.3.0**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+
+<span lang="en">Package identity: v0.3.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.10-validation.md).
 
@@ -26,7 +36,7 @@ Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
 *Patch 0.2.10 packages the improved bilingual getting-started and composition
 guide. Behavior and authority boundaries remain unchanged.*
 
-Paketversion / Package version: **0.2.13**. Der Installationsbefehl bindet
+Historischer Stand / Historical version **0.2.13**. Der Installationsbefehl bindet
 das genaue Release-ZIP. Dieses Dokumentationspatch beschreibt die in 0.2.12
 eingeführten Sicherheitsprüfungen: sichere repository-relative Pfade,
 Symlink-Grenzen, konsistente Abschlussstatus und gebundene Archivketten.
@@ -154,7 +164,7 @@ Ein gewöhnlicher zweiter Index im selben Repository bleibt ein Fehler.*
 ## Installation
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/archive/refs/tags/v0.2.14.zip --priority 66
+specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/archive/refs/tags/v0.3.0.zip --priority 66
 ```
 
 ## Commands

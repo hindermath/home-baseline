@@ -1,8 +1,8 @@
 # User guide: project-statistics-governance
 
-<!-- current-package: 0.1.5 -->
+<!-- current-package: 0.1.6 -->
 
-Package identity: **v0.1.5**. [Preparation and publication boundary](release-0.1.5-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+Package identity: **v0.1.6**. [Preparation and publication boundary](release-0.1.6-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.1.2-validation.md).
 
@@ -48,6 +48,16 @@ specify preset resolve project-statistics-contract
 ~~~
 
 Resolve reports the selected template source; it does not fill in or execute that template.
+
+### Optional run statistics
+
+If needed, maintain a separate list following the
+[statistics contract](../templates/project-statistics-contract.md).
+Two features start in a series. A campaign worker resumes and completes
+the first. The second stops before execution. Count two starts, one
+execution and one completion. Only the execution contributes to the mode
+totals, here one `parallel`. Keep the second feature at `started` and
+`unknown`. Git reporting continues independently.
 
 <a id="terms"></a>
 

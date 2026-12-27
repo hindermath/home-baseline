@@ -56,6 +56,12 @@ Finish with outcome, target and worker counts, findings by severity, accepted
 risks, open questions, result path, and exact next action. Do not start Specify
 or an autonomous run implicitly.
 
+## Konsistenz zwischen Schnittstellen / Consistency across interfaces
+
+DE: Vergleiche pro Anforderung die Voraussetzungen, Grenzwerte, erwarteten Ergebnisse und Korrekturschritte aller betroffenen Schnittstellen. Belege Widersprüche mit beiden Fundstellen. Fehlt ein prüfbares Abnahmekriterium oder ist ein Unterschied ungeklärt, fordere eine fachliche Entscheidung an. Lege keine Regel selbst fest.
+
+EN: Compare prerequisites, boundaries, expected outcomes and recovery steps for each affected interface. Cite both sources of a contradiction. Request a domain decision for an unexplained difference or a missing testable acceptance criterion. Never choose the business rule automatically.
+
 ## Nutzungshilfe / Reader help
 
 DE: Einen bestehenden Arbeitsauftrag fachlich prüfen, ohne ihn still zu reparieren. Diese Command-Erklärung ändert keine Berechtigungen oder Voraussetzungen.

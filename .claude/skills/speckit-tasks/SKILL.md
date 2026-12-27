@@ -5,7 +5,7 @@ description: Generate an actionable, dependency-ordered tasks.md for the feature
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: github-spec-kit
-  source: security-governance v0.7.5:speckit.tasks.md
+  source: security-governance v0.7.6:speckit.tasks.md
 ---
 
 Before continuing, apply the Security Governance preset:
@@ -14,6 +14,9 @@ Before continuing, apply the Security Governance preset:
 - convert security obligations into explicit tasks
 - include evidence-production tasks under `docs/security/`
 - avoid leaving secure-development work as undocumented assumptions
+
+DE: Vergleiche Beobachtung und Freigabe. Halte ungeklärte Nebenwirkungen nach jedem Versuch offen. Nutze `toolRunId` im `security-checklist-template` je Versuch.
+EN: Compare observations with approvals. Keep unresolved effects open after each attempt. Use `toolRunId` in `security-checklist-template` per attempt.
 
 Before continuing, apply the Architecture Governance preset:
 
@@ -39,6 +42,12 @@ Before continuing, apply the A11Y Governance preset:
 - convert bilingual delivery work into explicit tasks
 - do not leave A11Y or language review implicit
 
+## Bedienung und Fehlerkorrektur / Interaction and recovery
+
+DE: Prüfe je Bedienweg Fokus, Eingabe, Auswahl, ausgelöste Aktion, Rückmeldung und Korrektur. Erfasse je nach Oberfläche Größenänderung und Rückkehr zum Terminal sowie Lesereihenfolge, Sprachwechsel, Sprungziel und Rückweg im fertigen Dokument. Trenne automatische Prüfung, Simulation, persönliche Bedienung und Hilfsmittel. Ein Werkzeugwert allein belegt keine Konformität.
+
+EN: For each interaction record focus, input, selection, actual action, feedback and recovery. Where applicable check resize and terminal restoration, reading order, language changes, destinations and return links in the final document. Separate automated checks, simulation, personal use and assistive technology. A score alone cannot establish conformance.
+
 Before continuing, apply the Cross-Platform Governance preset:
 
 - add explicit tasks for both `*.sh` and `*.ps1` variants in the same
@@ -49,6 +58,12 @@ Before continuing, apply the Cross-Platform Governance preset:
   approved `Verb-Noun` name
 - add a parity-verification task using the script-parity checklist
 
+## Start aus dem ausgelieferten Paket / Packaged startup
+
+DE: Übernimm die Beispiele aus dem fertigen Handbuch. Starte das ausgelieferte Paket je unterstützter Umgebung mit frischem Benutzerprofil aus einem anderen Ordner, auch mit Leerzeichen im Pfad. Belege Startordner, aufgelöste Laufzeit, geladene Komponenten, Soll- und Istausgabe, Fehlerkorrektur und Beenden. Ein fehlgeschlagener Start bleibt ein Fehler.
+
+EN: Copy examples from the final manual. In each supported environment launch the delivered package under a fresh user profile from an unrelated working directory, including a path with spaces. Record the resolved runtime, loaded components, expected and actual output, recovery and exit. Failure to start is a failure.
+
 Before continuing, apply the Agent Parity Governance preset:
 
 - add explicit tasks to update every maintained agent surface in the
@@ -56,6 +71,12 @@ Before continuing, apply the Agent Parity Governance preset:
 - add tasks to propagate shared rules into project templates and the
   local constitution mirror
 - add a parity-verification task using the agent-parity checklist
+
+## Befehlsgleichheit nach Installation / Generated command parity
+
+DE: Prüfe nach Installation und Aktualisierung je aktiviertem Agenten den tatsächlich aufgelösten Befehl, Rollen, Vorlagen und Hilfe gegen die freigegebene Quelle. Erfasse fehlende Einträge und veraltete Inhalte getrennt vom Bedarf zur Neugenerierung. Sichere lokale Ergänzungen, prüfe die Vorschau und vergleiche nach genehmigter Neugenerierung erneut. Fehlende Beiträge, nicht ersetzte Platzhalter oder ein ungültiger Skriptpfad im erzeugten Befehl blockieren die Freigabe. Prüfe bei mehreren Quellen die vollständige Zusammensetzung. Erzeuge betroffene Ausgaben aus dieser geprüften Fassung neu.
+
+EN: After installation and update, compare each enabled agent’s resolved command, roles, templates and help with the approved source. Record missing and stale content separately from required regeneration. Preserve local overrides, preview changes and compare again after authorized regeneration. Missing contributions, unresolved placeholders or an invalid script path in a generated command block acceptance. For multiple sources verify the full composition. Regenerate affected outputs from that verified composition.
 
 
 ## User Input

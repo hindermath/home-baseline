@@ -45,6 +45,7 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/presets/autonomous-run-governance/scripts/validate-autonomous-run-state.ps1` | `.specify` |
 | `.specify/presets/autonomous-run-governance/scripts/validate-autonomous-run-state.sh` | `.specify` |
 | `.specify/presets/autonomous-run-governance/tests/fixture-model-runner.ps1` | `.specify` |
+| `.specify/presets/autonomous-run-governance/tests/test_handoff.py` | `.specify` |
 | `.specify/presets/autonomous-run-governance/tests/test-autonomous-evidence-integrity.ps1` | `.specify` |
 | `.specify/presets/autonomous-run-governance/tests/test-autonomous-evidence-integrity.sh` | `.specify` |
 | `.specify/presets/autonomous-run-governance/tests/test-documentation-closeout.ps1` | `.specify` |
@@ -96,6 +97,7 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/presets/intake-sequencing-governance/scripts/validate-intake-series-receipt.ps1` | `.specify` |
 | `.specify/presets/intake-sequencing-governance/scripts/validate-intake-series-receipt.sh` | `.specify` |
 | `.specify/presets/intake-sequencing-governance/scripts/validate-intake-series.py` | `.specify` |
+| `.specify/presets/intake-sequencing-governance/tests/test_handoffs.py` | `.specify` |
 | `.specify/presets/intake-sequencing-governance/tests/test-documentation-closeout.ps1` | `.specify` |
 | `.specify/presets/intake-sequencing-governance/tests/test-home-baseline-field.ps1` | `.specify` |
 | `.specify/presets/intake-sequencing-governance/tests/test-intake-governance-config.ps1` | `.specify` |
@@ -140,6 +142,7 @@ Change their respective canonical source first, then propagate the result.*
 | `.specify/presets/parallel-autonomous-run-governance/tests/test-native-field-preview.ps1` | `.specify` |
 | `.specify/presets/parallel-autonomous-run-governance/tests/test-release-documentation.ps1` | `.specify` |
 | `.specify/presets/parallel-autonomous-run-governance/tests/test-release-status.ps1` | `.specify` |
+| `.specify/presets/parallel-autonomous-run-governance/tests/test-worker-series.ps1` | `.specify` |
 | `.specify/presets/project-statistics-governance/scripts/lib/profile-helpers.ps1` | `.specify` |
 | `.specify/presets/project-statistics-governance/scripts/project-statistics.ps1` | `.specify` |
 | `.specify/presets/project-statistics-governance/scripts/project-statistics.sh` | `.specify` |

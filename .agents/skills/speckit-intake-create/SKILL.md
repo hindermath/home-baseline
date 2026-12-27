@@ -96,6 +96,12 @@ next action. For one `ReadyForReview` target, use
 `$speckit-intake-review <target>`. For a series, use the generated schema-1.1
 Series request. Report the command without executing it.
 
+## Prüfbare Abnahmekriterien / Observable acceptance criteria
+
+DE: Beschreibe je Bedienweg die nötige Laufzeit, Eingaben, Grenzen, beobachtbare Ergebnisse, Fehler und Korrekturschritte. Benenne Übergabeprodukte und prüfbare Abnahmekriterien mit Beispielen. Frage Einheiten, Genauigkeit und Rundung nur bei fachlichem Bedarf ab. Kläre fehlende Kriterien vor Freigabe. Die Vorbereitung mehrerer Lastenhefte erlaubt keinen Umsetzungsstart.
+
+EN: For each interface specify runtime, inputs, boundaries, observable outcomes, errors and recovery steps. Name deliverables and testable acceptance criteria with examples. Ask about units, precision and rounding only when relevant. Clarify missing criteria before approval. Preparing multiple intakes does not authorize implementation.
+
 ## Nutzungshilfe / Reader help
 
 DE: Einen klar begrenzten Arbeitsauftrag mit Herkunft und Änderungsrechten vorbereiten. Diese Command-Erklärung ändert keine Berechtigungen oder Voraussetzungen.

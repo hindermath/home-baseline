@@ -1,5 +1,7 @@
 # home-baseline
 
+## Previous deliveries
+
 Model Routing Governance **0.2.6** and Autonomous Run Governance **0.4.10**:
 this delivery updates the local preset integration and its validated normal
 execution path. [Evidence and limits](docs/maintenance/model-routing-v026-installation.md).
@@ -27,7 +29,31 @@ AI-agent-assisted development workspace. It manages shared scripts, governance,
 Spec Kit presets, documentation rules, and learning material. No prior Spec Kit
 experience is required to start here.
 
-Published governance source versions: Security v0.7.5, Architecture v0.6.6 and Intake Authoring v0.3.14, Review v0.2.9 and Sequencing v0.2.14.
+## Level 0 preset versions
+
+The [default profile](scripts/config/spec-kit-constitution-governance-presets.json) sets the target for new installations. Existing repositories require their own rollout. Check the [release sources](docs/maintenance/preset-source-lock.json) and [installed files](docs/maintenance/preset-installed-lock.json) separately.
+
+| Preset | Version | Priority |
+|---|---|---:|
+| `constitution-governance` | v0.2.0 | 5 |
+| `security-governance` | v0.7.6 | 10 |
+| `secure-development-assurance-governance` | v0.1.12 | 15 |
+| `architecture-governance` | v0.6.6 | 20 |
+| `isaqb-architecture-governance` | v0.2.6 | 30 |
+| `a11y-governance` | v0.4.8 | 40 |
+| `cross-platform-governance` | v0.2.7 | 50 |
+| `agent-parity-governance` | v0.4.7 | 60 |
+| `model-routing-governance` | v0.3.0 | 61 |
+| `intake-authoring-governance` | v0.3.15 | 64 |
+| `intake-review-governance` | v0.2.10 | 65 |
+| `intake-sequencing-governance` | v0.3.0 | 66 |
+| `autonomous-run-governance` | v0.5.0 | 70 |
+| `parallel-autonomous-run-governance` | v0.3.1 | 80 |
+| `project-statistics-governance` | v0.1.6 | 90 |
+
+Local projects without a remote require explicit registration for constitution checks. Local worker series retain one worktree and verify each handoff. Run statistics are optional. A role assignment alone does not demonstrate model access.
+
+### Earlier package references
 
 [Archive compatibility and verified 0.3.14 binding](docs/maintenance/intake-authoring-v0314-rollout-2026-11-13.md).
 Historical Authoring rollout: [bounded v0.3.7 delivery](docs/maintenance/intake-authoring-v037-rollout.md).
@@ -331,7 +357,7 @@ boundaries.
 `fast-mechanical` to a model that the locally installed agent harness actually
 provides. Spec Kit artefacts therefore name roles, not short-lived model IDs.
 
-The optional `model-routing-governance` preset at priority `61` discovers local
+The default profile includes `model-routing-governance`. This preset at priority `61` discovers local
 harness capabilities, for example through Codex or Antigravity. It publishes no
 model inventory and handles no credentials. The concrete choice remains in a
 `machineLocal` configuration on each computer. Unknown or ambiguous mappings
@@ -348,6 +374,11 @@ bash scripts/resolve-model-routing.sh -Action Status -Harness Codex \
 pwsh -NoProfile -File scripts/resolve-model-routing.ps1 `
   -Action Refresh -Harness Codex -RoutingRoot .specify/presets
 ```
+
+In JSON, `accessEvidence.profile` reports profile status and `roleBinding`
+reports role alignment. Even for `Aligned`, `authentication` and `modelAccess`
+remain `NotChecked`. A live model request requires separate permission and may
+consume quota.
 
 The one-command maintenance run performs only the read-only status check after
 toolchain maintenance. Refresh requires current local authority. Autonomous

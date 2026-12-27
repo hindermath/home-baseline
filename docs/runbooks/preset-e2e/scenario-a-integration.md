@@ -39,6 +39,8 @@ Ein erfolgreicher Modellabruf allein genügt nicht. Die frühere Viererserie ble
    Gate und `status` mit dem exakten Verzeichnis aufrufen. `NeedsRemediation`
    ist ein offener Befund. Keine Freigabe aus einem erfolgreichen Skriptstart ableiten.
 7. Erfasse bei Intake Sequencing die Paketversion und die Generatorversion getrennt.
+   Bei 0.3.0 müssen beide 0.3.0 ausweisen. Bei aktivierten Übergaben die Datei
+   und ihren SHA-256-Wert vor dem nächsten Schritt prüfen.
    Für die Dokumentationsversionen 0.2.13 und 0.2.14 ist Generator 0.2.12 beabsichtigt.
    Prüfe mit `tests/test-template-integrity.ps1` im Preset und erhalte historische Belege.
 
@@ -68,7 +70,9 @@ These steps cover the fifteen-preset field test. The earlier four-feature series
    Review delta, image impact and closure independently. Provide one runbook
    per training gate. Run each review and status for the exact directory.
    Keep remediation and human decisions visible.
-7. Capture package and generator separately. Intake Sequencing documentation
+7. Capture package and generator separately. Both must report 0.3.0 for the
+   0.3.0 package. When handoffs are enabled, check the file and its SHA-256
+   before the next step. Intake Sequencing documentation
    releases 0.2.13 and 0.2.14 retain generator 0.2.12. Run the package template
    integrity test and preserve historical receipts.
 

@@ -13,22 +13,23 @@ bash scripts/install-spec-kit-governance-presets.sh [--repo PATH] [--preset-conf
 ```
 
 ```powershell
-pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -Repo PATH -PresetConfig PATH -CheckOnly -Force -WhatIf
+pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 [-Repo PATH] [-PresetConfig PATH] [-CheckOnly | -Force [-WhatIf]]
 ```
 
 ## Beschreibung / Description
 
 Das Werkzeug liest `scripts/config/spec-kit-constitution-governance-presets.json` und
-installiert oder prueft die dort genannten acht Governance-Presets in
+installiert oder prueft die dort genannten 15 Governance-Presets in
 Level-0-, Level-1- und Level-2-Spec-Kit-Repositories.
 Die Skriptlogik enthaelt keine fest eingebauten Preset-Versionen. Neue
-Versionen werden durch Aktualisieren der zentralen Matrix wirksam.
+Versionen gelten bei Neuinstallationen. Prüfe vor einer Neuinstallation mit
+`--force` die vorhandenen Dateien auf lokale Ergänzungen.
 
 *The tool reads `scripts/config/spec-kit-constitution-governance-presets.json` and installs
-the eight listed governance presets in level-0, level-1, and level-2 Spec Kit
+the 15 listed governance presets in level-0, level-1, and level-2 Spec Kit
 repositories. The script logic
-does not hard-code preset versions. New versions become effective by updating
-the central matrix.*
+does not hard-code preset versions. New versions apply to new installations.
+Check for local customizations before reinstalling with `--force`.*
 
 Die Installation ist projektlokal. `.specify/presets/` wird versioniert, waehrend
 `.specify/presets/.cache/` nicht committed wird.
@@ -76,36 +77,49 @@ combined with `--force` / `-Force` or `--dry-run` / `-WhatIf`.*
 
 ## Beispiele / Examples
 
-```bash
-bash scripts/install-spec-kit-governance-presets.sh --dry-run
-bash scripts/install-spec-kit-governance-presets.sh --check-only
-bash scripts/install-spec-kit-governance-presets.sh --repo ~/SecureCaseTrackerProjects/SecureCaseTracker-CSharp
-bash scripts/install-spec-kit-governance-presets.sh --repo ~/SecureCaseTrackerProjects/SecureCaseTracker-CSharp --force
-```
+Starte im Level-0-Quellklon. Prüfe zuerst den Iststand und sieh Dir die
+geplanten Änderungen an. Die Beispiele führen keine Installation aus.
+
+Start in the Level 0 source checkout. Check the installed state, then preview
+the proposed changes. These commands do not install anything.
 
 ```powershell
-pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -WhatIf
+Set-Location -LiteralPath (Join-Path $HOME 'home-baseline-source') -ErrorAction Stop
 pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -CheckOnly
-pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -Repo ~/SecureCaseTrackerProjects/SecureCaseTracker-CSharp
-pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -Repo ~/SecureCaseTrackerProjects/SecureCaseTracker-CSharp -Force
+pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -Force -WhatIf
+```
+
+```bash
+cd "$HOME/home-baseline-source" &&
+  bash scripts/install-spec-kit-governance-presets.sh --check-only
+(cd "$HOME/home-baseline-source" &&
+  bash scripts/install-spec-kit-governance-presets.sh --force --dry-run)
 ```
 
 ## Nachweis / Evidence
 
-Nach der Installation:
+Nach der Installation im Level-0-Quellklon mit PowerShell oder Bash prüfen.
+After installation, run these checks in the Level 0 source checkout with PowerShell or Bash.
 
-```bash
+```text
 specify preset list
 specify preset info security-governance
 specify preset resolve spec-template
+python3 -B scripts/tests/test_spec_kit_agent_surface_parity.py
 ```
 
-*After installation, verify with `specify preset list`, at least one
-`specify preset info`, and a relevant `specify preset resolve` check.*
+Der Matrixcheck vergleicht Registry, ID und Version im Manifest ohne Spec Kit.
+Die Installation benötigt `specify`. Prüfe außerdem die erzeugten Befehle.
+Bei Spec Kit 0.12.11 kann Claude für `specify`, `plan` und `tasks` nur die letzte
+Ergänzung erhalten. Bei fehlenden Beiträgen anhalten und die drei Skills über
+`CommandRegistrar.register_commands` aus den vollständigen Dateien unter
+`.specify/presets/security-governance/.composed/` neu erzeugen. Danach die
+Agentenprüfung wiederholen. Die Paketquellen bleiben unverändert.
 
-DE: Der reine Check-Modus benötigt keine Spec-Kit-CLI. Er prüft neben der
-Registry auch ID und Version im kanonischen `preset.yml`. Installation
-benötigt weiterhin `specify`.
-
-EN: Check-only needs no Spec Kit CLI. It verifies ID and version in canonical
-preset.yml as well as registry metadata. Installation still needs specify.
+The matrix check compares the registry, ID and manifest version without Spec Kit.
+Installation requires `specify`. Also verify generated commands. Spec Kit
+0.12.11 may leave only the final contribution in Claude's `specify`, `plan` and
+`tasks` skills. If contributions are missing, stop and regenerate those skills
+using `CommandRegistrar.register_commands` with the complete files under
+`.specify/presets/security-governance/.composed/`. Repeat the parity check.
+Keep package sources unchanged.

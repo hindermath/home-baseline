@@ -260,9 +260,9 @@ across Spec Kit updates.*
 
 DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
 `constitution-fifteen-governance-presets`. Die 15 Presets enthalten
-`secure-development-assurance-governance` v0.1.11 (Priorität 15),
-`project-statistics-governance` v0.1.5 (90) und
-`constitution-governance` v0.1.5 (5). Die Quellrepos der Klasse
+`secure-development-assurance-governance` v0.1.12 (Priorität 15),
+`project-statistics-governance` v0.1.6 (90) und
+`constitution-governance` v0.2.0 (5). Die Quellrepos der Klasse
 `preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
 eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
 Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
@@ -270,9 +270,9 @@ bleibt maßgeblich. Keine Bewertung von Lernenden durch Statistik.
 
 EN: Level 0 and all canonical Level 1/2 targets use
 `constitution-fifteen-governance-presets`. The 15 presets include
-`secure-development-assurance-governance` v0.1.11 (priority 15),
-`project-statistics-governance` v0.1.5 (90) and
-`constitution-governance` v0.1.5 (5). Source repositories in the
+`secure-development-assurance-governance` v0.1.12 (priority 15),
+`project-statistics-governance` v0.1.6 (90) and
+`constitution-governance` v0.2.0 (5). Source repositories in the
 `preset` class stay excluded. Select a trusted Level 0 source for
 constitution commands on Levels 1/2. Installation does not change a
 constitution or start measurement or rollout. Existing statistics stay

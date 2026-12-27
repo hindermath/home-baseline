@@ -1,10 +1,10 @@
 # Nutzungsleitfaden: project-statistics-governance
 
-<!-- current-package: 0.1.5 -->
+<!-- current-package: 0.1.6 -->
 
-Paketkennung: **v0.1.5**. [Vorbereitung und Veröffentlichungsgrenze](release-0.1.5-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.1.6**. [Vorbereitung und Veröffentlichungsgrenze](release-0.1.6-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.1.5. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.1.6. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.1.2-validation.md).
 
@@ -50,6 +50,17 @@ specify preset resolve project-statistics-contract
 ~~~
 
 Resolve zeigt die ausgewählte Vorlagenquelle; es füllt die Vorlage nicht aus und führt sie nicht aus.
+
+### Optionale Laufstatistik
+
+Führe bei Bedarf eine eigene Liste nach dem
+[Statistikvertrag](../templates/project-statistics-contract.md).
+Beispiel mit zwei gestarteten Features einer Serie. Ein Worker schließt das
+erste nach einer Wiederaufnahme in einer Kampagne ab. Das zweite stoppt
+vor der Ausführung. Zähle zwei Starts, eine Ausführung, einen Abschluss.
+Nur die Ausführung zählt zur Modussumme, hier einmal `parallel`.
+Belasse das zweite Feature bei `started` und `unknown`.
+Die Git-Auswertung läuft unabhängig weiter.
 
 <a id="terms"></a>
 
