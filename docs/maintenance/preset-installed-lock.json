@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "Verified Level 0 installation of the fifteen-preset profile, including three composed commands. No downstream rollout.",
-  "baselineCommit": "511ba8e5c6ef4569a99574e7f6e054f0ef265056",
+  "baselineCommit": "8bbccf16e524fe8055d372ebcdd4f5c25a39d673",
   "hashContract": "sha256-utf8-lf-bom-or-raw-v1",
   "registrySha256": "6ddaae079544cc7e5671b00f2e504c53ab3b4fbd85a0368c488fd605fc8393ef",
   "presets": [
