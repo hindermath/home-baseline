@@ -124,9 +124,9 @@ using `CommandRegistrar.register_commands` with the complete files under
 `.specify/presets/security-governance/.composed/`. Repeat the parity check.
 Keep package sources unchanged.
 
-<a id="pilot-16"></a>
+## Pilot 16
 
-## Optionaler Pilot / Optional pilot
+**Optionales 16er-Profil / Optional 16-preset profile**
 
 Vom Wurzelordner des Level-0-Quellklons aus arbeiten. Benutze eine eigene
 Git-Testkopie im Nachbarordner `pilot`, initialisiert mit Spec Kit 0.12.11,
