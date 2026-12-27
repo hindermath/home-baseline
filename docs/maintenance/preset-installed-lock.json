@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "purpose": "Verified fourteen-preset baseline plus optional Constitution Governance v0.1.4 at priority 5; no Spec Kit execution or model call.",
+  "purpose": "Verified Level 0 installation of the fifteen-preset profile, including three composed commands. No downstream rollout.",
   "baselineCommit": "511ba8e5c6ef4569a99574e7f6e054f0ef265056",
   "hashContract": "sha256-utf8-lf-bom-or-raw-v1",
-  "registrySha256": "4f54084e294f7da3a1757d0a63a085341e3af76275ee14bad8f4cc7a2c6a026c",
+  "registrySha256": "6ddaae079544cc7e5671b00f2e504c53ab3b4fbd85a0368c488fd605fc8393ef",
   "presets": [
     {
       "id": "constitution-governance",
-      "version": "0.1.5",
+      "version": "0.2.0",
       "priority": 5,
       "enabled": true,
-      "manifest_hash": "sha256:c87403197a45600e0e7528047841dab5b6c4f1757c44e8a53bf61bd2a3c5d23f",
+      "manifest_hash": "sha256:24a4130ec48e50f4bfe71288d87f902b80676eb7306e49dd561e025b68178bc0",
       "fileCount": 28,
-      "contentSha256": "7d4108e5aa4d69e6ee2c33d00b29cba468228a28015e050b0272a7cb3b64d64e"
+      "contentSha256": "014b3d54bb9859b36828b8d02a27bfa61d4c506b9394d804fe852109028083ff"
     },
     {
       "id": "security-governance",
-      "version": "0.7.5",
+      "version": "0.7.6",
       "priority": 10,
       "enabled": true,
-      "manifest_hash": "sha256:eba1e48539ff3cbe1d0710bd7db1fdb17d29c18ce63e77edb0c26d556ea5e2aa",
-      "fileCount": 53,
-      "contentSha256": "7931ed8e190aa6d0eadca2477043eab355a15d05fc80a9e5a1bfb08fe77462cd"
+      "manifest_hash": "sha256:c2edcd6504d0359dbfd35b9e9e1c0e05f585da37977cc1940ea9c83f450db438",
+      "fileCount": 55,
+      "contentSha256": "521ecd885c156b34308053256c5182d25e0850df9067887fbef6d70ebd4682fd"
     },
     {
       "id": "secure-development-assurance-governance",
-      "version": "0.1.11",
+      "version": "0.1.12",
       "priority": 15,
       "enabled": true,
-      "manifest_hash": "sha256:4c7fa7287f2ce16ffa549215d2f44465a4a2a4d7d3cbb10cd07c666a8e7c2df4",
-      "fileCount": 48,
-      "contentSha256": "0b5e8def20ba59acd3c61539cc14312bc8793cad761abb20d4117845e2b1f157"
+      "manifest_hash": "sha256:be489d82e7828281e0912bb986751bd42c51b7be6c6eb3f7521f2d2386f00385",
+      "fileCount": 50,
+      "contentSha256": "cd04ca374a267e418da6badba3dd8441956281e0dd7204bd75c4995a5b82aaca"
     },
     {
       "id": "architecture-governance",
@@ -52,93 +52,93 @@
     },
     {
       "id": "a11y-governance",
-      "version": "0.4.7",
+      "version": "0.4.8",
       "priority": 40,
       "enabled": true,
-      "manifest_hash": "sha256:6d95e3a0a7932226030403d23c5a1e61f2864dc66bf42d033a4a8907594e7d2e",
-      "fileCount": 37,
-      "contentSha256": "c11a2391beac698acf297f1217249cefc1a14f48c573646b5deb33c95dc36459"
+      "manifest_hash": "sha256:d8a4e2fe7d0915f2e9ed51ef132c7d371f808507e210ec0224be62d59fe6e7ae",
+      "fileCount": 39,
+      "contentSha256": "29c9ffa84c12a2daf4307fdd590dc2d25d567a440c4841b5c9fe321e189c93d6"
     },
     {
       "id": "cross-platform-governance",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "priority": 50,
       "enabled": true,
-      "manifest_hash": "sha256:0d2ffe805229bfa2c43eefb20531c9da19b978842195e12a9e2c645e106be8e1",
-      "fileCount": 35,
-      "contentSha256": "155c1d96262ee1a967c8a52c00d213b7eedb63234f3be9fb3ca9475450390557"
+      "manifest_hash": "sha256:9b6d7c48489557a322f8c5a281ece88b54e90450344ed01519d9c2016cf1800a",
+      "fileCount": 37,
+      "contentSha256": "f534a97cf4f1c86b8443f620e3ee5ff6fafac3659ad3bb49f81b05ed809bea00"
     },
     {
       "id": "agent-parity-governance",
-      "version": "0.4.6",
+      "version": "0.4.7",
       "priority": 60,
       "enabled": true,
-      "manifest_hash": "sha256:0e8ca0a24c608d7b1131e4ed5e8d78e809b82dca5c0939ba0a5730f033864bde",
-      "fileCount": 33,
-      "contentSha256": "3e8f033001c613cfe0e794b9429a6a0e5ad08be30ebcca5fb75c336b5e360710"
+      "manifest_hash": "sha256:84c76f314f1f386c8fd1d219699246be405059d802e55253f7959a0a7355b84b",
+      "fileCount": 35,
+      "contentSha256": "682b0577cd19ab2cfbeebfde4012511375107c1c2a4bff9713a8770445a024de"
     },
     {
       "id": "model-routing-governance",
-      "version": "0.2.9",
+      "version": "0.3.0",
       "priority": 61,
       "enabled": true,
-      "manifest_hash": "sha256:8fec1a3a8a0b2aec9086b892b34f94da4838d3cfb19e484151bf57dbb77e20d3",
-      "fileCount": 103,
-      "contentSha256": "cfadc03d911d0e64cb20a7313e35c7d94c46f783fe072c33ffc6db7d460557c1"
-    },
-    {
-      "id": "intake-review-governance",
-      "version": "0.2.9",
-      "priority": 65,
-      "enabled": true,
-      "manifest_hash": "sha256:603497ea985004e7a70e1a12118ca7655f2c101ebffc5ed65a1159c6cef649cf",
-      "fileCount": 53,
-      "contentSha256": "6a30b16b4461aaa1b8581d55ef75c4f04e6093bd98028a9ad47361ed028885df"
-    },
-    {
-      "id": "intake-sequencing-governance",
-      "version": "0.2.14",
-      "priority": 66,
-      "enabled": true,
-      "manifest_hash": "sha256:43a09c190106284184e4a4a401674563750ce680355e19177c61f1397f198ada",
-      "fileCount": 67,
-      "contentSha256": "75bb30f02cd6e456b6982aa94ac6c5a96755c0386ed177a318e8bb64518a757c"
-    },
-    {
-      "id": "autonomous-run-governance",
-      "version": "0.4.12",
-      "priority": 70,
-      "enabled": true,
-      "manifest_hash": "sha256:a49da0425f097a0d6cee192add636f60f813cfdf541c82c688e58564a0c7e418",
-      "fileCount": 86,
-      "contentSha256": "309d517ecf26efcd0f1b74d67798c15bbad2e08120c532ef592db315f99ddf52"
-    },
-    {
-      "id": "parallel-autonomous-run-governance",
-      "version": "0.2.13",
-      "priority": 80,
-      "enabled": true,
-      "manifest_hash": "sha256:0b547239bd172f350f160bd0ba6066e393d2f71231253a71c157afd8e8366dd1",
-      "fileCount": 72,
-      "contentSha256": "a0b15e80dd4f972cbef62aeed0eedb600297ce6443ab028d1dae278c20f6ee79"
-    },
-    {
-      "id": "project-statistics-governance",
-      "version": "0.1.5",
-      "priority": 90,
-      "enabled": true,
-      "manifest_hash": "sha256:146039ad8113b8d348acb4197ead383419fd8f2b4db310ccdc8ea3eab4917362",
-      "fileCount": 119,
-      "contentSha256": "8214c306fa5fc61eb97f827b4af62770d7418c29737043ae0bf4a87f134e8335"
+      "manifest_hash": "sha256:3d3c23acc9305199cf206531f469814b395a18057cb3c2b93dd78aa06133576e",
+      "fileCount": 105,
+      "contentSha256": "cc511c4d4067eeaf0a66d849387b9c8ff08cf1351f76aeedb5ddbb7ccda07ad4"
     },
     {
       "id": "intake-authoring-governance",
-      "version": "0.3.14",
+      "version": "0.3.15",
       "priority": 64,
       "enabled": true,
-      "manifest_hash": "sha256:e89f2f318dca50dcaa3261b16516dd1e8c54816f6ee8ba3cda4a350ea6fe447d",
-      "fileCount": 72,
-      "contentSha256": "a63dd143a2383d97207d23dfb0f0db4ef20d5595456483f2effb48d0ec3ce653"
+      "manifest_hash": "sha256:fc910c73b24b4deb6857493f1a7a561466f44feb2edffa29b2b21400b5506d04",
+      "fileCount": 74,
+      "contentSha256": "2ae598d5aa9d68081655982266fa0c5effb21133235027558a475aa91554f923"
+    },
+    {
+      "id": "intake-review-governance",
+      "version": "0.2.10",
+      "priority": 65,
+      "enabled": true,
+      "manifest_hash": "sha256:003e2639d229622ccd09cdb7d5267539c3e66822671908f045170f5f98f1d09b",
+      "fileCount": 55,
+      "contentSha256": "2b949154f2fc4ea959191dda3bacc339689059b1f60bd00ca3fccc6e796c75d8"
+    },
+    {
+      "id": "intake-sequencing-governance",
+      "version": "0.3.0",
+      "priority": 66,
+      "enabled": true,
+      "manifest_hash": "sha256:8f60bd95b80d5bda30fb87299ee9c7a47125b31c0d29c6740aec0c822d60b033",
+      "fileCount": 70,
+      "contentSha256": "935a6e093d9238d6adb16635408db093f87c9dbc561c5b4067548421511e8c27"
+    },
+    {
+      "id": "autonomous-run-governance",
+      "version": "0.5.0",
+      "priority": 70,
+      "enabled": true,
+      "manifest_hash": "sha256:671ddaaa70bb2c4aa6267fb343801749621275e1edcffc94fd20d1a38ea1a4fe",
+      "fileCount": 89,
+      "contentSha256": "d5fb0549b327da569debd99280e03708d20795d8f394e663bb46935f142d64e2"
+    },
+    {
+      "id": "parallel-autonomous-run-governance",
+      "version": "0.3.0",
+      "priority": 80,
+      "enabled": true,
+      "manifest_hash": "sha256:0d33650b4fd997634700d2f5c1bd0247b204ba32c244ee234e5cfbb13e33ecea",
+      "fileCount": 76,
+      "contentSha256": "5003454637ae3e546dcd22f1a15e2fcdcdb770dc086024de2fdbd9f8e43244b3"
+    },
+    {
+      "id": "project-statistics-governance",
+      "version": "0.1.6",
+      "priority": 90,
+      "enabled": true,
+      "manifest_hash": "sha256:7ab98d742864c1e0b4ce11988aa0ba4093413d3b7401a6d341cfbe600f26298e",
+      "fileCount": 121,
+      "contentSha256": "075052004cc8b3698f2bdc7b5aed1524bed7747aed4f263df8630593f357925f"
     }
   ]
 }

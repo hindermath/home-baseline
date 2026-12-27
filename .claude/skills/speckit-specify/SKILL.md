@@ -5,7 +5,7 @@ description: Create or update the feature specification from a natural language 
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: github-spec-kit
-  source: security-governance v0.7.5:speckit.specify.md
+  source: security-governance v0.7.6:speckit.specify.md
 ---
 
 Before continuing, apply the Security Governance preset:
@@ -17,6 +17,9 @@ Before continuing, apply the Security Governance preset:
 - document `N/A` decisions with rationale
 - identify which security evidence artefacts should be created or updated under
   `docs/security/`
+
+DE: Bestimme Zweck und Umfang externer Werkzeuge sowie zulässige Nebenwirkungen. Nutze `toolRunId` im `security-checklist-template` je Versuch.
+EN: Define the purpose and scope of external tools and permitted side effects. Use `toolRunId` in `security-checklist-template` per attempt.
 
 Before continuing, apply the Architecture Governance preset:
 

@@ -42,8 +42,33 @@ Sie verwaltet gemeinsame Skripte, Governance, Spec-Kit-Presets,
 Dokumentationsregeln und Lernmaterialien. Du brauchst keine Spec-Kit-Erfahrung,
 um hier zu beginnen.
 
-Veröffentlichter Governance-Quellenstand: Security v0.7.5, Architecture v0.6.6 sowie
-Intake Authoring v0.3.14, Review v0.2.9 und Sequencing v0.2.14.
+## Preset-Versionen in Level 0 / Level 0 preset versions
+
+Die [Standardmatrix](scripts/config/spec-kit-constitution-governance-presets.json) bestimmt den Stand bei Neuinstallationen. Bestehende Repositories werden gesondert aktualisiert. Prüfe [Quellen und Prüfsummen](docs/maintenance/preset-source-lock.json) und [installierte Dateien](docs/maintenance/preset-installed-lock.json) getrennt.
+
+| Preset | Version | Priorität / Priority |
+|---|---|---:|
+| `constitution-governance` | v0.2.0 | 5 |
+| `security-governance` | v0.7.6 | 10 |
+| `secure-development-assurance-governance` | v0.1.12 | 15 |
+| `architecture-governance` | v0.6.6 | 20 |
+| `isaqb-architecture-governance` | v0.2.6 | 30 |
+| `a11y-governance` | v0.4.8 | 40 |
+| `cross-platform-governance` | v0.2.7 | 50 |
+| `agent-parity-governance` | v0.4.7 | 60 |
+| `model-routing-governance` | v0.3.0 | 61 |
+| `intake-authoring-governance` | v0.3.15 | 64 |
+| `intake-review-governance` | v0.2.10 | 65 |
+| `intake-sequencing-governance` | v0.3.0 | 66 |
+| `autonomous-run-governance` | v0.5.0 | 70 |
+| `parallel-autonomous-run-governance` | v0.3.0 | 80 |
+| `project-statistics-governance` | v0.1.6 | 90 |
+
+Für die Verfassungsprüfung müssen lokale Projekte ohne Remote ausdrücklich registriert sein. In einer lokalen Serie arbeitet ein Worker im selben Arbeitsordner weiter und prüft jede Übergabe. Die Laufstatistik ist optional. Eine zugeordnete Rolle allein belegt keinen Modellzugriff.
+
+[English overview](README.en.md#level-0-preset-versions)
+
+### Frühere Paketstände / Earlier package references
 
 [Archiv-Kompatibilitaet und verifizierte Bindung 0.3.14](docs/maintenance/intake-authoring-v0314-rollout-2026-11-13.md).
 Historischer Authoring-Rollout: [begrenzte v0.3.7-Lieferung](docs/maintenance/intake-authoring-v037-rollout.md).
@@ -366,7 +391,7 @@ Stop-Grenzen.
 das lokal installierte Agentenprogramm tatsächlich anbietet. Fachliche
 Spec-Kit-Artefakte nennen deshalb Rollen, keine vergänglichen Modellnamen.
 
-Das optionale Preset `model-routing-governance` auf Priorität `61` erkennt
+Das Standardprofil enthält `model-routing-governance`. Das Preset auf Priorität `61` erkennt
 lokale Harness-Fähigkeiten, zum Beispiel über Codex oder Antigravity. Es
 veröffentlicht keine Modellliste und übernimmt keine Zugangsdaten. Die konkrete
 Auswahl bleibt als `machineLocal`-Konfiguration auf dem jeweiligen Rechner.
@@ -383,6 +408,11 @@ bash scripts/resolve-model-routing.sh -Action Status -Harness Codex \
 pwsh -NoProfile -File scripts/resolve-model-routing.ps1 `
   -Action Refresh -Harness Codex -RoutingRoot .specify/presets
 ```
+
+Im JSON-Feld `accessEvidence` zeigt `profile` den Profilstatus und
+`roleBinding` die Rollenbindung. Auch bei `Aligned` bleiben `authentication`
+und `modelAccess` auf `NotChecked`. Eine echte Modellanfrage braucht eine
+eigene Freigabe und kann Kontingent verbrauchen.
 
 Der Ein-Kommando-Wartungslauf führt nach der Toolchain-Prüfung nur den
 read-only Status aus. Ein Refresh braucht eine aktuelle lokale Autorisierung.

@@ -20,6 +20,9 @@ Before continuing, apply the Security Governance preset:
 - identify which security evidence artefacts should be created or updated under
   `docs/security/`
 
+DE: Bestimme Zweck und Umfang externer Werkzeuge sowie zulässige Nebenwirkungen. Nutze `toolRunId` im `security-checklist-template` je Versuch.
+EN: Define the purpose and scope of external tools and permitted side effects. Use `toolRunId` in `security-checklist-template` per attempt.
+
 Before continuing, apply the Architecture Governance preset:
 
 - identify whether runtime or hardware constraints affect memory-safe language

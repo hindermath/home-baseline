@@ -1,10 +1,62 @@
 {
   "schema_version": "1.0",
   "presets": {
-    "security-governance": {
-      "version": "0.7.5",
+    "constitution-governance": {
+      "version": "0.2.0",
       "source": "local",
-      "manifest_hash": "sha256:eba1e48539ff3cbe1d0710bd7db1fdb17d29c18ce63e77edb0c26d556ea5e2aa",
+      "manifest_hash": "sha256:24a4130ec48e50f4bfe71288d87f902b80676eb7306e49dd561e025b68178bc0",
+      "enabled": true,
+      "priority": 5,
+      "registered_commands": {
+        "agy": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "claude": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "codex": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "copilot": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "opencode": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ],
+        "zed": [
+          "speckit.constitution-create",
+          "speckit.constitution-review",
+          "speckit.constitution-update",
+          "speckit.constitution-status"
+        ]
+      },
+      "registered_skills": [
+        "speckit-constitution-create",
+        "speckit-constitution-review",
+        "speckit-constitution-update",
+        "speckit-constitution-status"
+      ],
+      "installed_at": "2026-12-27T11:35:14.235672+00:00"
+    },
+    "security-governance": {
+      "version": "0.7.6",
+      "source": "local",
+      "manifest_hash": "sha256:c2edcd6504d0359dbfd35b9e9e1c0e05f585da37977cc1940ea9c83f450db438",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -44,12 +96,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-11-13T09:18:49.082085+00:00"
+      "installed_at": "2026-12-27T11:35:16.155700+00:00"
     },
     "secure-development-assurance-governance": {
-      "version": "0.1.11",
+      "version": "0.1.12",
       "source": "local",
-      "manifest_hash": "sha256:4c7fa7287f2ce16ffa549215d2f44465a4a2a4d7d3cbb10cd07c666a8e7c2df4",
+      "manifest_hash": "sha256:be489d82e7828281e0912bb986751bd42c51b7be6c6eb3f7521f2d2386f00385",
       "enabled": true,
       "priority": 15,
       "registered_commands": {
@@ -82,7 +134,7 @@
         "speckit-secure-development-status",
         "speckit-secure-development-review"
       ],
-      "installed_at": "2026-12-18T14:21:26.211481+00:00"
+      "installed_at": "2026-12-27T11:35:18.184414+00:00"
     },
     "architecture-governance": {
       "version": "0.6.6",
@@ -127,7 +179,7 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-11-13T09:18:52.397294+00:00"
+      "installed_at": "2026-12-27T11:35:20.613369+00:00"
     },
     "isaqb-architecture-governance": {
       "version": "0.2.6",
@@ -172,12 +224,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-11-13T09:18:54.111747+00:00"
+      "installed_at": "2026-12-27T11:35:23.010988+00:00"
     },
     "a11y-governance": {
-      "version": "0.4.7",
+      "version": "0.4.8",
       "source": "local",
-      "manifest_hash": "sha256:6d95e3a0a7932226030403d23c5a1e61f2864dc66bf42d033a4a8907594e7d2e",
+      "manifest_hash": "sha256:d8a4e2fe7d0915f2e9ed51ef132c7d371f808507e210ec0224be62d59fe6e7ae",
       "enabled": true,
       "priority": 40,
       "registered_commands": {
@@ -217,12 +269,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-11-13T09:18:55.786660+00:00"
+      "installed_at": "2026-12-27T11:35:24.962836+00:00"
     },
     "cross-platform-governance": {
-      "version": "0.2.6",
+      "version": "0.2.7",
       "source": "local",
-      "manifest_hash": "sha256:0d2ffe805229bfa2c43eefb20531c9da19b978842195e12a9e2c645e106be8e1",
+      "manifest_hash": "sha256:9b6d7c48489557a322f8c5a281ece88b54e90450344ed01519d9c2016cf1800a",
       "enabled": true,
       "priority": 50,
       "registered_commands": {
@@ -262,12 +314,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-11-13T09:18:57.647775+00:00"
+      "installed_at": "2026-12-27T11:35:27.111934+00:00"
     },
     "agent-parity-governance": {
-      "version": "0.4.6",
+      "version": "0.4.7",
       "source": "local",
-      "manifest_hash": "sha256:0e8ca0a24c608d7b1131e4ed5e8d78e809b82dca5c0939ba0a5730f033864bde",
+      "manifest_hash": "sha256:84c76f314f1f386c8fd1d219699246be405059d802e55253f7959a0a7355b84b",
       "enabled": true,
       "priority": 60,
       "registered_commands": {
@@ -307,12 +359,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-11-13T09:18:59.410419+00:00"
+      "installed_at": "2026-12-27T11:35:29.085909+00:00"
     },
     "model-routing-governance": {
-      "version": "0.2.9",
+      "version": "0.3.0",
       "source": "local",
-      "manifest_hash": "sha256:8fec1a3a8a0b2aec9086b892b34f94da4838d3cfb19e484151bf57dbb77e20d3",
+      "manifest_hash": "sha256:3d3c23acc9305199cf206531f469814b395a18057cb3c2b93dd78aa06133576e",
       "enabled": true,
       "priority": 61,
       "registered_commands": {
@@ -345,12 +397,71 @@
         "speckit-model-routing-status",
         "speckit-model-routing-refresh"
       ],
-      "installed_at": "2026-11-13T09:19:01.028295+00:00"
+      "installed_at": "2026-12-27T11:35:31.070713+00:00"
+    },
+    "intake-authoring-governance": {
+      "version": "0.3.15",
+      "source": "local",
+      "manifest_hash": "sha256:fc910c73b24b4deb6857493f1a7a561466f44feb2edffa29b2b21400b5506d04",
+      "enabled": true,
+      "priority": 64,
+      "registered_commands": {
+        "agy": [
+          "speckit.intake-create",
+          "speckit.intake-read",
+          "speckit.intake-update",
+          "speckit.intake-delete",
+          "speckit.intake-create-status"
+        ],
+        "claude": [
+          "speckit.intake-create",
+          "speckit.intake-read",
+          "speckit.intake-update",
+          "speckit.intake-delete",
+          "speckit.intake-create-status"
+        ],
+        "codex": [
+          "speckit.intake-create",
+          "speckit.intake-read",
+          "speckit.intake-update",
+          "speckit.intake-delete",
+          "speckit.intake-create-status"
+        ],
+        "copilot": [
+          "speckit.intake-create",
+          "speckit.intake-read",
+          "speckit.intake-update",
+          "speckit.intake-delete",
+          "speckit.intake-create-status"
+        ],
+        "opencode": [
+          "speckit.intake-create",
+          "speckit.intake-read",
+          "speckit.intake-update",
+          "speckit.intake-delete",
+          "speckit.intake-create-status"
+        ],
+        "zed": [
+          "speckit.intake-create",
+          "speckit.intake-read",
+          "speckit.intake-update",
+          "speckit.intake-delete",
+          "speckit.intake-create-status"
+        ]
+      },
+      "registered_skills": [
+        "speckit-intake-create",
+        "speckit-intake-read",
+        "speckit-intake-update",
+        "speckit-intake-delete",
+        "speckit-intake-create-status"
+      ],
+      "installed_at": "2026-12-27T11:35:33.092622+00:00"
     },
     "intake-review-governance": {
-      "version": "0.2.9",
+      "version": "0.2.10",
       "source": "local",
-      "manifest_hash": "sha256:603497ea985004e7a70e1a12118ca7655f2c101ebffc5ed65a1159c6cef649cf",
+      "manifest_hash": "sha256:003e2639d229622ccd09cdb7d5267539c3e66822671908f045170f5f98f1d09b",
       "enabled": true,
       "priority": 65,
       "registered_commands": {
@@ -390,12 +501,12 @@
         "speckit-intake-repair",
         "speckit-intake-review-status"
       ],
-      "installed_at": "2026-11-13T09:19:04.152786+00:00"
+      "installed_at": "2026-12-27T11:35:35.198720+00:00"
     },
     "intake-sequencing-governance": {
-      "version": "0.2.14",
+      "version": "0.3.0",
       "source": "local",
-      "manifest_hash": "sha256:43a09c190106284184e4a4a401674563750ce680355e19177c61f1397f198ada",
+      "manifest_hash": "sha256:8f60bd95b80d5bda30fb87299ee9c7a47125b31c0d29c6740aec0c822d60b033",
       "enabled": true,
       "priority": 66,
       "registered_commands": {
@@ -456,12 +567,12 @@
         "speckit-intake-series-status",
         "speckit-intake-series-next"
       ],
-      "installed_at": "2026-11-13T09:19:05.770212+00:00"
+      "installed_at": "2026-12-27T11:35:37.140609+00:00"
     },
     "autonomous-run-governance": {
-      "version": "0.4.12",
+      "version": "0.5.0",
       "source": "local",
-      "manifest_hash": "sha256:a49da0425f097a0d6cee192add636f60f813cfdf541c82c688e58564a0c7e418",
+      "manifest_hash": "sha256:671ddaaa70bb2c4aa6267fb343801749621275e1edcffc94fd20d1a38ea1a4fe",
       "enabled": true,
       "priority": 70,
       "registered_commands": {
@@ -515,12 +626,12 @@
         "speckit-autonomous-stop",
         "speckit-autonomous-resume"
       ],
-      "installed_at": "2026-11-13T09:19:07.426413+00:00"
+      "installed_at": "2026-12-27T11:35:39.235258+00:00"
     },
     "parallel-autonomous-run-governance": {
-      "version": "0.2.13",
+      "version": "0.3.0",
       "source": "local",
-      "manifest_hash": "sha256:0b547239bd172f350f160bd0ba6066e393d2f71231253a71c157afd8e8366dd1",
+      "manifest_hash": "sha256:0d33650b4fd997634700d2f5c1bd0247b204ba32c244ee234e5cfbb13e33ecea",
       "enabled": true,
       "priority": 80,
       "registered_commands": {
@@ -574,12 +685,12 @@
         "speckit-parallel-autonomous-resume",
         "speckit-parallel-autonomous-consolidate"
       ],
-      "installed_at": "2026-11-13T09:19:09.062266+00:00"
+      "installed_at": "2026-12-27T11:35:41.158464+00:00"
     },
     "project-statistics-governance": {
-      "version": "0.1.5",
+      "version": "0.1.6",
       "source": "local",
-      "manifest_hash": "sha256:146039ad8113b8d348acb4197ead383419fd8f2b4db310ccdc8ea3eab4917362",
+      "manifest_hash": "sha256:7ab98d742864c1e0b4ce11988aa0ba4093413d3b7401a6d341cfbe600f26298e",
       "enabled": true,
       "priority": 90,
       "registered_commands": {
@@ -619,118 +730,7 @@
         "speckit-statistics-status",
         "speckit-statistics-update"
       ],
-      "installed_at": "2026-12-18T14:21:26.253937+00:00"
-    },
-    "intake-authoring-governance": {
-      "version": "0.3.14",
-      "source": "local",
-      "manifest_hash": "sha256:e89f2f318dca50dcaa3261b16516dd1e8c54816f6ee8ba3cda4a350ea6fe447d",
-      "enabled": true,
-      "priority": 64,
-      "registered_commands": {
-        "agy": [
-          "speckit.intake-create",
-          "speckit.intake-read",
-          "speckit.intake-update",
-          "speckit.intake-delete",
-          "speckit.intake-create-status"
-        ],
-        "claude": [
-          "speckit.intake-create",
-          "speckit.intake-read",
-          "speckit.intake-update",
-          "speckit.intake-delete",
-          "speckit.intake-create-status"
-        ],
-        "codex": [
-          "speckit.intake-create",
-          "speckit.intake-read",
-          "speckit.intake-update",
-          "speckit.intake-delete",
-          "speckit.intake-create-status"
-        ],
-        "copilot": [
-          "speckit.intake-create",
-          "speckit.intake-read",
-          "speckit.intake-update",
-          "speckit.intake-delete",
-          "speckit.intake-create-status"
-        ],
-        "opencode": [
-          "speckit.intake-create",
-          "speckit.intake-read",
-          "speckit.intake-update",
-          "speckit.intake-delete",
-          "speckit.intake-create-status"
-        ],
-        "zed": [
-          "speckit.intake-create",
-          "speckit.intake-read",
-          "speckit.intake-update",
-          "speckit.intake-delete",
-          "speckit.intake-create-status"
-        ]
-      },
-      "registered_skills": [
-        "speckit-intake-create",
-        "speckit-intake-read",
-        "speckit-intake-update",
-        "speckit-intake-delete",
-        "speckit-intake-create-status"
-      ],
-      "installed_at": "2026-11-13T13:38:44.688620+00:00"
-    },
-    "constitution-governance": {
-      "version": "0.1.5",
-      "source": "local",
-      "manifest_hash": "sha256:c87403197a45600e0e7528047841dab5b6c4f1757c44e8a53bf61bd2a3c5d23f",
-      "enabled": true,
-      "priority": 5,
-      "registered_commands": {
-        "agy": [
-          "speckit.constitution-create",
-          "speckit.constitution-review",
-          "speckit.constitution-update",
-          "speckit.constitution-status"
-        ],
-        "claude": [
-          "speckit.constitution-create",
-          "speckit.constitution-review",
-          "speckit.constitution-update",
-          "speckit.constitution-status"
-        ],
-        "codex": [
-          "speckit.constitution-create",
-          "speckit.constitution-review",
-          "speckit.constitution-update",
-          "speckit.constitution-status"
-        ],
-        "copilot": [
-          "speckit.constitution-create",
-          "speckit.constitution-review",
-          "speckit.constitution-update",
-          "speckit.constitution-status"
-        ],
-        "opencode": [
-          "speckit.constitution-create",
-          "speckit.constitution-review",
-          "speckit.constitution-update",
-          "speckit.constitution-status"
-        ],
-        "zed": [
-          "speckit.constitution-create",
-          "speckit.constitution-review",
-          "speckit.constitution-update",
-          "speckit.constitution-status"
-        ]
-      },
-      "registered_skills": [
-        "speckit-constitution-create",
-        "speckit-constitution-review",
-        "speckit-constitution-update",
-        "speckit-constitution-status"
-      ],
-      "installed_at": "2026-12-18T17:31:24.194109+00:00"
+      "installed_at": "2026-12-27T11:35:43.083600+00:00"
     }
   }
 }

@@ -1,10 +1,10 @@
 # Nutzungsleitfaden: intake-review-governance
 
-<!-- current-package: 0.2.9 -->
+<!-- current-package: 0.2.10 -->
 
-Paketkennung: **v0.2.9**. [Vorbereitung und Veröffentlichungsgrenze](release-0.2.9-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.2.10**. [Vorbereitung und Veröffentlichungsgrenze](release-0.2.10-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.2.9. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.2.10. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.6-validation.md).
 
@@ -104,3 +104,9 @@ Diese Namen bezeichnen verfügbare Starter; sie sind kein Auftrag, jede Datei an
 - [Manifest und Voraussetzungen](../preset.yml)
 - [Stabiler Command-Rollenvertrag](../model-routing.json)
 - [Dokumentationsumfang, Sichtung und Prüfgrenzen](documentation-closeout.md)
+
+## Konsistenz zwischen Schnittstellen
+
+Vergleiche pro Anforderung die Voraussetzungen, Grenzwerte, erwarteten Ergebnisse und Korrekturschritte aller betroffenen Schnittstellen. Belege Widersprüche mit beiden Fundstellen. Fehlt ein prüfbares Abnahmekriterium oder ist ein Unterschied ungeklärt, fordere eine fachliche Entscheidung an. Lege keine Regel selbst fest.
+
+Anforderung · Schnittstelle · Eingabe · Soll · Fehler · Wiederholung · Fundstellen · Entscheidung. Schließt ein Weg die Grenze ein und der andere sie aus, ist vor der Freigabe zu klären, ob der Unterschied gewollt ist.

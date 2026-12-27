@@ -131,7 +131,8 @@ try {
         '.github/copilot-instructions.md', '.github/agents/copilot-instructions.md',
         'scripts/templates/AGENTS.md.tmpl', 'scripts/templates/CLAUDE.md.tmpl',
         'scripts/templates/GEMINI.md.tmpl', 'scripts/templates/copilot-instructions.tmpl',
-        'scripts/templates/speckit-workflow-section.md')) {
+        'scripts/templates/agent-guidance.md.tmpl', 'scripts/templates/speckit-workflow-section.md',
+        'docs/maintenance/agent-guidance-reference.md', 'docs/maintenance/agent-guidance-harness-notes.md')) {
         Assert-CurrentPresetNarrative -Text (Get-Content (Join-Path $repo $path) -Raw)
     }
     foreach ($badText in @('Intake Authoring v0.3.5', 'Intake Review v0.2.3',
@@ -141,7 +142,31 @@ try {
         try { Assert-CurrentPresetNarrative -Text $badText } catch { $rejected = $true }
         if (-not $rejected) { throw 'Obsolete narrative negative fixture accepted' }
     }
-    Write-Output 'PASS current normative narrative: ten surfaces and five negative fixtures'
+    # DE: Gleiche Versionen verschiedener Presets nur anhand ihrer ID zuordnen.
+    # EN: Match by ID because different presets can share a version number.
+    $currentMatrix = Get-Content (Join-Path $repo 'scripts/config/spec-kit-constitution-governance-presets.json') -Raw | ConvertFrom-Json
+    $workflow = Get-Content (Join-Path $repo 'scripts/templates/speckit-workflow-section.md') -Raw
+    foreach ($pin in $currentMatrix.presets) {
+        $row = '^\| `' + [regex]::Escape($pin.id) + '` \| [^|\r\n]+ \| `' +
+            [regex]::Escape($pin.version) + '` \| `' + $pin.priority + '` \|\r?$'
+        if ([regex]::Matches($workflow, $row, 'Multiline').Count -ne 2) {
+            throw "Expected matching German and English workflow rows for $($pin.id)"
+        }
+    }
+    foreach ($path in @('AGENTS.md', 'CLAUDE.md', 'GEMINI.md',
+        '.github/copilot-instructions.md', '.github/agents/copilot-instructions.md',
+        'scripts/templates/agent-guidance.md.tmpl', 'docs/maintenance/agent-guidance-reference.md')) {
+        $guidance = Get-Content (Join-Path $repo $path) -Raw
+        foreach ($pin in $currentMatrix.presets) {
+            if ($pin.id -cnotin @('secure-development-assurance-governance','project-statistics-governance','constitution-governance')) { continue }
+            $reference = [regex]::Escape(('`{0}` {1} (' -f $pin.id, $pin.version)) +
+                '(?:(?:Priorität|priority) )?' + $pin.priority + '\)'
+            if ([regex]::Matches($guidance, $reference).Count -ne 2) {
+                throw "Expected matching German and English guidance for $($pin.id) in $path"
+            }
+        }
+    }
+    Write-Output 'PASS current normative narrative: thirteen surfaces, five negative fixtures and bilingual profile pins'
     $reviewPath = Join-Path $repo 'docs/maintenance/governance-review-register.json'
     $review = Get-Content $reviewPath -Raw | ConvertFrom-Json -AsHashtable
     Assert-GovernanceReviewContract -Record $review
@@ -195,12 +220,12 @@ try {
         (ConvertTo-Json -InputObject @($statisticsMatrix.presets[0..12]) -Depth 10 -Compress) -cne
         (ConvertTo-Json -InputObject @($assuranceMatrix.presets) -Depth 10 -Compress)) { throw 'Statistics profile changed the thirteen-preset base.' }
     $statisticsPreset = $statisticsMatrix.presets[13]
-    if ($statisticsPreset.id -cne 'project-statistics-governance' -or $statisticsPreset.version -cne 'v0.1.5' -or $statisticsPreset.priority -ne 90) { throw 'Unexpected statistics pilot version or priority.' }
+    if ($statisticsPreset.id -cne 'project-statistics-governance' -or $statisticsPreset.version -cne 'v0.1.6' -or $statisticsPreset.priority -ne 90) { throw 'Unexpected statistics pilot version or priority.' }
     if (@($constitutionMatrix.presets).Count -ne 15 -or
         (ConvertTo-Json -InputObject @($constitutionMatrix.presets[1..14]) -Depth 10 -Compress) -cne
         (ConvertTo-Json -InputObject @($statisticsMatrix.presets) -Depth 10 -Compress)) { throw 'Constitution profile changed the fourteen-preset base.' }
     $constitutionPreset = $constitutionMatrix.presets[0]
-    if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.1.5' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
+    if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.2.0' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
     $packages = @{}
     if (@($lock.presets).Count -ne 15) { throw 'Expected exactly 15 source bindings, including the constitution preset.' }
     foreach ($preset in $lock.presets) {

@@ -236,6 +236,7 @@
 
 | 2026-12-06 | Feature 033: Lokale ARM64-Baseline / Local ARM64 baseline | N/A | N/A | N/A | UpdateRequired: Lokaler Dokumentationsabschluss mit 6/6 Aufgaben und neun validierten Phasen. Übernahme offen, Übergabe gesperrt und Position 8 Blocked. Keine Commit- oder Laufzeitänderung. [Abschlussbericht / Completion report](../specs/033-absdd-arm64-baseline/completion-report.md). / Local documentary closeout; baseline adoption pending, handoff held and position 8 blocked. |
 | 2026-12-07 | Gemeinsame Spec-Kit-Statistik: Dezemberprüfung / Joint statistics December review | N/A | N/A | N/A | GeneratedUpdate: AOC 005 manuell abgeschlossen und Home Baseline 033 als autonom seriell abgeschlossene Dokumentbewertung registriert; TinyCalc 007 nur gestartet, Feature 030 technisch unbelegt. Gemeinsame CI-Erhebung, gepaarte Tabellen und Profilimport nach technischen Gates. [Prüfnachweis / Evidence](maintenance/spec-kit-statistics-review-2026-12-07.md). / Evidence-bound decisions; no runtime adoption or new product acceptance. |
+| 2026-12-27 | Level 0 · 15 Presets / 15 presets | N/A | N/A | N/A | [UpdateRequired](documentation-impact/level0-preset-refresh-20261227.json) · 13 neue Versionen, unveränderte Prioritäten, fünf Agentenoberflächen geprüft. / 13 new versions, unchanged priorities, five agent surfaces checked. |
 
 ## Gesamtstand des Repositories / Repository Snapshot
 

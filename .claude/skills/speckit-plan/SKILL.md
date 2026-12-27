@@ -5,7 +5,7 @@ description: Execute the implementation planning workflow using the plan templat
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: github-spec-kit
-  source: security-governance v0.7.5:speckit.plan.md
+  source: security-governance v0.7.6:speckit.plan.md
 ---
 
 Before continuing, apply the Security Governance preset:
@@ -14,6 +14,9 @@ Before continuing, apply the Security Governance preset:
 - plan explicit secure-development verification work
 - plan dependency and supply-chain evidence updates where relevant
 - surface security review checkpoints instead of leaving them implicit
+
+DE: Plane Nachweise für Hilfsprozesse, Profile und erlaubte Verbindungen vor dem Lauf. Nutze `toolRunId` im `security-checklist-template` je Versuch.
+EN: Plan evidence for helpers, profiles and allowed connections before execution. Use `toolRunId` in `security-checklist-template` per attempt.
 
 Before continuing, apply the Architecture Governance preset:
 
@@ -115,7 +118,6 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Evaluate gates (ERROR if violations unjustified)
    - Phase 0: Generate research.md (resolve all NEEDS CLARIFICATION)
    - Phase 1: Generate data-model.md, contracts/, quickstart.md
-   - Phase 1: Update agent context by running the agent script
    - Re-evaluate Constitution Check post-design
 
 ## Mandatory Post-Execution Hooks
@@ -154,7 +156,7 @@ Check if `.specify/extensions.yml` exists in the project root.
 
 ## Completion Report
 
-Command ends after Phase 2 planning. Report branch, IMPL_PLAN path, and generated artifacts.
+Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated artifacts.
 
 ## Phases
 

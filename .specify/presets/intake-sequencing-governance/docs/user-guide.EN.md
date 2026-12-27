@@ -1,8 +1,8 @@
 # User guide: intake-sequencing-governance
 
-<!-- current-package: 0.2.14 -->
+<!-- current-package: 0.3.0 -->
 
-Package identity: **v0.2.14**. [Preparation and publication boundary](release-0.2.14-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+Package identity: **v0.3.0**. [Preparation and publication boundary](release-0.3.0-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.10-validation.md).
 
@@ -108,3 +108,24 @@ These names identify available starters; they are not an instruction to create e
 - [Manifest and prerequisites](../preset.yml)
 - [Stable command-role contract](../model-routing.json)
 - [Documentation scope, review and test limits](documentation-closeout.md)
+
+## Verified predecessor outputs
+
+Before every transition and after interruptions revalidate approved order, binding predecessors and outputs. Set requireHandoffs to true in the manifest for verified handoffs. Bind a distinct output per completed target using repository-relative handoffPath and handoffSha256 over raw bytes. Stop on ISG010. Showing the next eligible target never authorizes starting it.
+
+Task · repository · feature · attempt · input revision · tools used · output · digest. Legacy manifests default to false. Supplied pairs are always validated. Seek renewed approval after changes and preserve earlier attempts separately. Archived validation checks handoff structure only.
+
+DE: Für bestehende Serien erst alle abgeschlossenen Ergebnisse prüfen und binden, dann den Pflichtmodus und die geänderte Fassung freigeben. Ein Hashvergleich belegt die Dateigleichheit. Die fachliche Freigabe und die Bindung der Manifestfassung sind getrennt zu prüfen.
+
+EN: For existing series verify and bind every completed output before approving the new revision with required handoffs. Hashes establish file equality. Verify domain approval and the approved manifest revision separately.
+
+```json
+{
+  "handoffPath": "outputs/import.csv",
+  "handoffSha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+}
+```
+
+DE: Beispiel für die drei Bytes `abc` ohne Zeilenende. Die beiden Felder stehen am abgeschlossenen Ziel, `requireHandoffs` am Manifest.
+
+EN: Example for the three bytes `abc` without a newline. Both fields belong to the completed target, `requireHandoffs` to the manifest.
