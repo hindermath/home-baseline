@@ -226,11 +226,15 @@ EN: Follow the stated prerequisites for each workflow below.
 ## Hinweise zur Lernenden- und A11Y-Basis / Notes on the Learner and A11Y Baseline
 
 - Verbindliche Zielgruppen ab dem ersten Ausbildungsjahr sind
-  Fachinformatiker*innen, IT-System-Elektroniker*innen, Kaufleute für
+  Fachinformatiker*innen (Anwendungsentwicklung, Systemintegration,
+  Daten- und Prozessanalyse, Digitale Vernetzung), IT-System-Elektroniker*innen, Kaufleute für
   IT-System-Management und Kaufleute für Digitalisierungsmanagement.
 - Lern-, Bedien-, Governance- und Spec-Kit-Inhalte stehen auf Deutsch zuerst
   und Englisch danach, verwenden ungefähr CEFR B2 und erklären Fachbegriffe
   beim ersten Auftreten.
+- Halte lange README- und Anleitungstexte in gegenseitig verlinkten DE/EN-Dateien
+  synchron. Gleiche Beispiele, Startordner, Versionen und Abhängigkeiten mit
+  den beteiligten Presets auf Windows, macOS und Linux ab.
 - Spec-Kit-Erfahrung wird nicht vorausgesetzt. Befehle, Artefakte, Zustände und
   Übergänge werden beim ersten Gebrauch verständlich eingeführt.
 - Abhängigkeiten, Zustände und Entscheidungen erhalten eine vollständige
@@ -240,13 +244,16 @@ EN: Follow the stated prerequisites for each workflow below.
   verbindliche Prüfbasis, soweit die Kriterien auf das Artefakt anwendbar sind.
 
 *The binding audience starts in the first training year and includes IT
-specialist apprentices, IT systems electronics technician apprentices, and
-both IT management occupations. Learner, usage, governance, and Spec Kit
+specialists (application development, systems integration, data and process
+analysis, digital networking), IT systems electronics technicians, IT systems
+management and digitalisation management trainees. Learner, usage, governance, and Spec Kit
 content is German-first/English-second at about CEFR B2, explains technical
 terms at first use, assumes no prior Spec Kit experience, and never relies on
 visual-only dependency, state, or decision information. `Programmierung
 #include<everyone>` and WCAG 2.2 Level AA are the review baseline wherever
-applicable.*
+applicable. Keep long READMEs and guides in linked, equivalent DE/EN files.
+Check examples, starting folders, versions and dependencies across related
+presets on Windows, macOS and Linux.*
 <!-- learner-a11y-baseline:end -->
 
 <!-- SPECKIT START -->

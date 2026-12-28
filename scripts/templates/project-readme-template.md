@@ -54,14 +54,16 @@ Alle nutzerseitigen Artefakte werden textorientiert gepflegt und sollen mit Tast
 ## Für Auszubildende / For IT Apprentices
 
 Dieses Projekt richtet sich ab dem ersten Ausbildungsjahr an
-Fachinformatiker*innen, IT-System-Elektroniker*innen, Kaufleute für
+Fachinformatiker*innen (Anwendungsentwicklung, Systemintegration,
+Daten- und Prozessanalyse, Digitale Vernetzung), IT-System-Elektroniker*innen, Kaufleute für
 IT-System-Management und Kaufleute für Digitalisierungsmanagement. Fachbegriffe
 werden beim ersten Auftreten erklärt; Spec-Kit-Erfahrung wird nicht
 vorausgesetzt. Abhängigkeiten, Zustände und Entscheidungen bleiben auch ohne
 visuelle Darstellung verständlich.
 
-*This project targets IT specialist apprentices, IT systems electronics
-technician apprentices, and both IT management occupations from their first
+*This project targets IT specialists (application development, systems integration,
+data and process analysis, digital networking), IT systems electronics technicians,
+IT systems management and digitalisation management trainees from their first
 training year. Technical terms are explained at first use; no prior Spec Kit
 experience is assumed. Dependencies, states, and decisions remain
 understandable without a visual-only representation.*
@@ -86,13 +88,26 @@ Nutze deine KI-Agenten direkt im Terminal, wenn du feststeckst:
 ---
 
 ## Dokumentation / Documentation
-- [CONSTITUTION.md](./constitution.md) — Die Regeln unseres Workspaces.
-- [STATS.md](./STATS.md) — Statistiken über dieses Projekt.
-- [docs/secure-development/](./docs/secure-development/) — Wiederverwendbare sichere-Entwicklung-Basis inkl. mitgeltender Dokumente und Verzahnungsdatei zu Checklisten und Spec-Kit-Presets. Die RL-SE-/Checklist-Selbstpruefung gilt unabhaengig von MSL; MSL-Status bleibt ein Pruefpunkt.
-- [.specify/presets/](./.specify/presets/) — Projektlokal installierte Spec-Kit-Governance-Presets, falls dieses Level-2-Projekt mit der zentralen Preset-Matrix vorbereitet wurde.
-- [docs/security/gsdb-self-assessment.md](./docs/security/gsdb-self-assessment.md) — GSDB-Preflight-Bericht, falls mit `check-gsdb-self-assessment.*` erzeugt.
-- [Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md](./Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md) — Intake fuer einen spaeter manuell gestarteten Spec-Kit-Lauf zur intensiven GSDB-Pruefung, falls vorhanden.
-- [Lastenheft_Abarbeitungsreihenfolge.md](./Lastenheft_Abarbeitungsreihenfolge.md) — Sichtbare Reihenfolge der `Lastenheft*.md`-Dateien fuer spaetere Spec-Kit-Laeufe, falls vorhanden.
+Die Pfade beginnen im Hauptordner des erstellten Projekts. Prüfe mit
+`specify preset list`, welche Presets installiert sind. Einige Dateien entstehen
+erst nach einer Prüfung. Kennzeichne fehlende Nachweise als offen.
+
+Paths start at the root of the generated project. Use `specify preset list`
+to check installed presets. Some files appear only after a check. Mark
+missing evidence as open.
+
+- `constitution.md` – Projektregeln / Project rules
+- `STATS.md` – Projektstatistik, falls eingerichtet / Project statistics if configured
+- `docs/secure-development/` – Regeln für sichere Entwicklung und Checklisten.
+  Die Selbstprüfung gilt auch unabhängig von der Wahl der Programmiersprache.
+  / Secure development guidance and checklists. The self-check applies
+  regardless of the programming language.
+- `.specify/presets/` – Installierte Presets / Installed presets
+- `docs/security/gsdb-self-assessment.md` – Ergebnis der Vorprüfung mit
+  `check-gsdb-self-assessment.*` / Preflight result from that tool
+- `Lastenheft_GSDB-Spec-Kit-Intensivpruefung.md` – Auftrag für die manuelle
+  Folgeprüfung / Request for the manual follow-up review
+- `Lastenheft_Abarbeitungsreihenfolge.md` – Reihenfolge der Aufträge / Order of work
 
 ---
 

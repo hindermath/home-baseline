@@ -109,6 +109,28 @@ semantically equivalent and link to each other. Repository homogeneity checks
 must recognize declared language pairs; otherwise record a tooling follow-up
 instead of duplicating both languages inside every partner file.*
 
+## Preset-Dokumentation für Lernende / Preset documentation for learners
+
+Diese Regel gilt für die Preset-Familie auf Windows, macOS und Linux.
+Sie richtet sich ab dem ersten Ausbildungsjahr an alle vier IHK-IT-Berufe,
+also an Fachinformatiker*innen (Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse, Digitale Vernetzung), IT-System-Elektroniker*innen, Kaufleute für IT-System-Management und Kaufleute für Digitalisierungsmanagement.
+
+1. Beginne mit einer Aufgabe aus der Praxis. Erkläre Fachbegriffe beim ersten Gebrauch. Setze keine Erfahrung mit Spec Kit voraus. Schreibe auf CEFR B2.
+2. Stelle Deutsch vor Englisch. Teile lange Texte in verlinkte Sprachfassungen auf. Halte Aufgaben, Beispiele, Grenzen und Fehlerhilfe in beiden Sprachen gleich.
+3. Nenne den Startordner, die Voraussetzungen und die passende Shell. Trenne Terminalbefehle von Eingaben für den KI-Assistenten. Zeige das erwartete Ergebnis und einen sicheren nächsten Schritt bei Fehlern.
+4. Vergleiche README, Anleitungen, Paketbeschreibung und Beispiele mit den tatsächlich angebotenen Befehlen. Prüfe bei mehreren Presets auch Abhängigkeiten und Reihenfolge. Unterscheide Quellversion, Projektprofil und installierten Stand. Kennzeichne ältere Nachweise mit ihrer Version.
+5. Prüfe die anwendbaren Kriterien der [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/). Verwende klare Überschriften, verständliche Linktexte und gleichwertige Textalternativen. Prüfe Tastatur und Lesereihenfolge in der angezeigten Fassung. Halte geprüfte und offene Punkte getrennt fest.
+
+This rule covers the preset family on Windows, macOS and Linux.
+It applies from the first year of training in all four IHK IT occupations,
+including IT specialists (application development, systems integration, data and process analysis, digital networking), IT systems electronics technicians, IT systems management trainees and digitalisation management trainees.
+
+1. Start with a practical task. Explain terms at first use. Assume no knowledge of Spec Kit. Write at CEFR B2.
+2. Put German first and English second. Split long texts into linked language editions. Keep tasks, examples, limits and troubleshooting equivalent.
+3. State the starting folder, requirements and shell. Separate terminal commands from AI assistant prompts. Show the expected result and a safe next step on failure.
+4. Check the README, guides, package description and examples against available commands. For multiple presets, check dependencies and order too. Distinguish source version, project profile and installed version. Label earlier evidence by version.
+5. Check applicable WCAG 2.2 Level AA criteria. Use clear headings, descriptive links and equivalent text alternatives. Check keyboard navigation and reading order in the rendered document. Record tested and outstanding items separately.
+
 ## Source und Distribution / Source and Distribution
 
 Jedes Repository benennt seine eigene kanonische Quelle und den zugehörigen
