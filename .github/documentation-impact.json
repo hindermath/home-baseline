@@ -55,7 +55,7 @@
       "criticality": "Usage",
       "reevaluationTrigger": "A command, version, learner requirement or supported platform changes.",
       "planningReview": "Compare the audience, learning goals and accessibility rules with the templates and agent instructions.",
-      "finalReview": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
+      "finalReview": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS. Refreshed the tracked statistics block from the reviewed source commit and compared it with the renderer preview.",
       "affectedDocuments": [
         ".github/agents/copilot-instructions.md",
         ".github/copilot-instructions.md",
@@ -98,7 +98,8 @@
       ],
       "validationResults": [
         "PASS macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template.",
-        "PASS Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS."
+        "PASS Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
+        "PASS Statistics block matches the dry run for b2fcc3c562ec"
       ],
       "exampleVerification": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
       "languageParity": "German and English cover the same audience and steps. Manual accessibility verification remains open.",
@@ -170,5 +171,5 @@
     "scripts/templates/copilot-instructions.tmpl",
     "scripts/templates/project-readme-template.md"
   ],
-  "changeSetSha256": "7425601ed6d088758ea6615c2b4ee0f0fb15a38d6b50474e3fe8d72f7427763f"
+  "changeSetSha256": "acf8ae9a8d89a3710023dd828a5cf6f1682e9b0db2d31d793eeb12f216b43877"
 }
