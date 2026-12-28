@@ -2,6 +2,38 @@
 
 [Deutsche Fassung](getting-started.md)
 
+## Choose a project for your first exercise
+
+Level 0 supplies common tools. Level 1 groups projects in a workspace such as
+`RiderProjects`. Level 2 is where you solve a specific problem. For example,
+the rules for sharing scripts belong here. The meaning of a spreadsheet
+formula belongs in TinyCalc.
+
+Open the project README for the required tools and start folder. Git and a
+terminal are enough to check your location in an existing checkout. Enter
+`git rev-parse --show-toplevel` in PowerShell 7 or Bash. Compare the path
+with the intended project. If Git cannot find a repository, open the
+project folder first. Avoid creating a new repository just to fix the path.
+
+- [TinyPl0](https://github.com/hindermath/TinyPl0) – Program flow and conditions
+- [TinyCalc](https://github.com/hindermath/TinyCalc) – Spreadsheet
+- [TuiVision](https://github.com/hindermath/TuiVision) – Text windows and keyboard input
+- [Show-CommandTui400](https://github.com/hindermath/Show-CommandTui400) – PowerShell module and session
+- [InventarWorkerService](https://github.com/hindermath/InventarWorkerService) – Inventory data and field names
+- [agent-operations-cockpit](https://github.com/hindermath/agent-operations-cockpit) – Permissions and input errors
+- [absdd-image-sandbox](https://github.com/hindermath/absdd-image-sandbox) – Host and container
+
+### Choose a question from your training
+
+- IT specialists in application development can trace a PL/0 condition. In systems integration, check the PowerShell module requirements.
+- For data and process analysis, follow an inventory field. In digital networking, explain how a container and its host work together.
+- IT systems electronics technicians can compare terminal sizes. IT systems management trainees can describe what a customer needs for a support request.
+- In digitalisation management, describe how to replace a manual calculation with a spreadsheet formula.
+
+If you only want a project exercise, continue in that repository. The setup
+below is for a new Home Baseline checkout. Keep an existing checkout and
+skip the clone command.
+
 ## Purpose and model
 
 `home-baseline` separates three layers: the versioned Level 0 source,

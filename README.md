@@ -1,5 +1,17 @@
 # home-baseline
 
+[Einstieg auf Deutsch](docs/getting-started.md) · [English introduction](README.en.md)
+
+Home Baseline stellt gemeinsame Werkzeuge und Regeln für deine Arbeitsumgebung bereit.
+Du arbeitest an der Quelle in `home-baseline-source`. Die verteilten Dateien
+im Home-Verzeichnis dienen der täglichen Arbeit.
+
+**Zum ersten Mal hier?** Lerne zuerst [die drei Ebenen und ihre Aufgaben](docs/getting-started.md)
+kennen. Dort findest du sieben Projekte mit eigenen Übungen. Für eine Übung in einem
+vorhandenen Projekt musst du keinen neuen Arbeitsbereich anlegen.
+
+[Dokumentationsportal nach Aufgabe](docs/README.md)
+
 ## Fleet-Standard / Fleet default
 
 DE: Für Level 0 und alle kanonischen Level-1/2-Ziele gilt die [15er-Matrix](scripts/config/spec-kit-constitution-governance-presets.json). Die Preset-Quellrepos bleiben ausgenommen.
@@ -573,5 +585,5 @@ führen vom neuen Lastenheft zum belegten Feature-Ergebnisbericht. / The linked
 rules explain accessible intake diagrams and evidence-based feature reports.
 <!-- END spec-kit-diagrams-completion -->
 Statistik-Pilot / Statistics pilot: [Installationsstand und Grenzen](docs/maintenance/project-statistics-installation-v010.md).
-Verfassungs-Pilot / Constitution pilot: [optionales 15er-Profil und Installation](docs/maintenance/constitution-governance-installation-v013.md).
+Früherer Verfassungs-Pilot / Historical constitution pilot – [damals optionales 15er-Profil und Installation](docs/maintenance/constitution-governance-installation-v013.md).
 Statistik-Rollout / Statistics rollout: [Abschluss der sechs Level-2-Repositories](docs/maintenance/project-statistics-rollout-closeout-v010.md).

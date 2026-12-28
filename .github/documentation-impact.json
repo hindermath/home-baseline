@@ -4,7 +4,7 @@
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Align cross-platform learner rules and generated instructions",
+      "scope": "Align cross-platform learner rules, templates and entry paths to seven projects",
       "decision": "UpdateRequired",
       "rationale": "Learners need the same starting conditions, instructions and limits across languages and projects.",
       "documents": [
@@ -13,7 +13,13 @@
         "AGENTS.md",
         "CLAUDE.md",
         "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "docs/README.en.md",
+        "docs/README.md",
         "docs/documentation-governance.md",
+        "docs/getting-started.en.md",
+        "docs/getting-started.md",
         "docs/project-statistics.md",
         "scripts/templates/AGENTS.md.tmpl",
         "scripts/templates/CLAUDE.md.tmpl",
@@ -28,14 +34,20 @@
         "Contributors"
       ],
       "readerPaths": [
-        "AGENTS.md -> docs/documentation-governance.md"
+        "AGENTS.md -> docs/documentation-governance.md",
+        "README.md -> docs/getting-started.md",
+        "README.en.md -> docs/getting-started.en.md"
       ],
       "canonicalSource": "docs/documentation-governance.md",
-      "navigationImpact": "Clarified the shared learner rules",
+      "navigationImpact": "Entry links from source README and documentation portal to the project chooser in both languages.",
       "documentClass": "ActiveSemantic",
-      "languageStrategy": "German first, then English in shared guidance.",
-      "languagePartners": [],
-      "platformAndExampleProof": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Native Windows and Linux execution and assistive technology acceptance remain unverified locally.",
+      "languageStrategy": "German first, English in linked partner files and bilingual shared guidance.",
+      "languagePartners": [
+        "README.en.md",
+        "docs/README.en.md",
+        "docs/getting-started.en.md"
+      ],
+      "platformAndExampleProof": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Native Windows and Linux execution and assistive technology acceptance remain unverified locally. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
       "distributionClass": "homeRuntime",
       "homeSyncRequired": true,
       "evidence": "docs/documentation-governance.md",
@@ -43,14 +55,20 @@
       "criticality": "Usage",
       "reevaluationTrigger": "A command, version, learner requirement or supported platform changes.",
       "planningReview": "Compare the audience, learning goals and accessibility rules with the templates and agent instructions.",
-      "finalReview": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Refreshed the tracked statistics block from the reviewed source commit and compared it with the renderer preview.",
+      "finalReview": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
       "affectedDocuments": [
         ".github/agents/copilot-instructions.md",
         ".github/copilot-instructions.md",
         "AGENTS.md",
         "CLAUDE.md",
         "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "docs/README.en.md",
+        "docs/README.md",
         "docs/documentation-governance.md",
+        "docs/getting-started.en.md",
+        "docs/getting-started.md",
         "docs/project-statistics.md",
         "scripts/templates/AGENTS.md.tmpl",
         "scripts/templates/CLAUDE.md.tmpl",
@@ -64,7 +82,13 @@
         "AGENTS.md",
         "CLAUDE.md",
         "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "docs/README.en.md",
+        "docs/README.md",
         "docs/documentation-governance.md",
+        "docs/getting-started.en.md",
+        "docs/getting-started.md",
         "docs/project-statistics.md",
         "scripts/templates/AGENTS.md.tmpl",
         "scripts/templates/CLAUDE.md.tmpl",
@@ -74,9 +98,9 @@
       ],
       "validationResults": [
         "PASS macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template.",
-        "PASS Statistics block matches the dry run for 267af9547152"
+        "PASS Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS."
       ],
-      "exampleVerification": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template.",
+      "exampleVerification": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
       "languageParity": "German and English cover the same audience and steps. Manual accessibility verification remains open.",
       "exampleChecks": [
         {
@@ -88,6 +112,40 @@
           ],
           "workingDirectory": ".",
           "file": "scripts/templates/AGENTS.md.tmpl"
+        },
+        {
+          "document": "docs/getting-started.md",
+          "contains": [
+            "git rev-parse --show-toplevel",
+            "--dry-run Ausbildung",
+            "-WorkspaceName Ausbildung -WhatIf",
+            "TinyCalc",
+            "TinyPl0",
+            "Show-CommandTui400",
+            "TuiVision",
+            "agent-operations-cockpit",
+            "InventarWorkerService",
+            "absdd-image-sandbox"
+          ],
+          "workingDirectory": ".",
+          "file": "scripts/bootstrap-workspace.sh"
+        },
+        {
+          "document": "docs/getting-started.en.md",
+          "contains": [
+            "git rev-parse --show-toplevel",
+            "--dry-run Ausbildung",
+            "-WorkspaceName Ausbildung -WhatIf",
+            "TinyCalc",
+            "TinyPl0",
+            "Show-CommandTui400",
+            "TuiVision",
+            "agent-operations-cockpit",
+            "InventarWorkerService",
+            "absdd-image-sandbox"
+          ],
+          "workingDirectory": ".",
+          "file": "scripts/bootstrap-workspace.sh"
         }
       ]
     }
@@ -98,7 +156,13 @@
     "AGENTS.md",
     "CLAUDE.md",
     "GEMINI.md",
+    "README.en.md",
+    "README.md",
+    "docs/README.en.md",
+    "docs/README.md",
     "docs/documentation-governance.md",
+    "docs/getting-started.en.md",
+    "docs/getting-started.md",
     "docs/project-statistics.md",
     "scripts/templates/AGENTS.md.tmpl",
     "scripts/templates/CLAUDE.md.tmpl",
@@ -106,5 +170,5 @@
     "scripts/templates/copilot-instructions.tmpl",
     "scripts/templates/project-readme-template.md"
   ],
-  "changeSetSha256": "511e70d08acd79e4778f6e15f46e13d597bf719fbe4ab0210fc6ba74be9db374"
+  "changeSetSha256": "7425601ed6d088758ea6615c2b4ee0f0fb15a38d6b50474e3fe8d72f7427763f"
 }

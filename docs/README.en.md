@@ -2,6 +2,8 @@
 
 [Deutsches Dokumentationsportal](README.md)
 
+[Choose a first exercise in one of seven projects](getting-started.en.md#choose-a-project-for-your-first-exercise)
+
 This portal routes readers to canonical documents by task and audience. A
 **canonical document** is the binding source updated first. Derived or generated
 files link back to it.
