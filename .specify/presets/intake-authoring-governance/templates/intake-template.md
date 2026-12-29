@@ -47,6 +47,30 @@ actions remain available as ordered text.
 
 [Deliverables and proof paths.]
 
+## Gemeinsame Fachregeln / Shared requirements
+
+DE: Nutze für jede gemeinsame Regel eine stabile ID, eine maßgebliche Quelle und deren
+freigegebene Version mit SHA-256. Ordne jeder betroffenen Stufe die Regel-ID, den
+anwendbaren Fall, den Sollwert und die Nachweisstelle zu. Änderungen machen die betroffenen
+Prüfungen bis zur erneuten Bestätigung ungültig. Erhalte frühere Fassungen.
+
+EN: Give each shared rule a stable ID, one authoritative source and its approved version
+with SHA-256. Map each applicable step to the rule ID, case, expected value and evidence
+location. Changes invalidate affected checks until reconfirmed. Preserve earlier versions.
+
+## Fälle vor der Freigabe / Cases before approval
+
+DE: Erfasse pro Bedienweg Normalfall, beide Grenzen, Werte knapp außerhalb, ungültige und
+fehlende Eingaben, Abbruch, Korrektur und Wiederanlauf. Nenne Ausgangszustand, Eingabe,
+Bedienfolge, sichtbares Ergebnis, Fehlerkanal, erhaltene Daten, Rückkehr und erwarteten
+Endzustand. Begründe nicht anwendbare Fälle. Lege offene Produktentscheidungen vor der
+Bindung vor.
+
+EN: For each interface cover success, both limits, just outside each limit, invalid and
+missing input, cancellation, correction and restart. Record initial state, input, actions,
+visible outcome, error channel, retained data, exit and expected end state. Justify
+exclusions. Resolve open product choices before binding.
+
 ## Acceptance Criteria
 
 - **AC-001:** [Measurable acceptance statement.]

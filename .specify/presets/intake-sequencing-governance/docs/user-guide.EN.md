@@ -1,8 +1,8 @@
 # User guide: intake-sequencing-governance
 
-<!-- current-package: 0.3.0 -->
+<!-- current-package: 0.4.0 -->
 
-Package identity: **v0.3.0**. [Preparation and publication boundary](release-0.3.0-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
+Package identity: **v0.4.0**. [Preparation and publication boundary](release-0.4.0-validation.md). The release page, not this preparation snapshot, proves publication and the external archive hash. Earlier version records below remain historical.
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](release-0.2.10-validation.md).
 

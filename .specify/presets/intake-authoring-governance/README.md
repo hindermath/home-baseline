@@ -1,6 +1,6 @@
 # Intake Authoring Governance Preset
 
-<!-- current-package: 0.3.15 -->
+<!-- current-package: 0.3.16 -->
 
 **Prüfbare Abnahmekriterien / Observable acceptance criteria**
 
@@ -12,9 +12,9 @@ DE: Das Installationsbeispiel gilt nach bestätigter Veröffentlichung.
 
 EN: Use the installation example after publication is verified.
 
-Paketkennung: **v0.3.15**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.15-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.3.16**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.16-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.3.15. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.3.16. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.3.9-validation.md).
 
@@ -36,16 +36,16 @@ Kompositionsdokumentation. Verhalten und Berechtigungsgrenzen bleiben erhalten.
 *Patch 0.3.9 packages the improved bilingual getting-started and composition
 guide. Behavior and authority boundaries remain unchanged.*
 
-Paketversion / Package version: **0.3.15**. Der Installationsbefehl steht
+Paketversion / Package version: **0.3.16**. Der Installationsbefehl steht
 auf einer Zeile und bindet das genaue Release-ZIP, damit die automatische
 Community-Prüfung ihn direkt auswerten kann. Die Generatorvorlage bindet
-0.3.15; bekannte Schema-2-Receipts einschließlich 0.3.6, 0.3.7, 0.3.8, 0.3.9, 0.3.10, 0.3.11 und 0.3.12 bleiben
+0.3.16; bekannte Schema-2-Receipts einschließlich 0.3.6, 0.3.7, 0.3.8, 0.3.9, 0.3.10, 0.3.11 bis 0.3.15 bleiben
 gültig und unverändert. Dieser Patch gleicht die DE-/EN-Anleitung aneinander an.
 Keine neue Command-, Schema-, Prioritäts- oder Ausführungsberechtigung.
 
 The installation command is a single line bound to the exact release ZIP for
-automatic community validation. The generator template binds 0.3.15 and keeps
-known schema-2 receipts, including 0.3.6 through 0.3.12, valid without rewriting
+automatic community validation. The generator template binds 0.3.16 and keeps
+known schema-2 receipts, including 0.3.6 through 0.3.15, valid without rewriting
 them. This patch aligns the German/English instructions. No new command,
 schema, priority or execution authority is introduced.
 See [patch preparation and documentation](docs/release-0.3.9-validation.md).
@@ -186,7 +186,7 @@ and freshness without writing.*
 ## Install
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/archive/refs/tags/v0.3.15.zip --priority 64
+specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/archive/refs/tags/v0.3.16.zip --priority 64
 specify preset list
 specify preset info intake-authoring-governance
 specify preset resolve intake-authoring-policy-template

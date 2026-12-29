@@ -48,23 +48,23 @@ Die [Standardmatrix](scripts/config/spec-kit-constitution-governance-presets.jso
 
 | Preset | Version | Priorität / Priority |
 |---|---|---:|
-| `constitution-governance` | v0.2.0 | 5 |
+| `constitution-governance` | v0.2.1 | 5 |
 | `security-governance` | v0.7.6 | 10 |
 | `secure-development-assurance-governance` | v0.1.12 | 15 |
-| `architecture-governance` | v0.6.6 | 20 |
+| `architecture-governance` | v0.6.7 | 20 |
 | `isaqb-architecture-governance` | v0.2.6 | 30 |
-| `a11y-governance` | v0.4.8 | 40 |
-| `cross-platform-governance` | v0.2.7 | 50 |
-| `agent-parity-governance` | v0.5.0 | 60 |
-| `model-routing-governance` | v0.3.0 | 61 |
-| `intake-authoring-governance` | v0.3.15 | 64 |
-| `intake-review-governance` | v0.2.10 | 65 |
-| `intake-sequencing-governance` | v0.3.0 | 66 |
-| `autonomous-run-governance` | v0.6.0 | 70 |
-| `parallel-autonomous-run-governance` | v0.4.1 | 80 |
-| `project-statistics-governance` | v0.1.6 | 90 |
+| `a11y-governance` | v0.4.9 | 40 |
+| `cross-platform-governance` | v0.2.8 | 50 |
+| `agent-parity-governance` | v0.6.0 | 60 |
+| `model-routing-governance` | v0.3.1 | 61 |
+| `intake-authoring-governance` | v0.3.16 | 64 |
+| `intake-review-governance` | v0.2.11 | 65 |
+| `intake-sequencing-governance` | v0.4.0 | 66 |
+| `autonomous-run-governance` | v0.7.0 | 70 |
+| `parallel-autonomous-run-governance` | v0.5.0 | 80 |
+| `project-statistics-governance` | v0.1.7 | 90 |
 
-Das [optionale 16er-Profil](docs/man/install-spec-kit-governance-presets.1.md#pilot-16) ergänzt Security Scan Governance v0.1.0 mit Priorität 16 in einer isolierten Testkopie. Der Standard bleibt bei 15. Die drei neuen Befehle werten freigegebene Prüfberichte aus. Die Installation startet keine externen Prüfungen.
+Das [optionale 16er-Profil](docs/man/install-spec-kit-governance-presets.1.md#pilot-16) ergänzt Security Scan Governance v0.2.0 mit Priorität 16 in einer isolierten Testkopie. Der Standard bleibt bei 15. Die drei neuen Befehle werten freigegebene Prüfberichte aus. Die Installation startet keine externen Prüfungen.
 
 Für die Verfassungsprüfung müssen lokale Projekte ohne Remote ausdrücklich registriert sein. In einer lokalen Serie arbeitet ein Worker im selben Arbeitsordner weiter und prüft jede Übergabe. Die Laufstatistik ist optional. Eine zugeordnete Rolle allein belegt keinen Modellzugriff.
 
