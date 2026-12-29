@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate maintenance registries and supported preset-profile contracts."""
 
+# Wartungsregeln, Profile und Handbücher prüfen. / Verify maintenance rules, profiles and handbooks.
 from __future__ import annotations
 
 import json
