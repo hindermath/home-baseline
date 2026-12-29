@@ -1,6 +1,6 @@
 # Intake Sequencing Governance
 
-<!-- current-package: 0.3.0 -->
+<!-- current-package: 0.4.0 -->
 
 **Geprüfte Vorgängerergebnisse / Verified predecessor outputs**
 
@@ -12,9 +12,9 @@ DE: Das Installationsbeispiel gilt nach bestätigter Veröffentlichung.
 
 EN: Use the installation example after publication is verified.
 
-Paketkennung: **v0.3.0**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.3.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
+Paketkennung: **v0.4.0**. [Vorbereitung und Veröffentlichungsgrenze](docs/release-0.4.0-validation.md). Die Release-Seite und der externe Archivnachweis belegen die Veröffentlichung, nicht dieser Vorbereitungsstand. Frühere Versionsnachweise unten bleiben historisch.
 
-<span lang="en">Package identity: v0.3.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
+<span lang="en">Package identity: v0.4.0. The release page and external archive evidence prove publication, not this preparation snapshot. Earlier version records below remain historical.</span>
 
 [Release-Abschluss und Verbesserungsprofil / Publication closeout and improvement profile](docs/release-0.2.10-validation.md).
 
@@ -164,7 +164,7 @@ Ein gewöhnlicher zweiter Index im selben Repository bleibt ein Fehler.*
 ## Installation
 
 ```bash
-specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/archive/refs/tags/v0.3.0.zip --priority 66
+specify preset add --from https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/archive/refs/tags/v0.4.0.zip --priority 66
 ```
 
 ## Commands

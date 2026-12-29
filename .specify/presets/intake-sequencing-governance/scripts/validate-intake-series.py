@@ -211,6 +211,22 @@ def validate_manifest(path: Path, repo: Path, *, archived: bool = False) -> tupl
         }
     if not targets:
         fail("ISG003", "orderedTargets must be a non-empty array")
+    # When declared, all members bind one shared, normalized requirements source.
+    if "sharedRequirements" in data:
+        shared = data["sharedRequirements"]
+        if not isinstance(shared, dict):
+            fail("ISG010", "invalid shared requirements")
+        source = text(shared, "path", "ISG010")
+        key = text(shared, "normalizedSha256", "ISG010")
+        if not relative_path(source) or not re.fullmatch(r"[a-f0-9]{64}", key):
+            fail("ISG010", "invalid shared requirements binding")
+        if not archived and digest(repository_file(repo / source, repo, "ISG010")) != key:
+            fail("ISG010", "shared requirements drift")
+        for member in targets:
+            if not isinstance(member, dict) or member.get("sharedRequirementsSha256") != key:
+                fail("ISG010", "missing or inconsistent shared requirements")
+    elif any("sharedRequirementsSha256" in target for target in targets if isinstance(target, dict)):
+        fail("ISG010", "orphan shared requirements binding")
     paths: list[str] = []
     target_states: dict[str, str] = {}
     for index, target in enumerate(targets):
