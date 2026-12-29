@@ -20,6 +20,26 @@ Frameworks, Tastensequenzen und Rechnerbeispiele bleiben im [Runbook](README.md)
 | Cross-Platform | Führt ein plattformspezifischer Fehler zu einem passenden Regressionstest? Prüfe, wie ein fehlender nativer Lauf dokumentiert wird. |
 | Project Statistics | Werden Ausführungsumgebung und Prüfart getrennt gezählt? Vergleiche Simulation, nativen Lauf und Wiederholung desselben Tests. |
 
+### Sechs Vorschläge für die gemeinsame Auswertung von B2
+
+**Erst nach Thorstens persönlicher Gesamtabnahme von B2 und vor jeder Bereinigung**
+die sechs Vorschläge anhand der noch verfügbaren Pakete, Arbeitsstände und
+Prüfprotokolle auswerten. Dazu die acht Prüffragen oben nutzen. Im
+[Gesamtbericht](run-report-template.md) je ID den vorhandenen Stand, Beleg oder
+Prüflücke, Nutzen, Aufwand, Risiko und die Empfehlung festhalten. Doppelte
+Befunde zusammenführen. Abnahmerelevante Fehler von späteren Verbesserungen
+trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
+[Bereinigung](acceptance.md) brauchen jeweils einen eigenen Auftrag.
+
+| ID | Priorität | Bereich und Gegenprobe |
+|---|---|---|
+| B2-01 | Hoch | **Architecture und Secure Development Assurance.** Verfolge eine Regel von der Begründung im Entscheidungsprotokoll (ADR) über die ausführbare Prüfung bis zur unabhängigen Gegenprobe. Prüfe bei Ablösung, welche Ausnahmen und Tests entfallen. Bestehende Nachweise verknüpfen und ihre Historie bewahren. |
+| B2-02 | Hoch | **Level 0 und Runbook A/B.** Vergleiche Eingabe, Fokus, Größenwechsel und Fehlerkorrektur über alle sechs Sprachpfade. Prüfe, ob ein gemeinsamer Interaktionsvertrag mit je einem Framework-Adapter genügt. Vergleiche erwartete und beobachtete Bildschirminhalte je Schritt, ohne identische Gestaltung zu verlangen. |
+| B2-03 | Mittel | **A11Y und Runbook A–D.** Verknüpfe über dieselbe Fall-ID die semantische Prüfung mit den getrennten Beobachtungen zu Tastatur, Screenreader und Braille. Fehlende Prüfungen bleiben offen. Automatische Ergebnisse allein belegen keine Konformität. |
+| B2-04 | Mittel | **Cross-Platform und CI/CD.** Trenne Testergebnis und Herkunft. Zähle ausgeführte, übersprungene und wiederverwendete Prüfungen getrennt. Prüfe, ob ein Paket pro exakter Build-Konfiguration genügt. Vor Wiederverwendung Quellstand, Plattform, Architektur, Toolchain, Abhängigkeiten, Optionen und Paketprüfsumme abgleichen. Pflichtprüfungen bleiben verbindlich. |
+| B2-05 | Niedrig | **Agent Parity.** Prüfe zuerst, ob unabhängiger Sollbestand und Paritätsprüfung eine veraltete Kopie erkennen. Gemeinsame Quellen beobachten und Windows-Portabilität beachten. Keine Umstellung auf symbolische Links vorgesehen. |
+| B2-06 | Niedrig | **Level 0 und Programmierhandbücher.** Prüfe anhand einer passenden Übung, ob Lernende das Ergebnis vorhersagen, eine Änderung durchführen und das Ergebnis selbst nachprüfen können. Den [bestehenden Lernteil](../../programming-handbooks.md) nutzen und nur bei einer belegten Lücke ergänzen. |
+
 ## English
 
 **Open for review after B2.** These questions come from source inspection.
@@ -39,6 +59,25 @@ calculator examples stay in the [runbook](README.md).
 | Architecture | Are obsolete assumptions in tests and documentation detected after an architecture change? Retain a conflicting old check in a test copy. |
 | Cross-Platform | Does a platform-specific failure lead to a relevant regression test? Check how a missing native run is recorded. |
 | Project Statistics | Are execution environment and test type counted separately? Compare simulation, a native run and a repeated test. |
+
+### Six proposals for the joint B2 review
+
+**After Thorsten personally accepts B2 as a whole and before any cleanup**,
+review the six proposals using the retained packages, working copies and test
+logs. Use the eight questions above. Record current coverage, evidence or gaps,
+benefit, effort, risk and a recommendation per ID in the
+[final report](run-report-template.md). Consolidate duplicates, distinguish
+acceptance issues from future improvements and agree on decisions with
+Thorsten. Implementation and [cleanup](acceptance.md) each need a separate request.
+
+| ID | Priority | Scope and check |
+|---|---|---|
+| B2-01 | High | **Architecture and Secure Development Assurance.** Trace a rule from its rationale in an architecture decision record (ADR) to an executable check and an independent counterexample. When replacing a rule, identify obsolete exceptions and tests. Link existing evidence and retain its history. |
+| B2-02 | High | **Level 0 and A/B runbook.** Compare input, focus, resizing and error recovery across all six language tracks. Assess a shared interaction contract with one adapter per framework. Compare expected and observed screen content at each step without requiring identical styling. |
+| B2-03 | Medium | **A11Y and A–D runbook.** Use the same case ID to link semantic checks to separate keyboard, screen reader and Braille observations. Keep missing checks open. Automated results alone cannot establish conformance. |
+| B2-04 | Medium | **Cross-Platform and CI/CD.** Separate test outcome from origin. Count executed, skipped and reused checks separately. Assess building one package per exact build configuration. Before reuse, match source state, platform, architecture, toolchain, dependencies, options and package digest. Required checks remain mandatory. |
+| B2-05 | Low | **Agent Parity.** First check whether the independent inventory and parity checker detect a stale copy. Monitor shared source approaches and Windows portability. No switch to symbolic links is planned. |
+| B2-06 | Low | **Level 0 and programming handbooks.** Use a relevant exercise to check whether learners can predict an outcome, make a change and verify the result themselves. Expand the [existing practice section](../../programming-handbooks.md) only for a demonstrated gap. |
 
 ## Quellen / Sources
 
