@@ -197,6 +197,37 @@ contract in `docs/documentation-governance.md`; deterministic validation does
 not replace semantic review. Also record reader paths, navigation, language
 partners, distribution class, Home-sync need, and reevaluation.*
 
+## PDF- und Webdokumentation / PDF and web documentation
+
+Für jedes neue oder neu aufgelegte Programmierhandbuch gilt der Lernteil
+aus `docs/programming-handbooks.md` im Level-0-Quellklon. Plane macOS,
+Windows und Linux/Ubuntu, VS Code und Vim, eine eigene Übungskopie,
+Fehlersuche und Lösungen am Ende ein.
+
+Every new or revised programming handbook must include the practice section
+from `docs/programming-handbooks.md` in the Level 0 source checkout. Cover
+macOS, Windows and Linux/Ubuntu, VS Code and Vim, a separate practice copy,
+debugging and answers at the end.
+
+Alle Projekte mit PDF- oder HTML-Dokumentation verwenden den Standard
+`docs/documentation-style.md` im Level-0-Quellklon. Übernimm die passende
+Vorlage aus `scripts/templates/documentation/` mit ihrem Versionsstand.
+Prüfe New Computer Modern für Text und Überschriften, DejaVu Sans Mono für
+Befehle, Code und Tasten, die gemeinsame Farbgebung und die Lesbarkeit.
+Erkläre Lernenden den Startort und die Rechnerprüfung. Zeige hilfreiche
+Mermaid-Diagramme als Grafik mit gleichwertigem Text. Optional kann
+Pandoc Markdown für Typst aufbereiten.
+Prüfe bei PDF die eingebetteten Schriften, im Web auch Umbruch und Tastaturfokus.
+
+All projects with PDF or HTML documentation follow `docs/documentation-style.md`
+in the Level 0 source checkout. Use the relevant template from
+`scripts/templates/documentation/` and record its revision. Check New Computer
+Modern for text and headings, DejaVu Sans Mono for commands, code and keys,
+the shared colours and readability. Explain where to start and how to check
+the computer name. Include useful Mermaid diagrams as graphics with equivalent
+text. Optionally use Pandoc to convert Markdown to Typst. Check embedded fonts in PDF and reflow
+and keyboard focus on the web.
+
 ## Lernreihen-Governance / Learning Series Governance
 
 ### Git-Hosting fuer Lernende / Git Hosting for Learners
@@ -582,7 +613,7 @@ and nested-Git-index rules. Installation grants no execution authority.
 - Bei Änderungen an Preset-Regeln immer prüfen, ob `constitution.md`, `.specify/memory/constitution.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` und `scripts/templates/*` ebenfalls aktualisiert werden müssen.
 - Bei jeder Preset-Version oder Prioritätsänderung zuerst `scripts/config/spec-kit-constitution-governance-presets.json` aktualisieren und danach README-Tabellen, Constitution, Agenten-Dateien, `scripts/templates/speckit-workflow-section.md` und Agenten-Templates gemeinsam prüfen.
 - Community-Katalog-Einreichungen an `github/spec-kit` strikt einzeln erstellen und aktivieren: erst den erzeugten PR prüfen und mergen lassen sowie das Issue abschließen, dann das nächste Issue einreichen. Bei einer bereits vorhandenen Warteschlange nur den nächsten Kandidaten für `preset-submission` benennen; keine neuen Batch-Issues oder parallelen Label-Anfragen. Grundlage ist der Maintainer-Hinweis in `github/spec-kit#3679`; der Betriebsvertrag steht in `docs/maintenance/Preset-and-Fleet-Operations-Lessons-Learned.md`. *Submit and activate `github/spec-kit` community catalog updates strictly one at a time. Complete the generated PR and issue before filing the next issue; for an existing queue, name only the next label candidate. Do not create new batch issues or parallel label requests.*
-- Community-Einreichungen nur aus Level 0 vorbereiten. Praktischen Einsatz, begrenzte E2E-Feldevidence und Aussagegrenze getrennt angeben; externe Evidence auf feste Commit-ID oder unveränderlichen Tag plus Abschnitt binden. Version, Plattform, Szenario, `ExactVersion`/`Historical`/`LaterVersion` und `Positive`/`Partial`/`NotCovered` nennen. `Partial` oder `NotCovered`, Installation, CI, Reviews und bloße Nutzung nie als Funktions-Pass darstellen. Vorlage und Zuordnung: `docs/runbooks/preset-e2e/README.md`. *Prepare community submissions only from Level 0. Separate practical use, bounded E2E field evidence, and the claim boundary; bind external evidence to an exact commit or immutable tag plus section. State version, platform, scenario, version relation, and evidence status. Never present partial, uncovered, installation, CI, review, or mere-use evidence as a functional pass. Use the central E2E runbook template and mapping.*
+- Community-Einreichungen nur aus Level 0 vorbereiten. In Produkt-README und Einreichung praktischen Einsatz, Feldtests, kontinuierliche Verbesserung und Aussagegrenzen getrennt belegen. Externe Evidence auf feste Commit-ID oder unveränderlichen Tag plus Abschnitt binden. Version, Plattform, Szenario, `ExactVersion`/`Historical`/`LaterVersion` und `Positive`/`Partial`/`NotCovered` nennen. `Partial` oder `NotCovered`, Installation, CI, Reviews und bloße Nutzung nie als Funktions-Pass darstellen. Vorlage und Zuordnung: `docs/runbooks/preset-e2e/README.md`. *Prepare community submissions only from Level 0. Separate practical use, field testing, continuous improvement and evidence boundaries in the product README and submission. Bind external evidence to an exact commit or immutable tag plus section. State version, platform, scenario, version relation, and evidence status. Never present partial, uncovered, installation, CI, review, or mere-use evidence as a functional pass. Use the central E2E runbook template and mapping.*
 
 *Fleet rollouts explicitly cover level 0, level 1, and level 2 and track each
 target through installation, exact matrix validation, commit, push, and remote

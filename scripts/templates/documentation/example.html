@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prüfsumme vergleichen / Compare a checksum</title>
+  <link rel="stylesheet" href="documentation.css">
+</head>
+<body>
+  <main class="project-docs">
+    <article id="de" aria-labelledby="title-de">
+      <h1 id="title-de">Prüfsumme vergleichen</h1>
+      <a href="#en" lang="en" hreflang="en">Read in English</a>
+      <p>Eine Prüfsumme ist eine Zeichenfolge, die vom Inhalt einer Datei abhängt.
+        Mit ihr kannst du prüfen, ob deine Kopie mit der angegebenen Datei übereinstimmt.</p>
+      <h2>So prüfst du das Handbuch</h2>
+      <p>Öffne PowerShell 7 im Ordner mit <code>Handbuch.pdf</code>.
+        Gib den Befehl ein und drücke die <kbd>Eingabetaste</kbd>.</p>
+      <pre><code>Get-FileHash -LiteralPath './Handbuch.pdf' -Algorithm SHA256 | Select-Object -ExpandProperty Hash</code></pre>
+      <h3>Ergebnis prüfen</h3>
+      <p>Vergleiche alle 64 Zeichen mit der Prüfsumme der freigegebenen Ausgabe.
+        Bei einer Abweichung prüfe zuerst Dateinamen und Version.</p>
+    </article>
+    <article lang="en" id="en" aria-labelledby="title-en">
+      <h1 id="title-en">Compare a checksum</h1>
+      <a href="#de" lang="de" hreflang="de">Auf Deutsch lesen</a>
+      <p>A checksum is a string of characters that depends on the contents of a file.
+        It helps you check whether your copy matches the expected file.</p>
+      <h2>Check the handbook</h2>
+      <p>Open PowerShell 7 in the folder containing <code>Handbuch.pdf</code>.
+        Enter the command and press <kbd>Enter</kbd>.</p>
+      <pre><code>Get-FileHash -LiteralPath './Handbuch.pdf' -Algorithm SHA256 | Select-Object -ExpandProperty Hash</code></pre>
+      <h3>Check the result</h3>
+      <p>Compare all 64 characters with the checksum of the approved edition.
+        If they differ, check the file name and version first.</p>
+    </article>
+  </main>
+</body>
+</html>

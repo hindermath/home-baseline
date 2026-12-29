@@ -63,8 +63,9 @@ independent observations. The figures are anonymized process evidence only.*
     Verwechslungsrisiko im Maintainer-Review. Diese Regel folgt dem
     [Maintainer-Hinweis in `github/spec-kit#3679`](https://github.com/github/spec-kit/issues/3679#issuecomment-5060400721).
 12. **Einreichungsnachweise bleiben begrenzt und unveraenderlich:** Jede
-    Community-Einreichung trennt praktischen Einsatz, einen beobachteten
-    E2E-Funktionsnachweis und dessen Aussagegrenze. Externe Evidence-Links
+    Community-Einreichung und das Produkt-README trennen praktischen Einsatz,
+    Feldtests, kontinuierliche Verbesserung und Aussagegrenzen. Eine geplante
+    Gegenprobe bleibt als solche erkennbar. Externe Evidence-Links
     zeigen auf eine feste Commit-ID oder einen unveraenderlichen Tag und auf
     den passenden Abschnitt. Sie nennen Preset-Version, Plattform, Szenario
     und die Beziehung zur eingereichten Version (`ExactVersion`,
@@ -80,8 +81,9 @@ merged and its issue is complete before filing the next issue or, for an
 existing queue, naming the next label candidate. This follows the maintainer's
 guidance and avoids ordering mistakes during review.*
 
-*Every community submission separates practical use, observed bounded E2E
-field evidence, and the claim boundary. External evidence links use an exact
+*Each submission and product README separates practical use, field testing,
+continuous improvement and evidence boundaries. Identify planned checks as
+such. External evidence links use an exact
 commit or immutable tag plus a section anchor and state the preset version,
 platform, scenario, and whether the evidence covers the exact submitted
 version, a historical version, or a later version. `Partial` and `NotCovered`

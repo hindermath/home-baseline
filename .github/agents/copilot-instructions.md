@@ -34,13 +34,15 @@ and the reference for your task below.
   checks. Technical evidence is separate from product, accessibility, platform
   and rollout approval.
 - DE: Bereite Community-Preset-Einreichungen nur aus Level 0 vor. Trenne
-  praktischen Einsatz, commitgebundene E2E-Feldevidence und Aussagegrenze.
+  praktischen Einsatz, commitgebundene Feldtests, kontinuierliche Verbesserung
+  und Aussagegrenzen in Produkt-README und Einreichung.
   Nenne Version, Plattform, Szenario, Versionsbeziehung und
   `Positive`/`Partial`/`NotCovered`; nur `Positive` ist ein begrenzter
   Funktionsnachweis. Verwende die zentrale Vorlage unter
   `docs/runbooks/preset-e2e/README.md`.
   EN: Prepare community preset submissions only from Level 0. Separate
-  practical use, commit-bound E2E field evidence, and the claim boundary.
+  practical use, commit-bound field testing, continuous improvement and
+  evidence boundaries in the product README and submission.
   State version, platform, scenario, version relation, and evidence status;
   only `Positive` is a bounded functional result. Use the central E2E template.
 - DE: `sync-home.*` verteilt nur `homeRuntime`. Prüfe zuerst mit
@@ -105,6 +107,20 @@ and the reference for your task below.
   decision under Principle XX. If the documentation remains accurate, name
   the areas checked and briefly explain why. Update the statistics ledger
   after a feature or Spec Kit phase closes.
+
+- DE: Für PDF- und Webdokumentation aller Projekte gilt der Level-0-Standard
+  in `docs/documentation-style.md`. Verwende die Typst-Vorlage und die
+  entsprechenden HTML-Stile aus `scripts/templates/documentation/`.
+  EN: All projects producing PDF or web documentation follow the Level 0
+  guide in `docs/documentation-style.md`. Use the Typst template and matching
+  HTML styles in `scripts/templates/documentation/`.
+
+- DE: Jedes neue oder neu aufgelegte Programmierhandbuch braucht den Lernteil
+  gemäß `docs/programming-handbooks.md` im Level-0-Quellklon. Berücksichtige
+  macOS, Windows und Linux/Ubuntu. Lösungen stehen ganz am Ende.
+  EN: Every new or revised programming handbook requires the practice section
+  in `docs/programming-handbooks.md` in the Level 0 source checkout. Cover
+  macOS, Windows and Linux/Ubuntu. Put answers at the very end.
 
 - DE: Bei Level-0-PRs die Prüfung `Documentation Impact` mit einem aktuellen
   Nachweis 1.2 in `.github/documentation-impact.json` und einer passenden
