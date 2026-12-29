@@ -6,7 +6,7 @@
       "changeId": "CHG001",
       "scope": "B2 SwiftTUI guidance and future preset review candidates",
       "decision": "UpdateRequired",
-      "rationale": "The preferred Swift framework and evidence requirements for B2 feature 004 changed.",
+      "rationale": "The preferred Swift framework and evidence requirements for B2 feature 004 changed. Six proposals guide the joint review after personal B2 acceptance and before cleanup.",
       "documents": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -25,7 +25,8 @@
         "docs/runbooks/preset-e2e/maintainer-order-template.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
         "docs/runbooks/preset-e2e/tui-frameworks.md",
-        "docs/runbooks/preset-e2e/run-report-template.md"
+        "docs/runbooks/preset-e2e/run-report-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md"
       ],
       "canonicalSource": "docs/runbooks/preset-e2e/tui-frameworks.md",
       "navigationImpact": "Links from request, intake and report to the bilingual checks. Runbook links to deferred candidates.",
@@ -39,8 +40,8 @@
       "risk": "N/A",
       "criticality": "Normal",
       "reevaluationTrigger": "SwiftTUI version, supported platforms or B2 acceptance criteria change.",
-      "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report.",
-      "finalReview": "Reviewed all six paths. The learner checklist still covers key hints. The eight review candidates remain proposals only.",
+      "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report. Check the review list against acceptance, report and handbook guidance.",
+      "finalReview": "Reviewed all six paths. The learner checklist still covers key hints. The eight questions inform six proposals for joint review after personal B2 acceptance and before cleanup. Implementation and cleanup remain separate decisions.",
       "affectedDocuments": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -57,12 +58,14 @@
         "docs/runbooks/preset-e2e/run-report-template.md",
         "docs/runbooks/preset-e2e/tui-frameworks.md",
         "docs/runbooks/preset-e2e/learner-review-template.md",
-        "docs/runbooks/preset-e2e/calculator-contract.md"
+        "docs/runbooks/preset-e2e/calculator-contract.md",
+        "docs/runbooks/preset-e2e/acceptance.md",
+        "docs/programming-handbooks.md"
       ],
       "validationResults": [
         "PASS git diff --check",
-        "PASS 186 local link targets and B2 anchors",
-        "PASS bilingual checks and eight matching review candidates"
+        "PASS 192 local link references and B2 anchors",
+        "PASS eight review questions and matching B2-01 through B2-06 IDs and priorities in German and English"
       ],
       "exampleVerification": "Checked harness and reader names against the tagged 0.27.0 sources. Execution belongs to B2.",
       "languageParity": "Matched German and English checks, reader modes, scope limits and candidate rows."
@@ -76,5 +79,5 @@
     "docs/runbooks/preset-e2e/run-report-template.md",
     "docs/runbooks/preset-e2e/tui-frameworks.md"
   ],
-  "changeSetSha256": "638f1436254aa899a98acbe67241c03bdc59c2d2c8541b76c844fc54e2b8b89a"
+  "changeSetSha256": "109bc4b2f645c1baafeab88169d48fb3f40a94785725bc041e276e2d61d96e3b"
 }
