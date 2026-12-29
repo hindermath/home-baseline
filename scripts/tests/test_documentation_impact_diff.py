@@ -102,6 +102,13 @@ class Impact(unittest.TestCase):
         self.bind()
         self.rejected()
         self.entry['generatedSource']['outputs']={'README.md':impact.sha(b'# Start')}
+        self.rejected()
+        self.entry['changedPaths'] = ['README.md']
+        source = dict(self.entry, changeId='CHG002', decision='UpdateRequired',
+                      reviewedDocuments=['src.txt'], affectedDocuments=['src.txt'],
+                      documents=['src.txt'], changedPaths=['src.txt'])
+        source.pop('generatedSource')
+        self.data['entries'].append(source)
         self.assertTrue(self.check())
         self.entry['generatedSource']['outputs']['README.md']='0'*64
         self.rejected()

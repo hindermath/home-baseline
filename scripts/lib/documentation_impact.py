@@ -50,18 +50,34 @@ def strings(entry, key, *, empty=False):
 
 
 def markdown(name, data, read):
-    # Check relative inline file links only. Full anchors belong to the link checker.
+    # Resolve relative files, images and reference definitions against the same snapshot.
     source = re.sub(r'(?ms)^ {0,3}(\x60{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1\s*$',
                     '', data.decode('utf-8-sig'))
     source = re.sub(r'\x60[^\x60\n]*\x60', '', source)
-    for link in re.findall(r'\]\(\s*<?([^<>\s)]+)', source):
+    for match in re.finditer(r'(?m)(?:\]\(|^ {0,3}\[[^\]\n]+\]:)\s*', source):
+        start = match.end()
+        if source.startswith('<', start):
+            end = source.find('>', start)
+            require(end >= 0, 'unfinished link')
+            link = source[start + 1:end]
+        else:
+            end, depth = start, 0
+            while end < len(source) and not source[end].isspace():
+                char = source[end]
+                if char == ')' and depth == 0:
+                    break
+                depth += (char == '(') - (char == ')')
+                end += 1
+            link = source[start:end]
         raw = link.split('#')[0].split('?')[0]
-        if not raw or raw.startswith('/') or re.match(r'\w+:', raw):
+        if not raw or raw.startswith('/') or re.match(r'[A-Za-z][\w+.-]*:', raw):
             continue
-        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(raw)))
-        if raw.endswith('/') or target == '.':
-            continue
-        read(path(target))
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(raw, errors='strict')))
+        if target != '.':
+            target = path(target)
+            if not getattr(read, 'directory', lambda p: False)(target):
+                require(not raw.endswith('/'), 'missing directory: ' + target)
+                read(target)
 
 
 def validate(record, paths, read):
@@ -73,6 +89,7 @@ def validate(record, paths, read):
     entries = record.get('entries')
     require(isinstance(entries, list) and entries, 'no impact decisions')
     covered, seen = set(), set()
+    owners, sources, changed_docs = {}, set(), set()
     for entry in entries:
         require(isinstance(entry, dict), 'invalid entry')
         identity = entry.get('changeId')
@@ -122,6 +139,10 @@ def validate(record, paths, read):
             prefix = '' if folder == '.' else path(folder) + '/'
             read(prefix + path(example['file']))
         decision = entry.get('decision')
+        changed_docs.update(reviewed.intersection(paths))
+        for name in affected:
+            require(name not in owners, 'duplicate documentation owner: ' + name)
+            owners[name] = decision
         if decision == 'NoUpdateRequired':
             require(not docs and not affected, 'unresolved impact')
         elif decision in ('UpdateRequired', 'GeneratedUpdate'):
@@ -129,7 +150,10 @@ def validate(record, paths, read):
             if decision == 'GeneratedUpdate':
                 gen = entry.get('generatedSource')
                 require(isinstance(gen, dict) and text(gen.get('renderer')), 'missing renderer')
-                read(path(gen.get('path')))
+                source = path(gen.get('path'))
+                require(source not in docs, 'output cannot be its own source')
+                sources.add(source)
+                read(source)
                 require(gen.get('outputs') == {p: sha(read(p)) for p in docs}, 'stale generated output')
         elif decision == 'FollowUp':
             require(text(entry.get('scopeReason')) and entry['risk'] != 'N/A', 'scope or risk')
@@ -140,5 +164,8 @@ def validate(record, paths, read):
                 require(read(path(entry.get('acceptedRiskEvidence'))).strip(), 'risk evidence')
         else:
             raise ValueError('unknown documentation decision')
+    for source in sources.intersection(paths):
+        require(owners.get(source) == 'UpdateRequired', 'unassigned source: ' + source)
+    require(changed_docs <= owners.keys(), 'changed document lacks a decision')
     require(covered == paths.keys(), 'unassigned changes')
     return True
