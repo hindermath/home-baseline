@@ -15,6 +15,7 @@
     "docs/maintenance/Preset-and-Fleet-Operations-Lessons-Learned.md",
     "docs/maintenance/agent-guidance-reference.md",
     "docs/programming-handbooks.md",
+    "docs/project-statistics.md",
     "docs/runbooks/preset-e2e/README.md",
     "docs/runbooks/preset-e2e/acceptance.md",
     "docs/runbooks/preset-e2e/calculator-cases.json",
@@ -35,6 +36,7 @@
     "docs/runbooks/preset-e2e/scenario-a-integration.md",
     "docs/runbooks/preset-e2e/shell-examples.md",
     "docs/runbooks/preset-e2e/tui-frameworks.md",
+    "docs/scripts/reference.md",
     "scripts/lib/documentation_ci.py",
     "scripts/lib/documentation_impact.py",
     "scripts/templates/AGENTS.md.tmpl",
@@ -56,7 +58,7 @@
     "scripts/tests/test_documentation_impact_diff.py",
     "scripts/tests/test_maintenance_contracts.py"
   ],
-  "changeSetSha256": "74d88c88dbaa74df3c424a5639f717aa42c7de73ad1c83ffbd4287af9e88ba4e",
+  "changeSetSha256": "486eebe6417a001912c0cd7a7c218862f29653788d8aa280c5a799626a1288a7",
   "schemaVersion": "1.2",
   "feature": "field-review-level0",
   "entries": [
@@ -155,6 +157,7 @@
         "docs/maintenance/Preset-and-Fleet-Operations-Lessons-Learned.md",
         "docs/maintenance/agent-guidance-reference.md",
         "docs/programming-handbooks.md",
+        "docs/project-statistics.md",
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/acceptance.md",
         "docs/runbooks/preset-e2e/calculator-contract.md",
@@ -174,6 +177,7 @@
         "docs/runbooks/preset-e2e/scenario-a-integration.md",
         "docs/runbooks/preset-e2e/shell-examples.md",
         "docs/runbooks/preset-e2e/tui-frameworks.md",
+        "docs/scripts/reference.md",
         "scripts/templates/AGENTS.md.tmpl",
         "scripts/templates/CLAUDE.md.tmpl",
         "scripts/templates/GEMINI.md.tmpl",
@@ -404,6 +408,116 @@
         "renderer": "Mermaid",
         "outputs": {
           "scripts/templates/documentation/package-check.en.png": "07ab52b12ad72c9819ce86dc9a64245078dd47e68aae3b4a3b7d08aabe77adeb"
+        }
+      }
+    },
+    {
+      "changeId": "CHG004",
+      "scope": "Refresh docs/scripts/reference.md",
+      "decision": "GeneratedUpdate",
+      "rationale": "The procedure and its examples must match the new checks and handoff rules.",
+      "documents": [
+        "docs/scripts/reference.md"
+      ],
+      "owner": "Maintainer",
+      "audiences": [
+        "Contributors",
+        "Maintainers",
+        "Learners"
+      ],
+      "readerPaths": [
+        "README.md",
+        "docs/documentation-governance.md"
+      ],
+      "canonicalSource": "scripts/config/script-catalog.json",
+      "navigationImpact": "Checked the entry points, local references and affected command paths.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first, English second for shared instructions.",
+      "languagePartners": [],
+      "platformAndExampleProof": "11 documentation diff tests, 10 cases per shell, 4 handbook/profile/contract checks, 2 learner checks, offline links and three-page sample PDF build. Verified in isolated macOS test copies.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "docs/scripts/reference.md",
+      "risk": "An incomplete review can leave a stale handoff or missing instructions.",
+      "criticality": "Usage",
+      "reevaluationTrigger": "Change to a validator, command, generator or reader entry point.",
+      "planningReview": "Traced command, template, agent and reader surfaces before editing.",
+      "finalReview": "Reviewed the cumulative Git diff, changed guidance and test evidence.",
+      "exampleVerification": "11 documentation diff tests, 10 cases per shell, 4 handbook/profile/contract checks, 2 learner checks, offline links and three-page sample PDF build. Verified in isolated macOS test copies.",
+      "languageParity": "Reviewed paired German and English requirements.",
+      "reviewedDocuments": [
+        "scripts/config/script-catalog.json",
+        "docs/scripts/reference.md"
+      ],
+      "affectedDocuments": [
+        "docs/scripts/reference.md"
+      ],
+      "validationResults": [
+        "PASS scripts/render-script-reference.sh --check-only"
+      ],
+      "changedPaths": [
+        "docs/scripts/reference.md"
+      ],
+      "generatedSource": {
+        "path": "scripts/config/script-catalog.json",
+        "renderer": "scripts/render-script-reference.sh",
+        "outputs": {
+          "docs/scripts/reference.md": "1d4f4fc7156932ecdfef9a270c4341e3d4d032e93ae49348cc92537f86a309a5"
+        }
+      }
+    },
+    {
+      "changeId": "CHG005",
+      "scope": "Refresh docs/project-statistics.md",
+      "decision": "GeneratedUpdate",
+      "rationale": "The procedure and its examples must match the new checks and handoff rules.",
+      "documents": [
+        "docs/project-statistics.md"
+      ],
+      "owner": "Maintainer",
+      "audiences": [
+        "Contributors",
+        "Maintainers",
+        "Learners"
+      ],
+      "readerPaths": [
+        "README.md",
+        "docs/documentation-governance.md"
+      ],
+      "canonicalSource": "docs/project-statistics.config.json",
+      "navigationImpact": "Checked the entry points, local references and affected command paths.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first, English second for shared instructions.",
+      "languagePartners": [],
+      "platformAndExampleProof": "11 documentation diff tests, 10 cases per shell, 4 handbook/profile/contract checks, 2 learner checks, offline links and three-page sample PDF build. Verified in isolated macOS test copies.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "docs/project-statistics.md",
+      "risk": "An incomplete review can leave a stale handoff or missing instructions.",
+      "criticality": "Usage",
+      "reevaluationTrigger": "Change to a validator, command, generator or reader entry point.",
+      "planningReview": "Traced command, template, agent and reader surfaces before editing.",
+      "finalReview": "Reviewed the cumulative Git diff, changed guidance and test evidence.",
+      "exampleVerification": "11 documentation diff tests, 10 cases per shell, 4 handbook/profile/contract checks, 2 learner checks, offline links and three-page sample PDF build. Verified in isolated macOS test copies.",
+      "languageParity": "Reviewed paired German and English requirements.",
+      "reviewedDocuments": [
+        "docs/project-statistics.config.json",
+        "docs/project-statistics.md"
+      ],
+      "affectedDocuments": [
+        "docs/project-statistics.md"
+      ],
+      "validationResults": [
+        "PASS scripts/render-project-statistics.sh --check-only"
+      ],
+      "changedPaths": [
+        "docs/project-statistics.md"
+      ],
+      "generatedSource": {
+        "path": "docs/project-statistics.config.json",
+        "renderer": "scripts/render-project-statistics.sh",
+        "outputs": {
+          "docs/project-statistics.md": "6f32e38ad01daf534406197f88fd3894ac8e6a23f2d3fe46ce93d5eeb3f03c8e"
         }
       }
     }
