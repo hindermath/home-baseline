@@ -220,12 +220,12 @@ try {
         (ConvertTo-Json -InputObject @($statisticsMatrix.presets[0..12]) -Depth 10 -Compress) -cne
         (ConvertTo-Json -InputObject @($assuranceMatrix.presets) -Depth 10 -Compress)) { throw 'Statistics profile changed the thirteen-preset base.' }
     $statisticsPreset = $statisticsMatrix.presets[13]
-    if ($statisticsPreset.id -cne 'project-statistics-governance' -or $statisticsPreset.version -cne 'v0.1.6' -or $statisticsPreset.priority -ne 90) { throw 'Unexpected statistics pilot version or priority.' }
+    if ($statisticsPreset.id -cne 'project-statistics-governance' -or $statisticsPreset.version -cne 'v0.1.7' -or $statisticsPreset.priority -ne 90) { throw 'Unexpected statistics pilot version or priority.' }
     if (@($constitutionMatrix.presets).Count -ne 15 -or
         (ConvertTo-Json -InputObject @($constitutionMatrix.presets[1..14]) -Depth 10 -Compress) -cne
         (ConvertTo-Json -InputObject @($statisticsMatrix.presets) -Depth 10 -Compress)) { throw 'Constitution profile changed the fourteen-preset base.' }
     $constitutionPreset = $constitutionMatrix.presets[0]
-    if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.2.0' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
+    if ($constitutionPreset.id -cne 'constitution-governance' -or $constitutionPreset.version -cne 'v0.2.1' -or $constitutionPreset.priority -ne 5) { throw 'Unexpected constitution pilot version or priority.' }
     $packages = @{}
     # DE: Der Pilot ergänzt exakt eine Quelle. Die Standardmatrix bleibt unverändert.
     # EN: The pilot adds exactly one source and retains the complete default matrix.
@@ -234,7 +234,7 @@ try {
     $scan = $pilot.presets[3]
     $base = @($pilot.presets | Where-Object { $_.id -cne 'security-scan-governance' })
     if (@($pilot.presets).Count -ne 16 -or $scan.id -cne 'security-scan-governance' -or
-        $scan.priority -ne 16 -or $scan.version -cne 'v0.1.0' -or
+        $scan.priority -ne 16 -or $scan.version -cne 'v0.2.0' -or
         (ConvertTo-Json -InputObject $base -Depth 10 -Compress) -cne
         (ConvertTo-Json -InputObject @($constitutionMatrix.presets) -Depth 10 -Compress)) {
         throw 'Security Scan profile must preserve the fifteen-preset base.'
