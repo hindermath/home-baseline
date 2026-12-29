@@ -11,7 +11,54 @@ Für neue C#-Terminaloberflächen der Rechner in A und B ist **Terminal.Gui v2**
 | Java | [Lanterna](https://github.com/mabe02/lanterna) | [GUI2](https://github.com/mabe02/lanterna/blob/master/docs/tutorial/Tutorial04.md) mit `TextBox`, `ComboBox` und `Button`. | Im echten Terminal testen. Ein separates Grafikfenster zählt nicht. Lizenzangaben des [Maven-Artefakts](https://central.sonatype.com/artifact/com.googlecode.lanterna/lanterna) prüfen. |
 | Python | [Textual](https://textual.textualize.io/widgets/) | `Input`, `Select`, `Button` und `Static` für den Status. | Mit [Pilot](https://textual.textualize.io/guide/testing/) Tastendrücke automatisieren und das Layout im Zielterminal prüfen. |
 | Rust | [Ratatui mit Crossterm](https://docs.rs/ratatui/latest/ratatui/) | Eingabefelder und Fokus explizit modellieren. Die App verwaltet den Zustand, Ratatui zeichnet ihn. Siehe [Texteingabe](https://ratatui.rs/examples/apps/user_input/). | Mehr Eigenarbeit bei Eingabe, Cursor und Fokus einplanen. Den Terminalmodus bei Abbruch prüfen. |
-| Swift | [TUIkit](https://github.com/phranck/TUIkit) | `TextField`, `RadioButtonGroup` und `Button` mit Fokussteuerung. | Für macOS und Linux empfohlen. Windows bleibt offen. Eine Linux-Prüfung unter WSL2 belegt keinen nativen Windows-Lauf. |
+| Swift | **[SwiftTUI](https://github.com/SwiftTUI/swift-tui) bevorzugt** | Zwei Eingabefelder, Auswahl der Rechenart, Schaltfläche und Statusanzeige. | Prüfe im Zielterminal die Fokusfolge und die Korrektur des zweiten Werts nach einer Division durch null. |
+
+SwiftTUI ist für A und B die erste Wahl, weil das Projekt macOS, Windows und Linux
+unterstützt. Halte für jede Plattform getrennt fest, was du nativ geprüft hast.
+Ein Ubuntu-Lauf unter WSL2 zählt als Linux-Test. Für Windows ist ein eigener
+nativer Lauf erforderlich.
+
+Für macOS und Linux/Ubuntu kommt [TUIkit](https://tuikit.dev/) als Alternative
+infrage. Die native Windows-Unterstützung ist ungeklärt. Begründe die Wahl
+im Auftrag und prüfe das Paket vor dem Lauf. Wechsle bei Problemen mit
+SwiftTUI nicht automatisch zu TUIkit.
+
+<a id="swift-b2-de"></a>
+
+### B2 · Swift-Formular und Barrierefreiheit prüfen
+
+Prüfe für Feature 004 die gebundene Version. Die Quellen unten beziehen sich auf
+SwiftTUI 0.27.0. Prüfe vorab im Testziel, ob die Testschnittstelle
+`@_spi(Testing)` verfügbar ist. Sie kann sich zwischen Versionen ändern.
+Fehlt ein Prüfweg, dokumentiere Ursache und offene Prüfung im
+[Laufbericht](run-report-template.md). Übernimm kein Ergebnis einer anderen Version.
+
+1. **Formular automatisiert bedienen.** Lade das tatsächliche Formular in den
+   [RunLoopTestHarness](https://github.com/SwiftTUI/swift-tui/blob/0.27.0/Sources/SwiftTUITestSupport/RunLoopTestHarness.swift)
+   aus `SwiftTUITestSupport`. Sende Tasten mit `press`, füge eine Zahl mit
+   `paste` ein und prüfe die Anzeige über `lines` oder `frame`. Nutze die
+   virtuelle Uhr statt fester Wartezeiten. Prüfe Tab in beiden Richtungen,
+   Pfeiltasten und Enter. Rechne `6 ÷ 2 = 3`, ändere nur die zweite Zahl auf
+   `0` und rechne erneut. Der Fehler ersetzt das Ergebnis. Der Fokus liegt
+   im zweiten Feld. Korrigiere dort auf `2` und erwarte wieder `3`.
+2. **Größe und Zustand.** Wechsle mit `resize` von 80×24 auf 40×24 Zeichen,
+   dann unter die Mindestgröße und zurück auf 80×24. Prüfe den Wechsel von
+   zwei Spalten zu einer, die Tastenhilfe, den Größenhinweis mit Esc und den
+   Erhalt beider Werte und der Rechenart. Prüfe F2 und Esc gemäß
+   [Abnahme](intakes/cli-04-tui.md#abnahme). Beende die Testumgebung mit `shutdown()`.
+3. **Lesereihenfolge.** Vergleiche für Erfolg, Fehler und Korrektur die
+   zugänglichen Namen, Werte, Auswahl und Status mit dem Formular. Nutze
+   `renderLinearAccessibilityOutput(_:)` für die Textfolge aus dem semantischen
+   Abbild der Bedienelemente, sofern verfügbar. Die Meldung muss zum zweiten
+   Feld passen und nach der Korrektur verschwinden. Prüfe den Fokus über
+   echte Eingabeereignisse getrennt vom Abbild.
+4. **Gebautes Paket im Terminal.** Wiederhole die Folge mit Tastatur und
+   prüfe die Rückkehr zur Shell. Erprobe zusätzlich den
+   [integrierten Lesemodus](https://github.com/SwiftTUI/swift-tui/blob/0.27.0/docs/ACCESSIBILITY.md)
+   über `--reader`, F12 oder `SWIFTTUI_READER=1`. Halte den verwendeten Weg fest.
+   Dokumentiere VoiceOver und Braille jeweils separat mit Gerät oder Software,
+   Aufgabe und Beobachtung oder dem Grund für die fehlende Prüfung.
+   Automatische Prüfungen und Lesemodus belegen allein keine WCAG-Konformität.
 
 ### C#-Formular wie in Feldtest A
 
@@ -39,7 +86,52 @@ diese Vorgabe auch mit installiertem Terminal.Gui nicht.
 | Java | Lanterna | GUI2 with `TextBox`, `ComboBox` and `Button`. | Test in a real terminal. A separate graphics window does not qualify. Review the Maven artifact licence. |
 | Python | Textual | `Input`, `Select`, `Button` and `Static` for status. | Automate keystrokes with Pilot and check layout in the target terminal. |
 | Rust | Ratatui with Crossterm | Model input and focus explicitly. The app owns the state and Ratatui draws it. | Allow extra work for input, cursor and focus. Check terminal mode after interruption. |
-| Swift | TUIkit | `TextField`, `RadioButtonGroup` and `Button` with focus navigation. | Recommended on macOS and Linux. Native Windows support remains open. WSL2 tests cover Linux only. |
+| Swift | **[SwiftTUI](https://github.com/SwiftTUI/swift-tui) preferred** | Two input fields, an operation selector, a button and a status area. | Check focus order and correction of the second value after division by zero in the target terminal. |
+
+SwiftTUI is the first choice for A and B because the project supports macOS,
+Windows and Linux. Record native test coverage separately for each platform.
+Ubuntu under WSL2 counts as a Linux test. Windows requires its own native run.
+
+[TUIkit](https://tuikit.dev/) is an alternative for macOS and Linux/Ubuntu.
+Native Windows support is unconfirmed. Document the reason for choosing it
+in the request and verify the package before the run. Do not switch to TUIkit
+automatically if SwiftTUI encounters problems.
+
+<a id="swift-b2-en"></a>
+
+### B2 · Check the Swift form and accessibility
+
+Check the pinned version for feature 004. The sources below apply to SwiftTUI
+0.27.0. Verify that the test target can use the `@_spi(Testing)` interface.
+It can change between versions. If a check is unavailable, record the reason
+and outstanding check in the [run report](run-report-template.md). Do not
+reuse another version's results.
+
+1. **Automate the form.** Load the actual form into the
+   [RunLoopTestHarness](https://github.com/SwiftTUI/swift-tui/blob/0.27.0/Sources/SwiftTUITestSupport/RunLoopTestHarness.swift)
+   from `SwiftTUITestSupport`. Send keys with `press`, insert a number with
+   `paste` and check `lines` or `frame`. Use the virtual clock instead of fixed
+   delays. Check Tab in both directions, arrow keys and Enter. Calculate
+   `6 ÷ 2 = 3`, change only the second number to `0` and calculate again.
+   The error replaces the result and focus moves to the second field.
+   Correct it to `2` there and expect `3` again.
+2. **Size and state.** Use `resize` to go from 80×24 to 40×24 cells, below
+   the minimum and back to 80×24. Verify the switch from two columns to one,
+   key hints, the size notice with Esc and retention of both values and the
+   operation. Check F2 and Esc against the [acceptance steps](intakes/cli-04-tui.md#acceptance).
+   Close the harness with `shutdown()`.
+3. **Reading order.** Compare accessible names, values, selection and status
+   with the form on success, error and correction. Where available, use
+   `renderLinearAccessibilityOutput(_:)` to read the text sequence from the
+   semantic snapshot of the controls. The message must identify the second
+   field and disappear after correction. Check focus separately through input events.
+4. **Built package in the terminal.** Repeat the sequence with the keyboard
+   and check return to the shell. Also try the
+   [built-in reader](https://github.com/SwiftTUI/swift-tui/blob/0.27.0/docs/ACCESSIBILITY.md)
+   via `--reader`, F12 or `SWIFTTUI_READER=1`. Record the method used. Report
+   VoiceOver and Braille separately with device or software, task and observation
+   or the reason each was untested. Automated checks and reader mode alone
+   cannot establish WCAG conformance.
 
 ### C# form based on field test A
 

@@ -45,6 +45,9 @@ Sie gelten für jede Programmiersprache und jede beauftragte Plattform.
 - **TUI-01 (A/B)**. Jedes [Terminalformular](intakes/cli-04-tui.md#bedienung)
   zeigt die Tasten für Feldwechsel in beide Richtungen, Auswahl, Berechnen,
   Zurücksetzen und Beenden direkt im Formular. Prüfe jede Funktion am Paket.
+  Für B2 gilt zusätzlich der [Swift-Prüfablauf](tui-frameworks.md#swift-b2-de)
+  für automatisierte Eingaben, Lesereihenfolge und Bedienung im Terminal.
+  Die [Merkliste für Presets](preset-review-candidates.md) dient der späteren Auswertung.
 - **PDF-01 (A–D)**. Jedes Handbuch führt in beiden Sprachfassungen durch
   Erfolg, Fehler, Korrektur und Beenden. Gib für jeden Schritt die Eingabe
   und das erwartete Ergebnis an. Prüfe die Anleitung aus dem fertigen PDF
@@ -436,6 +439,9 @@ They apply to every programming language and each requested platform.
 - **TUI-01 (A/B)**. Each [terminal form](intakes/cli-04-tui.md#interaction)
   shows the keys for moving between fields in both directions, selecting an
   operation, calculating, resetting and exiting. Check each action in the package.
+  B2 also requires the [Swift checks](tui-frameworks.md#swift-b2-en) for
+  automated input, reading order and terminal use. Keep the
+  [preset review candidates](preset-review-candidates.md#english) for later evaluation.
 - **PDF-01 (A–D)**. In both languages, every handbook guides readers through
   success, error, correction and exit. Give the input and expected outcome
   for every step. Follow the final PDF for [all three programs](intakes/cli-05-handbuch.md#guided-exercise)
