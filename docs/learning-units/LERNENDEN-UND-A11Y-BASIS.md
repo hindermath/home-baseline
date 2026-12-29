@@ -51,6 +51,20 @@ but never replace it. WCAG 2.2 Level AA is the review baseline wherever its
 success criteria apply, including keyboard, screen-reader, Braille-display,
 and text-browser use.*
 
+## Programmierhandbücher / Programming handbooks
+
+Für alle vier Ausbildungsberufe einschließlich der Fachrichtungen
+Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse und
+Digitale Vernetzung gilt der [verbindliche Lernteil](../programming-handbooks.md).
+Er führt auf macOS, Windows und Linux/Ubuntu vom ersten Lauf bis zur eigenen
+Änderung und Fehlersuche. Die Lösungen stehen am Ende des Handbuchs.
+
+The [required practice section](../programming-handbooks.md#english) covers
+all four occupations, including the specialisations in application development,
+system integration, data and process analysis and digital networking.
+It guides readers on macOS, Windows and Linux/Ubuntu from their first run to
+editing and debugging. Answers appear at the end of the handbook.
+
 ## Prüfung / Review
 
 Spezifikation, Plan und Aufgabenliste müssen diese Basis ausdrücklich prüfen,

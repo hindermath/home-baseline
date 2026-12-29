@@ -2,7 +2,7 @@
 
 ## Zweck und Freigabe
 
-Dieses Runbook ergänzt den [Integrationstest der Sicherheitsbasis](../security-baseline-integration-test.md). Es beschreibt vier wiederholbare **lokale** Tests des vollständigen 15-Preset-Profils. Das Lesen und Vorbereiten dieser Dokumentation startet keinen Test. Ein Maintainer beauftragt jeden Szenariolauf, eine spätere Veröffentlichung des Berichts und eine mögliche Bereinigung jeweils gesondert.
+Dieses Runbook ergänzt den [Integrationstest der Sicherheitsbasis](../security-baseline-integration-test.md). Es beschreibt vier wiederholbare **lokale** Tests des Standardprofils mit 15 Presets oder des freigegebenen 16er-Piloten. Das Lesen und Vorbereiten dieser Dokumentation startet keinen Test. Ein Maintainer beauftragt jeden Szenariolauf, eine spätere Veröffentlichung des Berichts und eine mögliche Bereinigung jeweils gesondert.
 
 **Lastenheft** bedeutet hier ein prüfbarer Arbeitsauftrag. **Serie** bedeutet eine fest geordnete Folge von Lastenheften. **Preset** bedeutet eine versionierte Spec-Kit-Erweiterung. Ein **Hash** ist der digitale Fingerabdruck einer konkreten Dateifassung. Für die Lernprüfung gilt die [Lernenden- und A11Y-Basis](../../learning-units/LERNENDEN-UND-A11Y-BASIS.md). Die Dateien in [intakes/](intakes/) sind nur Vorlagen: Sie sind keine aktiven Intakes, keine Serienmitglieder und keine Startberechtigung.
 
@@ -22,6 +22,49 @@ MSL heißt speichersichere Sprache. B und D koordinieren höchstens drei gleichz
 - Der vergleichbare CLI-Aufruf lautet `calc <left> <operation> <right>`. Erfolg schreibt nur die Zahl und endet mit Exit-Code 0; Fehler schreiben Text nach stderr und enden ungleich 0. Der Dialog fragt Werte zeilenweise ab. Die bildschirmorientierte Terminaloberfläche (TUI) zeigt mehrere Bedienelemente gleichzeitig. Alle drei Programme bleiben separat nutzbar.
 - Der vergleichbare Web-Vertrag nutzt `POST /calculate` mit JSON-Feldern `left`, `operation` und `right`. Erfolg liefert HTTP 200 und `{"result": <number>}`; ungültige Eingaben und Division durch null liefern HTTP 400 und `{"error": "<text>"}`. `GET /` zeigt die per Tastatur bedienbare Oberfläche. Eingaben werden validiert und Ausgaben sicher dargestellt.
 - Das Handbuch entsteht aus einer versionierten textorientierten Quelle. Vollständiges Deutsch steht vor gleichwertigem Englisch, ungefähr auf CEFR-B2-Niveau. Anwendbare WCAG-2.2-AA-Kriterien werden für CLI, Dialog, TUI, Web und PDF getrennt geprüft. Beim PDF gehören Struktur, Dokumentsprache, Überschriften, Lesereihenfolge, Links und Textalternativen zum Prüfpfad; ein automatischer Check allein belegt keine Konformität.
+
+### Pflicht für künftige Feldtests
+
+Übernimm diese Regeln vor der Serienfreigabe in die jeweiligen Lastenhefte.
+Sie gelten für jede Programmiersprache und jede beauftragte Plattform.
+
+- **Startort** · Prüfe den [Rechnernamen](shell-examples.md#host-check)
+  vor dem Ordnerwechsel und nach jedem Umgebungswechsel. Nenne in privaten
+  Anleitungen den geprüften Namen. Zeige bei hilfreichen Abläufen eine
+  [Mermaid-Grafik mit Textalternative](../../documentation-style.md#grafiken-und-erstellung).
+- **PS-01 (A–D)**. Zeige PowerShell 7 zuerst. In jedem PowerShell-Beispiel
+  sind ausschließlich vollständig ausgeschriebene [Cmdlets](shell-examples.md#ps-01)
+  erlaubt. Das gilt für Runbook, Schnellstart, Handbuchquelle, PDF und Bericht.
+  Prüfe beide Sprachen am gelieferten Paket. Trenne Bash-Beispiele klar ab.
+- **HTTP-01 (C/D)**. Schnellstart und PDF müssen vor jedem Start und nach
+  einer Pause zur [Dienstprüfung](shell-examples.md#service-check) führen.
+  Prüfe vom Host aus die lokale Adresse, die Antwort und im Ziel das Paket
+  am Port. Nutze eine passende Instanz weiter. Starte nur bei bestätigtem
+  freien Port und fehlender Verbindung einmal und prüfe erneut. Halte bei
+  Unklarheit an. Beende nur den eigenen Start. Prüfe D je Sprachpfad getrennt.
+- **TUI-01 (A/B)**. Jedes [Terminalformular](intakes/cli-04-tui.md#bedienung)
+  zeigt die Tasten für Feldwechsel in beide Richtungen, Auswahl, Berechnen,
+  Zurücksetzen und Beenden direkt im Formular. Prüfe jede Funktion am Paket.
+- **PDF-01 (A–D)**. Jedes Handbuch führt in beiden Sprachfassungen durch
+  Erfolg, Fehler, Korrektur und Beenden. Gib für jeden Schritt die Eingabe
+  und das erwartete Ergebnis an. Prüfe die Anleitung aus dem fertigen PDF
+  für [alle drei Programme](intakes/cli-05-handbuch.md#geführte-übung)
+  oder für [Browser und HTTP](intakes/web-04-handbuch.md#geführte-übung).
+  Beginne auf Seite 1 mit Titel, Sprachwahl und [verlinktem Inhaltsverzeichnis](../../documentation-style.md#navigation-im-pdf).
+  Zeige auf jeder Inhaltsseite direkt unter der ersten Überschrift
+  „Deutsch“, „English“ und den Rücksprung zum Verzeichnis.
+  Ergänze in jedem Programmierhandbuch den [verbindlichen Lernteil](../../programming-handbooks.md).
+  Stelle die Übungskopie mit bereit und verlinke sie im Schnellstart.
+  Prüfe die Wege für macOS, Windows und Linux/Ubuntu getrennt.
+  Für alle Plattformen gilt der [abgenommene Java-Probesatz aus B](shell-examples.md#pdf-example).
+  Setze Text und Überschriften in **New Computer Modern**, Befehle, Code
+  und Tastenfolgen in **DejaVu Sans Mono** ohne Ligaturen. Prüfe beide
+  eingebetteten Schriftfamilien in der endgültigen PDF-Datei.
+
+Halte Soll und Ist je Bedienweg im [Laufbericht](run-report-template.md#deutsch-menschliche-prüfung-und-a11y)
+fest. Fehlt ein Pflichtschritt oder weicht das Paket ab, bleibt das betroffene
+Feature offen. Korrigiere und wiederhole die Prüfung vor der Übergabe.
+Frühere Abnahmen bleiben gültig.
 
 ## Vorlagen und bindende Reihenfolge
 
@@ -53,11 +96,40 @@ Lege zuerst den [Dokumente-Ordner und den Halt zur persönlichen Abnahme](accept
 
 1. Die aktuelle Level-0-Revision, [15-Preset-Matrix](../../../scripts/config/spec-kit-constitution-governance-presets.json), Toolversionen und lokalen Repository-Regeln schreibfrei prüfen. Hilfe, Syntaxprüfung und Vorschau der Bootstrap- und Installationsskripte vor jedem schreibenden Lauf ansehen. Eine heute dokumentierte Version ersetzt den Live-Abgleich nicht.
 2. Pro Lauf eine eindeutige ID und ein neues, restriktiv berechtigtes Test-HOME wählen. Den echten Home-README- und Registry-Stand vorher per Hash festhalten. `--no-remote` allein isoliert die lokale Registry **nicht**; daher auch Git-Konfiguration, HOME und Registry im Test-HOME halten. Das [bestehende Bootstrap-Beispiel](../security-baseline-integration-test.md#lernübung-lokaler-bootstrap-ohne-registrierung-im-echten-workspace) zeigt die macOS-/Linux- und Windows-Varianten.
-3. **Genau ein** lokales Level-1-Git-Repository für diesen Lauf bootstrappen. Darin pro Sprache ein Level-2-Git-Repository anlegen; weder ein existierendes Projekt noch ein anderes Szenario wiederverwenden. Im Level 1 die für Serien und Kampagnen benötigten Presets prüfen; in jedem Level 2 das vollständige Profil `constitution-fifteen-governance-presets` mit Versionen und Hashes nachweisen.
+3. **Genau ein** lokales Level-1-Git-Repository für diesen Lauf bootstrappen. Darin pro Sprache ein Level-2-Git-Repository anlegen; weder ein existierendes Projekt noch ein anderes Szenario wiederverwenden. Im Level 1 die für Serien und Kampagnen benötigten Presets prüfen; in jedem Level 2 das gewählte vollständige Profil mit Versionen und Hashes nachweisen.
 4. Aus den fünf (A/B) oder vier (C/D) Vorlagen je Level 2 die tatsächlichen Lastenhefte und die Serie erstellen. Jeder Featurelauf benutzt das geprüfte Autonomous-Run-Preset. B und D benutzen zusätzlich das Parallel-Autonomous-Run-Preset für höchstens drei Sprach-Worker gleichzeitig; die Features jedes Workers bleiben seriell. Fehlende oder falsche Modellbindung blockiert den Start.
 5. Tests, Preset-Wirkungen und menschliche Prüfung im [Abdeckungsblatt](preset-coverage-template.md), [Bericht](run-report-template.md) und [Lernprüfblatt](learner-review-template.md) dokumentieren. Alte Zähler oder Ergebnisse nicht übernehmen.
 
 **Vor dem Start (A–D):** Trage die für diesen Lauf relevanten [Feldlehren](#feldlehren-aus-szenario-a) in die Auftragsvorlage ein. Prüfe den tatsächlich aufgelösten Programm- und Prüfpfad, Version, Architektur und die beim Start geladene Laufzeit. Halte Caches und temporäre Dateien im Test-HOME; unterbinde für den Test unnötige Erstlaufaktionen wie Telemetrie oder Zertifikatserzeugung, soweit das Werkzeug dies unterstützt. Ein Startfehler ist kein Produkttest. Korrigiere nur die Prozessumgebung, nicht das Host-Profil. Prüfe Zielgruppe, Abnahme und Reihenfolge der vollständigen Intakes fachlich, bevor ihre genaue Fassung per Hash zur Freigabe vorgelegt wird.
+
+### Start und sichere Wiederaufnahme
+
+1. Standard ist `constitution-fifteen-governance-presets`. Nur bei ausdrücklichem
+   Pilotauftrag die [16er-Matrix](../../../scripts/config/spec-kit-security-scan-governance-presets.json)
+   für `security-scan-sixteen-governance-presets` verwenden. Prüfe alle IDs,
+   Prioritäten, Versionen, Paket- und Installationshashes sowie erzeugte Befehle
+   gegen die gewählte Matrix. Zusätzlich vor jeder Übergabe im Piloten nach
+   Funktionstests eine unabhängige aktuelle `Pass`-Quittung mit Quellen,
+   Vorgängerbindung und frühester Ablaufzeit verlangen. Ein Profilwechsel
+   braucht eine neue Entscheidung nach erneuter Erprobung.
+2. Prüfe den [Rechnervertrag](calculator-contract.md#deutsch) in allen Vorlagen.
+   Bestimme vor dem Start alle Schreibpfade einschließlich der fünf Agentendateien,
+   Vorlagen, Statistik, Architektur, README, Handbuchquellen und Ausgaben.
+   Erprobe Modellzugriff, Berechtigungen und einen Build samt Paketstart mit
+   PowerShell 7 und Bash. Halte Toolversionen, Frameworks, geladene Bibliotheken,
+   Umgebungsvariablen ohne Geheimnisse und reale Ausgabepfade fest. Bei Sandbox
+   den dokumentierten Standardcontainer mit Internet, beschreibbarem persistentem
+   Home, geprüfter Codex-Anmeldung und freigegebenem Arbeitsvolume verwenden.
+3. Arbeitskopien und Kampagne privat und dauerhaft außerhalb temporärer Ordner
+   anlegen. Nur Caches und Wegwerfproben sind temporär. Berichte und freigegebene
+   Pakete separat im [Dokumente-Ordner](acceptance.md) halten. Erprobe vorab
+   die Wiederaufnahme einer Kopie nach Neustart. Keine Anmeldedaten sichern.
+4. Bei geplantem Stopp automatisch neue Starts sperren, laufende Schritte bis
+   zur sicheren Grenze führen und Stoppmarker, Manifest, Aufgaben, Versionen,
+   Arbeitskopien einschließlich uncommittierter Änderungen und Belege gesichert
+   ablegen. SHA-256 und Wiederherstellung in getrennter Kopie prüfen. Bei
+   Freigabe zur Wiederaufnahme Bindungen, Ablaufzeiten und Dienste erneut prüfen.
+   Nur gültige Ergebnisse übernehmen. Frühere Versuche unverändert erhalten.
 
 ### Nachprüfung vor Feature 1
 
@@ -80,7 +152,53 @@ Der erste geplante Host-Lauf ist macOS; Windows und WSL2/Ubuntu sind optionale s
 
 ### Codex-Anmeldung auf macOS: Safari ausdrücklich öffnen
 
-Führe den Block in Terminal.app auf dem Host aus. Setze `test_home` auf das bereits für den Lauf angelegte, isolierte Test-HOME. Für `--device-auth` muss die Gerätecode-Anmeldung für dein ChatGPT-Konto oder deinen Workspace erlaubt sein ([Codex-Anmeldung](https://developers.openai.com/codex/auth)). Auf Mac B funktionierte der vorherige Ablauf mit Edge als Standardbrowser nicht. Dieser Block öffnet Safari ausdrücklich, ohne den Standardbrowser umzustellen.
+Wähle einen der beiden Blöcke und führe ihn in Terminal.app auf dem Host aus. Setze `$testHome` oder `test_home` auf das bereits für den Lauf angelegte, isolierte Test-HOME. Für `--device-auth` muss die Gerätecode-Anmeldung für dein ChatGPT-Konto oder deinen Workspace erlaubt sein ([Codex-Anmeldung](https://developers.openai.com/codex/auth)). Auf Mac B funktionierte der vorherige Ablauf mit Edge als Standardbrowser nicht. Dieser Block öffnet Safari ausdrücklich, ohne den Standardbrowser umzustellen.
+
+<a id="safari-powershell"></a>
+
+**PowerShell 7.3+** · Die Umgebung gilt nur für die Codex-Kindprozesse. Dieselben Grenzen für Anmeldung und Nachweis gelten.
+
+```powershell
+if (-not $IsMacOS) { throw 'This Safari example is macOS-only.' }
+$testHome = '/absoluter/pfad/zum/isolierten/test-home'
+foreach ($dir in '.codex', 'tmp') {
+    if (-not (Test-Path -LiteralPath (Join-Path $testHome $dir) -PathType Container)) {
+        throw "Missing test HOME directory: $dir"
+    }
+}
+$loginName = $env:LOGNAME ?? $env:USER
+foreach ($value in $testHome, $env:USER, $loginName) {
+    if ($value -match '["\\\r\n]') { throw 'Unsupported path or user name.' }
+}
+$environmentArgs = @(
+    '-i'
+    ('"HOME={0}"' -f $testHome)
+    ('"CODEX_HOME={0}/.codex"' -f $testHome)
+    ('"XDG_CONFIG_HOME={0}/.config"' -f $testHome)
+    ('"TMPDIR={0}/tmp"' -f $testHome)
+    ('"USER={0}"' -f $env:USER)
+    ('"LOGNAME={0}"' -f $loginName)
+    'PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
+    'codex -c cli_auth_credentials_store=\"file\" login'
+)
+$options = @{
+    WorkingDirectory = $testHome
+    NoNewWindow = $true
+    Wait = $true
+    PassThru = $true
+    ErrorAction = 'Stop'
+}
+$openArgs = '-a Safari https://auth.openai.com/codex/device'
+$browser = Start-Process @options -FilePath /usr/bin/open -ArgumentList $openArgs
+if ($browser.ExitCode -ne 0) { throw 'Safari did not open.' }
+foreach ($step in '--device-auth', 'status') {
+    $arguments = ($environmentArgs + $step) -join ' '
+    $login = Start-Process @options -FilePath /usr/bin/env -ArgumentList $arguments
+    if ($login.ExitCode -ne 0) { throw "Codex login failed at $step" }
+}
+```
+
+**Bash**
 
 ```bash
 (
@@ -104,44 +222,6 @@ Führe den Block in Terminal.app auf dem Host aus. Setze `test_home` auf das ber
 ```
 
 Gib den Einmalcode nur auf der von Codex angegebenen OpenAI-Seite in Safari ein. Erwartet wird `Logged in using ChatGPT`. Falls Safari nicht startet oder die Gerätecode-Anmeldung gesperrt ist, halte an. Kopiere keine Host-Zugangsdaten. Die Anmeldedatei im Test-HOME ist vertraulich und gehört weder in Git noch in den Bericht. Der Anmeldestatus ersetzt nicht die Modellprüfung des Runners.
-
-<a id="safari-powershell"></a>
-
-**Alternative: PowerShell 7.3+ in Terminal.app auf demselben macOS-Host.** Setze `$testHome` wie oben. Die Umgebung gilt nur für die Codex-Kindprozesse. Dieselben Grenzen für Anmeldung und Nachweis gelten.
-
-```powershell
-& {
-    if (-not $IsMacOS) { throw 'This Safari example is macOS-only.' }
-    $PSNativeCommandArgumentPassing = 'Standard'
-    $testHome = '/absoluter/pfad/zum/isolierten/test-home'
-    foreach ($dir in '.codex', 'tmp') {
-        if (-not (Test-Path -LiteralPath (Join-Path $testHome $dir) -PathType Container)) {
-            throw "Missing test HOME directory: $dir"
-        }
-    }
-    $isolatedEnv = @(
-        "HOME=$testHome"
-        "CODEX_HOME=$testHome/.codex"
-        "XDG_CONFIG_HOME=$testHome/.config"
-        "TMPDIR=$testHome/tmp"
-        "USER=$env:USER"
-        "LOGNAME=$($env:LOGNAME ?? $env:USER)"
-        'PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
-    )
-
-    Push-Location -LiteralPath $testHome -ErrorAction Stop
-    try {
-        & /usr/bin/open -a Safari 'https://auth.openai.com/codex/device'
-        if ($LASTEXITCODE -ne 0) { throw 'Safari did not open.' }
-        & /usr/bin/env -i @isolatedEnv codex -c 'cli_auth_credentials_store="file"' login --device-auth
-        if ($LASTEXITCODE -ne 0) { throw 'Device sign-in failed.' }
-        & /usr/bin/env -i @isolatedEnv codex -c 'cli_auth_credentials_store="file"' login status
-        if ($LASTEXITCODE -ne 0) { throw 'Codex is not signed in.' }
-    } finally {
-        Pop-Location
-    }
-}
-```
 
 ## Alle 15 Presets funktional belegen
 
@@ -181,60 +261,37 @@ Die folgende Tabelle legt die Mindestwirkung fest:
 
 ### Wiederverwendbarer Nachweis fuer Community-Einreichungen
 
-Community-Einreichungen werden ausschliesslich aus Level 0 vorbereitet und
-bleiben ein gesondert zu genehmigender Schritt. Consumer-Repositories liefern
-versions- und commitgebundene Evidence; sie kopieren diesen Vertrag nicht.
-Jede Einreichung trennt drei Aussagen:
+Bereite Einreichungen nur in Level 0 vor. Jede Einreichung braucht eine eigene
+Freigabe. Halte die folgenden vier Angaben im Produkt-README und im GitHub-Issue
+inhaltlich gleich. Prüfe vor dem Absenden alle Links aus Sicht einer Person ohne
+Zugriff auf private Repositories. Veröffentliche nur freigegebene, bereinigte Belege.
 
-1. **Practical use:** benennt Level-2-Repositories, in denen das Preset
-   eingesetzt wird. Ein Link auf `main` belegt nur aktuelle Nutzung. Soll eine
-   konkrete Version belegt werden, wird auf den zugehoerigen PR, Merge-Commit
-   oder einen unveraenderlichen Tag verwiesen.
-2. **Bounded E2E field evidence:** verlinkt den passenden Abschnitt eines
-   Szenarioberichts an einer festen Commit-ID oder einem unveraenderlichen Tag.
-   Genannt werden Preset-Version, Plattform, Sprache/Runtime, Szenario und die
-   Beziehung zur eingereichten Version: `ExactVersion`, `Historical` oder
-   `LaterVersion`.
-3. **Evidence boundary:** nennt unmittelbar, was nicht geprueft wurde. Der
-   Status ist `Positive`, `Partial` oder `NotCovered`. Nur `Positive` darf als
-   begrenzter Funktionsnachweis bezeichnet werden; auch er ist keine
-   Gesamtfreigabe.
+1. **Praktischer Einsatz.** Verlinke konkrete öffentliche Level-2-Projekte mit
+   dem Eintrag für dieses Preset an einem festen Commit. Gib die dort aktivierte
+   Version an. Für tatsächlich ausgeführte Befehle verlinke zusätzlich den
+   Laufnachweis. Ein Registereintrag allein belegt nur die Installation.
+2. **Feldtest.** Verlinke den passenden Abschnitt des öffentlichen Berichts an
+   einer festen Commit-ID oder einem unveränderlichen Tag. Nenne Szenario,
+   Plattform, Sprache, Laufzeit, Modus, beobachtetes Ergebnis und getestete
+   Preset-Version. Vergleiche diese mit der eingereichten Version
+   (`ExactVersion`, `Historical` oder `LaterVersion`). Fehlt die Versionsbindung,
+   benenne die Lücke und lasse die Zuordnung offen.
+3. **Kontinuierliche Verbesserung.** Verknüpfe eine konkrete Beobachtung aus
+   Projekt oder Feldtest mit einer belegten Änderung oder einer geplanten
+   Gegenprobe. Unterscheide Vorschlag, Umsetzung und erfolgreich geprüfte
+   Änderung. Fehlt ein öffentlicher Beleg, sage das ausdrücklich.
+4. **Aussagegrenzen.** Ordne den Feldtest als `Positive`, `Partial` oder
+   `NotCovered` ein und nenne offene Prüfungen. Nur `Positive` belegt die
+   beobachtete Funktion im genannten Umfang. Installation, grüne CI, Reviews
+   und Nutzungszahlen reichen dafür nicht. Setze das Häkchen für einen
+   realen Projekttest nur mit einem passenden versionsgebundenen Nachweis.
 
-Die [Abschnittslinks aus Szenario A](evidence/scenario-a-mac-b-csharp.md#preset-submission-links)
-ordnen Presets den beobachteten Nachweisen und Grenzen zu. Jeder weitere
-veroeffentlichte Szenariobericht erhaelt denselben Abschnitt. Der externe Link
-in einer GitHub-Einreichung verwendet nicht `main`, sondern den abschliessend
-geprueften Evidence-Commit. Fehlt ein passender positiver Nachweis, bleibt die
-Einreichung bei `Partial` oder `NotCovered`. Ist die installierte Version unbelegt,
-keine Versionsbeziehung zuweisen. Installation, gruene CI,
-Review-Anzahlen und praktische Nutzung werden nicht zu einem Funktions-Pass
-zusammengezogen.
-
-Kopierbarer englischer Block fuer eine GitHub-Einreichung:
-
-> **Practical use:** This preset is installed and used in [version-bound
-> repositories or delivery records]. This demonstrates operational adoption,
-> not acceptance of every release capability.
->
-> **Bounded E2E field evidence (`Positive|Partial|NotCovered`,
-> `ExactVersion|Historical|LaterVersion`):** [Scenario and preset-specific
-> section at an immutable commit or tag]. The run observed [bounded behavior]
-> on [platform/runtime] in [mode].
->
-> **Evidence boundary:** This evidence does not establish [unverified negative
-> gates, platforms, assistive technology, security scope, delivery mode, or
-> other relevant limits].
-
-*Community submissions are prepared only from Level 0 under separate
-authority. Consumer repositories provide version- and commit-bound evidence
-without copying this contract. Each submission separates practical use,
-bounded E2E field evidence, and the immediate claim boundary. Evidence links
-use an exact commit or immutable tag and state version relation, platform,
-runtime, scenario, and `Positive`, `Partial`, or `NotCovered` status. Only
-`Positive` is a bounded functional result, never overall acceptance. A missing
-positive result remains explicit. Leave the version relation unassigned when the
-installed version is unverified. Installation, green CI, review counts, and
-use in a repository are not combined into a functional pass.*
+Die [Zuordnung für Szenario A](evidence/scenario-a-mac-b-csharp.md#preset-submission-links)
+zeigt die passenden Abschnitte und Grenzen. Ergänze diese Zuordnung in jedem
+neuen öffentlichen Bericht. Prüfe die Angaben bei jedem Versionswechsel.
+Level-2-Projekte liefern Belege. Verwende für GitHub die
+[englische Vorlage mit vier Punkten](#evidence-for-community-submissions)
+in Level 0.
 
 ### Phasenübergang und Abnahme
 
@@ -254,6 +311,47 @@ Für alle aktuellen und künftigen Feldtests gilt dieselbe Zuordnung. Prüfe fü
 - **Nach jedem technisch abgeschlossenen Feature:** Eine Zeile pro relevanter Beobachtung in den bestehenden Rückblick schreiben. Benenne Problem, nachvollziehbaren Beleg, übertragbare Regel, Geltungsbereich, Entscheidung und nächste Gegenprobe. „Keine neue Beobachtung“ genügt, wenn nichts hinzugekommen ist. Mache bei einer Wiederaufnahme den kleinsten betroffenen Prüfbereich kenntlich. Ein Rückblick ersetzt keinen Pflichtnachweis.
 - **Beim Szenarioabschluss nach persönlicher Abnahme:** Der Maintainer führt alle Sprachpfade im [Laufbericht](run-report-template.md#deutsch-verbesserungen-für-den-nächsten-lauf) zusammen, entfernt Doppelungen und entscheidet, was für welchen Folgelauf übernommen wird. Ein einmalig reproduzierbarer Korrektheits-, Sicherheits-, Berechtigungs- oder Nachweisfehler kann für `Promote` genügen. Effizienzvorschläge bleiben `ObserveAgain`, bis zwei unabhängige Feldbeobachtungen vorliegen; mehrere Features desselben Laufs zählen nicht als unabhängig. Für offene Punkte Verantwortliche und Auslöser für die nächste Prüfung nennen. Blockierte Pflichtnachweise bleiben blockiert, auch wenn andere Sprachpfade fertig sind.
 - **Vor dem nächsten Start:** Die [Auftragsvorlage](maintainer-order-template.md) bindet die übernommenen Regeln an Szenario und Sprache. Rückmeldungen aus dem [Lernprüfblatt](learner-review-template.md) werden als eigene Beobachtungen ergänzt, nicht als automatische Ergebnisse. Ausstehende persönliche Prüfungen ausdrücklich so markieren. Das Verfahren startet keinen weiteren Lauf und erlaubt keine Änderung zentraler Regeln, Veröffentlichung oder Bereinigung ohne den jeweiligen Auftrag.
+
+### Beobachtung zu den Handbüchern aus A und B
+
+Der Maintainer bewertet die Handbücher für Java und C# aus B für das
+erste Ausbildungsjahr als didaktisch stärker als das Handbuch aus A.
+An Java hob er die Seiten 2 und 3 hervor. Seite 2 ordnet die Bedienung nach Programmnamen.
+So lässt sich direkt nachschlagen, welche Eingabe erwartet wird und wie
+man einen Fehler behebt. Seite 3 erklärt zuerst Eingabe und Rundung.
+Danach stehen Beispiele mit Sollwerten (Z01–Z13) und gezielte Korrekturen
+(E01–E17). Hinweise für die Entwicklung stehen getrennt am Ende.
+
+Alle sechs Handbücher aus B folgen je Sprache einem ähnlichen Aufbau.
+Auf den Schnellstart mit Übung folgen Bedienung und Korrektur, dann
+Selbsttests. Alle sechs Sprachpfade sind persönlich abgenommen. Die
+Swift-Navigation und der Swift-Lernteil sind die abgenommenen Vorbilder
+für diese beiden Bestandteile. Prüfe jede neue Ausgabe eigenständig.
+Für PDF-01 sind die geführten Schritte und der Lernteil verbindlich.
+Seitenzahlen und Anzahl der Beispiele dürfen variieren.
+Prüfe mit dem [Lernprüfblatt](learner-review-template.md),
+ob Lernende im ersten Jahr den nächsten Schritt und das richtige Ergebnis
+selbst finden. Die Rückmeldung ist eine persönliche Einschätzung.
+
+### Startanleitung für neue Handbücher aus A, B und C
+
+In den acht Handbüchern fehlte eine Prüfung des Rechnernamens. Angaben zum
+Startordner und zu Prüfsummen waren unterschiedlich genau. Für neue Ausgaben
+gelten die [gemeinsamen Regeln](../../documentation-style.md) und folgende Proben.
+
+- **A und C** · Nenne vor jedem Wechsel Fenster und Umgebung. Prüfe den Namen
+  vor und nach dem Wechsel. Zeige den Rückweg auf den Host.
+- **B** · Ersetze interne Kürzel wie „B-Mac“ in der privaten Anleitung durch
+  die tatsächliche Ausgabe der [Namensprüfung](shell-examples.md#host-check).
+  Verwende im öffentlichen Beispiel erfundene Werte.
+- **C und D** · Ein Port ist die Nummer, über die du die Anwendung erreichst.
+  Zeige die zugewiesene Browseradresse auch ohne neue Startmeldung. Erkläre
+  im Container den Unterschied zwischen internem Port und Host-Port.
+  Prüfe in beiden Anleitungen alle drei Fälle aus HTTP-01.
+- **Alle** · Kopiere die Befehle aus beiden Sprachfassungen in frische
+  Terminals. Prüfe PowerShell und Bash getrennt, ausgehend vom Benutzerordner.
+  Vergleiche Pfad, Dateinamen und Zahl der geprüften Dateien mit der Liste
+  im aktuellen Paket. Halte bei fehlenden oder abweichenden Werten an.
 
 ### Gegenproben aus dem gemeinsamen A/C-Lauf
 
@@ -294,7 +392,7 @@ Nach der Übergabe **auf die ausdrückliche persönliche Abnahme warten**. Erst 
 
 ## Purpose and authority
 
-This runbook extends the [security baseline integration test](../security-baseline-integration-test.md). It describes four repeatable **local** tests of the full 15-preset profile. Reading or preparing these documents starts no test. A maintainer separately requests each scenario run, later report publication and optional cleanup.
+This runbook extends the [security baseline integration test](../security-baseline-integration-test.md). It describes four repeatable **local** tests of the 15-preset default or approved 16-preset pilot. Reading or preparing these documents starts no test. A maintainer separately requests each scenario run, later report publication and optional cleanup.
 
 An **intake** is a reviewable work request. A **series** is an ordered set of intakes with binding dependencies. A **preset** is a versioned Spec Kit extension. A **hash** is a digital fingerprint of one exact file version. The [learner and accessibility baseline](../../learning-units/LERNENDEN-UND-A11Y-BASIS.md) applies to human review. Files in [intakes/](intakes/) are templates only: no active intake, series membership or start authority.
 
@@ -314,6 +412,49 @@ MSL means memory-safe language. B and D coordinate at most three language paths 
 - The comparable CLI invocation is `calc <left> <operation> <right>`. Success prints only the number and exits 0; errors print text to stderr and exit non-zero. The dialogue prompts one line at a time. The screen-oriented terminal user interface (TUI) shows multiple controls at once. All three applications remain independently usable.
 - The comparable web contract uses `POST /calculate` with JSON fields `left`, `operation` and `right`. Success returns HTTP 200 and `{"result": <number>}`; invalid input and division by zero return HTTP 400 and `{"error": "<text>"}`. `GET /` serves the keyboard-usable page. Validate input and render output safely.
 - Produce the handbook from versioned text-first source. Complete German comes before equivalent English at about CEFR B2. Review applicable WCAG 2.2 AA criteria for CLI, dialogue, TUI, web and PDF separately. PDF review includes structure, language, headings, reading order, links and text alternatives; an automated check alone does not establish conformance.
+
+### Required for future field tests
+
+Include these rules in the relevant intakes before series approval.
+They apply to every programming language and each requested platform.
+
+- **Where to start** · Check the [computer name](shell-examples.md#host-check)
+  before changing folders and after switching environments. Include the
+  verified name in private guides. When it clarifies a workflow, include a
+  [Mermaid diagram with equivalent text](../../documentation-style.md#diagrams-and-publishing).
+- **PS-01 (A–D)**. Show PowerShell 7 first. Use only fully spelled out
+  [cmdlets](shell-examples.md#ps-01) in every PowerShell example in the runbook,
+  quick start, handbook source, PDF and report. Check both languages against
+  the delivered package. Keep Bash examples separate.
+- **HTTP-01 (C/D)**. The quick start and PDF must include the
+  [service check](shell-examples.md#service-check) before startup and after
+  a break. Check the local address and response on the host and the package
+  using the port in the target environment. Reuse a matching instance. Start
+  once only if the connection failed and the port is confirmed free. Check
+  again. Stop if unsure. Shut down only your own instance. In D check each
+  language track separately.
+- **TUI-01 (A/B)**. Each [terminal form](intakes/cli-04-tui.md#interaction)
+  shows the keys for moving between fields in both directions, selecting an
+  operation, calculating, resetting and exiting. Check each action in the package.
+- **PDF-01 (A–D)**. In both languages, every handbook guides readers through
+  success, error, correction and exit. Give the input and expected outcome
+  for every step. Follow the final PDF for [all three programs](intakes/cli-05-handbuch.md#guided-exercise)
+  or for [browser and HTTP](intakes/web-04-handbuch.md#guided-exercise).
+  Start page 1 with the title, language links and [linked contents](../../documentation-style.md#pdf-navigation).
+  On every content page put “Deutsch”, “English” and a link back to
+  the contents directly under the first heading.
+  Include the [required practice section](../../programming-handbooks.md#english)
+  in every programming handbook. Deliver the practice copy and link to it
+  from the quick start. Check macOS, Windows and Linux/Ubuntu separately.
+  Use the [approved Java proof from B](shell-examples.md#pdf-example) on every
+  platform. Set body text and headings in **New Computer Modern** and commands,
+  code and key sequences in **DejaVu Sans Mono** with ligatures disabled.
+  Verify both embedded font families in the final PDF.
+
+Record expected and actual outcomes per interface in the
+[run report](run-report-template.md#english-human-review-and-accessibility).
+A missing step or a mismatch with the package keeps the affected feature
+open. Correct and retest before handoff. Previous acceptances remain valid.
 
 ## Templates and binding order
 
@@ -345,11 +486,38 @@ First plan the [Documents location and pause for personal acceptance](acceptance
 
 1. Read-only check the current Level 0 commit, [15-preset matrix](../../../scripts/config/spec-kit-constitution-governance-presets.json), tool versions and local guidance. Inspect script help, syntax and preview before writing. A version listed today is not a substitute for a live check.
 2. Select a unique run ID and new, restricted test HOME. Hash the real home README and registry before the run. `--no-remote` alone does **not** isolate the local registry; keep HOME, Git configuration and registry inside the test HOME. The [existing bootstrap exercise](../security-baseline-integration-test.md#lernübung-lokaler-bootstrap-ohne-registrierung-im-echten-workspace) shows macOS/Linux and Windows variants.
-3. Bootstrap **exactly one** local Level 1 Git repository for this run. Create one Level 2 Git repository per language inside it; reuse neither an existing project nor another scenario. Check the presets needed for series and campaigns at Level 1; verify the full `constitution-fifteen-governance-presets` profile and hashes in every Level 2.
+3. Bootstrap **exactly one** local Level 1 Git repository for this run. Create one Level 2 Git repository per language inside it; reuse neither an existing project nor another scenario. Check the presets needed for series and campaigns at Level 1; verify the full selected profile and hashes in every Level 2.
 4. Create the five (A/B) or four (C/D) intakes and the series in each Level 2. Each feature uses the checked Autonomous Run preset. B and D also use Parallel Autonomous Run for at most three language workers at a time; each worker's features remain serial. Missing or incorrect model binding blocks start.
 5. Record tests, preset behavior and human review in the [coverage sheet](preset-coverage-template.md), [report](run-report-template.md) and [learner review sheet](learner-review-template.md). Never reuse old counts.
 
 **Before starting (A–D):** Record the relevant [field lessons](#field-lessons-from-scenario-a) in the request template. Verify the resolved tool and check executable, version, architecture and the runtime actually loaded. Keep caches and temporary files in the test HOME. Where supported, disable unrelated first-run actions such as telemetry or certificate creation. A launch failure is not a product test. Correct only the process environment, not the host profile. Review the audience, acceptance criteria and order of the complete intakes before requesting approval of their exact hashed version.
+
+### Startup and safe resume
+
+1. Default to `constitution-fifteen-governance-presets`. Only use the
+   [16-preset matrix](../../../scripts/config/spec-kit-security-scan-governance-presets.json)
+   for an authorized `security-scan-sixteen-governance-presets` pilot. Compare
+   IDs, priorities, versions, package and installation hashes and generated commands
+   with the selected matrix. After functional tests require a current independent
+   `Pass` receipt before each pilot handoff with sources, predecessor binding
+   and earliest expiry. Changing the default requires a decision after retesting.
+2. Check the [calculator contract](calculator-contract.md#english) in every intake.
+   Plan all write paths including five guidance files, templates, statistics,
+   architecture, README, guide sources and outputs. Exercise authorized model
+   access, permissions, build and package launch in PowerShell 7 and Bash.
+   Record pinned tools, frameworks, loaded libraries, nonsecret environment
+   settings and actual output paths. In the sandbox use the documented standard
+   container with internet, writable persistent home, verified Codex login and
+   approved work volume.
+3. Keep private worktrees and campaigns in durable storage outside temporary
+   folders. Use temporary storage only for caches and disposable probes. Keep
+   reports and approved packages separately in [Documents](acceptance.md).
+   Practise recovery on a copy after restart. Exclude credentials.
+4. At a planned stop automatically stop dispatching, reach a safe boundary and
+   back up the stop marker, manifest, tasks, versions, worktrees including
+   uncommitted changes and evidence. Verify SHA-256 and restore into a separate
+   copy. On authorized resume recheck bindings, expiry and services. Reuse
+   valid results only and preserve earlier attempts unchanged.
 
 ### Checks before feature one
 
@@ -372,7 +540,7 @@ The first planned host run is macOS; Windows and WSL2/Ubuntu are optional later 
 
 ### Signing in to Codex on macOS: open Safari explicitly
 
-Run either the [Bash block](#codex-anmeldung-auf-macos-safari-ausdrücklich-öffnen) or the [PowerShell 7.3+ alternative](#safari-powershell) in Terminal.app on the macOS host. Set `test_home` or `$testHome` to this run's existing isolated test home. Device-code sign-in must be allowed for your ChatGPT account or workspace ([Codex authentication](https://developers.openai.com/codex/auth)). The previous flow did not work on Mac B with Edge as the default browser. Both blocks explicitly open Safari without changing the default browser.
+Run either the [PowerShell 7.3+ block](#safari-powershell) or the Bash block below it in Terminal.app on the macOS host. Set `test_home` or `$testHome` to this run's existing isolated test home. Device-code sign-in must be allowed for your ChatGPT account or workspace ([Codex authentication](https://developers.openai.com/codex/auth)). The previous flow did not work on Mac B with Edge as the default browser. Both blocks explicitly open Safari without changing the default browser.
 
 Enter the one-time code only on the OpenAI page that Codex identifies, in Safari. Expect `Logged in using ChatGPT`. Stop if Safari does not open or device-code sign-in is blocked. Do not copy host credentials. The sign-in file in the test home is confidential; keep it out of Git and the report. Sign-in status does not replace the runner's model-access check.
 
@@ -410,6 +578,33 @@ needs the following minimum evidence:
 
 Across A and B, every preset needs at least one positive functional result; C and D repeat applicable checks at web trust boundaries. Parallel Autonomous Run is exercised in B and D and is justified `not applicable` in A/C. Test protective negative gates with harmless separate fixtures, never by damaging an active run. Open or blocked preset evidence prevents a claim that all 15 passed.
 
+### Evidence for community submissions
+
+Prepare each submission in Level 0 under separate approval. Use the same
+four claims in the product README and issue. Check public access to each
+link and share only approved, sanitized evidence. Consumer repositories
+supply records. Level 0 maintains the template.
+
+Use the [Scenario A mapping](evidence/scenario-a-mac-b-csharp.md#preset-submission-links)
+as a model for each new public report. Recheck the claims for each release.
+Replace the prompts below with verified facts. State gaps explicitly.
+
+- **Practical use** — [Public Level 2 project and registry at a fixed commit]
+  records [preset and enabled version]. Link a run record for actual execution.
+- **Field testing** — [Scenario and preset-specific report section at a fixed
+  commit or immutable tag] records [behavior, platform, language, runtime,
+  mode and tested version]. Compare the tested and submitted versions using
+  `ExactVersion`, `Historical` or `LaterVersion`. Leave the relation unassigned
+  if the tested version is unknown.
+- **Continuous improvement** — [Observation] led to [linked change or planned
+  follow-up check]. Distinguish proposed, implemented and verified changes.
+  Say when public evidence is unavailable.
+- **Evidence boundaries** — [`Positive`, `Partial` or `NotCovered`] applies to
+  [scope]. [Remaining checks] are open. Only `Positive` supports a bounded
+  functional result. Installation, CI, reviews and usage counts alone cannot
+  establish it. Check the real-project box only with matching version-bound
+  project test evidence.
+
 ### Phase handoff and acceptance
 
 1. **Application and tests (A–D):** Start with a runnable test that fails for the expected product reason, then show the same test passing. Derive unique required case IDs from the current contract. Use separate test data to prove that missing, duplicate or skipped required cases are detected. Pass CLI arguments directly and compare both streams and exit status separately. For HTTP, check status and response body separately. Build in a fresh isolated directory. Count runner self-tests, product cases and independent acceptance separately.
@@ -428,6 +623,47 @@ Apply the same rule to all current and future field tests. For each lesson, ask 
 - **After each technically completed feature:** Add one row per relevant observation to the existing retrospective. Record problem, traceable evidence, reusable rule, scope, decision and next check. If nothing new was observed, one sentence is enough. On resume, identify the smallest affected check scope. A retrospective is not a substitute for required evidence.
 - **At scenario closeout after personal acceptance:** The maintainer combines every language track in the [run report](run-report-template.md#english-improvements-for-the-next-run), removes duplicates and decides what to carry into which next run. One reproducible correctness, security, permission or evidence defect can justify `Promote`. Efficiency suggestions remain `ObserveAgain` until there are two independent field observations; different features of one run are not independent. Name the owner and recheck trigger for open items. Blocked required evidence stays blocked even when other language tracks are complete.
 - **Before the next start:** The [request template](maintainer-order-template.md) binds adopted rules to the scenario and language. Add observations from the [learner review sheet](learner-review-template.md) as human feedback, not automated results. Explicitly mark a personal review that has not yet happened as pending. This process starts no further run and grants no authority to change central rules, publish or clean up.
+
+### Observation on the handbooks from A and B
+
+For first-year learners, the maintainer prefers the Java and C# handbooks
+from B to the handbook from A. He highlighted pages 2 and 3 of the Java
+handbook. Page 2 groups instructions by program name.
+Readers can find the expected input and how to fix an error. Page 3
+explains input and rounding first. Examples with expected values (Z01–Z13)
+and targeted corrections (E01–E17) follow. Developer notes come last in
+a separate section.
+
+All six B handbooks follow a similar pattern in both languages.
+A quick start with an exercise leads to operation and correction, then
+self-checks. All six language tracks received personal acceptance. The Swift
+navigation and practice section are the approved models for those two parts.
+Check each new edition independently. PDF-01 requires both guided steps
+and a practice section. Page numbers
+and example counts may vary.
+Use the [learner review sheet](learner-review-template.md#english-guided-steps)
+to check whether first-year learners can find the next step and expected
+result on their own. This feedback is a personal assessment.
+
+### Starting instructions for new A, B and C handbooks
+
+All eight handbooks lacked a computer name check. Starting folders and
+checksums were described in varying detail. Apply the [shared rules](../../documentation-style.md#english)
+and these checks to future editions.
+
+- **A and C** · Identify the window and environment before each switch.
+  Check the name before and after the switch. Show how to return to the host.
+- **B** · In private instructions, replace internal labels such as “B-Mac”
+  with the actual [computer name check](shell-examples.md#host-check)
+  output. Use fictional values in public examples.
+- **C and D** · A port is a number used to reach an application. Show the
+  assigned browser address even when there is no new startup message. For
+  containers, explain internal and host ports. Check all three HTTP-01 cases
+  in both guides.
+- **All** · Copy commands from both language editions into fresh terminals.
+  Test PowerShell and Bash separately, starting in the home folder. Compare
+  the path, file names and count of checked files against the list in the
+  current package. Stop if anything is missing or differs.
 
 ### Follow-up checks from the joint A/C run
 
@@ -477,13 +713,15 @@ After handoff, **wait for explicit personal acceptance** before closeout. The [A
 
 ## Dokumentationsauswirkung / Documentation impact
 
-**UpdateRequired.** DE: Die zentrale Abdeckungsmatrix definiert die
+**UpdateRequired.** DE: Prüfe PS-01, HTTP-01 für C/D, TUI-01 und PDF-01 einschließlich Lernteil vom Auftrag über die Lastenhefte und Shell-Beispiele bis zum Lernprüfblatt und Laufbericht. Die zentrale Abdeckungsmatrix definiert die
 versionsgebundenen Nachweise. Maintainer und Prüfende folgen dem Leserpfad
-vom Runbook über Auftrag und Matrix zum Laufbericht. Verantwortlich ist der
+vom Runbook über Auftrag und Matrix zum Laufbericht und prüfen die
+öffentlichen Angaben im Produkt-README und in der Einreichung. Verantwortlich ist der
 E2E-Maintainer. Diese zweisprachigen Dokumente sind `sourceOnly`. Wiedervorlage
 bei Änderungen am Profil, an der Abnahme, Ablage oder am Nachweisformat.
 
-**EN:** The central coverage matrix defines the version-bound evidence.
+**EN:** Check PS-01, HTTP-01 for C/D, TUI-01 and PDF-01 including the practice section from the request through the intakes and shell examples to the learner review sheet and run report. The central coverage matrix defines the version-bound evidence.
 Maintainers and reviewers follow the runbook, request and matrix through to
-the run report. The E2E maintainer owns these bilingual `sourceOnly` documents.
+the run report and check the public claims in the product README and
+submission. The E2E maintainer owns these bilingual `sourceOnly` documents.
 Revisit when the profile, acceptance, storage or evidence format changes.

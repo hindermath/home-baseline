@@ -1,0 +1,5 @@
+flowchart LR
+    check{"Right computer<br/>and folder?"} -->|Yes| files{"All files<br/>checked and OK?"}
+    check -->|No| stop["Stop · Check instructions"]
+    files -->|No| stop
+    files -->|Yes| run["Start the program"]

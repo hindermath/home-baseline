@@ -177,14 +177,16 @@ aktualisieren und danach README-Tabellen, Constitution, Agenten-Dateien und
 Templates gemeinsam prüfen.
 
 Community-Einreichungen werden nur aus Level 0 vorbereitet. Praktischer Einsatz,
-commitgebundene E2E-Feldevidence und Aussagegrenze bleiben getrennt. Evidence
+commitgebundene Feldtests, kontinuierliche Verbesserung und Aussagegrenzen
+stehen getrennt in Produkt-README und Einreichung. Evidence
 nennt Version, Plattform, Szenario, `ExactVersion` / `Historical` /
 `LaterVersion` sowie `Positive` / `Partial` / `NotCovered`; nur `Positive` ist
 ein begrenzter Funktionsnachweis. Die zentrale Vorlage steht unter
 `docs/runbooks/preset-e2e/README.md`.
 
 *Community submissions are prepared only from Level 0. Separate practical use,
-commit-bound E2E field evidence, and the claim boundary. State version,
+commit-bound field testing, continuous improvement and evidence boundaries
+in the product README and submission. State version,
 platform, scenario, version relation, and evidence status; only `Positive` is a
 bounded functional result. Use the central preset E2E runbook template.*
 

@@ -11,7 +11,7 @@ Keep this template blank until a maintainer requests an exact run. Save the comp
 | Run-ID, Szenario, Start und Abschluss | _auszufüllen_ |
 | Maintainer und Startfreigabe | _auszufüllen_ |
 | Host oder Sandbox; OS, Architektur, Image falls benutzt | _auszufüllen_ |
-| Level-0-Commit und 15-Preset-Matrix-Hash | _auszufüllen_ |
+| Level-0-Commit und Hash der gewählten Matrix | _auszufüllen_ |
 | Modell-/Runner-Profil und Vorprüfung | _auszufüllen_ |
 | Shell, Version und tatsächliche Aufrufe | _auszufüllen; [Beispiele](shell-examples.md) sind kein Ausführungsnachweis_ |
 | Laufzeitgrenze, Abbruchregel, tatsächliche Dauer | _auszufüllen_ |
@@ -21,7 +21,7 @@ Keep this template blank until a maintainer requests an exact run. Save the comp
 
 ## Deutsch: Level-1/2-Aufbau
 
-| Ebene | Sprache | Commit oder Stand | 15 Presets: Versionen und Hashes | Ergebnis |
+| Ebene | Sprache | Commit oder Stand | 15/16 Presets · Versionen und Hashes | Ergebnis |
 |---|---|---|---|---|
 | Level 1 – genau ein Repo | Koordination | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
 | Level 2 – eine Zeile je Sprache | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ | _auszufüllen_ |
@@ -59,7 +59,7 @@ FIELD-REVIEW pending
 ## Deutsch: Preset-Abdeckung
 
 Die vollständige [Abdeckungsmatrix](preset-coverage-template.md#preset-evidence-fields)
-mit Laufkontext und allen 15 Zeilen je Level-2-Sprachpfad hier einfügen.
+mit Laufkontext und allen 15 oder 16 Zeilen je Level-2-Sprachpfad hier einfügen.
 Gemeinsame Level-1-Kampagnenbelege einmal aufnehmen und je betroffenem
 Sprachpfad über ihre Beleg-ID referenzieren. Versions- und Funktionsnachweise
 im Bericht zusammenfassen oder dauerhaft erreichbar referenzieren, damit sie
@@ -68,18 +68,34 @@ für Negativ-Gates ergänzen und offene oder blockierte Zeilen ausweisen.
 Status und belegte Versionsbeziehung für Katalogeinreichungen aus dem
 [Runbook](README.md#community-submission-evidence) ableiten.
 
+Je Preset für README und Einreichung festhalten, welche Belege öffentlich
+freigegeben sind. Fehlende Angaben als offen kennzeichnen.
+
+| Praktischer Einsatz | Feldtest | Kontinuierliche Verbesserung | Aussagegrenzen |
+|---|---|---|---|
+| Projekt, Version, Register- oder Laufbeleg | Szenario, System, Modus, Version und Bezug zur Einreichung, Abschnitt am festen Commit | Beobachtung, Änderung oder geplante Gegenprobe, Stand und Quelle | Status und offene Prüfungen |
+
 ## Deutsch: Menschliche Prüfung und A11Y
 
 | Prüfpunkt | Tatsächliche Beobachtung, Hilfsmittel und Grenze |
 |---|---|
 | Persönliche Lernprüfung: Status, Rolle, selbst geprüfte Schritte und Abweichungen | _ausstehend oder mit Beobachtung und Beleg ausgefüllt_ |
 | A/B je Sprache, Feature 4 | _Framework und Version, Terminal, Fenstergrößen, Fokus, Korrektur, Wiederherstellung_ |
+| A/B nur C#, Feature 4 | _Quellstelle der Terminal.Gui-Steuerelemente, Fokusfolge in beide Richtungen, Auswahl und Berechnen per Schaltfläche_ |
 | CLI/Dialog/TUI oder HTTP/Web: Tastatur, Text und Fehler | _auszufüllen_ |
 | Screenreader, Braille und ggf. Textbrowser | _jeweils getrennt ausfüllen oder begründet nicht geprüft_ |
+| [Startort](shell-examples.md#host-check) und Lernhilfen | _Rechner und Ordner je Umgebung geprüft, Wechsel und Rückweg, private Daten geschützt, Grafik und gleichwertige Erklärung oder Grund für reine Textanleitung_ |
 | Start aus dem übergebenen Paket, beide Sprachen | _PDF-Prüfsumme, pwsh zuerst, je Shell Version, Start- und Zielordner, Dateiprüfung, Soll und Ist, Beenden_ |
+| [HTTP-01 (C/D)](shell-examples.md#service-check) je Sprachpfad | _Host-Port, Ziel, Status, Seitenmerkmal und Paket. Schnellstart und PDF je Shell prüfen. Wiederverwendung, einmaliger Start mit Gegenprüfung und Konflikt getrennt belegen. Wer hat gestartet und beendet? Offene Prüfungen nennen._ |
+| TUI-01 (A/B) je Umsetzung und Terminal | _Tastenhinweise und tatsächliche Wirkung, Fokus, breite und schmale Ansicht, Fehler, Größenwechsel und Beenden. Soll, Ist und Beleg._ |
+| PDF-01 (A–D) je Sprachfassung und Bedienweg | _PDF-Seite, Paketstand, Eingaben oder Tastenfolge, Erfolg, Fehler ohne altes Ergebnis, Korrektur und Beenden. Soll, Ist, Beleg und offene Schritte._ |
 | [WebCalc C3](scenario-c-webcalc.md) | _Gestaltung, schmale Ansicht, Fokus und Ansagen. Falls WAVE genutzt wurde, Browser, Versionen, Fehler, Kontrastfehler, Warnungen und AIM Score je geprüftem Zustand (Start, Ergebnis, Fehler, Korrektur) angeben._ |
-| Web-API (C/D) aus dem PDF | _pwsh und Bash mit curl, lokale Portwahl, Erfolg, Fehler und Korrektur mit HTTP-Status und Inhalt je Sprache_ |
-| PDF: Quelle, Hash, Struktur, Sprache, Reihenfolge, Links, Textalternativen | _automatische Strukturprüfung, Sichtprüfung und praktische Tastaturprüfung getrennt zur selben PDF-Fassung_ |
+| [PS-01](shell-examples.md#ps-01) (A–D) je Sprache und Plattform | _Geprüfte Beispiele, Cmdlet-Namen und Befehlstypen, Test aus Schnellstart und PDF, Abweichungen und Nachprüfung_ |
+| Web-API (C/D) aus dem PDF | _pwsh mit `Invoke-WebRequest` und Bash mit curl, lokale Portwahl, Erfolg, Fehler und Korrektur mit HTTP-Status und Inhalt je Sprache_ |
+| [PDF-01 · Lernteil](../../programming-handbooks.md) | _Je Programmiersprache und je System (macOS, Windows, Linux/Ubuntu) getrennt eintragen. Übungsstand, Sprachfassung, Shell, VS Code und Vim, erster Lauf, Änderung, Soll/Ist, Haltepunkt, Textausgabe, Gegenprobe, Rückkehr und Lösungen. Fehlende native Tests mit Grund offen lassen._ |
+| [PDF-01 · Navigation](../../documentation-style.md#navigation-im-pdf) | _Sprachwahl oben je Seite, Inhaltsverzeichnis ab Seite 1, Seitenzahlen und Rücksprünge. Geprüfte Ziele, PDF-Prüfsumme, Tastaturtest und offene Punkte._ |
+| [PDF-01 · Satz](shell-examples.md#pdf-example) | _Vorlagenstand, New Computer Modern für Text und Überschriften, DejaVu Sans Mono ohne Ligaturen für Befehle, Code und Tasten. Einbettung beider Schriften und Kopiertest je Sprachfassung belegen._ |
+| PDF: Quelle, Hash, eingebettete Schriften, Umbrüche, Struktur, Sprache, Reihenfolge, Links, Textalternativen | _automatische Strukturprüfung, Sichtprüfung und praktische Tastaturprüfung getrennt zur selben PDF-Fassung_ |
 | Nicht geprüfte WCAG-2.2-AA-Kriterien und Grund | _auszufüllen_ |
 
 ## Deutsch: Verbesserungen für den nächsten Lauf
@@ -119,7 +135,7 @@ Gib je Beobachtung das [Ziel der Verbesserung](README.md#aus-dem-lauf-lernen) an
 | Run ID, scenario, start and finish | _to fill_ |
 | Maintainer and start approval | _to fill_ |
 | Host or Sandbox; OS, architecture, image if used | _to fill_ |
-| Level 0 commit and 15-preset matrix hash | _to fill_ |
+| Level 0 commit and chosen matrix hash | _to fill_ |
 | Model/runner profile and preflight | _to fill_ |
 | Shell, version and actual invocations | _to fill; [examples](shell-examples.md#english) are not evidence of execution_ |
 | Time limit, stop rule, actual duration | _to fill_ |
@@ -129,7 +145,7 @@ Gib je Beobachtung das [Ziel der Verbesserung](README.md#aus-dem-lauf-lernen) an
 
 ## English: Level 1/2 layout
 
-| Level | Language | Commit or state | 15 presets: versions and hashes | Result |
+| Level | Language | Commit or state | 15/16 presets · versions and hashes | Result |
 |---|---|---|---|---|
 | Level 1 – exactly one repository | Coordination | _to fill_ | _to fill_ | _to fill_ |
 | Level 2 – one row per language | _to fill_ | _to fill_ | _to fill_ | _to fill_ |
@@ -149,7 +165,7 @@ Add a separate row for **every language** and each position (A/B 1–5, C/D 1–
 ## English: preset coverage
 
 Insert the complete [coverage matrix](preset-coverage-template.md#preset-evidence-fields)
-with its run context and all 15 rows for each Level 2 language track. Include
+with its run context and all 15 or 16 rows for each Level 2 language track. Include
 shared Level 1 campaign evidence once and cite its evidence ID from each
 affected track. Summarize version and functional evidence in the report or link
 to a durable copy so it remains understandable after cleanup of the test HOME.
@@ -157,18 +173,34 @@ Record separate evidence for negative gates and identify open or blocked rows.
 For catalog submissions, derive the status and any evidenced version relation
 using the [runbook](README.md#community-submission-evidence).
 
+For each preset, record which evidence is approved for the public README
+and submission. Mark missing information as open.
+
+| Practical use | Field testing | Continuous improvement | Evidence boundaries |
+|---|---|---|---|
+| Project, version, registry or run record | Scenario, platform, mode, version and relation to submission, section at fixed commit | Observation, change or planned check, status and source | Coverage status and remaining checks |
+
 ## English: human review and accessibility
 
 | Check | Observed result, assistive tools and limit |
 |---|---|
 | Personal learner review: status, role, steps personally reviewed and differences | _pending or completed with observations and evidence_ |
 | A/B per language, feature 4 | _framework and version, terminal, sizes, focus, recovery and restoration_ |
+| A/B C# only, feature 4 | _source location of Terminal.Gui controls, focus order in both directions, selection and calculation using the button_ |
 | CLI/dialogue/TUI or HTTP/web: keyboard, text and errors | _to fill_ |
 | Screen reader, Braille and text browser where applicable | _record separately, or give a reason for not testing each_ |
+| [Starting environment](shell-examples.md#host-check) and learning aids | _Computer and folder checked per environment, transitions and return path, private data protected, diagram with equivalent explanation or reason for text only_ |
 | Launch from the delivered package in both languages | _PDF digest, pwsh first, each shell version, initial and target folders, file check, expected and actual output, exit_ |
 | [WebCalc C3](scenario-c-webcalc.md) | _Design, narrow layout, focus and announcements. If using WAVE, record browser, versions, errors, contrast errors, alerts and AIM Score for each tested state (initial, success, error, correction)._ |
-| Web API (C/D) from the PDF | _pwsh and Bash with curl, local port selection, success, error and correction with HTTP status and body per language_ |
-| PDF: source, hash, structure, language, order, links, alternatives | _separate automated structure, visual and practical keyboard checks against the same PDF version_ |
+| [HTTP-01 (C/D)](shell-examples.md#service-check) per language track | _Host port, target, status, page marker and package. Check quick start and PDF in each shell. Record reuse, single startup with recheck and conflict separately. Who started and stopped the service? Identify pending checks._ |
+| TUI-01 (A/B) per implementation and terminal | _Key hints and actual actions, focus, wide and narrow views, error, resize and exit. Expected and observed results with evidence._ |
+| PDF-01 (A–D) per language edition and interface | _PDF page, package revision, inputs or keys, success, error with no stale result, correction and exit. Expected and observed results, evidence and pending steps._ |
+| [PS-01](shell-examples.md#ps-01) (A–D) per language and platform | _Examples checked, cmdlet names and command types, quick start and PDF tests, differences and retest_ |
+| Web API (C/D) from the PDF | _pwsh with `Invoke-WebRequest` and Bash with curl, local port selection, success, error and correction with HTTP status and body per language_ |
+| [PDF-01 · Practice](../../programming-handbooks.md#english) | _Record separately per programming language and system (macOS, Windows, Linux/Ubuntu). Practice revision, language edition, shell, VS Code and Vim, initial run, change, expected/actual values, breakpoint, text output, second check, restoration and answers. Mark missing native checks pending with the reason._ |
+| [PDF-01 · Navigation](../../documentation-style.md#pdf-navigation) | _Top language links per page, contents starting on page 1, page numbers and return links. Record checked destinations, PDF hash, keyboard test and gaps._ |
+| [PDF-01 · Typesetting](shell-examples.md#pdf-example) | _Style revision, New Computer Modern for text and headings, DejaVu Sans Mono without ligatures for commands, code and keys. Record embedding of both fonts and copy tests in each language._ |
+| PDF: source, hash, embedded fonts, line breaks, structure, language, order, links, alternatives | _separate automated structure, visual and practical keyboard checks against the same PDF version_ |
 | Untested WCAG 2.2 AA criteria and reason | _to fill_ |
 
 ## English: improvements for the next run
@@ -198,3 +230,17 @@ At scenario closeout, combine [the retrospectives from all language tracks](READ
 **Cleanup** · _Keep everything without a separate request. Record request, date, requester, target paths, retained files, report check and home/registry digests before and after cleanup._
 
 **Closeout** · _Absolute report path, actual removals and limits on rechecking. For report-only retention, replace obsolete links and explain the need for a fresh run._
+
+## Versuche und Übergaben / Attempts and handoffs
+
+Je Versuch eine Zeile. Trenne geplante Prüfhalte, echte Fehler, Wartezeiten und
+aktive Zeit. Summiere parallele Zeiträume für die Wandzeit nur einmal. Stelle
+Git-Stand und uncommittierte Arbeit getrennt dar. Erhalte Original und Nachprüfung.
+
+One row per attempt. Separate planned gates, failures, waiting and active time.
+Count overlapping intervals once for wall time. Report Git state and uncommitted
+work separately. Preserve the original and the recheck.
+
+| Serie, Worker, Schritt, Versuch / Series, worker, step, attempt | Status, Grund / State, cause | Start, Ende, aktiv, Warten / Start, end, active, wait | Basis und Diff-Hash / Base and diff digest | Nachweis, Ablauf, Vorgänger / Evidence, expiry, predecessor |
+|---|---|---|---|---|
+| — | — | — | — | — |

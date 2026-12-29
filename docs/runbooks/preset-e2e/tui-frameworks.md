@@ -13,6 +13,15 @@ Für neue C#-Terminaloberflächen der Rechner in A und B ist **Terminal.Gui v2**
 | Rust | [Ratatui mit Crossterm](https://docs.rs/ratatui/latest/ratatui/) | Eingabefelder und Fokus explizit modellieren. Die App verwaltet den Zustand, Ratatui zeichnet ihn. Siehe [Texteingabe](https://ratatui.rs/examples/apps/user_input/). | Mehr Eigenarbeit bei Eingabe, Cursor und Fokus einplanen. Den Terminalmodus bei Abbruch prüfen. |
 | Swift | [TUIkit](https://github.com/phranck/TUIkit) | `TextField`, `RadioButtonGroup` und `Button` mit Fokussteuerung. | Für macOS und Linux empfohlen. Windows bleibt offen. Eine Linux-Prüfung unter WSL2 belegt keinen nativen Windows-Lauf. |
 
+### C#-Formular wie in Feldtest A
+
+Für `calc-tui` in A und B sind die Steuerelemente der C#-Zeile verbindlich.
+Die beiden Eingabefelder, die Auswahl mit allen vier Rechenarten und die
+Schaltfläche müssen selbst den Tastaturfokus erhalten. So kannst du sehen,
+wo deine nächste Eingabe ankommt. Verwende `Label` für Beschriftungen,
+Hilfe und Status. Ein aus Textzeilen nachgebildetes Formular erfüllt
+diese Vorgabe auch mit installiertem Terminal.Gui nicht.
+
 ### Vor dem Lauf
 
 1. Prüfe je Sprachpfad das Zielterminal, die native Toolchain, ein kompatibles Paket und die Lizenz. Binde exakte Version, Quelle und Integritätsnachweis im Projekt und im [Auftrag](maintainer-order-template.md). Verwende eine feste Revision, falls ein geprüftes Paket nur als Quellstand vorliegt. Ein beweglicher Branch genügt nicht.
@@ -31,6 +40,14 @@ Für neue C#-Terminaloberflächen der Rechner in A und B ist **Terminal.Gui v2**
 | Python | Textual | `Input`, `Select`, `Button` and `Static` for status. | Automate keystrokes with Pilot and check layout in the target terminal. |
 | Rust | Ratatui with Crossterm | Model input and focus explicitly. The app owns the state and Ratatui draws it. | Allow extra work for input, cursor and focus. Check terminal mode after interruption. |
 | Swift | TUIkit | `TextField`, `RadioButtonGroup` and `Button` with focus navigation. | Recommended on macOS and Linux. Native Windows support remains open. WSL2 tests cover Linux only. |
+
+### C# form based on field test A
+
+The controls in the C# row are required for `calc-tui` in both A and B.
+The two input fields, the selector showing all four operations and the
+button must each receive keyboard focus. This lets you see where your next
+input will go. Use `Label` for captions, help and status. A form simulated
+with text rows does not meet this requirement even with Terminal.Gui installed.
 
 ### Before the run
 
