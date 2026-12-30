@@ -40,6 +40,10 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-05 | Niedrig | **Agent Parity.** Prüfe zuerst, ob unabhängiger Sollbestand und Paritätsprüfung eine veraltete Kopie erkennen. Gemeinsame Quellen beobachten und Windows-Portabilität beachten. Keine Umstellung auf symbolische Links vorgesehen. |
 | B2-06 | Niedrig | **Level 0 und Programmierhandbücher.** Prüfe anhand einer passenden Übung, ob Lernende das Ergebnis vorhersagen, eine Änderung durchführen und das Ergebnis selbst nachprüfen können. Den [bestehenden Lernteil](../../programming-handbooks.md) nutzen und nur bei einer belegten Lücke ergänzen. |
 | B2-07 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance.** Prüfe, wie sich eine erneut ausgestellte Übergabe auf abhängige Nachweise auswirkt. Siehe Gegenprobe unten. |
+| B2-08 | Hoch | **Autonomous Run und Cross-Platform.** Bei Rust 003 fehlte das ursprüngliche Build-Artefakt für den Bytevergleich. Prüfe vor der Übergabe, welche Dateien der Folgeschritt braucht. Stelle sie mit Herkunft und Prüfsummen in einer leeren Arbeitskopie wieder her. Fehlt das Original, muss die Prüfung das vor dem Build melden. Ein neuer Build belegt keine Identität mit dem Original. |
+| B2-09 | Hoch | **Secure Development Assurance und Security Scan.** Bei C# 004 meldete die Prüfung eine fehlende .NET-Lockdatei, bei Java 004 scheiterte die Compilerprüfung. Prüfe Abhängigkeiten und Compileroptionen früh im tatsächlichen Prüfverzeichnis. Vergleiche vollständige und unvollständige Pakete. Kann die Diagnose einen Paketierungsfehler von einem Produktfehler unterscheiden? |
+| B2-10 | Hoch | **Autonomous Run und Parallel Autonomous Run.** Bei Swift 002 enthielt der gemeldete Dokumentationspfad ein unerwartetes Anführungszeichen. Vergleiche die erwarteten Pfade mit den erkannten. Prüfe Dateien mit Leerzeichen, zitierte Markdown-Verweise, Verzeichnisse und fehlende Ziele. Gültige Verweise müssen auflösbar bleiben, fehlende oder unzulässige Ziele die Übergabe sperren. |
+| B2-11 | Hoch | **Autonomous Run und A11Y.** Bei Go 004 fehlten trotz vollständiger Aufgabenliste die Zifferngrenze und die Korrekturhilfe. Prüfe, ob die Validierung einen reproduzierbaren Fehler an die freigegebene Implementierungsphase zurückgibt. Bewahre den Fehlversuch auf. Wiederhole nach der Korrektur den konkreten Fall und die betroffenen Prüfungen. Stoppe bei fehlender Befugnis oder erreichtem Wiederholungslimit. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -56,7 +60,11 @@ von 001 noch auf den alten Stand. Bei C# betraf das die geprüften Änderungen
   unabhängigen Serie, ob die unabhängige Arbeit weiterläuft. Kann jede betroffene
   Serie nach bestandener Nachprüfung bei freiem Platz genau einmal fortfahren?
   Bei gesetztem Stopp oder fehlender Bestätigung darf sie nicht starten.
-  Belege Wartezeit, Start und bestätigte Übergabe getrennt pro Serie.
+  Miss ab der Startberechtigung, wie lange ein freier Platz ungenutzt bleibt.
+  Erfasse Sperrgrund, Start und bestätigte Übergabe je Serie. Vergleiche die
+  getrennten lokalen Koordinatoren aus B2 mit einem einzelnen unveränderten
+  Koordinator. Prüfe jeweils die automatische Nachbesetzung und die Einhaltung
+  des gemeinsamen Parallelitätslimits.
 
 ## English
 
@@ -97,6 +105,10 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-05 | Low | **Agent Parity.** First check whether the independent inventory and parity checker detect a stale copy. Monitor shared source approaches and Windows portability. No switch to symbolic links is planned. |
 | B2-06 | Low | **Level 0 and programming handbooks.** Use a relevant exercise to check whether learners can predict an outcome, make a change and verify the result themselves. Expand the [existing practice section](../../programming-handbooks.md) only for a demonstrated gap. |
 | B2-07 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance.** Check how reissuing a handoff affects dependent evidence. See the test below. |
+| B2-08 | High | **Autonomous Run and Cross-Platform.** Rust 003 lacked the original build artifact for a byte comparison. Identify files needed by the next step before handoff. Restore them with provenance and digests in an empty working copy. A missing original should be reported before building. A fresh build cannot establish identity with a missing original. |
+| B2-09 | High | **Secure Development Assurance and Security Scan.** C# 004 reported a missing .NET lockfile and Java 004 failed the compiler check. Check dependencies and compiler options early in the actual verification directory. Compare complete and incomplete packages. Can the diagnostic distinguish packaging errors from product defects? |
+| B2-10 | High | **Autonomous Run and Parallel Autonomous Run.** The documentation path reported for Swift 002 contained an unexpected quotation mark. Compare expected and detected paths. Test filenames with spaces, quoted Markdown links, directories and missing targets. Valid links should resolve, while missing or disallowed targets must block handoff. |
+| B2-11 | High | **Autonomous Run and A11Y.** Go 004 omitted the digit limit and correction advice despite a completed task list. Check whether validation routes a reproducible defect back to the authorized implementation phase. Preserve the failed attempt, then repeat the exact case and affected checks after the fix. Stop if authorization is missing or the retry limit is reached. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -112,8 +124,11 @@ step 001 issued a new handoff. This affected the verified change set in C#
 - **Parallel Autonomous Run Governance.** Use two affected series and one
   independent series. Check that independent work continues. Can each affected
   series resume exactly once when its recheck passes and a slot is free?
-  A stop request or missing confirmation must prevent a restart. Record wait
-  time, start and confirmed handoff separately for each series.
+  A stop request or missing confirmation must prevent a restart. Measure how
+  long a slot stays idle once a series is eligible. Record the reason for
+  waiting, start and confirmed handoff per series. Compare the separate local
+  coordinators used in B2 with a single unmodified coordinator. Check automatic
+  backfill and enforcement of the shared concurrency limit in both cases.
 
 ## Quellen / Sources
 

@@ -6,7 +6,7 @@
       "changeId": "CHG001",
       "scope": "B2 SwiftTUI guidance and future preset review candidates",
       "decision": "UpdateRequired",
-      "rationale": "The preferred Swift framework and evidence requirements for B2 feature 004 changed. Seven proposals including handoff revalidation guide the joint review after personal B2 acceptance and before cleanup.",
+      "rationale": "The preferred Swift framework and evidence requirements for B2 feature 004 changed. Eleven proposals including handoff revalidation and recovery from failed checks guide the joint review after personal B2 acceptance and before cleanup.",
       "documents": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -41,7 +41,7 @@
       "criticality": "Normal",
       "reevaluationTrigger": "SwiftTUI version, supported platforms or B2 acceptance criteria change.",
       "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report. Check the review list against acceptance, report and handbook guidance.",
-      "finalReview": "Reviewed all six paths. The learner checklist still covers key hints. Eight source questions and the B2 handoff finding inform seven proposals for joint review after personal B2 acceptance and before cleanup. Implementation and cleanup remain separate decisions.",
+      "finalReview": "Reviewed all six paths. The learner checklist still covers key hints. Eight source questions and B2 observations inform eleven proposals for joint review after personal B2 acceptance and before cleanup. Implementation and cleanup remain separate decisions.",
       "affectedDocuments": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -65,7 +65,7 @@
       "validationResults": [
         "PASS git diff --check",
         "PASS 192 local link references and B2 anchors",
-        "PASS eight review questions and matching B2-01 through B2-07 IDs and priorities in German and English"
+        "PASS eight review questions and matching B2-01 through B2-11 IDs and priorities in German and English"
       ],
       "exampleVerification": "Checked harness and reader names against the tagged 0.27.0 sources. Execution belongs to B2.",
       "languageParity": "Matched German and English checks, reader modes, scope limits and candidate rows."
@@ -79,5 +79,5 @@
     "docs/runbooks/preset-e2e/run-report-template.md",
     "docs/runbooks/preset-e2e/tui-frameworks.md"
   ],
-  "changeSetSha256": "a571aa42fae763a0ba3883496249fcfa7bac93679c135e5aeb2af9d89e3e85e8"
+  "changeSetSha256": "60493d5448c47b070d4cc1508469aec3111b5eb70d748e12c4c3cf39e90fa281"
 }
