@@ -2,8 +2,9 @@
 
 ## Deutsch
 
-**Offen für die Auswertung nach B2.** Dies sind Prüffragen aus der
-Quellensichtung, keine Feldtestergebnisse oder neuen Preset-Regeln.
+**Offen für die Auswertung nach B2.** Die acht Prüffragen stammen aus der
+Quellensichtung. Die Vorschläge berücksichtigen auch Beobachtungen aus B2.
+Eine Entscheidung über neue Preset-Regeln steht aus.
 Vergleiche jede Idee zuerst mit der dann installierten Version. Halte im
 [Rückblick](run-report-template.md) vorhandene Abdeckung, Lücke und Gegenprobe
 fest. Übernimm nur projektübergreifende Regeln in ein Preset. Konkrete
@@ -44,6 +45,13 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-09 | Hoch | **Secure Development Assurance und Security Scan.** Bei C# 004 meldete die Prüfung eine fehlende .NET-Lockdatei, bei Java 004 scheiterte die Compilerprüfung. Prüfe Abhängigkeiten und Compileroptionen früh im tatsächlichen Prüfverzeichnis. Vergleiche vollständige und unvollständige Pakete. Kann die Diagnose einen Paketierungsfehler von einem Produktfehler unterscheiden? |
 | B2-10 | Hoch | **Autonomous Run und Parallel Autonomous Run.** Bei Swift 002 enthielt der gemeldete Dokumentationspfad ein unerwartetes Anführungszeichen. Vergleiche die erwarteten Pfade mit den erkannten. Prüfe Dateien mit Leerzeichen, zitierte Markdown-Verweise, Verzeichnisse und fehlende Ziele. Gültige Verweise müssen auflösbar bleiben, fehlende oder unzulässige Ziele die Übergabe sperren. |
 | B2-11 | Hoch | **Autonomous Run und A11Y.** Bei Go 004 fehlten trotz vollständiger Aufgabenliste die Zifferngrenze und die Korrekturhilfe. Prüfe, ob die Validierung einen reproduzierbaren Fehler an die freigegebene Implementierungsphase zurückgibt. Bewahre den Fehlversuch auf. Wiederhole nach der Korrektur den konkreten Fall und die betroffenen Prüfungen. Stoppe bei fehlender Befugnis oder erreichtem Wiederholungslimit. |
+| B2-12 | Hoch | **Autonomous Run und Parallel Autonomous Run · Stopp.** Prüfe den Stopp vor jeder neuen Phase, Modellvorprüfung, Wiederholung und Übergabe, auch in getrennten Warteschlangen. Ein laufender Schritt darf seinen sicheren Haltepunkt erreichen. Prüfe, ob ein zweiter Stopp folgenlos bleibt und abgeschlossene Arbeit erhalten bleibt. |
+| B2-13 | Hoch | **Parallel Autonomous Run · Zustandsabgleich.** Vergleiche pro Serie den letzten Versuch, den lokalen Arbeitsstand, laufende Prozesse und die Warteschlange. Trenne angeforderten Stopp, bestätigten Halt und fachlichen Fehler. Ein beendeter Prozess ohne Ergebnis bleibt ungeklärt. Prüfe einen gleichzeitigen Fehler und Halt sowie einen veralteten Eintrag „läuft“. |
+| B2-14 | Hoch | **Parallel Autonomous Run · Zuverlässige Statusdateien.** Teste in einer Kopie einen atomaren Dateiaustausch und kurzzeitige Lesefehler. Wiederhole nur den Lesezugriff begrenzt. Bei dauerhaft fehlendem, beschädigtem oder widersprüchlichem Stand keinen Start erlauben. Prüfe Besitzer und Gültigkeit der Sperre vor jeder Einplanung. |
+| B2-15 | Hoch | **Autonomous Run und Agent Parity · Dokumentationsstände.** Prüfe jede historische Fassung gegen ihren archivierten Versuch, die aktuelle Fassung gegen den gesamten aktuellen Umfang. Unterscheide historische Verweise von aktiven Sollwerten in Spezifikation und Plan. Teste eine zulässige Ergänzung und einen echten Widerspruch. Erst nach gültiger Dokumentationsprüfung von Validate zu Retrospective wechseln. |
+| B2-16 | Hoch | **Cross-Platform, Model Routing und Security Scan · Umgebung und Gültigkeit.** Vergleiche vor dem Wiedereinstieg Profil, installierte Versionen, Modellzugriff je Rolle, Dienste, Laufzeitpfade und verfügbare Offline-Pakete im tatsächlichen Arbeitsordner. Prüfe geänderte Werkzeuge und abgelaufene Quittungen auch nach Wartezeit. Erneuere betroffene unabhängige Bestätigungen vor Verwendung. |
+| B2-17 | Hoch | **Autonomous Run · Wiederholung ab dem ersten unbelegten Schritt.** Prüfe die Pfade ohne Schreibzugriff. Protokolliere vor dem ersten Werkzeugaufruf die Absicht mit eindeutiger Versuchs- und Aufrufkennung, danach die Wirkung. Teste doppelten Aufruf, fehlenden Vorabeintrag und Exitcode 0 mit blockiertem Ergebnis. Unbekannte Nebenwirkungen zuerst klären. |
+| B2-18 | Mittel | **Project Statistics · Wiederaufnahme ohne Doppelzählung.** Vergleiche die saubere Ausgangsbasis mit dem unveränderten Arbeitsstand. Weise unversionierte Dateien separat aus. Zähle wiederverwendete Phasen, neue Versuche, Gegenproben und manuelle Eingriffe getrennt. Prüfe, dass eine erneute Messung weder Arbeitsänderungen überschreibt noch eine zweite Übergabe zählt. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -66,10 +74,52 @@ von 001 noch auf den alten Stand. Bei C# betraf das die geprüften Änderungen
   Koordinator. Prüfe jeweils die automatische Nachbesetzung und die Einhaltung
   des gemeinsamen Parallelitätslimits.
 
+### Stopp und Wiederaufnahme erneut erproben
+
+Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
+erreichte die Sperre vor der Validierung erst rund 31 Minuten später.
+Der Gesamtstatus lautete `Failed`. Beim Wiederanlauf blockierte eine
+historische Dokumentationsprüfung. Später war eine Statusdatei kurz nicht
+lesbar. Die Ursache dafür ist offen. Die folgenden Prüfschritte ergänzen
+[Start und sichere Wiederaufnahme](README.md#start-und-sichere-wiederaufnahme).
+
+1. **Vor dem Signal.** Thorsten bestimmt Halt und Wiederaufnahme getrennt.
+   Pro Sprache den zuständigen Koordinator, aktuelle Kampagne, Versuch, Phase,
+   letzten bestätigten Schritt und nächste zulässige Aktion erfassen. Auch
+   wartende Nachprüfungen, reservierte Plätze und frühere Teilkampagnen erfassen.
+2. **Beim Halt.** Zeiten mit Zeitzone für Auftrag, Eingang je Koordinator,
+   letzte Aktion und sicheren Halt je Serie festhalten. Jeden nach dem Signal
+   begonnenen Schritt prüfen. Bis zur Freigabe müssen alle Startwege gesperrt
+   bleiben, auch nach Neustart. Prüfe, dass keine Schreibvorgänge mehr laufen.
+3. **Sichern und gegenprüfen.** Den Stand dauerhaft und getrennt vom Bericht
+   aufbewahren. Stoppmarker, Aufträge, Warteschlangen, Versionen, Aufgaben,
+   Arbeitskopien samt noch nicht committeten Änderungen, benötigte ignorierte Rohberichte,
+   Originalprogramme und Quittungen inventarisieren. Anmeldedaten ausschließen.
+   Wiederherstellung in getrennter Kopie anhand der SHA-256-Liste prüfen.
+   Originale unverändert lassen. Eine fehlende Datei nur in der Testkopie
+   simulieren (B2-04, B2-08 bis B2-10).
+4. **Nach ausdrücklicher Freigabe.** Zuerst lesend prüfen, dann nur gültige
+   Schritte übernehmen. Bei Abweichung die kleinste betroffene Phase und ihre
+   Abhängigkeiten bestimmen. Vor dem ersten Aufruf prüfen, ob der Stopp zur
+   freigegebenen Kampagne gehört und kein neuer Stopp vorliegt. Eine während
+   der Wiederaufnahme eintreffende Stoppanforderung hat Vorrang. Freigabe und
+   Bindung an den geprüften Stand im Protokoll festhalten.
+   Unabhängige Serien dürfen bei geklärter Belegung
+   weiterlaufen. Belegte, reservierte und freie Plätze gemeinsam abgleichen.
+   Eine wartende Serie nach Freigabe wieder ihrer Priorität entsprechend
+   einreihen. Doppeltes Resume darf keinen zweiten Start auslösen (B2-07).
+5. **Erfolg belegen.** Je Serie Freigabe, Startberechtigung, ersten tatsächlichen
+   Aufruf und nächste bestätigte Übergabe getrennt belegen. Bei bereits
+   abgeschlossener Serie keinen Neustart erwarten. Pausenzeit, Prüfzeit und
+   Warten auf Kapazität getrennt messen. Im [Rückblick](run-report-template.md)
+   unverändertes Preset, lokal korrigierte Steuerung und manuelle Eingriffe
+   unterscheiden. Gegenproben und persönliche Abnahme getrennt führen.
+   Alle Ressourcen bis zum gesonderten Bereinigungsauftrag erhalten.
+
 ## English
 
-**Open for review after B2.** These questions come from source inspection.
-They are neither field results nor new preset rules. Compare each idea with
+**Open for review after B2.** The eight questions come from source inspection.
+The proposals also draw on B2 observations. New preset rules remain undecided. Compare each idea with
 the installed version at review time. Record existing coverage, gaps and a
 counterexample in the [retrospective](run-report-template.md). Only rules
 that apply across projects belong in presets. Frameworks, keystrokes and
@@ -109,6 +159,13 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-09 | High | **Secure Development Assurance and Security Scan.** C# 004 reported a missing .NET lockfile and Java 004 failed the compiler check. Check dependencies and compiler options early in the actual verification directory. Compare complete and incomplete packages. Can the diagnostic distinguish packaging errors from product defects? |
 | B2-10 | High | **Autonomous Run and Parallel Autonomous Run.** The documentation path reported for Swift 002 contained an unexpected quotation mark. Compare expected and detected paths. Test filenames with spaces, quoted Markdown links, directories and missing targets. Valid links should resolve, while missing or disallowed targets must block handoff. |
 | B2-11 | High | **Autonomous Run and A11Y.** Go 004 omitted the digit limit and correction advice despite a completed task list. Check whether validation routes a reproducible defect back to the authorized implementation phase. Preserve the failed attempt, then repeat the exact case and affected checks after the fix. Stop if authorization is missing or the retry limit is reached. |
+| B2-12 | High | **Autonomous Run and Parallel Autonomous Run · Stop.** Check for a stop before each new phase, model preflight, retry and handoff, including separate queues. Let an in-flight step reach its safe boundary. Check that a repeated stop has no further effect and completed work is retained. |
+| B2-13 | High | **Parallel Autonomous Run · State reconciliation.** Compare each series’ last attempt, local work, live processes and queue. Separate stop request, confirmed pause and actual failure. A terminated process without a result remains unresolved. Test a failure coinciding with a stop and a stale running state. |
+| B2-14 | High | **Parallel Autonomous Run · Reliable state files.** Test atomic file replacement and transient read failures in a copy. Retry only the read a bounded number of times. Never dispatch with persistently missing, corrupt or inconsistent state. Verify lock ownership and validity before dispatch. |
+| B2-15 | High | **Autonomous Run and Agent Parity · Document revisions.** Check each historical revision against its archived attempt and the current revision against the full current scope. Distinguish historical references from active expectations in specifications and plans. Test a valid addition and a real contradiction. Move from Validate to Retrospective only after documentation checks pass. |
+| B2-16 | High | **Cross-Platform, Model Routing and Security Scan · Environment and validity.** Before resuming, compare profiles, installed versions, role access, services, runtime paths and offline packages in the actual working directory. Recheck tool changes and receipt expiry after waiting. Renew affected independent confirmations before use. |
+| B2-17 | High | **Autonomous Run · Retry from the first unverified step.** Resolve paths without writes. Before the first tool call record intent with unique attempt and invocation IDs, then record effects. Test duplicate calls, missing prior entries and exit code 0 with a blocked result. Reconcile unknown effects first. |
+| B2-18 | Medium | **Project Statistics · Avoid double counting.** Compare the clean baseline with the preserved working state. Report untracked files separately. Count reused phases, retries, replays and manual interventions separately. Verify that measuring again preserves edits and counts each handoff once. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -129,6 +186,44 @@ step 001 issued a new handoff. This affected the verified change set in C#
   waiting, start and confirmed handoff per series. Compare the separate local
   coordinators used in B2 with a single unmodified coordinator. Check automatic
   backfill and enforcement of the shared concurrency limit in both cases.
+
+### Repeating the stop and resume exercise
+
+The first stop request reached the controller within 92 ms. Swift reached
+the guard before validation about 31 minutes later. Overall status was
+`Failed`. A historical documentation check blocked resume. Later a state
+file was briefly unreadable. The cause remains open. These checks complement
+[startup and safe resume](README.md#startup-and-safe-resume).
+
+1. **Before the signal.** Thorsten decides separately when to stop and resume.
+   Record the responsible controller, current campaign, attempt, phase, last
+   confirmed step and next allowed action per language. Include queued retries,
+   reserved slots and previous partial campaigns.
+2. **At the stop.** Record timestamps with time zone for the request, receipt by
+   each controller, last action and safe boundary per series. Investigate every
+   step started after the signal. Keep all dispatch routes closed until approval,
+   including across a restart. Confirm that writes have ceased.
+3. **Preserve and verify.** Keep state in durable storage separate from the report.
+   Inventory the stop marker, requests, queues, versions, tasks, working copies
+   including uncommitted changes, required ignored raw reports, original binaries
+   and receipts. Exclude credentials. Verify a separate restored copy against
+   the SHA-256 inventory. Preserve originals. Simulate a missing file only in
+   the test copy (B2-04, B2-08 through B2-10).
+4. **After explicit approval.** Start with read-only checks and retain only valid
+   steps. Identify the smallest affected phase and its dependencies if anything
+   differs. Before the first invocation check that the stop belongs to the
+   authorized campaign and no newer stop exists. A new stop during resume takes
+   precedence. Record approval and its binding to the verified state.
+   Independent series may proceed once occupancy is known. Account for
+   occupied, reserved and free slots together. Requeue eligible work by priority.
+   A repeated resume must not start a second attempt (B2-07).
+5. **Verify success.** Record approval, eligibility, first actual invocation and
+   the next confirmed handoff separately for each series. Expect no restart for
+   completed series. Measure pause, verification and capacity waits separately.
+   In the [retrospective](run-report-template.md), distinguish the unmodified
+   preset, locally corrected controller and manual interventions. Keep replays
+   separate from personal acceptance. Retain all resources until a separate
+   cleanup request.
 
 ## Quellen / Sources
 
