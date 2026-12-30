@@ -133,6 +133,24 @@ writing. Resolve Level 0 through the shared contract; do not hard-code it.*
 
 ## Dokumentationsauswirkung / Documentation Impact
 
+Für jedes neue oder neu aufgelegte Programmierhandbuch gilt der Lernteil
+aus `docs/programming-handbooks.md` im Level-0-Quellklon. Plane macOS,
+Windows und Linux/Ubuntu, VS Code und Vim, eine eigene Übungskopie,
+Fehlersuche und Lösungen am Ende ein.
+
+Every new or revised programming handbook must include the practice section
+from `docs/programming-handbooks.md` in the Level 0 source checkout. Cover
+macOS, Windows and Linux/Ubuntu, VS Code and Vim, a separate practice copy,
+debugging and answers at the end.
+
+Für PDF- und Webdokumentation gilt der Gestaltungsstandard im Level-0-Quellklon
+unter `docs/documentation-style.md`. Nutze die passenden Vorlagen aus
+`scripts/templates/documentation/` dieses Klons.
+
+For PDF and web documentation, follow `docs/documentation-style.md` in the
+Level 0 source checkout. Use the matching templates from that checkout's
+`scripts/templates/documentation/` directory.
+
 Prüfe bei der Planung und erneut am finalen Diff alle betroffenen Dokumente
 und Sprachfassungen. Aktualisiere und prüfe sie mit derselben Änderung.
 Bleiben sie aktuell, nenne die geprüften Bereiche und begründe dies kurz.
@@ -192,13 +210,13 @@ DE: Für kanonische Fleet-Ziele gilt `constitution-fifteen-governance-presets`. 
 EN: Canonical fleet targets use `constitution-fifteen-governance-presets`. Preset source repositories are excluded.
 
 DE: Nur für isolierte Tests mit Freigabe ist `security-scan-sixteen-governance-presets`
-verfügbar. Es ergänzt `security-scan-governance` v0.1.0 (Priorität 16).
+verfügbar. Es ergänzt `security-scan-governance` v0.2.0 (Priorität 16).
 Nach Funktionstests benötigt jedes Feature vor der Übergabe ein aktuelles
 `Pass` aus `speckit.security-scan-review`. Prüfberichte stellt das Projekt bereit.
 Installation startet keinen Cloud-Auftrag. Das 15er-Profil bleibt Standard.
 
 EN: For approved isolated tests only, `security-scan-sixteen-governance-presets`
-adds `security-scan-governance` v0.1.0 (priority 16). After functional tests
+adds `security-scan-governance` v0.2.0 (priority 16). After functional tests
 each feature needs a current `Pass` from `speckit.security-scan-review`
 before handoff. Projects supply the reports. Installation starts no cloud
 job. The fifteen-preset profile remains the default.

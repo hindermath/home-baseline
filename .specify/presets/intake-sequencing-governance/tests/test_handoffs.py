@@ -46,6 +46,20 @@ class Handoffs(unittest.TestCase):
             self.assertIn("ISG010", result.stderr)
         self.assertEqual(before, {p: p.read_bytes() for p in self.root.iterdir()})
 
+    def test_shared_contract(self):
+        source = self.root / "shared.md"
+        source.write_bytes(b"rules")
+        key = hashlib.sha256(source.read_bytes()).hexdigest()
+        self.data["sharedRequirements"] = dict(path=source.name, normalizedSha256=key)
+        self.first["sharedRequirementsSha256"] = key
+        self.check_result(False)
+        self.second["sharedRequirementsSha256"] = key
+        self.check_result(True)
+        source.write_bytes(b"new")
+        self.check_result(False)
+        del self.data["sharedRequirements"]
+        self.check_result(False)
+
     def test_bytes_and_resume(self):
         self.check_result(True)
         (self.root / "goods.csv").write_bytes(b"sku,quantity\n32,2\n")

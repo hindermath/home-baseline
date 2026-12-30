@@ -4,6 +4,37 @@ Lies vor Toolchain-Wartung, einem Hardening Intake oder Preset-Änderungen den p
 Read the relevant section before toolchain maintenance, a hardening intake or preset changes.
 Pfade in Befehlen beziehen sich auf den Repository-Stamm. / Command paths are relative to the repository root.
 
+## PDF- und Webdokumentation / PDF and web documentation
+
+Für jedes neue oder neu aufgelegte Programmierhandbuch gilt der Lernteil
+aus `docs/programming-handbooks.md` im Level-0-Quellklon. Plane macOS,
+Windows und Linux/Ubuntu, VS Code und Vim, eine eigene Übungskopie,
+Fehlersuche und Lösungen am Ende ein.
+
+Every new or revised programming handbook must include the practice section
+from `docs/programming-handbooks.md` in the Level 0 source checkout. Cover
+macOS, Windows and Linux/Ubuntu, VS Code and Vim, a separate practice copy,
+debugging and answers at the end.
+
+Alle Projekte mit PDF- oder HTML-Dokumentation verwenden den Standard
+`docs/documentation-style.md` im Level-0-Quellklon. Übernimm die passende
+Vorlage aus `scripts/templates/documentation/` mit ihrem Versionsstand.
+Prüfe New Computer Modern für Text und Überschriften, DejaVu Sans Mono für
+Befehle, Code und Tasten, die gemeinsame Farbgebung und die Lesbarkeit.
+Erkläre Lernenden den Startort und die Rechnerprüfung. Zeige hilfreiche
+Mermaid-Diagramme als Grafik mit gleichwertigem Text. Optional kann
+Pandoc Markdown für Typst aufbereiten.
+Prüfe bei PDF die eingebetteten Schriften, im Web auch Umbruch und Tastaturfokus.
+
+All projects with PDF or HTML documentation follow `docs/documentation-style.md`
+in the Level 0 source checkout. Use the relevant template from
+`scripts/templates/documentation/` and record its revision. Check New Computer
+Modern for text and headings, DejaVu Sans Mono for commands, code and keys,
+the shared colours and readability. Explain where to start and how to check
+the computer name. Include useful Mermaid diagrams as graphics with equivalent
+text. Optionally use Pandoc to convert Markdown to Typst. Check embedded fonts in PDF and reflow
+and keyboard focus on the web.
+
 ## Agentische Toolchain-Wartung / Agentic Toolchain Maintenance
 
 Agenten / Agents: AGENTS.md, CLAUDE.md, GEMINI.md, copilot-instructions
@@ -69,29 +100,29 @@ EN: Version references describe the central release target, not installation
 state. Source binding updates install no presets and sync no Home Runtime.
 Rollout and community submission require separate requests.
 
-DE: Architecture v0.6.6 trennt C5 Typ 1 (Zeitpunkt), Typ 2 (Zeitraum und
+DE: Architecture v0.6.7 trennt C5 Typ 1 (Zeitpunkt), Typ 2 (Zeitraum und
 Wirksamkeit) und Unknown. C3A v1.0 verlangt sichtbare 30 Kriteriengruppen mit
 konkreten C-/AC-Kennungen; SI ist Erlaeuterung. Fehlende Evidence bleibt Open.
 Die drei Intake-Presets teilen denselben Konfigurationsvertrag fuer Active
 ohne Folge-Kandidat, leeres Idle und
 verschachtelte Git-Repositories. Installation ist keine Laufberechtigung.
 
-EN: Architecture v0.6.6 separates C5 Type 1/as-of-date, Type 2/period
+EN: Architecture v0.6.7 separates C5 Type 1/as-of-date, Type 2/period
 effectiveness and Unknown. C3A v1.0 retains all 30 criterion groups and exact
 C/AC identifiers; SI informs interpretation. Missing evidence stays Open.
 The coordinated Intake versions share Active/no-next-candidate, empty Idle
 and nested-Git-index rules. Installation grants no execution authority.
 
 
-- Achter-Basismatrix: `security-governance` v0.7.6 prio 10, `architecture-governance` v0.6.6 prio 20, `isaqb-architecture-governance` v0.2.6 prio 30, `a11y-governance` v0.4.8 prio 40, `cross-platform-governance` v0.2.7 prio 50, `agent-parity-governance` v0.5.0 prio 60, `autonomous-run-governance` v0.6.0 prio 70, `parallel-autonomous-run-governance` v0.4.1 prio 80.
-- Weitere Fleet-Presets: `model-routing-governance` v0.3.0 prio 61 sowie Intake Authoring v0.3.15 prio 64, Intake Review v0.2.10 prio 65 und Intake Sequencing v0.3.0 prio 66 bleiben ausserhalb der Achter-Basismatrix. Thorstens verwaltete Flotte installiert alle vier ueber `constitution-fifteen-governance-presets`; bestehende Neun-, Zehn- und Elf-Preset-Profile bleiben kompatibel, ersetzen aber nicht das 15er-Flottenprofil. Konkrete Modelle werden pro Rechner erkannt und nie aus einem Remote-Repository uebernommen. *Model Routing v0.3.0 and the three Intake Governance presets are additional to the eight-preset base. Thorsten's managed fleet installs all four through `constitution-fifteen-governance-presets`; compatible nine-, ten-, and eleven-preset profiles do not replace that fleet profile. Concrete models are discovered per machine and never copied from a remote repository.*
+- Achter-Basismatrix: `security-governance` v0.7.6 prio 10, `architecture-governance` v0.6.7 prio 20, `isaqb-architecture-governance` v0.2.6 prio 30, `a11y-governance` v0.4.9 prio 40, `cross-platform-governance` v0.2.8 prio 50, `agent-parity-governance` v0.6.0 prio 60, `autonomous-run-governance` v0.7.0 prio 70, `parallel-autonomous-run-governance` v0.5.0 prio 80.
+- Weitere Fleet-Presets: `model-routing-governance` v0.3.1 prio 61 sowie Intake Authoring v0.3.16 prio 64, Intake Review v0.2.11 prio 65 und Intake Sequencing v0.4.0 prio 66 bleiben ausserhalb der Achter-Basismatrix. Thorstens verwaltete Flotte installiert alle vier ueber `constitution-fifteen-governance-presets`; bestehende Neun-, Zehn- und Elf-Preset-Profile bleiben kompatibel, ersetzen aber nicht das 15er-Flottenprofil. Konkrete Modelle werden pro Rechner erkannt und nie aus einem Remote-Repository uebernommen. *Model Routing v0.3.1 and the three Intake Governance presets are additional to the eight-preset base. Thorsten's managed fleet installs all four through `constitution-fifteen-governance-presets`; compatible nine-, ten-, and eleven-preset profiles do not replace that fleet profile. Concrete models are discovered per machine and never copied from a remote repository.*
 - Intake Authoring trennt Create, Read, Update und logisches Delete, beschraenkt URL-Quellen auf oeffentliches HTTPS und publiziert mehrere Intakes erst nach einem vollstaendigen, ausdruecklich genehmigten Series-Vorschlag. Archive, Tombstones und Receipts bleiben hashgebunden. Review oder Ausfuehrung startet nie automatisch. *Intake Authoring separates CRUD, bounds public HTTPS sources, requires explicit series approval, and never starts downstream review or execution.*
 - Intake Review akzeptiert bei aktiver Projekt- oder Kampagnenpolicy nur aktuelle `Ready`- oder menschlich akzeptierte `ReadyWithAcceptedRisks`-Ergebnisse; Critical/High, offene materielle Fragen, Hash-Drift oder fehlende Worker-Coverage blockieren. Review und Status sind read-only, Repair benoetigt ausdrueckliche Aenderungsautoritaet. Series-Reviews verwenden Schema 1.1, binden den normalisierten Request-Hash und pruefen exakte Zielreihenfolge, explizite Roots sowie einen azyklischen Graphen; nicht belegbare Vorgaengerbeziehungen fuehren zu `NeedsClarification`. *Series reviews use schema 1.1, bind the normalized request hash, and verify exact target order, explicit roots, and an acyclic graph; unprovable predecessor relations result in `NeedsClarification`.*
 - Intake Sequencing verwaltet nur Reihenfolge und Lifecycle bereits vorhandener Intakes. Create/Update/Delete benoetigen ausdrueckliche aktuelle Autoritaet; Read/Status/Next bleiben read-only. `next` meldet startfaehige Ziele oder konkrete Blocker und startet keine Folgeaktion. *Intake Sequencing manages only order and lifecycle, requires explicit write authority, and never starts downstream work.*
 - Community-Katalog-Einreichungen an `github/spec-kit` strikt einzeln erstellen und aktivieren: erst den erzeugten PR pruefen und mergen lassen sowie das Issue abschliessen, dann das naechste Issue einreichen. Bei einer bereits vorhandenen Warteschlange nur den naechsten Kandidaten fuer `preset-submission` benennen; keine neuen Batch-Issues oder parallelen Label-Anfragen. Grundlage ist der Maintainer-Hinweis in `github/spec-kit#3679`; der Betriebsvertrag steht in `docs/maintenance/Preset-and-Fleet-Operations-Lessons-Learned.md`. *Submit and activate `github/spec-kit` community catalog updates strictly one at a time. Complete the generated PR and issue before filing the next issue; for an existing queue, name only the next label candidate. Do not create new batch issues or parallel label requests.*
-- Community-Einreichungen nur aus Level 0 vorbereiten. Praktischen Einsatz, begrenzte E2E-Feldevidence und Aussagegrenze getrennt angeben; externe Evidence auf feste Commit-ID oder unveraenderlichen Tag plus Abschnitt binden. Version, Plattform, Szenario, `ExactVersion`/`Historical`/`LaterVersion` und `Positive`/`Partial`/`NotCovered` nennen. `Partial` oder `NotCovered`, Installation, CI, Reviews und blosse Nutzung nie als Funktions-Pass darstellen. Vorlage und Zuordnung: `docs/runbooks/preset-e2e/README.md`. *Prepare community submissions only from Level 0. Separate practical use, bounded E2E field evidence, and the claim boundary; bind external evidence to an exact commit or immutable tag plus section. State version, platform, scenario, version relation, and evidence status. Never present partial, uncovered, installation, CI, review, or mere-use evidence as a functional pass. Use the central E2E runbook template and mapping.*
-- `autonomous-run-governance` v0.6.0 prio 70 ist Teil der Achter-Basismatrix. Ein vollständiger autonomer Lauf bleibt ausdrücklich delegationspflichtig; die Installation allein erteilt weder Ausführungsberechtigung noch Remote-, Merge-, Bypass- oder Provider-Rechte und `LocalImplementation` bleibt Default. Dokumentations-, Status-, Schema- oder Evidence-Änderungen gelten erst dann als testfrei, wenn keine ausführbaren Validatoren die geänderten Pfade, Marker, Schemas oder Zustandswerte konsumieren. Vor autorisierten Commits wird der exakt beabsichtigte Kandidat mit dem Delivery-Set-Validator im Staged-Modus einschließlich exakter Pfad- und Index-Hash-Bindung geprüft; fremde Änderungen bleiben unberührt. Vor einem Merge wird jeder Acceptance-Gate dem tatsächlich ausgeführten Workflow, Job, Runner beziehungsweise der Plattform und dem Befehl zugeordnet; grüne Namen oder ein Bypass ersetzen keinen technischen Nachweis. Bewusst pausierte Läufe werden als `PausedByUser` gespeichert und nur über `speckit.autonomous-resume` fortgesetzt; `speckit.autonomous-stop` wirkt kooperativ am nächsten sicheren Grenzpunkt, und ein gespeicherter Delivery-Modus ist keine aktuelle Berechtigung. Nach Preset- oder Governance-Drift werden neue zwingende Korrektheits-, Sicherheits-, Berechtigungs- und Evidenzregeln minimal mit akzeptierten Plan-, Task- und Checklist-Artefakten abgeglichen; reine Effizienzpräferenzen lösen keine rückwirkende Neugenerierung aus. Die lesbare Skill-Überschrift `Deliver` ist kein Run-State-Wert; für Remote-Closeout gelten ausschließlich `Publish`, `Review` oder `MergeAndSync`.
-- `parallel-autonomous-run-governance` v0.4.1 prio 80 ist Teil der Achter-Basismatrix. Die Installation startet keine Kampagne und erteilt keine zusaetzlichen Remote-, Merge-, Bypass-, Abbruch-, Secret- oder Provider-Rechte. Kampagnen bleiben ausdruecklich delegationspflichtig, verwenden getrennte Worktrees und maximal drei gleichzeitig aktive Worker. Schema 1.1 erlaubt ein `runnerProfile` je Worker mit Kampagnen-Fallback; Modell und Reasoning-Stufe sind optionale, nicht geheime Metadaten und werden ohne Deklaration nicht erraten. Konsolidierung verlangt exakten Head, aktuelle Review- und Check-Evidenz, ist nach Teilmerges fortsetzbar und setzt `Completed` erst nach Synchronisation, manifestdeklarierten idempotenten Post-Merge-Aktionen und Abschlussvalidierung.
+- Community-Einreichungen nur aus Level 0 vorbereiten. In Produkt-README und Einreichung praktischen Einsatz, Feldtests, kontinuierliche Verbesserung und Aussagegrenzen getrennt belegen. Externe Evidence auf feste Commit-ID oder unveraenderlichen Tag plus Abschnitt binden. Version, Plattform, Szenario, `ExactVersion`/`Historical`/`LaterVersion` und `Positive`/`Partial`/`NotCovered` nennen. `Partial` oder `NotCovered`, Installation, CI, Reviews und blosse Nutzung nie als Funktions-Pass darstellen. Vorlage und Zuordnung: `docs/runbooks/preset-e2e/README.md`. *Prepare community submissions only from Level 0. Separate practical use, field testing, continuous improvement and evidence boundaries in the product README and submission. Bind external evidence to an exact commit or immutable tag plus section. State version, platform, scenario, version relation, and evidence status. Never present partial, uncovered, installation, CI, review, or mere-use evidence as a functional pass. Use the central E2E runbook template and mapping.*
+- `autonomous-run-governance` v0.7.0 prio 70 ist Teil der Achter-Basismatrix. Ein vollständiger autonomer Lauf bleibt ausdrücklich delegationspflichtig; die Installation allein erteilt weder Ausführungsberechtigung noch Remote-, Merge-, Bypass- oder Provider-Rechte und `LocalImplementation` bleibt Default. Dokumentations-, Status-, Schema- oder Evidence-Änderungen gelten erst dann als testfrei, wenn keine ausführbaren Validatoren die geänderten Pfade, Marker, Schemas oder Zustandswerte konsumieren. Vor autorisierten Commits wird der exakt beabsichtigte Kandidat mit dem Delivery-Set-Validator im Staged-Modus einschließlich exakter Pfad- und Index-Hash-Bindung geprüft; fremde Änderungen bleiben unberührt. Vor einem Merge wird jeder Acceptance-Gate dem tatsächlich ausgeführten Workflow, Job, Runner beziehungsweise der Plattform und dem Befehl zugeordnet; grüne Namen oder ein Bypass ersetzen keinen technischen Nachweis. Bewusst pausierte Läufe werden als `PausedByUser` gespeichert und nur über `speckit.autonomous-resume` fortgesetzt; `speckit.autonomous-stop` wirkt kooperativ am nächsten sicheren Grenzpunkt, und ein gespeicherter Delivery-Modus ist keine aktuelle Berechtigung. Nach Preset- oder Governance-Drift werden neue zwingende Korrektheits-, Sicherheits-, Berechtigungs- und Evidenzregeln minimal mit akzeptierten Plan-, Task- und Checklist-Artefakten abgeglichen; reine Effizienzpräferenzen lösen keine rückwirkende Neugenerierung aus. Die lesbare Skill-Überschrift `Deliver` ist kein Run-State-Wert; für Remote-Closeout gelten ausschließlich `Publish`, `Review` oder `MergeAndSync`.
+- `parallel-autonomous-run-governance` v0.5.0 prio 80 ist Teil der Achter-Basismatrix. Die Installation startet keine Kampagne und erteilt keine zusaetzlichen Remote-, Merge-, Bypass-, Abbruch-, Secret- oder Provider-Rechte. Kampagnen bleiben ausdruecklich delegationspflichtig, verwenden getrennte Worktrees und maximal drei gleichzeitig aktive Worker. Schema 1.1 erlaubt ein `runnerProfile` je Worker mit Kampagnen-Fallback; Modell und Reasoning-Stufe sind optionale, nicht geheime Metadaten und werden ohne Deklaration nicht erraten. Konsolidierung verlangt exakten Head, aktuelle Review- und Check-Evidenz, ist nach Teilmerges fortsetzbar und setzt `Completed` erst nach Synchronisation, manifestdeklarierten idempotenten Post-Merge-Aktionen und Abschlussvalidierung.
 - Für isolierte Projekte ohne Remote setzt `LocalRegistered` eine ausdrücklich
   gewählte, versionierte Registrierung voraus. Bei Forks weiterhin `origin`
   und `upstream` prüfen.
@@ -110,12 +141,12 @@ and nested-Git-index rules. Installation grants no execution authority.
   When using optional run statistics, count each feature once per stage,
   including after resume or a change of worker.*
 - Reale Preset-8-Kampagnen setzen in jedem Worker-Repository ein installiertes und aktiviertes `autonomous-run-governance >=0.2.2` voraus. Preset 7 mit Prioritaet `70` liefert Lebenszyklus, Evidenz und Berechtigungsgrenzen; Preset 8 mit Prioritaet `80` koordiniert die Kampagne. Fehlt Preset 7, ist es deaktiviert oder zu alt, endet der Preflight vor dem Worker-Start. `requireAutonomousPreset: false` bleibt auf isolierte interne Fixtures begrenzt und ist kein Produktionsmodus. *Real Preset 8 campaigns require installed and enabled `autonomous-run-governance >=0.2.2` in every worker repository. Preset 7 at priority `70` supplies lifecycle, evidence, and authority boundaries; Preset 8 at priority `80` coordinates the campaign. Missing, disabled, or outdated Preset 7 fails preflight before worker start. `requireAutonomousPreset: false` remains limited to isolated internal fixtures and is not a production mode.*
-- `a11y-governance` v0.4.8 ergaenzt didaktische Inline-Code-Kommentar-Governance fuer neue oder geaenderte nicht-triviale Logik.
+- `a11y-governance` v0.4.9 ergaenzt didaktische Inline-Code-Kommentar-Governance fuer neue oder geaenderte nicht-triviale Logik.
 - `security-governance` v0.7.6 fuehrt `AI-SBOM` weiter als bedingt anwendbare Supply-Chain-Evidenz, ergaenzt sprachspezifische Secure-Coding-Profile und ergaenzt regulatorische Anwendbarkeit fuer DS-GVO, NIS2, CRA, EU AI Act und DORA. Reine Entwicklungswerkzeug-Nutzung bleibt `N/A`; KI-Runtime-/Produktkomponenten benoetigen Evidenz nach G7/BSI AI-SBOM-Clustern; Beispielprodukt, Entwicklungswerkzeuge und Organisation brauchen getrennte Anwendbarkeitsnachweise; Ausbildung ist keine pauschale Ausnahme.
-- `architecture-governance` v0.6.6 ergaenzt `BSI C3A` als bedingte Cloud-Autonomie-Evidenz und `BSI C5` als bedingte Cloud-Compliance-Assurance-Evidenz fuer Cloud-Service-Auswahl, Provider-Abhaengigkeiten, Audit-/Nachweisstand, Shared Responsibility und Betriebsnachweise.
+- `architecture-governance` v0.6.7 ergaenzt `BSI C3A` als bedingte Cloud-Autonomie-Evidenz und `BSI C5` als bedingte Cloud-Compliance-Assurance-Evidenz fuer Cloud-Service-Auswahl, Provider-Abhaengigkeiten, Audit-/Nachweisstand, Shared Responsibility und Betriebsnachweise.
 - Alle 15 Presets verlangen audit-ready Spec-Kit-Run-Evidenz: `Applicable` / `N/A` / `Open`, Begruendung, Evidenzpfad, Reviewer, Restrisiko und Follow-up werden fuer den aktuellen Spec-Kit-Lauf dokumentiert.
 - Die ursprünglichen sechs Presets sind seit 2026-05-04 und `autonomous-run-governance` v0.2.2 ist seit 2026-07-17 im `github/spec-kit` Community-Katalog enthalten.
-- `parallel-autonomous-run-governance` v0.4.1 ist eigenstaendig veroeffentlicht; v0.2.2 wurde mit `github/spec-kit#3591` fuer den Community-Katalog eingereicht.
+- `parallel-autonomous-run-governance` v0.5.0 ist eigenstaendig veroeffentlicht; v0.2.2 wurde mit `github/spec-kit#3591` fuer den Community-Katalog eingereicht.
 - Registrierte Level-0-, Level-1- und Level-2-Repositories installieren bei vorhandener Spec-Kit-Integration standardmäßig alle 15 Presets aus `scripts/config/spec-kit-constitution-governance-presets.json`, sofern keine begründete Ausnahme dokumentiert ist.
 - Flotten-Rollouts erfassen Level-0, Level-1 und Level-2 explizit und verfolgen Installation, exakte Matrixvalidierung, Commit, Push und Remote-Synchronisation.
 - Generierte Preset-/Agentenpfade werden vor dem Staging vom gesamten Arbeitsbaum und von fremden Aenderungen abgegrenzt.
@@ -125,7 +156,7 @@ and nested-Git-index rules. Installation grants no execution authority.
 - Nach Installation oder Update prüfen: `specify preset list`, mindestens ein `specify preset info <id>`, bei Template-Fragen zusätzlich `specify preset resolve <template>`.
 - Bei jeder Preset-Version oder Prioritätsänderung zuerst `scripts/config/spec-kit-constitution-governance-presets.json` aktualisieren und danach README-Tabellen, Constitution, Agenten-Dateien, `scripts/templates/speckit-workflow-section.md` und Agenten-Templates gemeinsam prüfen.
 
-*The original six governance presets and `autonomous-run-governance` v0.2.2 are available through the `github/spec-kit` community catalog. `parallel-autonomous-run-governance` v0.4.1 is published independently; v0.2.2 was submitted to the community catalog as `github/spec-kit#3591`. `architecture-governance` v0.6.6 adds conditional `BSI C3A` cloud-autonomy evidence and `BSI C5` cloud-compliance assurance evidence for cloud-service selection, provider dependencies, audit/assurance status, shared responsibility, and operational evidence. All 15 presets require audit-ready Spec-Kit run evidence: `Applicable` / `N/A` / `Open`, rationale, evidence path, reviewer, residual risk, and follow-up are documented for the current Spec-Kit run. `security-governance` v0.7.6 keeps conditional `AI-SBOM` evidence, language-specific secure-coding profiles, and regulatory applicability screening for GDPR, NIS2, CRA, EU AI Act, and DORA: development-tool-only AI usage is `N/A`, AI runtime/product components require G7/BSI AI-SBOM cluster evidence, and record scoped legal applicability independently of educational purpose and AI-SBOM; unknown roles remain `Open`. Registered level-0, level-1, and level-2 repositories with Spec Kit default to all 15 presets from `scripts/config/spec-kit-constitution-governance-presets.json` unless a justified exception is documented. Use `install-spec-kit-governance-presets.*` so preset versions stay centralized in the matrix. Commit `.specify/presets/` and generated agent command files when presets are project policy, but never commit `.specify/presets/.cache/`. Verify installs with `specify preset list`, `specify preset info`, and where relevant `specify preset resolve`. For every preset version or priority change, update the central matrix, README tables/install snippets, constitution, agent guidance files, `scripts/templates/speckit-workflow-section.md`, and agent templates together.*
+*The original six governance presets and `autonomous-run-governance` v0.2.2 are available through the `github/spec-kit` community catalog. `parallel-autonomous-run-governance` v0.5.0 is published independently; v0.2.2 was submitted to the community catalog as `github/spec-kit#3591`. `architecture-governance` v0.6.7 adds conditional `BSI C3A` cloud-autonomy evidence and `BSI C5` cloud-compliance assurance evidence for cloud-service selection, provider dependencies, audit/assurance status, shared responsibility, and operational evidence. All 15 presets require audit-ready Spec-Kit run evidence: `Applicable` / `N/A` / `Open`, rationale, evidence path, reviewer, residual risk, and follow-up are documented for the current Spec-Kit run. `security-governance` v0.7.6 keeps conditional `AI-SBOM` evidence, language-specific secure-coding profiles, and regulatory applicability screening for GDPR, NIS2, CRA, EU AI Act, and DORA: development-tool-only AI usage is `N/A`, AI runtime/product components require G7/BSI AI-SBOM cluster evidence, and record scoped legal applicability independently of educational purpose and AI-SBOM; unknown roles remain `Open`. Registered level-0, level-1, and level-2 repositories with Spec Kit default to all 15 presets from `scripts/config/spec-kit-constitution-governance-presets.json` unless a justified exception is documented. Use `install-spec-kit-governance-presets.*` so preset versions stay centralized in the matrix. Commit `.specify/presets/` and generated agent command files when presets are project policy, but never commit `.specify/presets/.cache/`. Verify installs with `specify preset list`, `specify preset info`, and where relevant `specify preset resolve`. For every preset version or priority change, update the central matrix, README tables/install snippets, constitution, agent guidance files, `scripts/templates/speckit-workflow-section.md`, and agent templates together.*
 
 <!-- project-statistics-pilot:begin -->
 ## Einheitliches Fleet-Profil / Shared fleet profile
@@ -133,8 +164,8 @@ and nested-Git-index rules. Installation grants no execution authority.
 DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
 `constitution-fifteen-governance-presets`. Die 15 Presets enthalten
 `secure-development-assurance-governance` v0.1.12 (Priorität 15),
-`project-statistics-governance` v0.1.6 (90) und
-`constitution-governance` v0.2.0 (5). Die Quellrepos der Klasse
+`project-statistics-governance` v0.1.7 (90) und
+`constitution-governance` v0.2.1 (5). Die Quellrepos der Klasse
 `preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
 eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
 Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
@@ -143,8 +174,8 @@ bleibt maßgeblich. Keine Bewertung von Lernenden durch Statistik.
 EN: Level 0 and all canonical Level 1/2 targets use
 `constitution-fifteen-governance-presets`. The 15 presets include
 `secure-development-assurance-governance` v0.1.12 (priority 15),
-`project-statistics-governance` v0.1.6 (90) and
-`constitution-governance` v0.2.0 (5). Source repositories in the
+`project-statistics-governance` v0.1.7 (90) and
+`constitution-governance` v0.2.1 (5). Source repositories in the
 `preset` class stay excluded. Select a trusted Level 0 source for
 constitution commands on Levels 1/2. Installation does not change a
 constitution or start measurement or rollout. Existing statistics stay
@@ -152,13 +183,13 @@ authoritative. Never use statistics to rate learners.
 <!-- project-statistics-pilot:end -->
 
 DE: Nur für isolierte Tests mit Freigabe ist `security-scan-sixteen-governance-presets`
-verfügbar. Es ergänzt `security-scan-governance` v0.1.0 (Priorität 16).
+verfügbar. Es ergänzt `security-scan-governance` v0.2.0 (Priorität 16).
 Nach Funktionstests benötigt jedes Feature vor der Übergabe ein aktuelles
 `Pass` aus `speckit.security-scan-review`. Prüfberichte stellt das Projekt bereit.
 Installation startet keinen Cloud-Auftrag. Das 15er-Profil bleibt Standard.
 
 EN: For approved isolated tests only, `security-scan-sixteen-governance-presets`
-adds `security-scan-governance` v0.1.0 (priority 16). After functional tests
+adds `security-scan-governance` v0.2.0 (priority 16). After functional tests
 each feature needs a current `Pass` from `speckit.security-scan-review`
 before handoff. Projects supply the reports. Installation starts no cloud
 job. The fifteen-preset profile remains the default.

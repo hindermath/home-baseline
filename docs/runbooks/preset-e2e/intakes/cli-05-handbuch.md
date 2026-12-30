@@ -6,11 +6,85 @@
 
 ## Deutsch
 
+Binde den [Rechnervertrag](../calculator-contract.md#deutsch) mit Katalog-Hash, Z01–Z13 und E01–E17. Prüfe Division durch null und Korrektur auch bei der Übergabe.
+
 **Auftrag:** Schreibe eine versionierte, textorientierte Anleitung für CLI, Dialog und TUI. Erzeuge daraus ein Handbuch als PDF. Erkläre Installation, Aufruf, Grundrechenarten, Fehler, Tests und Tastaturbedienung für Menschen ohne Spec-Kit-Vorkenntnisse. Der vollständige deutsche Teil steht vor dem gleichwertigen englischen Teil; beide sind ungefähr CEFR B2.
+
+**[PS-01](../shell-examples.md#ps-01)** · Verwende in allen PowerShell-Beispielen
+ausschließlich ausgeschriebene Cmdlets. Nutze `Get-FileHash` für Prüfsummen
+und `Start-Process` zum Programmstart. Prüfe jeden Befehlsnamen und beide
+Sprachfassungen vor der Übergabe.
+
+**Startort** · Prüfe den [Rechnernamen](../shell-examples.md#host-check)
+  vor dem Ordnerwechsel und nach jedem Umgebungswechsel. Nenne in privaten
+  Anleitungen den geprüften Namen. Zeige bei hilfreichen Abläufen eine
+  [Mermaid-Grafik mit Textalternative](../../../documentation-style.md#grafiken-und-erstellung).
 
 **Start aus dem Abnahmepaket:** Zeige auf der ersten Seite jeder Sprache zuerst PowerShell 7 (`pwsh`), auf macOS und Linux danach Bash als eigene Alternative. Gib den konkreten Ordnerwechsel vom Benutzerordner, die Pfad- und Dateiprüfung, Start, Beispiel mit Sollwert und Beenden an. Rufe Startdateien als Ganzes auf. Trenne Entwicklerbefehle vom Einstieg. Prüfe die aus dem fertigen PDF kopierten Befehle mit dem tatsächlich übergebenen Paket in jeder gezeigten Shell.
 
 Verwende für den zeilenweisen Terminaldialog den Namen `calc-dlg` (bei .NET `calc-dlg.dll`). Gleiche Paket, Startdatei, Schnellstart und PDF mit dem gebauten Programm ab. Zeige dieselbe Rechnung in allen drei Programmen. Zeige den einmaligen Aufruf mit Argumenten und den interaktiven Dialog mit Eingabereihenfolge, Wiederholung und Beenden. Erkläre beim Formular `calc-tui` (bei .NET `calc-tui.dll`) Fokuswechsel, Auswahl, Berechnen, Fehlerkorrektur, Zurücksetzen und Beenden. Benenne jeweils Datei, Startordner und Zweck.
+
+### Geführte Übung
+
+**PDF-01** · Beginne die Übung mit „So prüfst du alle drei Programme“.
+Nutze je Programm eine eigene Überschrift. Zeige die folgenden Schritte
+in Quelle, Schnellstart und PDF. Ordne jeder Eingabe das erwartete Ergebnis zu.
+
+1. **`calc` – ein Aufruf pro Rechnung.** Zeige die Hilfe mit `calc --help`.
+   Erkläre Zahl, Rechenart und zweite Zahl als drei getrennte Angaben.
+   `calc 1 divide 2` ergibt `0.5`. `calc 6 divide 0` meldet Division durch null
+   ohne Zahlenwert. Starte `calc 6 divide 2` erneut und erwarte `3`.
+   Nach jeder Zeile wartet die Shell wieder auf einen Befehl.
+   Nutze im Beispiel den echten Startbefehl des Pakets, etwa `./calc`.
+2. **`calc-dlg` – eine Antwort pro Zeile.** Bestätige jeden Eintrag mit
+   `Enter`. Die Folge `1 divide 2` ergibt `0.5`. Mit `n` beginnst du neu.
+   Nach `6 divide 0` korrigierst du nur die zweite Zahl mit `2` und erhältst
+   `3`. Mit `q` kehrst du zur Shell zurück.
+3. **`calc-tui` – ein Formular.** Zeige die vollständige Tastenfolge ab
+   dem ersten Feld. Erkläre `Shift+Tab` (Umschalt+Tab), Pfeile und
+   `Backspace` (Rücktaste). Markiere den erreichten Fokus und den Sollwert
+   nach jedem Teil. Prüfe dieselben Rechnungen, `F2`, die Fehlermeldung
+   ohne altes Ergebnis, Korrektur im zweiten Feld und `Esc`.
+
+Beispiel für Java in B, sofern Pfeil links von Plus zu Teilen wechselt
+und `Enter` in der Auswahl rechnet. Drücke die Tasten einzeln.
+`Left` bedeutet Pfeil links. Prüfe die Folge mit jeder Umsetzung neu.
+
+- `1 Tab 2 Tab Left Enter` ergibt `0.5`. `F2` leert das Formular.
+- `6 Tab 0 Tab Left Tab Shift+Tab Enter` meldet den Fehler. Der Fokus liegt auf der zweiten Zahl.
+- `Backspace 2 Enter` ergibt `3`. `F2 Esc` setzt zurück und beendet das Programm.
+
+Erkläre anschließend Zahlenformat und Rundung. Gib nummerierte Selbsttests
+mit Eingabe und Sollwert sowie Fehlerfälle mit genauer Korrektur an.
+Erkläre, welche Fehler nur auf der Befehlszeile möglich sind.
+Trenne Hinweise für die Entwicklung von der Übung.
+
+Spiele beide Sprachfassungen aus dem fertigen PDF am Paket durch.
+Vergleiche die Tasten mit [TUI-01](cli-04-tui.md#bedienung).
+Prüfe, dass keine Tastenfolge abgeschnitten ist und jede Folge als Text
+in der richtigen Reihenfolge gelesen werden kann.
+
+### Lernteil für die Entwicklung
+
+Übernimm den [verbindlichen Lernteil](../../../programming-handbooks.md)
+für macOS, Windows und Linux/Ubuntu. Führe vom Schnellstart zu einer
+eigenständigen Übungskopie. Plane je Sprache ein bis zwei Seiten mit
+ein oder zwei kleinen Aufgaben, VS Code und Vim, Bauen oder Ausführen,
+Fehlersuche mit Haltepunkt und Textausgabe sowie einer Gegenprobe.
+Setze die Lösungen beider Sprachen ganz ans Ende.
+
+### Navigation und Satz
+
+Beginne auf Seite 1 mit Titel, Sprachwahl und [verlinktem Inhaltsverzeichnis](../../../documentation-style.md#navigation-im-pdf).
+Prüfe auf jeder Inhaltsseite direkt unter der ersten Überschrift die Links
+„Deutsch“, „English“ und den Rücksprung zum Verzeichnis.
+
+Nutze in beiden Sprachfassungen den [verbindlichen Satz](../../../../scripts/templates/documentation/handbook-style.typ).
+Setze Text und Überschriften in New Computer Modern. Verwende für Befehle,
+Code und Tastenfolgen DejaVu Sans Mono ohne Ligaturen.
+Prüfe am fertigen PDF die eingebetteten Schriften und
+Zeilenumbrüche. Befehle und Tastenfolgen müssen vollständig lesbar und
+kopierbar bleiben. [Typst-Beispiel und Prüfung](../shell-examples.md#pdf-example)
 
 **Abnahme:** Quelltext und PDF beschreiben denselben geprüften Stand. Prüfe im PDF Struktur, Dokumentsprache, Überschriften, Lesereihenfolge, Links und Textalternativen. Dokumentiere automatische und praktische A11Y-Prüfungen getrennt, einschließlich nicht geprüfter Kriterien. Gib keine pauschale WCAG-2.2-AA-Konformität ohne entsprechenden Nachweis an.
 
@@ -18,11 +92,80 @@ Verwende für den zeilenweisen Terminaldialog den Namen `calc-dlg` (bei .NET `ca
 
 ## English
 
+Bind the [calculator contract](../calculator-contract.md#english) with catalog digest, Z01–Z13 and E01–E17. Check division by zero and recovery at handoff too.
+
 **Request:** Write a versioned text-first guide for CLI, dialogue and TUI and generate a PDF handbook from it. Explain setup, invocation, operations, errors, tests and keyboard use to people without Spec Kit experience. Complete German comes before equivalent English; both target about CEFR B2.
+
+**[PS-01](../shell-examples.md#ps-01)** · Use only fully spelled out cmdlets
+in all PowerShell examples. Use `Get-FileHash` for checksums and `Start-Process`
+to launch programs. Check every command name and both language editions
+before handoff.
+
+**Where to start** · Check the [computer name](../shell-examples.md#host-check)
+  before changing folders and after switching environments. Include the
+  verified name in private guides. When it clarifies a workflow, include a
+  [Mermaid diagram with equivalent text](../../../documentation-style.md#diagrams-and-publishing).
 
 **Start from the acceptance package:** On the first page of each language, show PowerShell 7 (`pwsh`) first and a separate Bash alternative on macOS and Linux. Give the exact folder change from the home folder, path and file checks, launch, example with expected output and exit. Run launcher files as a whole. Separate developer commands from startup. Test commands copied from the final PDF against the actual delivery package in every documented shell.
 
 For a line-based terminal dialogue use `calc-dlg` (`calc-dlg.dll` in .NET). Check the package, launcher, quick start and PDF against the built program. Use the same calculation to explain all three programs. Show a single invocation with arguments and an interactive dialogue with input order, repeat and exit. For the `calc-tui` form (`calc-tui.dll` in .NET), cover focus changes, selection, calculation, error correction, reset and exit. Give the file name, launch folder and purpose of each.
+
+### Guided exercise
+
+**PDF-01** · Start with “How to test all three programs”. Give each program
+its own heading. Include the steps in the source, quick start and PDF.
+Pair each input with its expected outcome.
+
+1. **`calc` – one command per calculation.** Show `calc --help`.
+   Explain the two numbers and the operation between them as three separate
+   arguments. `calc 1 divide 2` gives `0.5`. `calc 6 divide 0` reports division
+   by zero with no number. Run `calc 6 divide 2` and expect `3`. The shell
+   is ready after each command. Use the actual launcher, such as `./calc`.
+2. **`calc-dlg` – one answer per line.** Press `Enter` after each item.
+   `1 divide 2` gives `0.5`. Start again with `n`. After `6 divide 0`
+   change only the second number to `2` and expect `3`. Use `q` to exit.
+3. **`calc-tui` – a form.** Give the complete sequence from the first field.
+   Explain `Shift+Tab`, arrows and `Backspace`. Identify focus and the expected
+   outcome at each step. Check the same calculations, `F2`, the error with no
+   previous result, correction in the second field and `Esc`.
+
+Example from Java in B, where Left moves from addition to division and
+`Enter` calculates from the selector. Press one key at a time. Left means
+left arrow. Verify the sequence separately for each implementation.
+
+- `1 Tab 2 Tab Left Enter` gives `0.5`. `F2` clears the form.
+- `6 Tab 0 Tab Left Tab Shift+Tab Enter` shows the error. Focus returns to the second number.
+- `Backspace 2 Enter` gives `3`. `F2 Esc` resets the form and exits.
+
+Then explain number format and rounding. Provide numbered self-checks with
+inputs and expected values, plus errors and precise corrections. Explain
+which errors are specific to the command line. Keep developer notes separate.
+
+Follow both language versions of the final PDF using the package. Compare
+keys with [TUI-01](cli-04-tui.md#interaction). Check that every key sequence
+is readable as text in order and fits on the page without clipping.
+
+### Development practice
+
+Include the [required practice section](../../../programming-handbooks.md#english)
+for macOS, Windows and Linux/Ubuntu. Link from the quick start to a
+self-contained practice copy. Allow one or two pages per language with
+one or two small tasks, VS Code and Vim, building or running, debugging
+with a breakpoint and text output, and a second check. Put the answers
+for both languages at the very end.
+
+### Navigation and layout
+
+Start page 1 with the title, language links and [linked contents](../../../documentation-style.md#pdf-navigation).
+On each content page, check the “Deutsch”, “English” and contents links
+directly below the first heading.
+
+Apply the [required style](../../../../scripts/templates/documentation/handbook-style.typ) in both languages.
+Use New Computer Modern for body text and headings. Set commands, code
+and key sequences in DejaVu Sans Mono with ligatures disabled.
+Check embedded fonts and line breaks in the final PDF. Commands and key
+sequences must remain fully readable and copyable.
+[Typst example and checks](../shell-examples.md#pdf-example)
 
 **Acceptance:** Source and PDF describe the same tested revision. Check PDF structure, language, headings, reading order, links and text alternatives. Record automated and practical accessibility reviews separately, including untested criteria. Do not claim overall WCAG 2.2 AA conformance without supporting evidence.
 

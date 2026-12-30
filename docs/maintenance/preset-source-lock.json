@@ -4,11 +4,11 @@
   "presets": [
     {
       "id": "constitution-governance",
-      "tag": "v0.2.0",
-      "commit": "45cc2a1f4cf697333ea56483de7c9f18e69f0029",
+      "tag": "v0.2.1",
+      "commit": "0ab2e193bdca0eaa8d3834730b1431ced6816085",
       "repository": "https://github.com/hindermath/spec-kit-preset-constitution-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-constitution-governance/archive/refs/tags/v0.2.0.zip",
-      "archiveSha256": "adcbc79dd3f771561e6209a57cc920e1f1be79ebb879d2b9f08b36f32d8aeea9"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-constitution-governance/archive/refs/tags/v0.2.1.zip",
+      "archiveSha256": "1f3b1d559a97282b5f362ccebe81f1b4acd53a2fd9b30e48343fcc9bbb41f0b4"
     },
     {
       "id": "security-governance",
@@ -28,19 +28,19 @@
     },
     {
       "id": "security-scan-governance",
-      "tag": "v0.1.0",
-      "commit": "f32ffa15d49792fbb2e39801a929d9c26ae52b2f",
+      "tag": "v0.2.0",
+      "commit": "f52800a2f29ec85339e8c7b598eb52c0deb5c9e0",
       "repository": "https://github.com/hindermath/spec-kit-preset-security-scan-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-security-scan-governance/archive/refs/tags/v0.1.0.zip",
-      "archiveSha256": "1ab3483eae04ff7732bcc16a5fcf79c98cbfccd23ddf7b25f3d40190d1154326"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-security-scan-governance/archive/refs/tags/v0.2.0.zip",
+      "archiveSha256": "66b1033a88d6af6d15cc762dace8de26fd20e014f0cb7a819a96680ce59aabdf"
     },
     {
       "id": "architecture-governance",
-      "tag": "v0.6.6",
-      "commit": "b032591151d0a41c7ac9960bff5426dc1cf11d8a",
+      "tag": "v0.6.7",
+      "commit": "7c23798f5ecfb9630ed92f54e0b310c59a1603b6",
       "repository": "https://github.com/hindermath/spec-kit-preset-architecture-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-architecture-governance/archive/refs/tags/v0.6.6.zip",
-      "archiveSha256": "36b2a208d9f2ba84b0e8b9c921400303a859b4d5750923dad193dc86c0a3e594"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-architecture-governance/archive/refs/tags/v0.6.7.zip",
+      "archiveSha256": "e97168ed43c5794e70baefb0d2c478f73732fc4c657f89a7f03506f29055e6c8"
     },
     {
       "id": "isaqb-architecture-governance",
@@ -52,83 +52,83 @@
     },
     {
       "id": "a11y-governance",
-      "tag": "v0.4.8",
-      "commit": "9cb230fffe3e8fcbf1e78027f2f2e0dcef9e23be",
+      "tag": "v0.4.9",
+      "commit": "f5dcf2a3db8c0aa5044cb8de5deb08da404293e5",
       "repository": "https://github.com/hindermath/spec-kit-preset-a11y-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-a11y-governance/archive/refs/tags/v0.4.8.zip",
-      "archiveSha256": "a1560d0499dfd86fd87d26b15375b3408f6afc59d1ef6d6a748b2fd651030cf0"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-a11y-governance/archive/refs/tags/v0.4.9.zip",
+      "archiveSha256": "da22fbbefd7f2f5a4202f0b79c0470ff5c25386d785b5181c3cd14cd33bb0ae3"
     },
     {
       "id": "cross-platform-governance",
-      "tag": "v0.2.7",
-      "commit": "8512762ceb5cc2ee4b237a7e316fa4ac5d99466d",
+      "tag": "v0.2.8",
+      "commit": "bb1d2ca04f9479e391914da95dcff28fbe96d796",
       "repository": "https://github.com/hindermath/spec-kit-preset-cross-platform-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-cross-platform-governance/archive/refs/tags/v0.2.7.zip",
-      "archiveSha256": "f5c66b25b4ee51ab1df0de2f06cf7dab3ac66cb4db717605980211f2777ba053"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-cross-platform-governance/archive/refs/tags/v0.2.8.zip",
+      "archiveSha256": "3abb566fa43da0d4217d9e28228d8d3c028cb39e25513bae6f78d5b922985706"
     },
     {
       "id": "agent-parity-governance",
-      "tag": "v0.5.0",
-      "commit": "974e6d128a1f4f1562bcb6c9ccb065089414cb80",
+      "tag": "v0.6.0",
+      "commit": "8aeca72927c73309cea181bb3569fb8bdf6b7e8e",
       "repository": "https://github.com/hindermath/spec-kit-preset-agent-parity-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-agent-parity-governance/archive/refs/tags/v0.5.0.zip",
-      "archiveSha256": "ff110da3bd9c1e57ee2949da93b19e94abaef671fe24920ec1e3e310e1e76496"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-agent-parity-governance/archive/refs/tags/v0.6.0.zip",
+      "archiveSha256": "bb69a4776e9c935528909141abef633434c2a4a6bf5523a30410df27f8c89a4e"
     },
     {
       "id": "model-routing-governance",
-      "tag": "v0.3.0",
-      "commit": "119e2fdb68b155cd30764b2309e4af4048be365e",
+      "tag": "v0.3.1",
+      "commit": "43b5361e7378983981d2199b44499946970212b0",
       "repository": "https://github.com/hindermath/spec-kit-preset-model-routing-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-model-routing-governance/archive/refs/tags/v0.3.0.zip",
-      "archiveSha256": "184f0a1b503a4ee8b3f1f7d9fe1e9f649d904009e7294d515d02031b10bf8746"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-model-routing-governance/archive/refs/tags/v0.3.1.zip",
+      "archiveSha256": "2a72e18a5330696fc6d40c9633f204b37434330e74a399127b47c67110720eeb"
     },
     {
       "id": "intake-authoring-governance",
-      "tag": "v0.3.15",
-      "commit": "7dc600e5840651a35451932880e3fcaae5b3c2a5",
+      "tag": "v0.3.16",
+      "commit": "fb7792a269d9c4195c167ee179edd5e9c77cf62b",
       "repository": "https://github.com/hindermath/spec-kit-preset-intake-authoring-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/archive/refs/tags/v0.3.15.zip",
-      "archiveSha256": "27021d9ba032dc2ceeb28fc00730f704607ab0cd8bbca74574729f65337bf828"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-intake-authoring-governance/archive/refs/tags/v0.3.16.zip",
+      "archiveSha256": "ce4482de96ee677687ded974f40e26b69bd1cadeadaf95163f8f1c0272d3ff5d"
     },
     {
       "id": "intake-review-governance",
-      "tag": "v0.2.10",
-      "commit": "cf0a7519b13edaf35adf947a599638a65093a636",
+      "tag": "v0.2.11",
+      "commit": "978cdf5b68febb337cf8451bd306de7387a47009",
       "repository": "https://github.com/hindermath/spec-kit-preset-intake-review-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-intake-review-governance/archive/refs/tags/v0.2.10.zip",
-      "archiveSha256": "71263208bab18b8264c1871cb63d51993b660773323158c8c7175d75a28f57b8"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-intake-review-governance/archive/refs/tags/v0.2.11.zip",
+      "archiveSha256": "d07da762926fd2ad2a5c8c2a7fceb207e3d90d7644f8ff1d5c02550066d829b7"
     },
     {
       "id": "intake-sequencing-governance",
-      "tag": "v0.3.0",
-      "commit": "f5b665f075c3b433c8a18cba59c96fada249975f",
+      "tag": "v0.4.0",
+      "commit": "8be6d91ce2f25a621c044077a24a279ec0acfa13",
       "repository": "https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/archive/refs/tags/v0.3.0.zip",
-      "archiveSha256": "df97102af7050e02f63956d8c5499b2fbb3c9ad46bc3a568332b30bee07ff592"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-intake-sequencing-governance/archive/refs/tags/v0.4.0.zip",
+      "archiveSha256": "07a412984bed0f2a78e82553403df6cac6a80d32db784db9d57ae561192a4a50"
     },
     {
       "id": "autonomous-run-governance",
-      "tag": "v0.6.0",
-      "commit": "a32ad188964431b80289500a34af5f4cf5523dee",
+      "tag": "v0.7.0",
+      "commit": "1b25b04dd80cdc061ff0c23be5fd83c24d99f7de",
       "repository": "https://github.com/hindermath/spec-kit-preset-autonomous-run-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.6.0.zip",
-      "archiveSha256": "3b7cb67e67523d6b3c98275ec4ae3ea41f9ce1b81b90f18f34b425fe3199774c"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-autonomous-run-governance/archive/refs/tags/v0.7.0.zip",
+      "archiveSha256": "4f5525daca5bb31c4a4b7fa3f78b848dca3a682c5f38f0186927af9923e21fea"
     },
     {
       "id": "parallel-autonomous-run-governance",
-      "tag": "v0.4.1",
-      "commit": "b8c68196fdbbdd5efb571d3cb29326b5ab218541",
+      "tag": "v0.5.0",
+      "commit": "adb5631d10939bf95f46cc431b14937d320cb752",
       "repository": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.4.1.zip",
-      "archiveSha256": "09f764724cf242912e564f569478ab2ccef090335fc6525ee42a879f9ca538dd"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-parallel-autonomous-run-governance/archive/refs/tags/v0.5.0.zip",
+      "archiveSha256": "59aab676c985d49e765fcee3ea3e76c07cc2c2181652d887885b8097520879cb"
     },
     {
       "id": "project-statistics-governance",
-      "tag": "v0.1.6",
-      "commit": "dcdf4f9b7743ea94c8c92e2e81f408c457b232ac",
+      "tag": "v0.1.7",
+      "commit": "746b35cba5455de2976f43e15e62bab8b6826639",
       "repository": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance",
-      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.6.zip",
-      "archiveSha256": "fedabc0df0813bbbb4cb18fb9e8faeae8fabf36a4a6e8811d0f8c57aa95cbbc9"
+      "archiveUrl": "https://github.com/hindermath/spec-kit-preset-project-statistics-governance/archive/refs/tags/v0.1.7.zip",
+      "archiveSha256": "e78082ffbb98562602d9e8287af44156b72434b75e93ffd343562c22fcec87dc"
     }
   ]
 }

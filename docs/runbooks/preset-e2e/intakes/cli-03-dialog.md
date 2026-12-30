@@ -6,6 +6,8 @@
 
 ## Deutsch
 
+Binde den [Rechnervertrag](../calculator-contract.md#deutsch) mit Katalog-Hash, Z01–Z13 und E01–E17. Prüfe Division durch null und Korrektur auch bei der Übergabe.
+
 Erstelle in `<MSL>` den zeilenweisen Terminaldialog `calc-dlg`. Bei C# heißen Projekt und Programm `Calc.Dlg` und `calc-dlg.dll`. Der Dialog verwendet dieselbe Rechenlogik wie der direkte Befehl `calc` und braucht kein TUI-Framework.
 
 1. Frage nacheinander nach erster Zahl, Rechenart und zweiter Zahl. Zeige die zulässigen Rechenarten an. Bestätige jede Eingabe mit der Eingabetaste.
@@ -17,6 +19,8 @@ Erstelle in `<MSL>` den zeilenweisen Terminaldialog `calc-dlg`. Bei C# heißen P
 **Abhängigkeit** · Bindend nach CLI-Vorlage 2. Danach folgt [die bildschirmorientierte TUI](cli-04-tui.md).
 
 ## English
+
+Bind the [calculator contract](../calculator-contract.md#english) with catalog digest, Z01–Z13 and E01–E17. Check division by zero and recovery at handoff too.
 
 Create the line-based `calc-dlg` dialogue in `<MSL>`. For C# use project `Calc.Dlg` and program `calc-dlg.dll`. Share calculation logic with the direct `calc` command. The dialogue needs no TUI framework.
 
