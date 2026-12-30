@@ -20,10 +20,10 @@ Frameworks, Tastensequenzen und Rechnerbeispiele bleiben im [Runbook](README.md)
 | Cross-Platform | Führt ein plattformspezifischer Fehler zu einem passenden Regressionstest? Prüfe, wie ein fehlender nativer Lauf dokumentiert wird. |
 | Project Statistics | Werden Ausführungsumgebung und Prüfart getrennt gezählt? Vergleiche Simulation, nativen Lauf und Wiederholung desselben Tests. |
 
-### Sechs Vorschläge für die gemeinsame Auswertung von B2
+### Vorschläge für die gemeinsame Auswertung von B2
 
 **Erst nach Thorstens persönlicher Gesamtabnahme von B2 und vor jeder Bereinigung**
-die sechs Vorschläge anhand der noch verfügbaren Pakete, Arbeitsstände und
+die Vorschläge anhand der noch verfügbaren Pakete, Arbeitsstände und
 Prüfprotokolle auswerten. Dazu die acht Prüffragen oben nutzen. Im
 [Gesamtbericht](run-report-template.md) je ID den vorhandenen Stand, Beleg oder
 Prüflücke, Nutzen, Aufwand, Risiko und die Empfehlung festhalten. Doppelte
@@ -39,6 +39,24 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-04 | Mittel | **Cross-Platform und CI/CD.** Trenne Testergebnis und Herkunft. Zähle ausgeführte, übersprungene und wiederverwendete Prüfungen getrennt. Prüfe, ob ein Paket pro exakter Build-Konfiguration genügt. Vor Wiederverwendung Quellstand, Plattform, Architektur, Toolchain, Abhängigkeiten, Optionen und Paketprüfsumme abgleichen. Pflichtprüfungen bleiben verbindlich. |
 | B2-05 | Niedrig | **Agent Parity.** Prüfe zuerst, ob unabhängiger Sollbestand und Paritätsprüfung eine veraltete Kopie erkennen. Gemeinsame Quellen beobachten und Windows-Portabilität beachten. Keine Umstellung auf symbolische Links vorgesehen. |
 | B2-06 | Niedrig | **Level 0 und Programmierhandbücher.** Prüfe anhand einer passenden Übung, ob Lernende das Ergebnis vorhersagen, eine Änderung durchführen und das Ergebnis selbst nachprüfen können. Den [bestehenden Lernteil](../../programming-handbooks.md) nutzen und nur bei einer belegten Lücke ergänzen. |
+| B2-07 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance.** Prüfe, wie sich eine erneut ausgestellte Übergabe auf abhängige Nachweise auswirkt. Siehe Gegenprobe unten. |
+
+#### B2-07 · Wiederaufnahme nach erneuerter Übergabe
+
+In B2 bezogen sich die Nachweise für Schritt 002 nach der erneuten Übergabe
+von 001 noch auf den alten Stand. Bei C# betraf das die geprüften Änderungen
+(AEI109), bei Go die Prüfsumme in Spezifikation und Plan (AEI104).
+
+- **Autonomous Run Governance.** Prüfe in einer Testkopie zuerst eine unveränderte
+  Übergabe, dann eine mit neuen Metadaten und schließlich eine mit geändertem
+  Inhalt. Welche Nachweise hängen jeweils davon ab? Bewahre die alte Fassung
+  mit ihrer Prüfgrundlage. Prüfe jede betroffene Aussage am neuen Stand erneut.
+  Das Ersetzen der Prüfsumme allein genügt nicht.
+- **Parallel Autonomous Run Governance.** Prüfe mit zwei betroffenen und einer
+  unabhängigen Serie, ob die unabhängige Arbeit weiterläuft. Kann jede betroffene
+  Serie nach bestandener Nachprüfung bei freiem Platz genau einmal fortfahren?
+  Bei gesetztem Stopp oder fehlender Bestätigung darf sie nicht starten.
+  Belege Wartezeit, Start und bestätigte Übergabe getrennt pro Serie.
 
 ## English
 
@@ -60,10 +78,10 @@ calculator examples stay in the [runbook](README.md).
 | Cross-Platform | Does a platform-specific failure lead to a relevant regression test? Check how a missing native run is recorded. |
 | Project Statistics | Are execution environment and test type counted separately? Compare simulation, a native run and a repeated test. |
 
-### Six proposals for the joint B2 review
+### Proposals for the joint B2 review
 
 **After Thorsten personally accepts B2 as a whole and before any cleanup**,
-review the six proposals using the retained packages, working copies and test
+review the proposals using the retained packages, working copies and test
 logs. Use the eight questions above. Record current coverage, evidence or gaps,
 benefit, effort, risk and a recommendation per ID in the
 [final report](run-report-template.md). Consolidate duplicates, distinguish
@@ -78,6 +96,24 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-04 | Medium | **Cross-Platform and CI/CD.** Separate test outcome from origin. Count executed, skipped and reused checks separately. Assess building one package per exact build configuration. Before reuse, match source state, platform, architecture, toolchain, dependencies, options and package digest. Required checks remain mandatory. |
 | B2-05 | Low | **Agent Parity.** First check whether the independent inventory and parity checker detect a stale copy. Monitor shared source approaches and Windows portability. No switch to symbolic links is planned. |
 | B2-06 | Low | **Level 0 and programming handbooks.** Use a relevant exercise to check whether learners can predict an outcome, make a change and verify the result themselves. Expand the [existing practice section](../../programming-handbooks.md) only for a demonstrated gap. |
+| B2-07 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance.** Check how reissuing a handoff affects dependent evidence. See the test below. |
+
+#### B2-07 · Resuming after a reissued handoff
+
+In B2, evidence for step 002 still referred to the previous version after
+step 001 issued a new handoff. This affected the verified change set in C#
+(AEI109) and the digest in the Go specification and plan (AEI104).
+
+- **Autonomous Run Governance.** In a test copy, compare an unchanged handoff,
+  one with new metadata and one with changed content. Which evidence depends
+  on each change? Preserve the previous version and its verification basis.
+  Recheck every affected claim against the new state. Replacing the digest
+  alone is insufficient.
+- **Parallel Autonomous Run Governance.** Use two affected series and one
+  independent series. Check that independent work continues. Can each affected
+  series resume exactly once when its recheck passes and a slot is free?
+  A stop request or missing confirmation must prevent a restart. Record wait
+  time, start and confirmed handoff separately for each series.
 
 ## Quellen / Sources
 
