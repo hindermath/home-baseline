@@ -399,7 +399,7 @@ class MaintenanceContractTests(unittest.TestCase):
         self.assertEqual(len({entry["priority"] for entry in expanded}), 16)
         additional = expanded[3]
         self.assertEqual((additional["id"], additional["version"], additional["priority"]),
-                         ("security-scan-governance", "v0.2.0", 16))
+                         ("security-scan-governance", "v0.2.1", 16))
         registry = read_json(REPOSITORY / ".specify/presets/.registry")["presets"]
         self.assertEqual(set(registry), {entry["id"] for entry in base})
         self.assertNotIn(additional["id"], registry)
