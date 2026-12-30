@@ -1,86 +1,253 @@
 {
+  "changedPaths": [
+    ".github/agents/copilot-instructions.md",
+    ".github/copilot-instructions.md",
+    ".specify/memory/constitution.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "README.en.md",
+    "README.md",
+    "constitution.md",
+    "docs/maintenance/agent-guidance-harness-notes.md",
+    "docs/maintenance/agent-guidance-reference.md",
+    "docs/maintenance/preset-source-lock.json",
+    "docs/man/install-spec-kit-governance-presets.1.md",
+    "docs/project-statistics.md",
+    "scripts/config/spec-kit-autonomous-governance-presets.json",
+    "scripts/config/spec-kit-constitution-governance-presets.json",
+    "scripts/config/spec-kit-governance-presets.json",
+    "scripts/config/spec-kit-intake-authoring-governance-presets.json",
+    "scripts/config/spec-kit-intake-review-governance-presets.json",
+    "scripts/config/spec-kit-intake-sequencing-governance-presets.json",
+    "scripts/config/spec-kit-model-routing-governance-presets.json",
+    "scripts/config/spec-kit-project-statistics-governance-presets.json",
+    "scripts/config/spec-kit-secure-development-assurance-governance-presets.json",
+    "scripts/config/spec-kit-security-scan-governance-presets.json",
+    "scripts/templates/AGENTS.md.tmpl",
+    "scripts/templates/CLAUDE.md.tmpl",
+    "scripts/templates/GEMINI.md.tmpl",
+    "scripts/templates/agent-guidance.md.tmpl",
+    "scripts/templates/copilot-instructions.tmpl",
+    "scripts/templates/speckit-workflow-section.md",
+    "scripts/tests/test-preset-sources.ps1",
+    "scripts/tests/test_maintenance_contracts.py"
+  ],
+  "changeSetSha256": "8c414887ba0dfb6895f7b9d0e4f73dfe2cfff88bdd5fb77cb79554b5a085af81",
   "schemaVersion": "1.2",
-  "feature": "dependabot-release-please-5.0.4-pr449",
+  "feature": "Level 0 preset patch bindings",
   "entries": [
     {
+      "changeId": "CHG001",
+      "scope": "Versionsbindungen und Quellnachweise der 16 Presets / Release pins and source provenance for all 16 presets",
       "owner": "Repository Maintainer",
+      "decision": "UpdateRequired",
+      "rationale": "Die Lesepfade müssen dieselben Versionen und Prioritäten nennen wie die Profilmatrizen. / Reader guidance must match the versions and priorities in the profile matrices.",
+      "documents": [
+        ".github/agents/copilot-instructions.md",
+        ".github/copilot-instructions.md",
+        ".specify/memory/constitution.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "constitution.md",
+        "docs/maintenance/agent-guidance-harness-notes.md",
+        "docs/maintenance/agent-guidance-reference.md",
+        "docs/man/install-spec-kit-governance-presets.1.md",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/agent-guidance.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        "scripts/templates/speckit-workflow-section.md"
+      ],
+      "affectedDocuments": [
+        ".github/agents/copilot-instructions.md",
+        ".github/copilot-instructions.md",
+        ".specify/memory/constitution.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "constitution.md",
+        "docs/maintenance/agent-guidance-harness-notes.md",
+        "docs/maintenance/agent-guidance-reference.md",
+        "docs/man/install-spec-kit-governance-presets.1.md",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/agent-guidance.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        "scripts/templates/speckit-workflow-section.md"
+      ],
+      "reviewedDocuments": [
+        ".github/agents/copilot-instructions.md",
+        ".github/copilot-instructions.md",
+        ".specify/memory/constitution.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "constitution.md",
+        "docs/documentation-governance.md",
+        "docs/maintenance/agent-guidance-harness-notes.md",
+        "docs/maintenance/agent-guidance-reference.md",
+        "docs/man/install-spec-kit-governance-presets.1.md",
+        "scripts/config/home-sync-manifest.json",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/agent-guidance.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        "scripts/templates/speckit-workflow-section.md"
+      ],
       "audiences": [
         "Maintainers",
+        "Contributors",
+        "Learners",
         "Agents"
       ],
-      "documentClass": "ActiveSemantic",
-      "languageStrategy": "Deutsch zuerst, Englisch danach / German first, English second.",
-      "distributionClass": "sourceOnly",
-      "homeSyncRequired": false,
-      "criticality": "Normal",
-      "languagePartners": [],
-      "exampleVerification": "Keine geänderten Nutzungsbeispiele / no changed usage examples.",
-      "languageParity": "Geprüfte Kurztexte und aktualisierte Statistik sind zweisprachig; kein neuer Benutzungsablauf. / Reviewed guidance and updated statistics are bilingual; no new user workflow.",
-      "changeId": "CHG001",
-      "scope": "Release-Please-Action-Pin 5.0.3 → 5.0.4 / Release Please action pin update",
-      "decision": "NoUpdateRequired",
-      "rationale": "Der Upgrade-Pin stimmt mit dem veröffentlichten Upstream-Tag überein. Auslöser, Node.js-Laufzeit, Berechtigungen, Konfiguration und Manifestpfad des lokalen Workflows bleiben unverändert. Anleitung und Bedienung ändern sich nicht. Die interne Release-Please-Version wechselt 17.12.0 → 17.13.1 (u. a. Versionsvalidierung und transitive Abhängigkeiten); dies ist kein risikoarmer Anwendungs-Patch und belegt keinen erfolgreichen Release. / The SHA matches the upstream release tag. The local trigger, Node runtime, permissions, configuration and manifest paths remain unchanged; existing usage instructions remain valid. The internal Release Please version changes 17.12.0 → 17.13.1 (including version validation and transitive dependencies); not a low-risk application patch and no successful publication is claimed.",
-      "documents": [],
       "readerPaths": [
-        ".github/DEPENDENCY-MAINTENANCE.md -> .github/workflows/release-please.yml -> release-please-config.json",
-        "docs/maintenance/dependabot-416-decision.md -> .github/DEPENDENCY-MAINTENANCE.md -> docs/documentation-governance.md"
+        "README.md -> docs/man/install-spec-kit-governance-presets.1.md -> scripts/config/spec-kit-security-scan-governance-presets.json",
+        "README.en.md -> docs/man/install-spec-kit-governance-presets.1.md -> scripts/config/spec-kit-security-scan-governance-presets.json",
+        "AGENTS.md -> docs/maintenance/agent-guidance-reference.md -> scripts/config/spec-kit-constitution-governance-presets.json"
       ],
-      "canonicalSource": ".github/workflows/release-please.yml",
-      "navigationImpact": "Keine Änderung der Einstiegspunkte oder Pfade / no entry point or path changes.",
-      "platformAndExampleProof": "macOS ARM64: Git-Diff zeigt ausschließlich einen SHA-Wechsel im Workflow; Upstream-Tag und Release-Notizen geprüft. Keine Ausführung des Release-Workflows oder Veröffentlichung. Windows-, Linux- und finale Hosted-Prüfungen bleiben offen. / macOS ARM64: Git diff confirms only one workflow SHA change; verified upstream tag and release notes. No execution of the release workflow or publication. Native Windows/Linux and final hosted checks remain open.",
-      "evidence": ".github/workflows/release-please.yml",
-      "risk": "Änderung einer Build-/Release-Abhängigkeit, einschließlich SemVer- und Parser-Transitiven; normale Prüfungen und Owner-Freigabe bleiben nötig. / Build/release dependency change including SemVer and parser transitives; normal gates and owner approval remain required.",
-      "reevaluationTrigger": "Änderung des Pins, Release-Verhaltens, der Schutzregeln oder des PR-Head/Base. / Reassess upon pin, release behavior, protection rule or PR head/base change.",
-      "planningReview": "Abhängigkeitspflege, bisherige Entscheidung #416, Dokumentationsvertrag und Release-Workflow mit Konfigurationspfaden prüfen. / Review dependency guidance, #416, documentation contract and workflow/configuration paths.",
-      "finalReview": "Pin 27f1e904f8f8f51ba798e71484ab92895a74d0dc stimmt mit v5.0.4 überein; PR-Diff ändert keine Berechtigungen oder Konfigurationspfade. / Pin matches v5.0.4; no permissions or configuration path changes in the PR diff. Reconciled with actual main fe60f2a5549940e3e5467a0facfeae0f55d5a8fb by an isolated merge of the base; exact diff still changes only the pin in this workflow. The workflow itself is the changed technical source, recorded as canonicalSource/evidence, not a document to be updated.",
-      "affectedDocuments": [],
-      "reviewedDocuments": [
-        ".github/DEPENDENCY-MAINTENANCE.md",
-        "release-please-config.json",
-        ".release-please-manifest.json",
-        "docs/maintenance/dependabot-416-decision.md",
-        "docs/documentation-governance.md"
+      "canonicalSource": "docs/maintenance/preset-source-lock.json",
+      "navigationImpact": "Bestehende Einstiege und Pilot-Verweis geprüft. / Existing entry points and pilot link checked.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "Deutsch zuerst, dann Englisch und getrennte README-Fassungen. / German first, then English with separate README editions.",
+      "languagePartners": [
+        "README.en.md"
       ],
+      "platformAndExampleProof": "macOS, Bash und PowerShell 7. Nativer Windows- und Linux-Nachweis über PR-CI. / macOS with Bash and PowerShell 7. See PR CI for native Windows and Linux coverage.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "docs/maintenance/preset-source-lock.json",
+      "risk": "Ein falscher ZIP-Hash blockiert die Quellenprüfung. / A mismatched ZIP digest blocks source verification.",
+      "criticality": "Usage",
+      "reevaluationTrigger": "Neues Release, geänderte Archive oder Profile. / New release, changed archives or profiles.",
+      "planningReview": "Quell-Lock, Profile, Verfassung, Sprachfassungen, Agentendateien und Vorlagen abgeglichen. / Traced the source lock, profiles, constitution, language editions, agent files and templates.",
+      "finalReview": "Alle 116 Einträge in zehn Matrizen und beide Verfassungen geprüft. Nur Manifestpfade benötigen eine spätere Home-Synchronisierung. / Verified 116 entries across ten matrices and both constitution copies. Only manifest members need a later Home sync.",
       "validationResults": [
-        "PASS: Upstream-Tag v5.0.4 entspricht dem SHA / tag matches SHA.",
-        "PASS: Git-Diff nur Pin-Wechsel / only the pinned SHA changes."
+        "PASS 16 immutable GitHub releases matched tag commits, ZIP comments and source archive SHA-256 values",
+        "PASS 116 entries in 10 matrices with unchanged order, priorities and repositories",
+        "PASS 30 maintenance contract tests and 10 Bash installer dry runs",
+        "PASS GovernanceReviewOnly and PythonRuntimeOnly checks",
+        "PASS 11 documentation impact tests, 2 learner guide tests and documentation migration checks"
+      ],
+      "exampleVerification": "README-Tabellen, Pilot-Link, Priorität und Vorschauoptionen geprüft. / Checked README tables, pilot link, priority and preview options.",
+      "languageParity": "DE und EN zeigen dieselben 15 Standardeinträge und dieselbe optionale Ergänzung. / Both languages show the same 15 defaults and one optional addition.",
+      "exampleChecks": [
+        {
+          "document": "README.md",
+          "workingDirectory": ".",
+          "file": "scripts/config/spec-kit-constitution-governance-presets.json",
+          "contains": [
+            "| `constitution-governance` | v0.2.2 | 5 |",
+            "| `security-governance` | v0.7.7 | 10 |",
+            "| `secure-development-assurance-governance` | v0.1.13 | 15 |",
+            "| `architecture-governance` | v0.6.8 | 20 |",
+            "| `isaqb-architecture-governance` | v0.2.7 | 30 |",
+            "| `a11y-governance` | v0.4.10 | 40 |",
+            "| `cross-platform-governance` | v0.2.9 | 50 |",
+            "| `agent-parity-governance` | v0.6.1 | 60 |",
+            "| `model-routing-governance` | v0.3.2 | 61 |",
+            "| `intake-authoring-governance` | v0.3.17 | 64 |",
+            "| `intake-review-governance` | v0.2.12 | 65 |",
+            "| `intake-sequencing-governance` | v0.4.1 | 66 |",
+            "| `autonomous-run-governance` | v0.7.1 | 70 |",
+            "| `parallel-autonomous-run-governance` | v0.5.1 | 80 |",
+            "| `project-statistics-governance` | v0.1.8 | 90 |",
+            "Security Scan Governance v0.2.1",
+            "docs/man/install-spec-kit-governance-presets.1.md#pilot-16"
+          ]
+        },
+        {
+          "document": "README.en.md",
+          "workingDirectory": ".",
+          "file": "scripts/config/spec-kit-constitution-governance-presets.json",
+          "contains": [
+            "| `constitution-governance` | v0.2.2 | 5 |",
+            "| `security-governance` | v0.7.7 | 10 |",
+            "| `secure-development-assurance-governance` | v0.1.13 | 15 |",
+            "| `architecture-governance` | v0.6.8 | 20 |",
+            "| `isaqb-architecture-governance` | v0.2.7 | 30 |",
+            "| `a11y-governance` | v0.4.10 | 40 |",
+            "| `cross-platform-governance` | v0.2.9 | 50 |",
+            "| `agent-parity-governance` | v0.6.1 | 60 |",
+            "| `model-routing-governance` | v0.3.2 | 61 |",
+            "| `intake-authoring-governance` | v0.3.17 | 64 |",
+            "| `intake-review-governance` | v0.2.12 | 65 |",
+            "| `intake-sequencing-governance` | v0.4.1 | 66 |",
+            "| `autonomous-run-governance` | v0.7.1 | 70 |",
+            "| `parallel-autonomous-run-governance` | v0.5.1 | 80 |",
+            "| `project-statistics-governance` | v0.1.8 | 90 |",
+            "Security Scan Governance v0.2.1",
+            "docs/man/install-spec-kit-governance-presets.1.md#pilot-16"
+          ]
+        },
+        {
+          "document": "docs/man/install-spec-kit-governance-presets.1.md",
+          "workingDirectory": ".",
+          "file": "scripts/config/spec-kit-security-scan-governance-presets.json",
+          "contains": [
+            "## Pilot 16",
+            "scripts/config/spec-kit-security-scan-governance-presets.json",
+            "https://github.com/hindermath/spec-kit-preset-security-scan-governance/blob/v0.2.1/docs/guide.md",
+            "v0.2.1 mit Priorität 16",
+            "v0.2.1 at priority 16",
+            "--dry-run",
+            "-WhatIf"
+          ]
+        }
       ],
       "changedPaths": [
-        ".github/workflows/release-please.yml"
+        ".github/agents/copilot-instructions.md",
+        ".github/copilot-instructions.md",
+        ".specify/memory/constitution.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "constitution.md",
+        "docs/maintenance/agent-guidance-harness-notes.md",
+        "docs/maintenance/agent-guidance-reference.md",
+        "docs/maintenance/preset-source-lock.json",
+        "docs/man/install-spec-kit-governance-presets.1.md",
+        "scripts/config/spec-kit-autonomous-governance-presets.json",
+        "scripts/config/spec-kit-constitution-governance-presets.json",
+        "scripts/config/spec-kit-governance-presets.json",
+        "scripts/config/spec-kit-intake-authoring-governance-presets.json",
+        "scripts/config/spec-kit-intake-review-governance-presets.json",
+        "scripts/config/spec-kit-intake-sequencing-governance-presets.json",
+        "scripts/config/spec-kit-model-routing-governance-presets.json",
+        "scripts/config/spec-kit-project-statistics-governance-presets.json",
+        "scripts/config/spec-kit-secure-development-assurance-governance-presets.json",
+        "scripts/config/spec-kit-security-scan-governance-presets.json",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/agent-guidance.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        "scripts/templates/speckit-workflow-section.md",
+        "scripts/tests/test-preset-sources.ps1",
+        "scripts/tests/test_maintenance_contracts.py"
       ]
     },
     {
-      "owner": "Repository Maintainer",
-      "audiences": [
-        "Maintainers",
-        "Agents"
-      ],
-      "documentClass": "Generated",
-      "languageStrategy": "Deutsch zuerst, Englisch danach / German first, English second.",
-      "distributionClass": "sourceOnly",
-      "homeSyncRequired": false,
-      "criticality": "Normal",
-      "languagePartners": [],
-      "exampleVerification": "Keine geänderten Nutzungsbeispiele / no changed usage examples.",
-      "languageParity": "Geprüfte Kurztexte und aktualisierte Statistik sind zweisprachig; kein neuer Benutzungsablauf. / Reviewed guidance and updated statistics are bilingual; no new user workflow.",
       "changeId": "CHG002",
-      "scope": "Projektstatistik Profil 2 zum Abhängigkeits-Commit aktualisieren / refresh Profile 2 statistics for dependency commit",
+      "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
+      "owner": "Repository Maintainer",
       "decision": "GeneratedUpdate",
-      "rationale": "Der kanonische Renderer meldete Drift nach dem lokalen Abgleich mit dem aktuellen main. Die Statistik wurde mit unveränderter Zählmethodik neu erzeugt. / The canonical renderer reported drift after merging current main into the local candidate. Regenerated the ledger without changing counting rules.",
+      "rationale": "Die neuen Bindungen verändern den erfassten Stand. / The updated pins change the counted revision.",
       "documents": [
         "docs/project-statistics.md"
       ],
-      "readerPaths": [
-        "constitution.md -> docs/project-statistics.md"
-      ],
-      "canonicalSource": "docs/project-statistics.config.json",
-      "navigationImpact": "Kein neuer Einstieg; bestehender Ledger aktualisiert / existing ledger refreshed, no new entry point.",
-      "platformAndExampleProof": "macOS ARM64: Bash-Renderer und PowerShell 7 prüfen den generierten Block jeweils als CURRENT. Keine native Linux- oder Windows-Ausführung. / macOS ARM64: Bash wrapper and PowerShell 7 independently report CURRENT for the generated block. No native Windows or Linux execution.",
-      "evidence": "docs/project-statistics.md",
-      "risk": "Veraltete Statistik kann Pflichtprüfung blockieren. Methodik unverändert; nach Head-/Datumwechsel erneut prüfen. / Stale statistics can block required checks. Counting method unchanged; recheck after head/date changes.",
-      "reevaluationTrigger": "Neue gezählte Git-Revision, geänderte Historie, Renderer oder expliziter Zeitfenster-Override / new counted Git revision, changed history, renderer or explicit time-window override.",
-      "planningReview": "Profil-2-Drift reproduzieren; ausschließlich kanonische Ableitung und Methode erhalten. / Reproduce Profile 2 drift; refresh canonical output only, preserving methodology.",
-      "finalReview": "Nur der Profil-2-Block wurde geändert; beide native macOS-Prüfungen zeigen CURRENT nach Basisabgleich fe60f2a5. / Only the Profile 2 block changed; both native macOS checks show CURRENT after reconciling base fe60f2a5.",
       "affectedDocuments": [
         "docs/project-statistics.md"
       ],
@@ -90,10 +257,33 @@
         "scripts/render-project-statistics.sh",
         "scripts/render-project-statistics.ps1"
       ],
-      "validationResults": [
-        "PASS: render-project-statistics.sh --repo . --json --check-only (CURRENT)",
-        "PASS: render-project-statistics.ps1 -Repo . -CheckOnly -Json (CURRENT)"
+      "audiences": [
+        "Maintainers",
+        "Agents"
       ],
+      "readerPaths": [
+        "constitution.md -> docs/project-statistics.md"
+      ],
+      "canonicalSource": "docs/project-statistics.config.json",
+      "navigationImpact": "Einstieg unverändert. / Entry point unchanged.",
+      "documentClass": "Generated",
+      "languageStrategy": "Deutsch vor Englisch / German before English",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS, Bash und PowerShell 7 / macOS, Bash and PowerShell 7",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/project-statistics.md",
+      "risk": "Veraltete Messwerte / Stale metrics",
+      "criticality": "Normal",
+      "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
+      "planningReview": "Drift gegenüber der unveränderten Basis geprüft. / Compared against the clean base.",
+      "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
+      "validationResults": [
+        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
+        "PASS pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -CheckOnly -Json (CURRENT)"
+      ],
+      "exampleVerification": "Keine geänderten Befehle. / No command changes.",
+      "languageParity": "Zweisprachige Textalternative geprüft. / Checked the bilingual text alternative.",
       "changedPaths": [
         "docs/project-statistics.md"
       ],
@@ -101,14 +291,9 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh --repo .",
         "outputs": {
-          "docs/project-statistics.md": "269a340b1035c2a3778f4e2317baa4866c80e6f14d136da312fbe74015cec157"
+          "docs/project-statistics.md": "89ee8b2ccdaf6c08b94994da213d487418f66fd5e84495c6b182c2bdc6814935"
         }
       }
     }
-  ],
-  "changedPaths": [
-    ".github/workflows/release-please.yml",
-    "docs/project-statistics.md"
-  ],
-  "changeSetSha256": "a197de1140110f3cb87a5014e4359c241bd292ab162b11dede8d8642be2e32d5"
+  ]
 }
