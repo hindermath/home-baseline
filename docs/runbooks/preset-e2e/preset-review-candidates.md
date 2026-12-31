@@ -64,6 +64,9 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-28 | Hoch | **Autonomous Run und Parallel Autonomous Run · Unabhängige Nachweise.** Ergänze B2-15 um die Prüfung, ob eine Verweiskette zum eigenen Nachweis oder zum zugehörigen Laufzustand zurückführt. |
 | B2-29 | Hoch | **Autonomous Run und Cross-Platform · Programmoptionen.** Prüfe, welche Optionen beim tatsächlichen Start wirksam waren. Unterscheide zulässige Reihenfolgen von einer bloßen Erwähnung im Text. |
 | B2-30 | Hoch | **Parallel Autonomous Run · Zustandsdateien.** Prüfe, ob die Warteschlange einen kurzzeitig fehlenden Stand sicher erneut liest und jede berechtigte Serie höchstens einmal startet. |
+| B2-31 | Hoch | **Autonomous Run und Cross-Platform · Programmstand.** Prüfe, ob das gestartete und das ausgelieferte Programm mit der geprüften Bauausgabe übereinstimmen. |
+| B2-32 | Hoch | **Autonomous Run und Parallel Autonomous Run · Bestehende Verweisfehler.** Vergleiche den Ausgangsstand mit dem aktuellen Stand. Prüfe bei jedem Fehler, ob er die Übergabe betrifft. |
+| B2-33 | Hoch | **Autonomous Run und Parallel Autonomous Run · Fortschritt während der Implementierung.** Vergleiche die Aufgabenliste mit dem gespeicherten Zähler desselben Versuchs. Zeige Abweichungen in beiden Statusberichten. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -308,6 +311,70 @@ Prüfe diesen Fall zusätzlich zur Startreihenfolge aus B2-23.
   beschädigten oder veralteten Daten darf kein unsicherer Start erfolgen.
   Protokolliere Grund und Wartezeit. Unabhängige laufende Serien bleiben aktiv.
 
+#### B2-31 · Veraltete Programmversionen erkennen
+
+Bei Swift 003 zeigte die Analyse (I1), dass eine frühe Kopie nach einem
+erneuten Build veraltet sein konnte. Ein Build erzeugt das ausführbare
+Programm. Die korrigierte Planung sieht Einzeltests direkt mit dieser
+Ausgabe vor. Erst T043 kopiert die geprüfte Fassung. Ein tatsächlich
+ausgeliefertes veraltetes Programm ist damit nicht belegt.
+
+- Ergänze B2-04 und B2-08 um den tatsächlichen Startpfad. Vergleiche für
+  denselben Versuch die Prüfsumme der geprüften Bauausgabe mit der Kopie
+  im Paket und der Datei, die die Startanleitung aufruft.
+- Lass in einer Testkopie nach einem neuen Build die alte Datei unter
+  gleichem Namen liegen. Die Prüfung muss die Abweichung vor der Übergabe
+  melden und diese sperren. Stelle die geprüfte Fassung in einem leeren
+  Zielordner bereit. Wiederhole den Vergleich und den dokumentierten Start.
+
+#### B2-32 · Bereits vorhandene Verweisfehler einordnen
+
+Bei Rust 005 ließen sich zunächst 36 ältere Verweise lokal nicht auflösen.
+Die Nachprüfung fand 31 Ziele in Level 0. Vier Verweise in Vorlagen hängen
+vom Ausgabeort ab. Ein Copilot-Verweis blieb lokal fehlerhaft. Treffer in
+sieben Protokollzeilen wurden getrennt bewertet. Vier weitere Verweise
+zum Übungsordner funktionierten zunächst nur im Paket (B2-27). Nach dem
+Ergänzen der drei geprüften Dateien in der Quellkopie bestand die Nachprüfung.
+
+- Ergänze B2-10, B2-15 und B2-27. Prüfe den gesicherten Ausgangsstand und
+  den aktuellen Stand mit denselben Regeln je Quellkopie und Paket.
+  Erfasse Quelle und Ziel. Trenne neue, bestehende und behobene Fehler
+  sowie reine Protokolltreffer. Fehlt der Vergleichsstand, bleibt die
+  Herkunft offen.
+- Teste einen alten defekten Link im benötigten Startweg und einen neu
+  defekten Link. Beide müssen die Übergabe sperren. Ein bloßer Pfad im
+  Protokoll ist kein Link. Dokumentiere für Befunde außerhalb des Auftrags
+  Umfang, Risiko, Zuständigkeit und Prüftermin. Das Alter allein rechtfertigt
+  keine Ausnahme. Prüfe korrigierte Verweise erneut.
+
+#### B2-33 · Aufgabenfortschritt während der Implementierung anzeigen
+
+Bei Swift 003 waren am 31.12.2026 um 17:52 Uhr MEZ in `tasks.md` 26 von
+60 Aufgaben abgehakt. In `autonomous-run-state.json` standen noch 0 von 60.
+Später zeigten beide Quellen 60 von 60. Die Abweichung betraf die laufende
+Anzeige und konnte bei einer reinen Abschlussprüfung unentdeckt bleiben.
+
+Bei Swift 004 wiederholte sich die Abweichung am selben Tag. Um 19:33 Uhr
+MEZ zeigte `tasks.md` 55/78, um 19:39 Uhr 63/78. In beiden Fällen stand
+in `autonomous-run-state.json` noch 0/78 (Stand 19:03 Uhr MEZ). Die acht
+zusätzlich abgehakten Aufgaben belegen Fortschritt innerhalb desselben
+Versuchs. Die Übergabe des Features war zu beiden Zeitpunkten offen.
+
+- Ergänze B2-19 für `speckit.autonomous-status` und
+  `speckit.parallel-autonomous-status`. Prüfe, ob die Ausführung den Zähler
+  regelmäßig aktualisieren sollte oder ob die Statusabfrage die aktuelle
+  Liste direkt auslesen kann. Beide Statusbefehle bleiben rein lesend.
+- Ordne beide Quellen derselben Serie, demselben Feature und Versuch zu.
+  Zeige bei Abweichungen beide Werte mit Quelle und Stand. Ist die Liste
+  eindeutig zugeordnet und stabil lesbar, zeige ihre Zahl als vorläufigen
+  Fortschritt. Bei fehlender, wechselnder oder fremder Liste kennzeichne
+  den aktuellen Fortschritt als unbekannt. Übernimm weder null noch den
+  höheren Wert ungeprüft.
+- Vergleiche im seriellen und parallelen Lauf 26/60 gegen 0/60, dann
+  26/60 gegen 26/60. Öffne eine Aufgabe erneut und prüfe den Rückgang
+  auf 25/60. Teste eine alte Liste nach einem Neustart sowie 60/60 ohne
+  bestätigte Übergabe. Die Zahl bestätigter Features darf dabei nie steigen.
+
 ### Stopp und Wiederaufnahme erneut erproben
 
 Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
@@ -415,6 +482,9 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-28 | High | **Autonomous Run and Parallel Autonomous Run · Independent evidence.** Extend B2-15 by checking whether a chain of references leads back to the review itself or its own run state. |
 | B2-29 | High | **Autonomous Run and Cross-Platform · Program options.** Check which options took effect when the program ran. Distinguish valid option orders from a mention in text. |
 | B2-30 | High | **Parallel Autonomous Run · State files.** Check that the queue safely retries a read when a state file briefly disappears and starts each eligible series at most once. |
+| B2-31 | High | **Autonomous Run and Cross-Platform · Program version.** Check that the program launched and the copy delivered both match the tested build output. |
+| B2-32 | High | **Autonomous Run and Parallel Autonomous Run · Existing broken links.** Compare the starting point with the current version. Check how each issue affects handoff. |
+| B2-33 | High | **Autonomous Run and Parallel Autonomous Run · Progress during implementation.** Compare the task list with the saved count for the same attempt. Show differences in both status reports. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -650,6 +720,70 @@ in B2-23.
   exactly one start must occur. A stop request or persistently missing,
   damaged or stale data must prevent any unsafe start. Log the reason and
   wait time. Keep independent running series active.
+
+#### B2-31 · Detect outdated program versions
+
+In Swift 003, analysis (I1) found that an early copy could become outdated
+after another build. A build creates the executable program. The revised
+plan runs focused tests directly on that output. Only T043 copies the
+verified version. This finding does not show that an old copy was delivered.
+
+- Extend B2-04 and B2-08 to cover the actual launch path. For the same
+  attempt, compare the checksum of the tested build output with those of
+  the packaged copy and the file launched by the startup instructions.
+- In a test copy, leave an old file with the same name after a new build.
+  The check must report the mismatch and block handoff. Place the verified
+  version in an empty target directory. Repeat the comparison and follow
+  the startup instructions again.
+
+#### B2-32 · Assess existing broken links
+
+In Rust 005, 36 existing links did not resolve locally at first. The review
+found 31 targets in Level 0. Four template links depend on the output
+location. One Copilot link remained broken locally. Matches in seven log
+lines were assessed separately. Four other links to the practice folder
+worked only in the package (B2-27). The recheck passed after the three
+verified files were added to the source checkout.
+
+- Extend B2-10, B2-15 and B2-27. Check the saved starting point and the
+  current version with the same rules for each checkout and package.
+  Record source and target. Separate new, existing and fixed issues from
+  log-only matches. If the starting point is missing, mark the origin
+  as unknown.
+- Test an old broken link on the required startup path and a newly broken
+  link. Both must block handoff. A path mentioned only in a log is not a
+  link. For issues outside the agreed scope, record the scope, risk, owner
+  and review date. Age alone never justifies an exception. Recheck repaired
+  links.
+
+#### B2-33 · Show task progress during implementation
+
+For Swift 003 at 17:52 CET on 31 December 2026, `tasks.md` showed 26 of
+60 tasks checked off. The count in `autonomous-run-state.json` was still
+0 of 60. Later both sources showed 60 of 60. A check at the end alone
+could have missed the difference during implementation.
+
+Swift 004 showed the same difference that day. At 19:33 CET, `tasks.md`
+showed 55/78. At 19:39 CET it showed 63/78. Both times the count in
+`autonomous-run-state.json` was still 0/78 (last updated at 19:03 CET).
+The eight additional tasks checked off show progress within the same
+attempt. Feature handoff was still pending at both times.
+
+- Extend B2-19 for `speckit.autonomous-status` and
+  `speckit.parallel-autonomous-status`. Assess whether the running job
+  should update the count regularly or the status command can read the
+  current list directly. Both status commands must remain read-only.
+- Match both sources to the same series, feature and attempt. If they
+  differ, show both counts with their sources and timestamps. If the list
+  clearly belongs to the attempt and stays stable during the read, show
+  its count as provisional progress. If it is missing, changing or from
+  another attempt, mark current progress as unknown. Never assume zero
+  or select the higher count without checking it.
+- In both serial and parallel runs, compare 26/60 with 0/60, then 26/60
+  with 26/60. Reopen a task and check that progress drops to 25/60.
+  Test a list from an earlier attempt after a restart and 60/60 without
+  a confirmed handoff. None of these cases may increase the number of
+  confirmed features.
 
 ### Repeating the stop and resume exercise
 
