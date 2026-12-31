@@ -43,12 +43,12 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-07 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance.** Prüfe, wie sich eine erneut ausgestellte Übergabe auf abhängige Nachweise auswirkt. Siehe Gegenprobe unten. |
 | B2-08 | Hoch | **Autonomous Run und Cross-Platform.** Bei Rust 003 fehlte das ursprüngliche Build-Artefakt für den Bytevergleich. Prüfe vor der Übergabe, welche Dateien der Folgeschritt braucht. Stelle sie mit Herkunft und Prüfsummen in einer leeren Arbeitskopie wieder her. Fehlt das Original, muss die Prüfung das vor dem Build melden. Ein neuer Build belegt keine Identität mit dem Original. |
 | B2-09 | Hoch | **Secure Development Assurance und Security Scan.** Bei C# 004 meldete die Prüfung eine fehlende .NET-Lockdatei, bei Java 004 scheiterte die Compilerprüfung. Prüfe Abhängigkeiten und Compileroptionen früh im tatsächlichen Prüfverzeichnis. Vergleiche vollständige und unvollständige Pakete. Kann die Diagnose einen Paketierungsfehler von einem Produktfehler unterscheiden? |
-| B2-10 | Hoch | **Autonomous Run und Parallel Autonomous Run.** Bei Swift 002 enthielt der gemeldete Dokumentationspfad ein unerwartetes Anführungszeichen. Vergleiche die erwarteten Pfade mit den erkannten. Prüfe Dateien mit Leerzeichen, zitierte Markdown-Verweise, Verzeichnisse und fehlende Ziele. Gültige Verweise müssen auflösbar bleiben, fehlende oder unzulässige Ziele die Übergabe sperren. |
+| B2-10 | Hoch | **Autonomous Run und Parallel Autonomous Run.** Bei Swift 002 enthielt der gemeldete Dokumentationspfad ein unerwartetes Anführungszeichen. Vergleiche die erwarteten Pfade mit den erkannten. Prüfe Dateien mit Leerzeichen, zitierte Markdown-Verweise, Verzeichnisse und fehlende Ziele. Gültige Verweise müssen auflösbar bleiben, fehlende oder unzulässige Ziele die Übergabe sperren. Zum Prüfumfang siehe B2-27. |
 | B2-11 | Hoch | **Autonomous Run und A11Y.** Bei Go 004 fehlten trotz vollständiger Aufgabenliste die Zifferngrenze und die Korrekturhilfe. Prüfe, ob die Validierung einen reproduzierbaren Fehler an die freigegebene Implementierungsphase zurückgibt. Bewahre den Fehlversuch auf. Wiederhole nach der Korrektur den konkreten Fall und die betroffenen Prüfungen. Stoppe bei fehlender Befugnis oder erreichtem Wiederholungslimit. |
 | B2-12 | Hoch | **Autonomous Run und Parallel Autonomous Run · Stopp.** Prüfe den Stopp vor jeder neuen Phase, Modellvorprüfung, Wiederholung und Übergabe, auch in getrennten Warteschlangen. Ein laufender Schritt darf seinen sicheren Haltepunkt erreichen. Prüfe, ob ein zweiter Stopp folgenlos bleibt und abgeschlossene Arbeit erhalten bleibt. |
 | B2-13 | Hoch | **Parallel Autonomous Run · Zustandsabgleich.** Vergleiche pro Serie den letzten Versuch, den lokalen Arbeitsstand, laufende Prozesse und die Warteschlange. Trenne angeforderten Stopp, bestätigten Halt und fachlichen Fehler. Ein beendeter Prozess ohne Ergebnis bleibt ungeklärt. Prüfe einen gleichzeitigen Fehler und Halt sowie einen veralteten Eintrag „läuft“. |
 | B2-14 | Hoch | **Parallel Autonomous Run · Zuverlässige Statusdateien.** Teste in einer Kopie einen atomaren Dateiaustausch und kurzzeitige Lesefehler. Wiederhole nur den Lesezugriff begrenzt. Bei dauerhaft fehlendem, beschädigtem oder widersprüchlichem Stand keinen Start erlauben. Prüfe Besitzer und Gültigkeit der Sperre vor jeder Einplanung. |
-| B2-15 | Hoch | **Autonomous Run und Agent Parity · Dokumentationsstände.** Prüfe jede historische Fassung gegen ihren archivierten Versuch, die aktuelle Fassung gegen den gesamten aktuellen Umfang. Unterscheide historische Verweise von aktiven Sollwerten in Spezifikation und Plan. Teste eine zulässige Ergänzung und einen echten Widerspruch. Erst nach gültiger Dokumentationsprüfung von Validate zu Retrospective wechseln. |
+| B2-15 | Hoch | **Autonomous Run und Agent Parity · Dokumentationsstände.** Prüfe jede historische Fassung gegen ihren archivierten Versuch, die aktuelle Fassung gegen den gesamten aktuellen Umfang. Unterscheide historische Verweise von aktiven Sollwerten in Spezifikation und Plan. Teste eine zulässige Ergänzung und einen echten Widerspruch. Erst nach gültiger Dokumentationsprüfung von Validate zu Retrospective wechseln. Zur Unabhängigkeit der Nachweise siehe B2-28. |
 | B2-16 | Hoch | **Cross-Platform, Model Routing und Security Scan · Umgebung und Gültigkeit.** Vergleiche vor dem Wiedereinstieg Profil, installierte Versionen, Modellzugriff je Rolle, Dienste, Laufzeitpfade und verfügbare Offline-Pakete im tatsächlichen Arbeitsordner. Prüfe geänderte Werkzeuge und abgelaufene Quittungen auch nach Wartezeit. Erneuere betroffene unabhängige Bestätigungen vor Verwendung. |
 | B2-17 | Hoch | **Autonomous Run · Wiederholung ab dem ersten unbelegten Schritt.** Prüfe die Pfade ohne Schreibzugriff. Protokolliere vor dem ersten Werkzeugaufruf die Absicht mit eindeutiger Versuchs- und Aufrufkennung, danach die Wirkung. Teste doppelten Aufruf, fehlenden Vorabeintrag und Exitcode 0 mit blockiertem Ergebnis. Unbekannte Nebenwirkungen zuerst klären. |
 | B2-18 | Mittel | **Project Statistics · Wiederaufnahme ohne Doppelzählung.** Vergleiche die saubere Ausgangsbasis mit dem unveränderten Arbeitsstand. Weise unversionierte Dateien separat aus. Zähle wiederverwendete Phasen, neue Versuche, Gegenproben und manuelle Eingriffe getrennt. Prüfe, dass eine erneute Messung weder Arbeitsänderungen überschreibt noch eine zweite Übergabe zählt. |
@@ -59,6 +59,9 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-23 | Hoch | **Parallel Autonomous Run · Freigabe und tatsächlicher Start.** Kläre, welche Serie nach einer Freigabe noch auf einen Platz wartet, auch wenn sie lokal noch als pausiert gilt. |
 | B2-24 | Hoch | **Autonomous Run und Project Statistics · Aufgabe erneut öffnen.** Prüfe, ob Aufgabenliste, Prüfphase und Statistik nach einer fehlgeschlagenen Prüfung zusammenpassen, auch bei einem weiteren Halt. |
 | B2-25 | Hoch | **Security Scan, Autonomous Run und Parallel Autonomous Run · Erneuerte Bestätigung verwenden.** Prüfe am Folgeschritt, welche Bestätigung tatsächlich verwendet wurde. |
+| B2-26 | Hoch | **Cross-Platform, Secure Development Assurance, Security Scan und Autonomous Run (seriell und parallel) · Vollständige Paketvorbereitung.** Prüfe vor dem Start die benötigten Pakete für alle geplanten Schritte in der jeweiligen Arbeitsumgebung. Belege die Offline-Nutzung auch für spätere Features. |
+| B2-27 | Hoch | **Autonomous Run und Parallel Autonomous Run · Sichtbarkeit von Linkzielen.** Ergänze B2-10 um die Frage, ob das Ziel in der Quellkopie oder erst im ausgelieferten Paket verfügbar ist. |
+| B2-28 | Hoch | **Autonomous Run und Parallel Autonomous Run · Unabhängige Nachweise.** Ergänze B2-15 um die Prüfung, ob eine Verweiskette zum eigenen Nachweis oder zum zugehörigen Laufzustand zurückführt. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -214,6 +217,62 @@ die tatsächliche Nutzung beim nächsten Start und beim Abschluss.
   Keine alte und neue Kette vermischen. Bei ungeklärter Zuordnung nur die
   abhängigen Schritte sperren (B2-07, B2-21).
 
+#### B2-26 · Pakete für die gesamte Serie vorbereiten
+
+Bei Rust 004 stoppte T005, obwohl die frühe Formularprobe gelungen war.
+Die vollständige Offline-Prüfung scheiterte unter anderem an dem fehlenden
+Paket `bumpalo 3.20.4`. Unterscheide den Bedarf für das aktuelle Zielsystem
+vom Bestand für alle vereinbarten Plattformen (B2-04, B2-09, B2-16).
+
+- **Vor dem Start.** Erfasse je Feature, Plattform und Prozessorarchitektur
+  die direkten Pakete und die Pakete, die sie selbst benötigen. Berücksichtige
+  gewählte Optionen und Werkzeuge für Bau, Tests und Dokumentation. Halte
+  feste Versionen, zugelassene Quellen, Prüfsummen, Lizenzen und den Stand
+  der Sicherheitsprüfung fest. Weise noch unbekannte Abhängigkeiten aus.
+- **Offline-Probe.** Stelle die Pakete in einer sauberen Kopie mit denselben
+  Rechten und Pfaden wie im Lauf bereit. Verhindere Zugriffe auf das Netz
+  und auf private Paketbestände. Prüfe getrennt, ob die vollständige Paketliste
+  verfügbar ist und ob sich das jeweilige Ziel damit bauen und testen lässt.
+  Kennzeichne fehlende native Prüfungen auf anderen Plattformen.
+- **Gegenprobe.** Entferne nur in einer Wegwerfkopie ein indirektes Paket,
+  das erst ein späterer Schritt braucht. Die Vorprüfung soll Paket, Version,
+  Ziel und ersten betroffenen Schritt nennen. Prüfe auch eine falsche Prüfsumme.
+  Ergänze die geprüfte Fassung und wiederhole die Probe. Nach einem Halt oder
+  Wechsel der Arbeitskopie gleiche die Paketliste erneut ab. Sperre bei Lücken
+  nur abhängige Schritte. Unabhängige Serien dürfen im Platzlimit weiterlaufen.
+
+#### B2-27 · Quellkopie und Paket getrennt prüfen
+
+Bei C# 005 verlinkte die README in beiden Sprachen auf `bin/`. Der Ordner
+enthielt lokal 53 Dateien. Git ignorierte alle 53. Die Dokumentationsprüfung
+meldete `missing directory: bin`. B2-10 prüft die Schreibweise und Auflösung
+des Pfads. Hier geht es darum, welche Dateien den Lesenden zur Verfügung stehen.
+
+- Prüfe dieselbe Anleitung in einer frischen Quellkopie und im entpackten
+  Lieferpaket. Vergleiche einen verfügbaren Ordner, einen leeren Ordner,
+  einen nur lokal erzeugten Ordner und ein fehlendes Ziel. Melde Quelldatei,
+  Linkziel, Prüfumfang und Grund für die Ablehnung vor der Übergabe.
+- Verlinke in der Quellanleitung eine verfügbare Startanleitung. Erkläre
+  dort, wie der Paketordner entsteht. Prüfe Paketlinks und erwartete Dateien
+  am ausgelieferten Stand. Entferne in einer Testkopie eine Pflichtdatei.
+  Die Paketprüfung muss die Lücke erkennen, auch wenn der Ordner existiert.
+
+#### B2-28 · Rückverweise vor der Übergabe erkennen
+
+Bei Swift 002 gehörte `plan.md` zum geprüften Umfang. Der Plan verlinkte
+auf `autonomous-run-state.json`, den Laufzustand derselben Prüfung. B2-15
+klärt, welche Fassung gilt. Auch eine aktuelle Fassung kann einen unzulässigen
+Rückverweis enthalten. B2-10 bleibt für die Pfadauflösung zuständig.
+
+- Prüfe schon im Entwurf in beiden Sprachfassungen einen direkten Verweis
+  auf den eigenen Nachweis und einen indirekten über den Plan zum eigenen
+  Laufzustand. Zeige die Verweiskette und sperre die betroffene Übergabe.
+  Ein normaler Navigationslink zwischen zwei Handbuchseiten ist zulässig.
+- Erkläre den Laufzustand im Plan als Text. Verwende für die Prüfaussage
+  einen unabhängigen, zum Versuch passenden Beleg. Prüfe den korrigierten
+  Stand erneut und stelle sicher, dass ein absichtlich wieder eingefügter
+  Rückverweis erkannt wird. Bewahre den früheren Fehlversuch auf.
+
 ### Stopp und Wiederaufnahme erneut erproben
 
 Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
@@ -300,12 +359,12 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-07 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance.** Check how reissuing a handoff affects dependent evidence. See the test below. |
 | B2-08 | High | **Autonomous Run and Cross-Platform.** Rust 003 lacked the original build artifact for a byte comparison. Identify files needed by the next step before handoff. Restore them with provenance and digests in an empty working copy. A missing original should be reported before building. A fresh build cannot establish identity with a missing original. |
 | B2-09 | High | **Secure Development Assurance and Security Scan.** C# 004 reported a missing .NET lockfile and Java 004 failed the compiler check. Check dependencies and compiler options early in the actual verification directory. Compare complete and incomplete packages. Can the diagnostic distinguish packaging errors from product defects? |
-| B2-10 | High | **Autonomous Run and Parallel Autonomous Run.** The documentation path reported for Swift 002 contained an unexpected quotation mark. Compare expected and detected paths. Test filenames with spaces, quoted Markdown links, directories and missing targets. Valid links should resolve, while missing or disallowed targets must block handoff. |
+| B2-10 | High | **Autonomous Run and Parallel Autonomous Run.** The documentation path reported for Swift 002 contained an unexpected quotation mark. Compare expected and detected paths. Test filenames with spaces, quoted Markdown links, directories and missing targets. Valid links should resolve, while missing or disallowed targets must block handoff. See B2-27 for review scope. |
 | B2-11 | High | **Autonomous Run and A11Y.** Go 004 omitted the digit limit and correction advice despite a completed task list. Check whether validation routes a reproducible defect back to the authorized implementation phase. Preserve the failed attempt, then repeat the exact case and affected checks after the fix. Stop if authorization is missing or the retry limit is reached. |
 | B2-12 | High | **Autonomous Run and Parallel Autonomous Run · Stop.** Check for a stop before each new phase, model preflight, retry and handoff, including separate queues. Let an in-flight step reach its safe boundary. Check that a repeated stop has no further effect and completed work is retained. |
 | B2-13 | High | **Parallel Autonomous Run · State reconciliation.** Compare each series’ last attempt, local work, live processes and queue. Separate stop request, confirmed pause and actual failure. A terminated process without a result remains unresolved. Test a failure coinciding with a stop and a stale running state. |
 | B2-14 | High | **Parallel Autonomous Run · Reliable state files.** Test atomic file replacement and transient read failures in a copy. Retry only the read a bounded number of times. Never dispatch with persistently missing, corrupt or inconsistent state. Verify lock ownership and validity before dispatch. |
-| B2-15 | High | **Autonomous Run and Agent Parity · Document revisions.** Check each historical revision against its archived attempt and the current revision against the full current scope. Distinguish historical references from active expectations in specifications and plans. Test a valid addition and a real contradiction. Move from Validate to Retrospective only after documentation checks pass. |
+| B2-15 | High | **Autonomous Run and Agent Parity · Document revisions.** Check each historical revision against its archived attempt and the current revision against the full current scope. Distinguish historical references from active expectations in specifications and plans. Test a valid addition and a real contradiction. Move from Validate to Retrospective only after documentation checks pass. See B2-28 for independent evidence. |
 | B2-16 | High | **Cross-Platform, Model Routing and Security Scan · Environment and validity.** Before resuming, compare profiles, installed versions, role access, services, runtime paths and offline packages in the actual working directory. Recheck tool changes and receipt expiry after waiting. Renew affected independent confirmations before use. |
 | B2-17 | High | **Autonomous Run · Retry from the first unverified step.** Resolve paths without writes. Before the first tool call record intent with unique attempt and invocation IDs, then record effects. Test duplicate calls, missing prior entries and exit code 0 with a blocked result. Reconcile unknown effects first. |
 | B2-18 | Medium | **Project Statistics · Avoid double counting.** Compare the clean baseline with the preserved working state. Report untracked files separately. Count reused phases, retries, replays and manual interventions separately. Verify that measuring again preserves edits and counts each handoff once. |
@@ -316,6 +375,9 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-23 | High | **Parallel Autonomous Run · Approval and actual start.** Identify series still waiting for a slot after approval, even when their local state still says paused. |
 | B2-24 | High | **Autonomous Run and Project Statistics · Reopen a task.** Check that the task list, review phase and statistics agree after a failed check, even after another pause. |
 | B2-25 | High | **Security Scan, Autonomous Run and Parallel Autonomous Run · Use a renewed receipt.** Check which receipt the next step actually used. |
+| B2-26 | High | **Cross-Platform, Secure Development Assurance, Security Scan and Autonomous Run (serial and parallel) · Complete package preparation.** Before starting, check the packages for every planned step in its working environment. Verify offline use for later features too. |
+| B2-27 | High | **Autonomous Run and Parallel Autonomous Run · Link visibility.** Extend B2-10 by checking whether the target is available in the source checkout or only in the delivered package. |
+| B2-28 | High | **Autonomous Run and Parallel Autonomous Run · Independent evidence.** Extend B2-15 by checking whether a chain of references leads back to the review itself or its own run state. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -463,6 +525,62 @@ at completion.
   the first step. After approval, verify existing results again and run only
   the outstanding checks. Keep old and new chains separate. If the link is
   unclear, block only dependent steps (B2-07, B2-21).
+
+#### B2-26 · Prepare packages for the entire series
+
+Rust 004 stopped at T005 even though the early form trial had succeeded.
+The full offline check failed on a missing package, `bumpalo 3.20.4`.
+Distinguish the needs of the current target from the package set for all
+agreed platforms (B2-04, B2-09, B2-16).
+
+- **Before starting.** For each feature, platform and processor architecture,
+  list direct packages and the packages they depend on. Include selected
+  options and tools for builds, tests and documentation. Record fixed versions,
+  approved sources, checksums, licences and the security review status.
+  Flag dependencies that are still unknown.
+- **Offline test.** Prepare the packages in a clean copy with the same access
+  rights and paths as the run. Prevent access to the network and private
+  package stores. Check separately whether the full package list is available
+  and whether each target can be built and tested with it. Identify any
+  missing native checks on other platforms.
+- **Failure test.** In a disposable copy only, remove an indirect package
+  needed by a later step. The initial check should name the package, version,
+  target and first affected step. Also test a wrong checksum. Restore the
+  verified version and repeat the check. Compare the package list again after
+  a pause or a change of working copy. Block only dependent steps if any gaps
+  remain. Independent series may continue within the slot limit.
+
+#### B2-27 · Check the source checkout and the package separately
+
+In C# 005, both language versions of the README linked to `bin/`. The local
+directory contained 53 files. Git ignored all 53. The documentation check
+reported `missing directory: bin`. B2-10 covers how paths are written and
+resolved. Here the question is which files readers can access.
+
+- Check the same guide in a fresh checkout and in the unpacked delivery.
+  Compare an available directory, an empty one, one generated only locally
+  and a missing target. Report the source file, link target, review scope
+  and reason for rejection before handoff.
+- Link the source guide to available startup instructions. Explain how the
+  package directory is created. Check package links and expected files in
+  the delivered version. Remove a required file in a test copy. The package
+  check must detect the gap even if the directory exists.
+
+#### B2-28 · Detect circular evidence before handoff
+
+In Swift 002, the review covered `plan.md`. The plan linked to
+`autonomous-run-state.json`, the run state of that same review. B2-15
+identifies the applicable revision. Even a current revision can refer back
+to its own review. B2-10 still covers path resolution.
+
+- In both language versions of the draft, test a direct link to the review
+  itself and an indirect link through the plan to its own run state.
+  Show the chain of references and block the affected handoff. Ordinary
+  navigation links between two handbook pages are allowed.
+- Describe the run state in the plan as text. Support the claim with
+  independent evidence for the same attempt. Check the corrected version
+  and verify that deliberately restoring the circular reference triggers
+  the check again. Keep the earlier failed attempt.
 
 ### Repeating the stop and resume exercise
 
