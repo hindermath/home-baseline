@@ -6,7 +6,7 @@
       "changeId": "CHG001",
       "scope": "B2 SwiftTUI guidance, accessible status reporting and preset review candidates",
       "decision": "UpdateRequired",
-      "rationale": "The Swift guidance and the bilingual status template now include specific checks for learners. Review the 21 proposals, including repeated interruptions, after personal B2 acceptance and before cleanup.",
+      "rationale": "The Swift guidance and the bilingual status template now include specific checks for learners. Review the 22 proposals, including repeated interruptions and review receipt expiry, after personal B2 acceptance and before cleanup.",
       "documents": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -40,8 +40,8 @@
       "risk": "N/A",
       "criticality": "Normal",
       "reevaluationTrigger": "SwiftTUI, B2 acceptance criteria or report format changes.",
-      "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report. Check the review list against acceptance, report and handbook guidance. Trace B2-19 and B2-21 to the bilingual reporting template and learner guidance.",
-      "finalReview": "Reviewed all six paths, bilingual text, linked status sections and equivalent chart values. B2-21 tests multiple retries and pauses without assuming a first attempt. No runtime or acceptance changes.",
+      "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report. Check the review list against acceptance, report and handbook guidance. Trace B2-19 and B2-21 to the bilingual reporting template and learner guidance. Compare B2-22 with B2-07, B2-16 and the B2-19 reporting guidance.",
+      "finalReview": "Reviewed all six paths, bilingual text, linked status sections and equivalent chart values. B2-21 tests multiple retries and pauses without assuming a first attempt. B2-22 adds advance planning for overlapping deadlines to the review list. No runtime or acceptance changes.",
       "affectedDocuments": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -65,11 +65,11 @@
       "validationResults": [
         "PASS git diff --check",
         "PASS local document links and both safe resume anchors",
-        "PASS eight review questions and matching B2-01 through B2-21 IDs and priorities in German and English including five stop and resume steps",
+        "PASS eight review questions and matching B2-01 through B2-22 IDs and priorities in German and English including five stop and resume steps",
         "PASS two status anchors and 14 sample bars checked against counts and percentages in both languages"
       ],
       "exampleVerification": "Checked harness and reader names against the tagged 0.27.0 sources. Execution belongs to B2.",
-      "languageParity": "Matched German and English review IDs, priorities, learner groups, progress examples and checks for repeated interruptions."
+      "languageParity": "Matched German and English review IDs, priorities, learner groups, progress examples and checks for repeated interruptions and receipt renewal."
     }
   ],
   "changedPaths": [
@@ -80,5 +80,5 @@
     "docs/runbooks/preset-e2e/run-report-template.md",
     "docs/runbooks/preset-e2e/tui-frameworks.md"
   ],
-  "changeSetSha256": "aef0cb59753c43bce638257a7554f7e595f0fd303f10759fd5e15b4ebc446a0c"
+  "changeSetSha256": "63fde3a07a11fccfee022cca60a0d22f2e31bdad02f8ce5b0d6a60edb0a6c945"
 }

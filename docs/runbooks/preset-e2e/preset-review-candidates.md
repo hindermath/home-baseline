@@ -55,6 +55,7 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-19 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance · Plattformübergreifende Statusberichte.** Übernimm das B2-Berichtsformat in beide Statusbefehle. Vergleiche die Berichte für denselben Teststand unter macOS, Windows und Linux/Ubuntu ohne persönliche Agentenvorgaben. |
 | B2-20 | Hoch | **Autonomous Run und Parallel Autonomous Run · Hängende Testprozesse.** Prüfe gezielt den zuvor fehlgeschlagenen Bereinigungspfad. Die Übergabe bleibt offen, bis das fristgerechte Beenden der eigenen Testprozesse belegt ist. |
 | B2-21 | Hoch | **Autonomous Run und Parallel Autonomous Run · Wiederholte Unterbrechungen.** Prüfe, ob die Steuerung nach mehreren Fehlversuchen und Halten den letzten gültigen Stand jeder Serie erkennt, auch wenn sich die Übergabe aus dem vorigen Schritt geändert hat. |
+| B2-22 | Hoch | **Security Scan, Autonomous Run und Parallel Autonomous Run · Prüfbestätigungen rechtzeitig erneuern.** Plane unabhängige Nachprüfungen im laufenden Betrieb mit genügend Vorlauf ein. Berücksichtige mehrere fast gleichzeitig ablaufende Bestätigungen und ihre Abhängigkeiten. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -136,6 +137,31 @@ welche Lücke im Skript und welche im installierten Preset liegt.
   berechtigte Serie bei freiem Platz genau einmal startet. Ein neuer Stopp
   hat Vorrang. Belege Start und Übergabe je Versuch getrennt (B2-07, B2-12
   bis B2-18).
+
+#### B2-22 · Prüfbestätigungen vor Ablauf erneuern
+
+In B2 lagen die Fristen für zehn der 19 bestätigten Übergaben nur 27 Sekunden
+auseinander. Prüfe in einer Testkopie, ob die Steuerung auch während eines
+Laufs rechtzeitig reagiert. Ergänze damit die Prüfung beim Wiederanlauf
+(B2-16) und den Umgang mit geänderten Übergaben (B2-07).
+
+- **Planen.** Erfasse je Schritt die geprüfte Fassung, die Vorgänger und die
+  Ablaufzeit mit Zeitzone. Plane vom frühesten Bedarf oder Ablauf zurück.
+  Berücksichtige Wartezeit, Prüfdauer, freie Plätze und einen Zeitpuffer.
+  Aktualisiere den Plan nach jeder Übergabe und nach einer Pause.
+- **Prüfen.** Lass die Quellen und betroffenen Abhängigkeiten unabhängig
+  prüfen. Bewahre alte und neue Bestätigung getrennt auf. Eine Änderung
+  des Datums genügt nicht. Prüfe vor jeder Nutzung erneut, ob die Bestätigung
+  noch gilt und zur aktuellen Fassung passt.
+- **Gegenprobe.** Lass mehrere Fristen in der Warteschlange und während
+  einer Pause verstreichen. Verzögere eine Prüfung und ändere einen Vorgänger.
+  Sperre nur abhängige Schritte, solange der gültige Nachweis fehlt.
+  Unabhängige Arbeit darf innerhalb des Platzlimits weiterlaufen. Ein Stopp
+  hat Vorrang. Nach Freigabe und erfolgreicher Prüfung darf jeder berechtigte
+  Schritt genau einmal starten.
+- **Berichten.** Zeige die nächste Frist, laufende Nachprüfungen, erneuerte
+  Bestätigungen und offene Sperren je Serie (B2-19). Zähle ein bereits
+  bestätigtes Feature bei der Erneuerung kein zweites Mal.
 
 ### Stopp und Wiederaufnahme erneut erproben
 
@@ -232,6 +258,7 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-19 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance · Cross-platform status reports.** Adopt the B2 reporting format in both status commands. Compare reports for the same test state on macOS, Windows and Linux/Ubuntu without personal agent instructions. |
 | B2-20 | High | **Autonomous Run and Parallel Autonomous Run · Stalled test processes.** Exercise the cleanup path that failed. Keep the handoff pending until timely termination of the test's own processes is verified. |
 | B2-21 | High | **Autonomous Run and Parallel Autonomous Run · Repeated interruptions.** Check that each series resumes from its last valid state after several failures and pauses, even when the previous step issued a new handoff. |
+| B2-22 | High | **Security Scan, Autonomous Run and Parallel Autonomous Run · Renew review receipts in time.** Schedule independent checks early during a run. Allow for several receipts expiring close together and for dependencies between them. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -309,6 +336,30 @@ and the installed preset separately.
   the queue is preserved and each eligible series starts once when a slot is
   free. A new stop takes priority. Record the start and handoff separately
   for each attempt (B2-07 and B2-12 through B2-18).
+
+#### B2-22 · Renew review receipts before they expire
+
+In B2, ten of the 19 confirmed handoffs had expiry times within 27 seconds
+of each other. Use a test copy to check whether the controller acts in time
+during a run. This builds on checks at resume (B2-16) and checks after a
+handoff changes (B2-07).
+
+- **Plan.** Record the reviewed version, earlier steps and expiry time with
+  time zone for each step. Work back from the next use or expiry, whichever
+  comes first. Allow for waiting time, review duration, available slots and
+  extra time for delays. Update the plan after each handoff and pause.
+- **Check.** Have an independent reviewer check the sources and affected
+  dependencies. Keep both receipts. Changing the date alone is insufficient.
+  Before each use, check that the receipt is still valid and matches the
+  current version.
+- **Test.** Let several receipts expire in the queue and during a pause.
+  Delay one review and change an earlier handoff. Block only dependent steps
+  while valid evidence is missing. Independent work may continue within the
+  slot limit. A stop takes priority. After approval and successful review,
+  each eligible step may start exactly once.
+- **Report.** Show the next deadline, checks in progress, renewed receipts and
+  remaining blocks for each series (B2-19). Count each confirmed feature
+  only once, even after renewal.
 
 ### Repeating the stop and resume exercise
 
