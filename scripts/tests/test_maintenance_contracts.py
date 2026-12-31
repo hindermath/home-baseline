@@ -281,8 +281,8 @@ class MaintenanceContractTests(unittest.TestCase):
         specification.loader.exec_module(module)
         manifest = module.load_manifest(CONFIG / "agentic-workspace-fleet.json")
         targets = manifest["targets"]
-        self.assertEqual(len(targets), 52)
-        self.assertEqual(sum(item["kind"] == "git-repository" for item in targets), 52)
+        self.assertEqual(len(targets), 53)
+        self.assertEqual(sum(item["kind"] == "git-repository" for item in targets), 53)
         self.assertEqual(sum(item["kind"] == "collection" for item in targets), 0)
         self.assertEqual(
             sum(item["maintenanceClass"] == "canonical-fleet" for item in targets),
@@ -294,17 +294,17 @@ class MaintenanceContractTests(unittest.TestCase):
                 and item["maintenanceClass"] == "preset"
                 for item in targets
             ),
-            15,
+            16,
         )
         self.assertEqual(
             1 + sum(item["kind"] == "git-repository" for item in targets),
-            53,
+            54,
             "Level 0 plus manifest Git targets define the freshness barrier.",
         )
 
-    def test_fleet_preset_repositories_match_fifteen_sources(self) -> None:
+    def test_fleet_preset_repositories_match_all_release_sources(self) -> None:
         manifest = read_json(CONFIG / "agentic-workspace-fleet.json")
-        profile = read_json(CONFIG / "spec-kit-constitution-governance-presets.json")
+        sources = read_json(REPOSITORY / "docs/maintenance/preset-source-lock.json")
 
         baseline = next(
             item for item in manifest["targets"] if item["id"] == "spec-kit-preset-projects"
@@ -323,15 +323,15 @@ class MaintenanceContractTests(unittest.TestCase):
             and item["active"]
         ]
         declared_remotes = {item["remote"].removesuffix(".git") for item in preset_targets}
-        managed_remotes = {item["repository"].removesuffix(".git") for item in profile["presets"]}
+        managed_remotes = {item["repository"].removesuffix(".git") for item in sources["presets"]}
         declared_paths = {item["path"] for item in preset_targets}
         managed_paths = {
             f'{baseline["path"]}/{item["repository"].removesuffix(".git").rsplit("/", 1)[-1]}'
-            for item in profile["presets"]
+            for item in sources["presets"]
         }
 
-        self.assertEqual(len(profile["presets"]), 15)
-        self.assertEqual(len(preset_targets), 15)
+        self.assertEqual(len(sources["presets"]), 16)
+        self.assertEqual(len(preset_targets), 16)
         assignments = {
             row["repositoryId"]: row["profileId"]
             for row in read_json(CONFIG / "ci-budget-profiles.json")["assignments"]

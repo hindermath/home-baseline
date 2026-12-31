@@ -56,6 +56,7 @@
     {"repositoryId":"preset-secure-development-assurance","profileId":"public-preset","rationale":"Public governance preset."},
     {"repositoryId":"preset-project-statistics","profileId":"public-preset","rationale":"Public governance preset."},
     {"repositoryId":"preset-security","profileId":"public-preset","rationale":"Public governance preset."},
+    {"repositoryId":"preset-security-scan","profileId":"public-preset","rationale":"Public governance preset."},
     {"repositoryId":"preset-architecture","profileId":"public-preset","rationale":"Public governance preset."},
     {"repositoryId":"preset-isaqb","profileId":"public-preset","rationale":"Public governance preset."},
     {"repositoryId":"preset-a11y","profileId":"public-preset","rationale":"Public governance preset."},

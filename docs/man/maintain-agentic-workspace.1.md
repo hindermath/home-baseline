@@ -202,11 +202,18 @@ und Wartungspaket-Propagation werden auf aktive Git-Ziele der Klasse
 `canonical-fleet` begrenzt. Eine Dateisystemsuche darf keine nicht
 deklarierten Legacy-Repositories erneut registrieren oder propagieren.
 Die private Level-1-Baseline `SpecKitPresetProjects` nutzt den Branch `main`
-von `hindermath/spec-kit-preset-baseline`. Die Flotte erfasst alle 15
+von `hindermath/spec-kit-preset-baseline`. Die Flotte erfasst alle 16
 Preset-Quellen als eigenständige Level-2-Repositories der Klasse `preset`.
-Ein Test vergleicht Pfade und Remotes mit der Quellenliste von
-`constitution-fifteen-governance-presets`. Die Registrierung ändert weder
-die Installationsprofile noch die Auswahl eines Projekts.
+Ein Test vergleicht Pfade und Remotes mit der [Quellenliste](../maintenance/preset-source-lock.json).
+Die Quellen erhalten das Standardprofil selbst nicht. Das 15er-Profil bleibt
+Standard. Security Scan ist nur für freigegebene isolierte Tests vorgesehen.
+
+Für rein lokale Ergänzungen das vollständige Manifest mit `--manifest`
+oder `-ManifestPath` wählen. Die zugehörigen CI-Profile über
+`HB_CI_PROFILES` angeben. Beide Dateien außerhalb des Repositories halten.
+Vor jeder Verwendung die Zielmenge mit den CI-Zuordnungen und der lokalen
+Registry vergleichen. Die CI-Zuordnungen umfassen zusätzlich Level 0.
+Die Registry enthält nur die kanonischen Ziele.
 
 *The portable desired state lives in
 `scripts/config/agentic-workspace-fleet.json`. It distinguishes canonical
@@ -217,10 +224,17 @@ and maintenance-package propagation are restricted to active Git targets in
 the `canonical-fleet` class. Filesystem discovery cannot re-register or
 propagate undeclared legacy repositories. The private Level 1 baseline
 `SpecKitPresetProjects` tracks `main` at `hindermath/spec-kit-preset-baseline`.
-The fleet tracks all 15 preset sources as independent Level 2 repositories
-in the `preset` class. A test compares paths and remotes with the source list
-in `constitution-fifteen-governance-presets`. Registration leaves installation
-profiles and each project's selection unchanged.*
+The fleet tracks all 16 preset sources as independent Level 2 repositories
+in the `preset` class. A test compares paths and remotes with the
+[source list](../maintenance/preset-source-lock.json). The source repositories
+do not receive the default profile. The default still contains 15 presets.
+Security Scan remains reserved for approved isolated tests.*
+
+*For local additions, select the full manifest with `--manifest` or
+`-ManifestPath` and set `HB_CI_PROFILES` to the corresponding CI profiles.
+Keep both files outside the repository. Before each use, compare the target
+set with the CI assignments and local registry. CI assignments also include
+Level 0. The registry covers only canonical targets.*
 
 Collection-Wurzeln und alle manifestierten Zielpfade bleiben physisch unter
 `HOME`. Windows-Laufwerkspraefixe sowie verlinkte oder konfliktbehaftete
