@@ -54,6 +54,7 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-18 | Mittel | **Project Statistics · Wiederaufnahme ohne Doppelzählung.** Vergleiche die saubere Ausgangsbasis mit dem unveränderten Arbeitsstand. Weise unversionierte Dateien separat aus. Zähle wiederverwendete Phasen, neue Versuche, Gegenproben und manuelle Eingriffe getrennt. Prüfe, dass eine erneute Messung weder Arbeitsänderungen überschreibt noch eine zweite Übergabe zählt. |
 | B2-19 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance · Plattformübergreifende Statusberichte.** Übernimm das B2-Berichtsformat in beide Statusbefehle. Vergleiche die Berichte für denselben Teststand unter macOS, Windows und Linux/Ubuntu ohne persönliche Agentenvorgaben. |
 | B2-20 | Hoch | **Autonomous Run und Parallel Autonomous Run · Hängende Testprozesse.** Prüfe gezielt den zuvor fehlgeschlagenen Bereinigungspfad. Die Übergabe bleibt offen, bis das fristgerechte Beenden der eigenen Testprozesse belegt ist. |
+| B2-21 | Hoch | **Autonomous Run und Parallel Autonomous Run · Wiederholte Unterbrechungen.** Prüfe, ob die Steuerung nach mehreren Fehlversuchen und Halten den letzten gültigen Stand jeder Serie erkennt, auch wenn sich die Übergabe aus dem vorigen Schritt geändert hat. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -96,6 +97,8 @@ von 001 noch auf den alten Stand. Bei C# betraf das die geprüften Änderungen
   Features darf in beiden Fällen nicht steigen. Vergleiche Status und Zahlen
   über alle Plattformen hinweg. Weise fehlende native Prüfungen separat aus.
 
+- Nutze die [Berichtsvorlage](run-report-template.md#status-de) mit Balken und gleichwertigem Text für alle vier IT-Berufe.
+
 #### B2-20 · Prozessbereinigung nach einem Testfehler
 
 Bei Go 004 (T006) wartete die Bereinigung nach dem Dekodierfehler
@@ -112,6 +115,27 @@ Testauswahl. Sie durchlief den fehlerhaften Bereinigungspfad nicht.
   muss unbeeinträchtigt bleiben.
 - Fehlt der Nachweis oder läuft die Frist ab, bleibt die Übergabe blockiert.
   Ein erfolgreicher anderer Testlauf allein schließt den Befund nicht.
+
+#### B2-21 · Wiederaufnahme nach mehreren Fehlversuchen und Halten
+
+Beim zweiten Wiederanlauf in B2 erwarteten lokale Startskripte noch den
+ersten Versuch und einen unveränderten Vorgängerstand. Prüfe getrennt,
+welche Lücke im Skript und welche im installierten Preset liegt.
+
+- **Seriell.** Lass in einer Testkopie zwei Versuche scheitern. Halte an,
+  gib die Fortsetzung frei, erneuere die Übergabe des Vorgängers und halte
+  erneut an. Bewahre die Versuche mit ihren Kennungen und Nachweisen auf.
+- **Nach der zweiten Freigabe.** Gleiche den tatsächlichen Arbeitsstand mit
+  der zuletzt gültigen Übergabe ab. Prüfe Abhängigkeiten, Prüfsummen und
+  Ablaufzeiten. Bestätige geänderte oder abgelaufene Nachweise erneut.
+  Setze beim ersten noch unbelegten Schritt an. Ist die Reihenfolge unklar,
+  sperre die betroffene Serie und benenne den fehlenden Beleg.
+- **Parallel.** Ergänze eine wartende und eine abgeschlossene Serie. Spiele
+  einen veralteten Status und eine doppelte Freigabe ein. Prüfe, dass die
+  abgeschlossene Serie ruht, die Warteschlange erhalten bleibt und jede
+  berechtigte Serie bei freiem Platz genau einmal startet. Ein neuer Stopp
+  hat Vorrang. Belege Start und Übergabe je Versuch getrennt (B2-07, B2-12
+  bis B2-18).
 
 ### Stopp und Wiederaufnahme erneut erproben
 
@@ -207,6 +231,7 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-18 | Medium | **Project Statistics · Avoid double counting.** Compare the clean baseline with the preserved working state. Report untracked files separately. Count reused phases, retries, replays and manual interventions separately. Verify that measuring again preserves edits and counts each handoff once. |
 | B2-19 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance · Cross-platform status reports.** Adopt the B2 reporting format in both status commands. Compare reports for the same test state on macOS, Windows and Linux/Ubuntu without personal agent instructions. |
 | B2-20 | High | **Autonomous Run and Parallel Autonomous Run · Stalled test processes.** Exercise the cleanup path that failed. Keep the handoff pending until timely termination of the test's own processes is verified. |
+| B2-21 | High | **Autonomous Run and Parallel Autonomous Run · Repeated interruptions.** Check that each series resumes from its last valid state after several failures and pauses, even when the previous step issued a new handoff. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -248,6 +273,8 @@ step 001 issued a new handoff. This affected the verified change set in C#
   feature count. Compare statuses and counts across platforms. Report
   missing native checks separately.
 
+- Use the [report template](run-report-template.md#status-en) with bars and equivalent text for all four IT occupations.
+
 #### B2-20 · Process cleanup after a test failure
 
 In Go 004 (T006), cleanup after the `short escape` decoder error exceeded
@@ -263,6 +290,25 @@ It did not exercise the failing cleanup path.
   any remaining processes. An independent control process must remain unaffected.
 - Keep the handoff blocked if evidence is missing or the deadline expires.
   A passing run on a different path cannot close the finding.
+
+#### B2-21 · Resuming after several failures and pauses
+
+During the second B2 restart, local launch scripts still expected the first
+attempt and an unchanged predecessor. Identify gaps in the local scripts
+and the installed preset separately.
+
+- **Serial.** In a test copy, let two attempts fail. Pause, approve a resume,
+  renew the previous handoff and pause again. Keep each attempt with its ID
+  and evidence.
+- **After the second approval.** Compare actual work with the last valid
+  handoff. Check dependencies, hashes and expiry times. Revalidate changed
+  or expired evidence. Continue at the first unverified step. If the order
+  is unclear, block the affected series and identify the missing evidence.
+- **Parallel.** Add a queued series and a completed one. Supply an outdated
+  status and repeat the same approval. Check that completed work stays idle,
+  the queue is preserved and each eligible series starts once when a slot is
+  free. A new stop takes priority. Record the start and handoff separately
+  for each attempt (B2-07 and B2-12 through B2-18).
 
 ### Repeating the stop and resume exercise
 
