@@ -6,7 +6,7 @@
       "changeId": "CHG001",
       "scope": "B2 SwiftTUI guidance, accessible status reporting and preset review candidates",
       "decision": "UpdateRequired",
-      "rationale": "The Swift guidance and the bilingual status template now include specific checks for learners. Review the 28 proposals, including package preparation, link visibility and independent evidence, after personal B2 acceptance and before cleanup.",
+      "rationale": "The Swift guidance and the bilingual status template now include specific checks for learners. Review the 30 proposals, including program option checks and safe queue recovery, after personal B2 acceptance and before cleanup.",
       "documents": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -40,8 +40,8 @@
       "risk": "N/A",
       "criticality": "Normal",
       "reevaluationTrigger": "SwiftTUI, B2 acceptance criteria or report format changes.",
-      "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report. Check the review list against acceptance, report and handbook guidance. Trace B2-19 and B2-21 to the bilingual reporting template and learner guidance. Compare B2-22 with B2-07, B2-16 and the B2-19 reporting guidance. Compare restart records with B2-07 and B2-12 through B2-22 and the safe resume guide. Compare the Rust offline check with B2-04, B2-09 and B2-16. Compare C# and Swift link failures with B2-10 and B2-15.",
-      "finalReview": "Reviewed all six paths, bilingual text, linked status sections and equivalent chart values. B2-21 tests multiple retries and pauses without assuming a first attempt. B2-22 adds advance planning for overlapping deadlines to the review list. B2-23 through B2-25 distinguish queued work from starts, test reopening tasks and check receipt use. Separate file recovery from restart tests. B2-26 separates package availability across the series from target-specific build and test results. B2-27 distinguishes checkout links from package links. B2-28 separates circular evidence from ordinary navigation. No runtime or acceptance changes.",
+      "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report. Check the review list against acceptance, report and handbook guidance. Trace B2-19 and B2-21 to the bilingual reporting template and learner guidance. Compare B2-22 with B2-07, B2-16 and the B2-19 reporting guidance. Compare restart records with B2-07 and B2-12 through B2-22 and the safe resume guide. Compare the Rust offline check with B2-04, B2-09 and B2-16. Compare C# and Swift link failures with B2-10 and B2-15. Compare PS-01 execution evidence with B2-25 and queue recovery with B2-12 and B2-23.",
+      "finalReview": "Reviewed all six paths, bilingual text, linked status sections and equivalent chart values. B2-21 tests multiple retries and pauses without assuming a first attempt. B2-22 adds advance planning for overlapping deadlines to the review list. B2-23 through B2-25 distinguish queued work from starts, test reopening tasks and check receipt use. Separate file recovery from restart tests. B2-26 separates package availability across the series from target-specific build and test results. B2-27 distinguishes checkout links from package links. B2-28 separates circular evidence from ordinary navigation. B2-29 covers effective options and conflicting evidence. B2-30 covers bounded reads, stop requests and duplicate starts. No runtime or acceptance changes.",
       "affectedDocuments": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -65,11 +65,11 @@
       "validationResults": [
         "PASS git diff --check",
         "PASS local document links and both safe resume anchors",
-        "PASS eight review questions and matching B2-01 through B2-28 IDs and priorities in German and English including five stop and resume steps",
+        "PASS eight review questions and matching B2-01 through B2-30 IDs and priorities in German and English including five stop and resume steps",
         "PASS two status anchors and 14 sample bars checked against counts and percentages in both languages"
       ],
       "exampleVerification": "Checked harness and reader names against the tagged 0.27.0 sources. Execution belongs to B2.",
-      "languageParity": "Matched German and English review IDs, priorities, learner groups, progress examples and checks for repeated interruptions, receipt renewal and use, queues, reopened tasks, recovery limits, offline package checks, link visibility and circular evidence.",
+      "languageParity": "Matched German and English review IDs, priorities, learner groups, progress examples and checks for repeated interruptions, receipt renewal and use, queues, reopened tasks, recovery limits, offline package checks, link visibility, circular evidence, effective options and state file recovery.",
       "changedPaths": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -145,5 +145,5 @@
     "docs/runbooks/preset-e2e/run-report-template.md",
     "docs/runbooks/preset-e2e/tui-frameworks.md"
   ],
-  "changeSetSha256": "36e632e01fbdbb28ef974a420c8839941589d312606298631d3d1d0c20c8fe4a"
+  "changeSetSha256": "68c10469a13196e81472349213ae3c1d493aa4cbd5b6ee0f38e46b5966acc2d7"
 }

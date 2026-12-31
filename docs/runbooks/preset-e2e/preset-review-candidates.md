@@ -62,6 +62,8 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-26 | Hoch | **Cross-Platform, Secure Development Assurance, Security Scan und Autonomous Run (seriell und parallel) · Vollständige Paketvorbereitung.** Prüfe vor dem Start die benötigten Pakete für alle geplanten Schritte in der jeweiligen Arbeitsumgebung. Belege die Offline-Nutzung auch für spätere Features. |
 | B2-27 | Hoch | **Autonomous Run und Parallel Autonomous Run · Sichtbarkeit von Linkzielen.** Ergänze B2-10 um die Frage, ob das Ziel in der Quellkopie oder erst im ausgelieferten Paket verfügbar ist. |
 | B2-28 | Hoch | **Autonomous Run und Parallel Autonomous Run · Unabhängige Nachweise.** Ergänze B2-15 um die Prüfung, ob eine Verweiskette zum eigenen Nachweis oder zum zugehörigen Laufzustand zurückführt. |
+| B2-29 | Hoch | **Autonomous Run und Cross-Platform · Programmoptionen.** Prüfe, welche Optionen beim tatsächlichen Start wirksam waren. Unterscheide zulässige Reihenfolgen von einer bloßen Erwähnung im Text. |
+| B2-30 | Hoch | **Parallel Autonomous Run · Zustandsdateien.** Prüfe, ob die Warteschlange einen kurzzeitig fehlenden Stand sicher erneut liest und jede berechtigte Serie höchstens einmal startet. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -273,6 +275,39 @@ Rückverweis enthalten. B2-10 bleibt für die Pfadauflösung zuständig.
   Stand erneut und stelle sicher, dass ein absichtlich wieder eingefügter
   Rückverweis erkannt wird. Bewahre den früheren Fehlversuch auf.
 
+#### B2-29 · Wirksame Programmoptionen nachweisen
+
+Bei Go 005 (PS-01) stand im Ausführungsbeleg `pwsh -NoLogo -NoProfile -NonInteractive`. Die Prüfung suchte nach der Zeichenfolge `pwsh -NoProfile`.
+Der Abschlussbericht meldete eine Sperre, die Steuerung später `Completed`.
+Prüfe bei solchen Widersprüchen den Beleg desselben Versuchs vor der Übergabe.
+
+- Vergleiche das gestartete Programm und seine einzelnen Argumente mit den
+  freigegebenen Regeln des Werkzeugs. Akzeptiere andere Reihenfolgen nur,
+  wenn Bedeutung und Geltungsbereich gleich bleiben. Belege Start und
+  Ergebnis mit der Versuchskennung. Speichere nur nötige, bereinigte Angaben.
+- Prüfe zwei zulässige Reihenfolgen und als Gegenproben eine fehlende Option,
+  die Option als Teil eines Skriptarguments und einen bloßen Textverweis.
+  Keine dieser Gegenproben darf als Ausführung mit der Option zählen.
+  Gilt ausdrücklich ein exakter Aufruf, prüfe ihn unverändert. Dokumentiere,
+  welcher Beleg eine frühere Sperre aufhebt. Siehe B2-25.
+
+#### B2-30 · Zustandsdateien während der Aktualisierung lesen
+
+Beim Aktualisieren des Rust-Laufzustands fehlte die Datei kurzzeitig.
+Nach der Wiederherstellung las die Warteschlange den Stand erneut.
+Prüfe diesen Fall zusätzlich zur Startreihenfolge aus B2-23.
+
+- Schreibe eine vollständige neue Fassung in eine temporäre Datei im selben
+  Ordner und ersetze die alte in einem Schritt. Simuliere eine kurze Lücke
+  beim Lesen. Begrenze die Zahl der Leseversuche und die gesamte Wartezeit.
+  Ein unbekannter Stand darf keinen freien Platz vortäuschen.
+- Prüfe vor dem Start unter derselben Sperre den aktuellen Versuch, den
+  Stoppwunsch (B2-12), laufende Prozesse und freie Plätze. Lass zwei
+  Steuerungen gleichzeitig nachrücken. Bei gültigem Stand und einem freien
+  Platz darf genau ein Start erfolgen. Bei Stopp, dauerhaft fehlenden,
+  beschädigten oder veralteten Daten darf kein unsicherer Start erfolgen.
+  Protokolliere Grund und Wartezeit. Unabhängige laufende Serien bleiben aktiv.
+
 ### Stopp und Wiederaufnahme erneut erproben
 
 Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
@@ -378,6 +413,8 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-26 | High | **Cross-Platform, Secure Development Assurance, Security Scan and Autonomous Run (serial and parallel) · Complete package preparation.** Before starting, check the packages for every planned step in its working environment. Verify offline use for later features too. |
 | B2-27 | High | **Autonomous Run and Parallel Autonomous Run · Link visibility.** Extend B2-10 by checking whether the target is available in the source checkout or only in the delivered package. |
 | B2-28 | High | **Autonomous Run and Parallel Autonomous Run · Independent evidence.** Extend B2-15 by checking whether a chain of references leads back to the review itself or its own run state. |
+| B2-29 | High | **Autonomous Run and Cross-Platform · Program options.** Check which options took effect when the program ran. Distinguish valid option orders from a mention in text. |
+| B2-30 | High | **Parallel Autonomous Run · State files.** Check that the queue safely retries a read when a state file briefly disappears and starts each eligible series at most once. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -581,6 +618,38 @@ to its own review. B2-10 still covers path resolution.
   independent evidence for the same attempt. Check the corrected version
   and verify that deliberately restoring the circular reference triggers
   the check again. Keep the earlier failed attempt.
+
+#### B2-29 · Verify which program options took effect
+
+For Go 005 (PS-01), the execution record showed `pwsh -NoLogo -NoProfile -NonInteractive`. The check looked for the text `pwsh -NoProfile`.
+The completion report blocked handoff, but the controller later showed
+`Completed`. Check the evidence for the same attempt before handoff.
+
+- Compare the program that ran and its individual arguments with the approved
+  rules for that tool. Accept a different order only if meaning and scope stay
+  the same. Link the start and result to the attempt ID. Record only necessary,
+  sanitized details.
+- Test two permitted orders. Also test a missing option, an option inside a
+  script argument and a text reference alone. None of these negative cases
+  may count as running with the option. If an exact command is required,
+  check it unchanged. Record which evidence clears an earlier block. See B2-25.
+
+#### B2-30 · Read state files during updates
+
+The Rust state file briefly disappeared during an update. After recovery,
+the queue read the state again. Test this case alongside the queue order
+in B2-23.
+
+- Write the complete new version to a temporary file in the same directory
+  and replace the old file in one step. Simulate a brief gap during a read.
+  Limit both the number of retries and the total wait time. Unknown state
+  must never count as a free slot.
+- Before starting, check the current attempt, stop request (B2-12), running
+  processes and free slots under the same lock. Let two controllers try to
+  fill one slot at the same time. With valid state and one available slot,
+  exactly one start must occur. A stop request or persistently missing,
+  damaged or stale data must prevent any unsafe start. Log the reason and
+  wait time. Keep independent running series active.
 
 ### Repeating the stop and resume exercise
 
