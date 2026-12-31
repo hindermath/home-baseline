@@ -35,23 +35,23 @@ The [default profile](scripts/config/spec-kit-constitution-governance-presets.js
 
 | Preset | Version | Priority |
 |---|---|---:|
-| `constitution-governance` | v0.2.1 | 5 |
-| `security-governance` | v0.7.6 | 10 |
-| `secure-development-assurance-governance` | v0.1.12 | 15 |
-| `architecture-governance` | v0.6.7 | 20 |
-| `isaqb-architecture-governance` | v0.2.6 | 30 |
-| `a11y-governance` | v0.4.9 | 40 |
-| `cross-platform-governance` | v0.2.8 | 50 |
-| `agent-parity-governance` | v0.6.0 | 60 |
-| `model-routing-governance` | v0.3.1 | 61 |
-| `intake-authoring-governance` | v0.3.16 | 64 |
-| `intake-review-governance` | v0.2.11 | 65 |
-| `intake-sequencing-governance` | v0.4.0 | 66 |
-| `autonomous-run-governance` | v0.7.0 | 70 |
-| `parallel-autonomous-run-governance` | v0.5.0 | 80 |
-| `project-statistics-governance` | v0.1.7 | 90 |
+| `constitution-governance` | v0.2.2 | 5 |
+| `security-governance` | v0.7.7 | 10 |
+| `secure-development-assurance-governance` | v0.1.13 | 15 |
+| `architecture-governance` | v0.6.8 | 20 |
+| `isaqb-architecture-governance` | v0.2.7 | 30 |
+| `a11y-governance` | v0.4.10 | 40 |
+| `cross-platform-governance` | v0.2.9 | 50 |
+| `agent-parity-governance` | v0.6.1 | 60 |
+| `model-routing-governance` | v0.3.2 | 61 |
+| `intake-authoring-governance` | v0.3.17 | 64 |
+| `intake-review-governance` | v0.2.12 | 65 |
+| `intake-sequencing-governance` | v0.4.1 | 66 |
+| `autonomous-run-governance` | v0.7.1 | 70 |
+| `parallel-autonomous-run-governance` | v0.5.1 | 80 |
+| `project-statistics-governance` | v0.1.8 | 90 |
 
-The [optional 16-preset profile](docs/man/install-spec-kit-governance-presets.1.md#pilot-16) adds Security Scan Governance v0.2.0 at priority 16 in an isolated test copy. The default stays at 15. Three commands handle approved evidence. Installation starts no external checks.
+The [optional 16-preset profile](docs/man/install-spec-kit-governance-presets.1.md#pilot-16) adds Security Scan Governance v0.2.1 at priority 16 in an isolated test copy. The default stays at 15. Three commands handle approved evidence. Installation starts no external checks.
 
 Local projects without a remote require explicit registration for constitution checks. Local worker series retain one worktree and verify each handoff. Run statistics are optional. A role assignment alone does not demonstrate model access.
 

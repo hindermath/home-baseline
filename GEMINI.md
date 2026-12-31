@@ -309,9 +309,9 @@ across Spec Kit updates.*
 
 DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
 `constitution-fifteen-governance-presets`. Die 15 Presets enthalten
-`secure-development-assurance-governance` v0.1.12 (Priorität 15),
-`project-statistics-governance` v0.1.7 (90) und
-`constitution-governance` v0.2.1 (5). Die Quellrepos der Klasse
+`secure-development-assurance-governance` v0.1.13 (Priorität 15),
+`project-statistics-governance` v0.1.8 (90) und
+`constitution-governance` v0.2.2 (5). Die Quellrepos der Klasse
 `preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
 eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
 Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
@@ -319,9 +319,9 @@ bleibt maßgeblich. Keine Bewertung von Lernenden durch Statistik.
 
 EN: Level 0 and all canonical Level 1/2 targets use
 `constitution-fifteen-governance-presets`. The 15 presets include
-`secure-development-assurance-governance` v0.1.12 (priority 15),
-`project-statistics-governance` v0.1.7 (90) and
-`constitution-governance` v0.2.1 (5). Source repositories in the
+`secure-development-assurance-governance` v0.1.13 (priority 15),
+`project-statistics-governance` v0.1.8 (90) and
+`constitution-governance` v0.2.2 (5). Source repositories in the
 `preset` class stay excluded. Select a trusted Level 0 source for
 constitution commands on Levels 1/2. Installation does not change a
 constitution or start measurement or rollout. Existing statistics stay
@@ -329,13 +329,13 @@ authoritative. Never use statistics to rate learners.
 <!-- project-statistics-pilot:end -->
 
 DE: Nur für isolierte Tests mit Freigabe ist `security-scan-sixteen-governance-presets`
-verfügbar. Es ergänzt `security-scan-governance` v0.2.0 (Priorität 16).
+verfügbar. Es ergänzt `security-scan-governance` v0.2.1 (Priorität 16).
 Nach Funktionstests benötigt jedes Feature vor der Übergabe ein aktuelles
 `Pass` aus `speckit.security-scan-review`. Prüfberichte stellt das Projekt bereit.
 Installation startet keinen Cloud-Auftrag. Das 15er-Profil bleibt Standard.
 
 EN: For approved isolated tests only, `security-scan-sixteen-governance-presets`
-adds `security-scan-governance` v0.2.0 (priority 16). After functional tests
+adds `security-scan-governance` v0.2.1 (priority 16). After functional tests
 each feature needs a current `Pass` from `speckit.security-scan-review`
 before handoff. Projects supply the reports. Installation starts no cloud
 job. The fifteen-preset profile remains the default.

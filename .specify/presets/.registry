@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "presets": {
     "constitution-governance": {
-      "version": "0.2.1",
+      "version": "0.2.2",
       "source": "local",
-      "manifest_hash": "sha256:6a8306d41b9dff1267c293448dad2a323b4a2d2ce0e87161a14158c1787bc500",
+      "manifest_hash": "sha256:bf6db1debf07ec2af8b59bfbca47987ca65e48de12e6cd41c199f18b407a8986",
       "enabled": true,
       "priority": 5,
       "registered_commands": {
@@ -51,12 +51,12 @@
         "speckit-constitution-update",
         "speckit-constitution-status"
       ],
-      "installed_at": "2026-12-29T16:10:18.222820+00:00"
+      "installed_at": "2026-12-30T23:17:47.594839+00:00"
     },
     "security-governance": {
-      "version": "0.7.6",
+      "version": "0.7.7",
       "source": "local",
-      "manifest_hash": "sha256:c2edcd6504d0359dbfd35b9e9e1c0e05f585da37977cc1940ea9c83f450db438",
+      "manifest_hash": "sha256:edb007de5957c89c70a865c9e73c3043e5c880b7ad51f739d1cc4772e233a3ce",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -96,12 +96,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-27T15:19:16.149100+00:00"
+      "installed_at": "2026-12-30T23:17:48.017010+00:00"
     },
     "secure-development-assurance-governance": {
-      "version": "0.1.12",
+      "version": "0.1.13",
       "source": "local",
-      "manifest_hash": "sha256:be489d82e7828281e0912bb986751bd42c51b7be6c6eb3f7521f2d2386f00385",
+      "manifest_hash": "sha256:c12a70b771df1c9f4bacaddee528b2c019b4df54e92d1b1790bf4ab0d130fe84",
       "enabled": true,
       "priority": 15,
       "registered_commands": {
@@ -134,12 +134,12 @@
         "speckit-secure-development-status",
         "speckit-secure-development-review"
       ],
-      "installed_at": "2026-12-27T15:19:18.422294+00:00"
+      "installed_at": "2026-12-30T23:17:48.563034+00:00"
     },
     "architecture-governance": {
-      "version": "0.6.7",
+      "version": "0.6.8",
       "source": "local",
-      "manifest_hash": "sha256:f19130adc614246a69c522a7897d7858e7af2094bf5046cff44558fef1e9511c",
+      "manifest_hash": "sha256:3ee40bde926971f7032de3aafad39c5047090a6b6686d0fa92f3ad15b56601c9",
       "enabled": true,
       "priority": 20,
       "registered_commands": {
@@ -179,12 +179,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-29T16:10:19.360506+00:00"
+      "installed_at": "2026-12-30T23:17:49.062050+00:00"
     },
     "isaqb-architecture-governance": {
-      "version": "0.2.6",
+      "version": "0.2.7",
       "source": "local",
-      "manifest_hash": "sha256:aa4192f29ec90df9c289836e54515cd776094eee2c74f70c21dd60fa4828b9f1",
+      "manifest_hash": "sha256:6518875b0b56e7e1ebe67c8ce8ed16518bb7301b7ab3bca9bb3c28f1c96ed95c",
       "enabled": true,
       "priority": 30,
       "registered_commands": {
@@ -224,12 +224,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-27T15:19:22.262537+00:00"
+      "installed_at": "2026-12-30T23:17:49.529325+00:00"
     },
     "a11y-governance": {
-      "version": "0.4.9",
+      "version": "0.4.10",
       "source": "local",
-      "manifest_hash": "sha256:f037cbc3a63e17e953b24b9266b6909a33b739a50dbbc0b200bf9e020f9fb0bd",
+      "manifest_hash": "sha256:f051693ea7ef7342509fe5d5e7a02a6504b1fac23fb550a7726e5dabe23814a3",
       "enabled": true,
       "priority": 40,
       "registered_commands": {
@@ -269,12 +269,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-29T16:10:20.058700+00:00"
+      "installed_at": "2026-12-30T23:17:49.985910+00:00"
     },
     "cross-platform-governance": {
-      "version": "0.2.8",
+      "version": "0.2.9",
       "source": "local",
-      "manifest_hash": "sha256:effa6c519a2635ce36506501185e3a34c28e72f47f23406f2df27625ad150c2a",
+      "manifest_hash": "sha256:5b382310ef9e1f9538abbbc3c618737a85845e329068387586df8a68fbffc58f",
       "enabled": true,
       "priority": 50,
       "registered_commands": {
@@ -314,12 +314,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-29T16:10:20.420367+00:00"
+      "installed_at": "2026-12-30T23:17:50.466854+00:00"
     },
     "agent-parity-governance": {
-      "version": "0.6.0",
+      "version": "0.6.1",
       "source": "local",
-      "manifest_hash": "sha256:cd19e662b71ac0c87f40c67e0380e6ae264264561c161388792f49207b64700a",
+      "manifest_hash": "sha256:11cb4f87b7f6d283b1f5f56d04152136d8a66824ff145efdee7f9bc77c0021c6",
       "enabled": true,
       "priority": 60,
       "registered_commands": {
@@ -359,12 +359,12 @@
         "speckit-plan",
         "speckit-tasks"
       ],
-      "installed_at": "2026-12-29T16:10:20.786938+00:00"
+      "installed_at": "2026-12-30T23:17:50.931696+00:00"
     },
     "model-routing-governance": {
-      "version": "0.3.1",
+      "version": "0.3.2",
       "source": "local",
-      "manifest_hash": "sha256:8ccf86484867c5a91f1d16f8cc5eafb8e99facd3c4ad8e3199e4d22bf8ea4d83",
+      "manifest_hash": "sha256:b4b885120f6181ffaf847ac8abad6d1a669dd0dafca9cb7edc63c910a7c9f311",
       "enabled": true,
       "priority": 61,
       "registered_commands": {
@@ -397,12 +397,12 @@
         "speckit-model-routing-status",
         "speckit-model-routing-refresh"
       ],
-      "installed_at": "2026-12-29T16:10:21.231816+00:00"
+      "installed_at": "2026-12-30T23:17:51.422663+00:00"
     },
     "intake-authoring-governance": {
-      "version": "0.3.16",
+      "version": "0.3.17",
       "source": "local",
-      "manifest_hash": "sha256:e2c5bc52eb75ea73f005659d0ba7f42e747dfbb8789d149059ebef353d87dd86",
+      "manifest_hash": "sha256:e89b606163915de21cfc7fffad2d2d1495200208b56a1e46ad633d7b4949f0f0",
       "enabled": true,
       "priority": 64,
       "registered_commands": {
@@ -456,12 +456,12 @@
         "speckit-intake-delete",
         "speckit-intake-create-status"
       ],
-      "installed_at": "2026-12-29T16:10:21.613495+00:00"
+      "installed_at": "2026-12-30T23:17:52.086929+00:00"
     },
     "intake-review-governance": {
-      "version": "0.2.11",
+      "version": "0.2.12",
       "source": "local",
-      "manifest_hash": "sha256:bcb46fd9e783986f1b1b4cbfe0d755dff9ea64b7d0a4db23d96d8ac979549191",
+      "manifest_hash": "sha256:11751389e21e91cdc4394cc8696b80b76fc7fb91749438ef5d2a73a5f1b2323b",
       "enabled": true,
       "priority": 65,
       "registered_commands": {
@@ -501,12 +501,12 @@
         "speckit-intake-repair",
         "speckit-intake-review-status"
       ],
-      "installed_at": "2026-12-29T16:10:21.982605+00:00"
+      "installed_at": "2026-12-30T23:17:52.561572+00:00"
     },
     "intake-sequencing-governance": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "source": "local",
-      "manifest_hash": "sha256:2c7ec67dab0ad2b978e103ad690e3e8c2fbc3db669ed1477f6f1906a2d49bfef",
+      "manifest_hash": "sha256:1d2512bfb7ff2f0882b3ef57fd90ddad95d3538ba55483ab6181dab3592d94bd",
       "enabled": true,
       "priority": 66,
       "registered_commands": {
@@ -567,12 +567,12 @@
         "speckit-intake-series-status",
         "speckit-intake-series-next"
       ],
-      "installed_at": "2026-12-29T16:10:22.356946+00:00"
+      "installed_at": "2026-12-30T23:17:53.020844+00:00"
     },
     "autonomous-run-governance": {
-      "version": "0.7.0",
+      "version": "0.7.1",
       "source": "local",
-      "manifest_hash": "sha256:870491dbc1b2d6a7fa2e091c6eab59fe7013150a8985245d98240fa5535064de",
+      "manifest_hash": "sha256:ab8dd2e6cae3ea8b235f15d2a64ccb991d6815b4d2307d777da925ac942f87c0",
       "enabled": true,
       "priority": 70,
       "registered_commands": {
@@ -626,12 +626,12 @@
         "speckit-autonomous-stop",
         "speckit-autonomous-resume"
       ],
-      "installed_at": "2026-12-29T16:10:22.750443+00:00"
+      "installed_at": "2026-12-30T23:17:53.537525+00:00"
     },
     "project-statistics-governance": {
-      "version": "0.1.7",
+      "version": "0.1.8",
       "source": "local",
-      "manifest_hash": "sha256:ff40724fb27b5eb70479b0c05ce7a88dfd44e796cef8d9038077e68dfb9d5049",
+      "manifest_hash": "sha256:70d544bbcde2b1b0ffd1aec690062fed86f17cad035aedf1dc5d0aa005af0cd0",
       "enabled": true,
       "priority": 90,
       "registered_commands": {
@@ -671,12 +671,12 @@
         "speckit-statistics-status",
         "speckit-statistics-update"
       ],
-      "installed_at": "2026-12-29T16:10:23.591210+00:00"
+      "installed_at": "2026-12-30T23:17:54.648199+00:00"
     },
     "parallel-autonomous-run-governance": {
-      "version": "0.5.0",
+      "version": "0.5.1",
       "source": "local",
-      "manifest_hash": "sha256:b2eeafe7d264069e8953b3975aedcac8ea7e55681ea826390beb249a1d0d5a03",
+      "manifest_hash": "sha256:9dbc12ad70006778b73a74d1b390e8400caf4d30793cef7896532a2409b8a1f7",
       "enabled": true,
       "priority": 80,
       "registered_commands": {
@@ -730,7 +730,7 @@
         "speckit-parallel-autonomous-resume",
         "speckit-parallel-autonomous-consolidate"
       ],
-      "installed_at": "2026-12-29T16:10:23.152661+00:00"
+      "installed_at": "2026-12-30T23:17:54.061122+00:00"
     }
   }
 }
