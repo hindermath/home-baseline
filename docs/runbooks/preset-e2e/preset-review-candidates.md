@@ -53,6 +53,7 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-17 | Hoch | **Autonomous Run · Wiederholung ab dem ersten unbelegten Schritt.** Prüfe die Pfade ohne Schreibzugriff. Protokolliere vor dem ersten Werkzeugaufruf die Absicht mit eindeutiger Versuchs- und Aufrufkennung, danach die Wirkung. Teste doppelten Aufruf, fehlenden Vorabeintrag und Exitcode 0 mit blockiertem Ergebnis. Unbekannte Nebenwirkungen zuerst klären. |
 | B2-18 | Mittel | **Project Statistics · Wiederaufnahme ohne Doppelzählung.** Vergleiche die saubere Ausgangsbasis mit dem unveränderten Arbeitsstand. Weise unversionierte Dateien separat aus. Zähle wiederverwendete Phasen, neue Versuche, Gegenproben und manuelle Eingriffe getrennt. Prüfe, dass eine erneute Messung weder Arbeitsänderungen überschreibt noch eine zweite Übergabe zählt. |
 | B2-19 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance · Plattformübergreifende Statusberichte.** Übernimm das B2-Berichtsformat in beide Statusbefehle. Vergleiche die Berichte für denselben Teststand unter macOS, Windows und Linux/Ubuntu ohne persönliche Agentenvorgaben. |
+| B2-20 | Hoch | **Autonomous Run und Parallel Autonomous Run · Hängende Testprozesse.** Prüfe gezielt den zuvor fehlgeschlagenen Bereinigungspfad. Die Übergabe bleibt offen, bis das fristgerechte Beenden der eigenen Testprozesse belegt ist. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -94,6 +95,23 @@ von 001 noch auf den alten Stand. Bei C# betraf das die geprüften Änderungen
   vollständigen Aufgabenliste ohne Übergabebestätigung. Die Zahl bestätigter
   Features darf in beiden Fällen nicht steigen. Vergleiche Status und Zahlen
   über alle Plattformen hinweg. Weise fehlende native Prüfungen separat aus.
+
+#### B2-20 · Prozessbereinigung nach einem Testfehler
+
+Bei Go 004 (T006) wartete die Bereinigung nach dem Dekodierfehler
+`short escape` trotz einer Frist von 15 Sekunden bis zum globalen Timeout
+nach rund 600 Sekunden. Die Wiederholung bestätigte die Ablehnung der
+Testauswahl. Sie durchlief den fehlerhaften Bereinigungspfad nicht.
+
+- Stelle den Fehler in einer isolierten Gegenprobe mit einem absichtlich
+  hängenden Testkind nach. Belege, dass der betroffene Bereinigungspfad
+  erreicht wurde. Bewahre den ersten Fehlversuch und die Gegenprobe getrennt auf.
+- Prüfe das Ende des eigenen Testprozesses und seiner Kindprozesse innerhalb
+  der für den Test festgelegten Frist. Protokolliere Frist, gemessene Dauer,
+  Endzustand und verbliebene Prozesse. Ein unabhängiger Kontrollprozess
+  muss unbeeinträchtigt bleiben.
+- Fehlt der Nachweis oder läuft die Frist ab, bleibt die Übergabe blockiert.
+  Ein erfolgreicher anderer Testlauf allein schließt den Befund nicht.
 
 ### Stopp und Wiederaufnahme erneut erproben
 
@@ -188,6 +206,7 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-17 | High | **Autonomous Run · Retry from the first unverified step.** Resolve paths without writes. Before the first tool call record intent with unique attempt and invocation IDs, then record effects. Test duplicate calls, missing prior entries and exit code 0 with a blocked result. Reconcile unknown effects first. |
 | B2-18 | Medium | **Project Statistics · Avoid double counting.** Compare the clean baseline with the preserved working state. Report untracked files separately. Count reused phases, retries, replays and manual interventions separately. Verify that measuring again preserves edits and counts each handoff once. |
 | B2-19 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance · Cross-platform status reports.** Adopt the B2 reporting format in both status commands. Compare reports for the same test state on macOS, Windows and Linux/Ubuntu without personal agent instructions. |
+| B2-20 | High | **Autonomous Run and Parallel Autonomous Run · Stalled test processes.** Exercise the cleanup path that failed. Keep the handoff pending until timely termination of the test's own processes is verified. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -228,6 +247,22 @@ step 001 issued a new handoff. This affected the verified change set in C#
   without a confirmed handoff. Neither case should raise the confirmed
   feature count. Compare statuses and counts across platforms. Report
   missing native checks separately.
+
+#### B2-20 · Process cleanup after a test failure
+
+In Go 004 (T006), cleanup after the `short escape` decoder error exceeded
+the 15-second deadline and waited until the global timeout at about
+600 seconds. The retry confirmed rejection of the test selection.
+It did not exercise the failing cleanup path.
+
+- Reproduce the failure in isolation with a deliberately stalled child.
+  Show that the affected cleanup path ran. Keep the initial failure and
+  the targeted recheck as separate evidence.
+- Verify that the test process and its descendants exit within the
+  configured deadline. Record the deadline, elapsed time, final state and
+  any remaining processes. An independent control process must remain unaffected.
+- Keep the handoff blocked if evidence is missing or the deadline expires.
+  A passing run on a different path cannot close the finding.
 
 ### Repeating the stop and resume exercise
 
