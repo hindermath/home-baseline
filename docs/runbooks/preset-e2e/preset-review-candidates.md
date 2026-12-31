@@ -56,6 +56,9 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-20 | Hoch | **Autonomous Run und Parallel Autonomous Run · Hängende Testprozesse.** Prüfe gezielt den zuvor fehlgeschlagenen Bereinigungspfad. Die Übergabe bleibt offen, bis das fristgerechte Beenden der eigenen Testprozesse belegt ist. |
 | B2-21 | Hoch | **Autonomous Run und Parallel Autonomous Run · Wiederholte Unterbrechungen.** Prüfe, ob die Steuerung nach mehreren Fehlversuchen und Halten den letzten gültigen Stand jeder Serie erkennt, auch wenn sich die Übergabe aus dem vorigen Schritt geändert hat. |
 | B2-22 | Hoch | **Security Scan, Autonomous Run und Parallel Autonomous Run · Prüfbestätigungen rechtzeitig erneuern.** Plane unabhängige Nachprüfungen im laufenden Betrieb mit genügend Vorlauf ein. Berücksichtige mehrere fast gleichzeitig ablaufende Bestätigungen und ihre Abhängigkeiten. |
+| B2-23 | Hoch | **Parallel Autonomous Run · Freigabe und tatsächlicher Start.** Kläre, welche Serie nach einer Freigabe noch auf einen Platz wartet, auch wenn sie lokal noch als pausiert gilt. |
+| B2-24 | Hoch | **Autonomous Run und Project Statistics · Aufgabe erneut öffnen.** Prüfe, ob Aufgabenliste, Prüfphase und Statistik nach einer fehlgeschlagenen Prüfung zusammenpassen, auch bei einem weiteren Halt. |
+| B2-25 | Hoch | **Security Scan, Autonomous Run und Parallel Autonomous Run · Erneuerte Bestätigung verwenden.** Prüfe am Folgeschritt, welche Bestätigung tatsächlich verwendet wurde. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -163,6 +166,54 @@ Laufs rechtzeitig reagiert. Ergänze damit die Prüfung beim Wiederanlauf
   Bestätigungen und offene Sperren je Serie (B2-19). Zähle ein bereits
   bestätigtes Feature bei der Erneuerung kein zweites Mal.
 
+#### B2-23 · Wer wartet, wer arbeitet?
+
+Nach der Freigabe standen Java und Swift in der Warteschlange. Ihre lokalen
+Dateien zeigten noch den früheren Halt. Als Python fertig war, forderte die
+Steuerung den freien Platz für Rust an. Das Protokoll unterscheidet den
+Auftrag vom ersten tatsächlichen Aufruf.
+
+- Vergleiche je Serie die Kennungen von Halt, Freigabe und Versuch mit der
+  aktuellen Warteschlange und der Platzbelegung. Zeige den lokalen Stand
+  und den Grund für die Wartezeit getrennt. Ein alter Eintrag „läuft“ ohne
+  aktuellen Prozessnachweis belegt keinen aktiven Platz (B2-13, B2-19).
+- Prüfe zwei Wechsel. Go wechselte innerhalb derselben Serie von 004 zu
+  005. Rust rückte nach dem Ende einer anderen Serie nach. Miss jeweils
+  die Zeit bis zur Anforderung und bis zum ersten Aufruf. Prüfe bei einem
+  neuen Stopp dazwischen, dass kein weiterer Start erfolgt. Bei unklarer
+  Freigabe oder Belegung zuerst klären, wer den Platz nutzen darf (B2-07).
+
+#### B2-24 · Nach einem Fehler gezielt zurückgehen
+
+Bei Go 004 scheiterte die Prüfung trotz 62 abgehakter Aufgaben. Die lokale
+Steuerung öffnete T006 erneut, stellte die vorige Statistik wieder her
+und behielt die geprüften Vorarbeiten. Nach der Korrektur gelang die Übergabe.
+
+- Unterbrich diesen Wechsel in einer Testkopie zwischen zwei Schreibvorgängen.
+  Prüfe beim Wiederanlauf Aufgabenliste, Phase, Arbeitsdateien, Statistik
+  und alten Fehlerbericht gegen denselben Versuch. Bei Widersprüchen
+  keine Übergabe zulassen. Erhalte unabhängige Änderungen.
+- Prüfe den Übergang von 62 auf 61 und zurück auf 62 erledigte Aufgaben.
+  Wiederhole den Fehlerfall und die betroffenen Prüfungen. Zähle erst nach
+  gültiger Bestätigung eine Übergabe. Belege getrennt, was die lokale
+  Steuerung und was das unveränderte Preset leisten (B2-11, B2-18, B2-20).
+
+#### B2-25 · Von der Erneuerung zur nächsten Nutzung
+
+Die lokale Nachprüfung legt neue Bestätigungen getrennt vom ursprünglichen
+Ergebnis ab. B2-22 behandelt die rechtzeitige Erneuerung. Prüfe zusätzlich
+die tatsächliche Nutzung beim nächsten Start und beim Abschluss.
+
+- Verknüpfe Original, neue Bestätigung, geprüfte Fassung, Versuch und
+  Vorgänger über Kennungen und Prüfsummen. Belege, welche Bestätigung der
+  Folgeschritt geprüft hat. Zeige „erneuert“ und „verwendet“ getrennt.
+- Lass in der Testkopie das Original ablaufen. Prüfe eine vollständige neue
+  Kette, eine fehlende Verbindung und eine Bestätigung aus einem anderen
+  Versuch. Unterbrich die Erneuerung nach dem ersten Schritt. Nach Freigabe
+  gültige Ergebnisse erneut prüfen und nur fehlende Prüfungen nachholen.
+  Keine alte und neue Kette vermischen. Bei ungeklärter Zuordnung nur die
+  abhängigen Schritte sperren (B2-07, B2-21).
+
 ### Stopp und Wiederaufnahme erneut erproben
 
 Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
@@ -186,7 +237,10 @@ lesbar. Die Ursache dafür ist offen. Die folgenden Prüfschritte ergänzen
    Originalprogramme und Quittungen inventarisieren. Anmeldedaten ausschließen.
    Wiederherstellung in getrennter Kopie anhand der SHA-256-Liste prüfen.
    Originale unverändert lassen. Eine fehlende Datei nur in der Testkopie
-   simulieren (B2-04, B2-08 bis B2-10).
+   simulieren (B2-04, B2-08 bis B2-10). Trenne Dateivergleich, Start aus der
+   Kopie und Wiederanlauf nach Systemneustart. Bei B2 wurden Inhalte und
+   Berechtigungsbits auf demselben Datenträger geprüft. Start aus der Kopie,
+   Systemneustart und erweiterte Dateirechte blieben offen.
 4. **Nach ausdrücklicher Freigabe.** Zuerst lesend prüfen, dann nur gültige
    Schritte übernehmen. Bei Abweichung die kleinste betroffene Phase und ihre
    Abhängigkeiten bestimmen. Vor dem ersten Aufruf prüfen, ob der Stopp zur
@@ -259,6 +313,9 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-20 | High | **Autonomous Run and Parallel Autonomous Run · Stalled test processes.** Exercise the cleanup path that failed. Keep the handoff pending until timely termination of the test's own processes is verified. |
 | B2-21 | High | **Autonomous Run and Parallel Autonomous Run · Repeated interruptions.** Check that each series resumes from its last valid state after several failures and pauses, even when the previous step issued a new handoff. |
 | B2-22 | High | **Security Scan, Autonomous Run and Parallel Autonomous Run · Renew review receipts in time.** Schedule independent checks early during a run. Allow for several receipts expiring close together and for dependencies between them. |
+| B2-23 | High | **Parallel Autonomous Run · Approval and actual start.** Identify series still waiting for a slot after approval, even when their local state still says paused. |
+| B2-24 | High | **Autonomous Run and Project Statistics · Reopen a task.** Check that the task list, review phase and statistics agree after a failed check, even after another pause. |
+| B2-25 | High | **Security Scan, Autonomous Run and Parallel Autonomous Run · Use a renewed receipt.** Check which receipt the next step actually used. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -361,6 +418,52 @@ handoff changes (B2-07).
   remaining blocks for each series (B2-19). Count each confirmed feature
   only once, even after renewal.
 
+#### B2-23 · Who is waiting and who is working?
+
+After approval, Java and Swift were queued. Their local files still showed
+the earlier pause. When Python finished, the controller requested the free
+slot for Rust. The records distinguish the request from the first actual call.
+
+- For each series, match the stop, approval and attempt IDs to the current
+  queue and slot use. Report local state and the reason for waiting separately.
+  An old “running” entry without current process evidence does not prove a
+  slot is active (B2-13, B2-19).
+- Test two changes. Go moved from 004 to 005 in the same series. Rust took
+  a slot after another series finished. Measure time to request and to first
+  call separately. Issue a new stop between them and check that no further
+  work starts. If approval or slot use is unclear, first establish who may
+  use the slot (B2-07).
+
+#### B2-24 · Return to the affected task after a failure
+
+Go 004 failed validation with all 62 tasks checked off. The local controller
+reopened T006, restored the previous statistics and kept verified earlier work.
+The handoff succeeded after the fix.
+
+- In a test copy, interrupt the change between two writes. On resume, check
+  the task list, phase, working files, statistics and earlier failure report
+  against the same attempt. Block handoff if records disagree. Keep unrelated
+  changes intact.
+- Check the change from 62 to 61 completed tasks and back to 62. Repeat the
+  failed case and affected checks. Count one handoff only after confirmation.
+  Record results for the local controller and the unmodified preset separately
+  (B2-11, B2-18, B2-20).
+
+#### B2-25 · From renewal to actual use
+
+The local review stores new receipts separately from the original result.
+B2-22 covers timely renewal. Also check actual use at the next start and
+at completion.
+
+- Use IDs and checksums to link the original, new receipt, reviewed version,
+  attempt and previous step. Show which receipt the next step checked.
+  Report “renewed” and “used” separately.
+- In the test copy, let the original expire. Test a complete new chain, a
+  missing link and a receipt from another attempt. Interrupt renewal after
+  the first step. After approval, verify existing results again and run only
+  the outstanding checks. Keep old and new chains separate. If the link is
+  unclear, block only dependent steps (B2-07, B2-21).
+
 ### Repeating the stop and resume exercise
 
 The first stop request reached the controller within 92 ms. Swift reached
@@ -382,7 +485,10 @@ file was briefly unreadable. The cause remains open. These checks complement
    including uncommitted changes, required ignored raw reports, original binaries
    and receipts. Exclude credentials. Verify a separate restored copy against
    the SHA-256 inventory. Preserve originals. Simulate a missing file only in
-   the test copy (B2-04, B2-08 through B2-10).
+   the test copy (B2-04, B2-08 through B2-10). Report file comparison,
+   running from the copy and recovery after a system restart separately.
+   B2 checked contents and permission bits on the same drive. Running from
+   the copy, a system restart and extended access rights remain untested.
 4. **After explicit approval.** Start with read-only checks and retain only valid
    steps. Identify the smallest affected phase and its dependencies if anything
    differs. Before the first invocation check that the stop belongs to the
