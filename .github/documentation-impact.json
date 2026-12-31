@@ -69,10 +69,75 @@
         "PASS two status anchors and 14 sample bars checked against counts and percentages in both languages"
       ],
       "exampleVerification": "Checked harness and reader names against the tagged 0.27.0 sources. Execution belongs to B2.",
-      "languageParity": "Matched German and English review IDs, priorities, learner groups, progress examples and checks for repeated interruptions, receipt renewal and use, queues, reopened tasks, recovery limits, offline package checks, link visibility and circular evidence."
+      "languageParity": "Matched German and English review IDs, priorities, learner groups, progress examples and checks for repeated interruptions, receipt renewal and use, queues, reopened tasks, recovery limits, offline package checks, link visibility and circular evidence.",
+      "changedPaths": [
+        "docs/runbooks/preset-e2e/README.md",
+        "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
+        "docs/runbooks/preset-e2e/maintainer-order-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/run-report-template.md",
+        "docs/runbooks/preset-e2e/tui-frameworks.md"
+      ]
+    },
+    {
+      "changeId": "CHG002",
+      "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
+      "owner": "Repository Maintainer",
+      "decision": "GeneratedUpdate",
+      "rationale": "Die Änderungen an den B2-Dokumenten ändern die Messwerte. / The B2 documentation changes affect the measured totals.",
+      "documents": [
+        "docs/project-statistics.md"
+      ],
+      "affectedDocuments": [
+        "docs/project-statistics.md"
+      ],
+      "reviewedDocuments": [
+        "docs/project-statistics.md",
+        "docs/project-statistics.config.json",
+        "scripts/render-project-statistics.sh",
+        "scripts/render-project-statistics.ps1"
+      ],
+      "audiences": [
+        "Maintainers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "constitution.md -> docs/project-statistics.md"
+      ],
+      "canonicalSource": "docs/project-statistics.config.json",
+      "navigationImpact": "Einstieg unverändert. / Entry point unchanged.",
+      "documentClass": "Generated",
+      "languageStrategy": "Deutsch vor Englisch / German before English",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS, Bash und PowerShell 7 / macOS, Bash and PowerShell 7",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/project-statistics.md",
+      "risk": "Veraltete Messwerte / Stale metrics",
+      "criticality": "Normal",
+      "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
+      "planningReview": "Die Windows-Abweichung lokal mit dem Renderer bestätigt. / Reproduced the Windows drift locally with the renderer.",
+      "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
+      "validationResults": [
+        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
+        "PASS pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -CheckOnly -Json (CURRENT)"
+      ],
+      "exampleVerification": "Keine geänderten Befehle. / No command changes.",
+      "languageParity": "Zweisprachige Textalternative geprüft. / Checked the bilingual text alternative.",
+      "changedPaths": [
+        "docs/project-statistics.md"
+      ],
+      "generatedSource": {
+        "path": "docs/project-statistics.config.json",
+        "renderer": "bash scripts/render-project-statistics.sh --repo .",
+        "outputs": {
+          "docs/project-statistics.md": "27c45a9a54d9a4461942a19f8cc7e4bdffc5e112c57ea833697c78bf2dd963af"
+        }
+      }
     }
   ],
   "changedPaths": [
+    "docs/project-statistics.md",
     "docs/runbooks/preset-e2e/README.md",
     "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
     "docs/runbooks/preset-e2e/maintainer-order-template.md",
@@ -80,5 +145,5 @@
     "docs/runbooks/preset-e2e/run-report-template.md",
     "docs/runbooks/preset-e2e/tui-frameworks.md"
   ],
-  "changeSetSha256": "1ad096f2641d72f51e2519f6080779b8a63c07dde46ba21aefda508a50d3719c"
+  "changeSetSha256": "36e632e01fbdbb28ef974a420c8839941589d312606298631d3d1d0c20c8fe4a"
 }
