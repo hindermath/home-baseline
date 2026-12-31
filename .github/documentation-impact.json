@@ -116,7 +116,7 @@
       "risk": "Veraltete Messwerte / Stale metrics",
       "criticality": "Normal",
       "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
-      "planningReview": "Die Windows-Abweichung lokal mit dem Renderer bestätigt. / Reproduced the Windows drift locally with the renderer.",
+      "planningReview": "Nach B2-29 und B2-30 die Abweichung im Prüfmodus festgestellt und die Vorschau geprüft. / After B2-29 and B2-30, confirmed drift in check mode and reviewed the preview.",
       "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
       "validationResults": [
         "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
@@ -131,7 +131,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh --repo .",
         "outputs": {
-          "docs/project-statistics.md": "27c45a9a54d9a4461942a19f8cc7e4bdffc5e112c57ea833697c78bf2dd963af"
+          "docs/project-statistics.md": "4d4927585f89c5b4862cd2bb9e9c0050747bd4ae099766cc0a35e23adfb86942"
         }
       }
     }
@@ -145,5 +145,5 @@
     "docs/runbooks/preset-e2e/run-report-template.md",
     "docs/runbooks/preset-e2e/tui-frameworks.md"
   ],
-  "changeSetSha256": "68c10469a13196e81472349213ae3c1d493aa4cbd5b6ee0f38e46b5966acc2d7"
+  "changeSetSha256": "2cc89a967867d26ab62fa919ddacc02c5767be64d8212a6a11855a1f6554ac68"
 }
