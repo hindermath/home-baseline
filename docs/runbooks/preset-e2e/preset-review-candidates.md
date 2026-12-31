@@ -52,6 +52,7 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-16 | Hoch | **Cross-Platform, Model Routing und Security Scan · Umgebung und Gültigkeit.** Vergleiche vor dem Wiedereinstieg Profil, installierte Versionen, Modellzugriff je Rolle, Dienste, Laufzeitpfade und verfügbare Offline-Pakete im tatsächlichen Arbeitsordner. Prüfe geänderte Werkzeuge und abgelaufene Quittungen auch nach Wartezeit. Erneuere betroffene unabhängige Bestätigungen vor Verwendung. |
 | B2-17 | Hoch | **Autonomous Run · Wiederholung ab dem ersten unbelegten Schritt.** Prüfe die Pfade ohne Schreibzugriff. Protokolliere vor dem ersten Werkzeugaufruf die Absicht mit eindeutiger Versuchs- und Aufrufkennung, danach die Wirkung. Teste doppelten Aufruf, fehlenden Vorabeintrag und Exitcode 0 mit blockiertem Ergebnis. Unbekannte Nebenwirkungen zuerst klären. |
 | B2-18 | Mittel | **Project Statistics · Wiederaufnahme ohne Doppelzählung.** Vergleiche die saubere Ausgangsbasis mit dem unveränderten Arbeitsstand. Weise unversionierte Dateien separat aus. Zähle wiederverwendete Phasen, neue Versuche, Gegenproben und manuelle Eingriffe getrennt. Prüfe, dass eine erneute Messung weder Arbeitsänderungen überschreibt noch eine zweite Übergabe zählt. |
+| B2-19 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance · Plattformübergreifende Statusberichte.** Übernimm das B2-Berichtsformat in beide Statusbefehle. Vergleiche die Berichte für denselben Teststand unter macOS, Windows und Linux/Ubuntu ohne persönliche Agentenvorgaben. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -73,6 +74,26 @@ von 001 noch auf den alten Stand. Bei C# betraf das die geprüften Änderungen
   getrennten lokalen Koordinatoren aus B2 mit einem einzelnen unveränderten
   Koordinator. Prüfe jeweils die automatische Nachbesetzung und die Einhaltung
   des gemeinsamen Parallelitätslimits.
+
+#### B2-19 · Statusberichte für serielle und parallele Läufe
+
+- `speckit.autonomous-status` zeigt je Feature eine Zeile in Reihenfolge.
+  `speckit.parallel-autonomous-status` zeigt je Serie, Projekt oder Sprache
+  eine Zeile und je Feature eine Spalte. Ergänze belegte und maximale Plätze,
+  Warteschlange und Nachrückreihenfolge.
+- Beginne mit Kurzfazit, Datum, Uhrzeit und Zeitzone. Zeige je Feature Phase,
+  erledigte und gesamte Aufgaben sowie den Status mit Textlegende. Trenne
+  Aufgabenabschluss, Vorprüfung, bestätigte Übergabe und persönliche Abnahme.
+- Nenne je Blocker Ursache, Korrektur, Gegenprobe und offene Bestätigung.
+  Zeige aktuelle und nächste Arbeit. Unterscheide Stoppwunsch, tatsächlichen
+  Halt und Wiederaufnahme.
+- Vergleiche bestätigte Features, Gesamtzahl, Prozent und Anzahl je Status
+  mit dem letzten Bericht. Zähle jedes Feature einmal. Verlinke Nachweise
+  und kennzeichne fehlende, veraltete oder widersprüchliche Daten.
+- Prüfe beide Befehle rein lesend mit einem Wiederholungsversuch und einer
+  vollständigen Aufgabenliste ohne Übergabebestätigung. Die Zahl bestätigter
+  Features darf in beiden Fällen nicht steigen. Vergleiche Status und Zahlen
+  über alle Plattformen hinweg. Weise fehlende native Prüfungen separat aus.
 
 ### Stopp und Wiederaufnahme erneut erproben
 
@@ -166,6 +187,7 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-16 | High | **Cross-Platform, Model Routing and Security Scan · Environment and validity.** Before resuming, compare profiles, installed versions, role access, services, runtime paths and offline packages in the actual working directory. Recheck tool changes and receipt expiry after waiting. Renew affected independent confirmations before use. |
 | B2-17 | High | **Autonomous Run · Retry from the first unverified step.** Resolve paths without writes. Before the first tool call record intent with unique attempt and invocation IDs, then record effects. Test duplicate calls, missing prior entries and exit code 0 with a blocked result. Reconcile unknown effects first. |
 | B2-18 | Medium | **Project Statistics · Avoid double counting.** Compare the clean baseline with the preserved working state. Report untracked files separately. Count reused phases, retries, replays and manual interventions separately. Verify that measuring again preserves edits and counts each handoff once. |
+| B2-19 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance · Cross-platform status reports.** Adopt the B2 reporting format in both status commands. Compare reports for the same test state on macOS, Windows and Linux/Ubuntu without personal agent instructions. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -186,6 +208,26 @@ step 001 issued a new handoff. This affected the verified change set in C#
   waiting, start and confirmed handoff per series. Compare the separate local
   coordinators used in B2 with a single unmodified coordinator. Check automatic
   backfill and enforcement of the shared concurrency limit in both cases.
+
+#### B2-19 · Status reports for serial and parallel runs
+
+- `speckit.autonomous-status` shows one row per feature in sequence.
+  `speckit.parallel-autonomous-status` shows one row per series, project or
+  language and one column per feature. Include occupied and maximum slots,
+  the queue and the order in which work will start.
+- Start with a summary, date, time and time zone. Show each feature’s phase,
+  completed and total tasks, and status with a text legend. Distinguish task
+  completion, preflight, confirmed handoff and personal acceptance.
+- For each blocker, state the cause, fix, recheck and pending confirmation.
+  Show current and next work. Distinguish a stop request, an actual pause
+  and a resume.
+- Compare confirmed features, total, percentage and counts by status with
+  the previous report. Count each feature once. Link evidence and flag
+  missing, stale or conflicting data.
+- Test both commands read-only with a retry and a completed task list
+  without a confirmed handoff. Neither case should raise the confirmed
+  feature count. Compare statuses and counts across platforms. Report
+  missing native checks separately.
 
 ### Repeating the stop and resume exercise
 

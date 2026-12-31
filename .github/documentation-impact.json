@@ -6,7 +6,7 @@
       "changeId": "CHG001",
       "scope": "B2 SwiftTUI guidance and future preset review candidates",
       "decision": "UpdateRequired",
-      "rationale": "The preferred Swift framework and evidence requirements for B2 feature 004 changed. Eighteen proposals including repeatable stop and resume checks guide the joint review after personal B2 acceptance and before cleanup.",
+      "rationale": "The preferred Swift framework and evidence requirements for B2 feature 004 changed. Nineteen proposals including repeatable stop and resume checks and cross-platform status reports guide the joint review after personal B2 acceptance and before cleanup.",
       "documents": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -41,7 +41,7 @@
       "criticality": "Normal",
       "reevaluationTrigger": "SwiftTUI version, supported platforms or B2 acceptance criteria change.",
       "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report. Check the review list against acceptance, report and handbook guidance.",
-      "finalReview": "Reviewed all six paths. The learner checklist still covers key hints. Eight source questions and B2 observations inform eighteen proposals for joint review after personal B2 acceptance and before cleanup. Implementation and cleanup remain separate decisions.",
+      "finalReview": "Reviewed all six paths. The learner checklist still covers key hints. Eight source questions and B2 observations inform nineteen proposals for joint review after personal B2 acceptance and before cleanup. Implementation and cleanup remain separate decisions. Verified both status command names in the installed manifests. No runtime changes.",
       "affectedDocuments": [
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
@@ -65,7 +65,7 @@
       "validationResults": [
         "PASS git diff --check",
         "PASS local document links and both safe resume anchors",
-        "PASS eight review questions and matching B2-01 through B2-18 IDs and priorities in German and English including five stop and resume steps"
+        "PASS eight review questions and matching B2-01 through B2-19 IDs and priorities in German and English including five stop and resume steps"
       ],
       "exampleVerification": "Checked harness and reader names against the tagged 0.27.0 sources. Execution belongs to B2.",
       "languageParity": "Matched German and English checks, reader modes, scope limits and candidate rows."
@@ -79,5 +79,5 @@
     "docs/runbooks/preset-e2e/run-report-template.md",
     "docs/runbooks/preset-e2e/tui-frameworks.md"
   ],
-  "changeSetSha256": "ba62f8a5867f7cc2a6f384053580586d754720d09da170977c953a0189c4525f"
+  "changeSetSha256": "0db9480adfca00924f0eafb3baf5f50c427bfd047731614abe01c919ea163a4a"
 }
