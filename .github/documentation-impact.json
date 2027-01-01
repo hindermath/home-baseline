@@ -1,201 +1,95 @@
 {
   "schemaVersion": "1.2",
-  "feature": "b2-swifttui-e2e",
+  "feature": "eight-active-private-learning-templates",
+  "changedPaths": [
+    "docs/architecture/absdd-repository-template-ecosystem.md",
+    "docs/architecture/absdd-template-lab.md",
+    "docs/examples/repository-templates/README.md",
+    "docs/examples/repository-templates/qualification-1.1.md",
+    "docs/examples/repository-templates/qualification-stage2.md",
+    "docs/project-statistics.md"
+  ],
+  "changeSetSha256": "c2f4ec691197c8c84b7cb04ea1789f934f5dad5e87fdfb83d9e87c62ac89fa15",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "B2 SwiftTUI guidance, accessible status reporting and preset review candidates",
+      "scope": "Record activation of the eight private GitHub learning templates and refresh the generated statistics block.",
       "decision": "UpdateRequired",
-      "rationale": "The Swift guidance and the bilingual status template now include specific checks for learners. Review the 39 proposals, including final handoffs, terminal capture, runtime findings, offline cache selection and executable inventories, after personal B2 acceptance and before cleanup.",
+      "rationale": "The earlier pilot and qualification notes predate approval of the two groups. Readers need the active versions and the boundary of the private instructor library.",
       "documents": [
-        "docs/runbooks/preset-e2e/README.md",
-        "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
-        "docs/runbooks/preset-e2e/maintainer-order-template.md",
-        "docs/runbooks/preset-e2e/preset-review-candidates.md",
-        "docs/runbooks/preset-e2e/run-report-template.md",
-        "docs/runbooks/preset-e2e/tui-frameworks.md"
+        "docs/architecture/absdd-repository-template-ecosystem.md",
+        "docs/architecture/absdd-template-lab.md",
+        "docs/examples/repository-templates/README.md",
+        "docs/examples/repository-templates/qualification-1.1.md",
+        "docs/examples/repository-templates/qualification-stage2.md",
+        "docs/project-statistics.md"
       ],
-      "owner": "E2E maintainer",
-      "audiences": [
-        "Maintainers",
-        "Reviewers"
-      ],
-      "readerPaths": [
-        "docs/runbooks/preset-e2e/README.md",
-        "docs/runbooks/preset-e2e/maintainer-order-template.md",
-        "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
-        "docs/runbooks/preset-e2e/tui-frameworks.md",
-        "docs/runbooks/preset-e2e/run-report-template.md",
-        "docs/runbooks/preset-e2e/preset-review-candidates.md"
-      ],
-      "canonicalSource": "docs/runbooks/preset-e2e/tui-frameworks.md",
-      "navigationImpact": "Links from request, intake and report to the bilingual checks. Runbook links to deferred candidates.",
-      "documentClass": "ActiveSemantic",
-      "languageStrategy": "German first, English second in each document.",
-      "languagePartners": [],
-      "platformAndExampleProof": "macOS documentation and source review against SwiftTUI 0.27.0. No runtime, assistive technology or platform results claimed.",
-      "distributionClass": "sourceOnly",
-      "homeSyncRequired": false,
-      "evidence": "docs/runbooks/preset-e2e/tui-frameworks.md",
-      "risk": "N/A",
-      "criticality": "Normal",
-      "reevaluationTrigger": "SwiftTUI, B2 acceptance criteria or report format changes.",
-      "planningReview": "Trace TUI-01 from the request and intake to framework choice, accessibility checks and report. Check the review list against acceptance, report and handbook guidance. Trace B2-19 and B2-21 to the bilingual reporting template and learner guidance. Compare B2-22 with B2-07, B2-16 and the B2-19 reporting guidance. Compare restart records with B2-07 and B2-12 through B2-22 and the safe resume guide. Compare the Rust offline check with B2-04, B2-09 and B2-16. Compare C# and Swift link failures with B2-10 and B2-15. Compare PS-01 execution evidence with B2-25 and queue recovery with B2-12 and B2-23. Compare Swift 003 finding I1 with B2-04 and B2-08 and the Rust 005 link review with B2-10, B2-15 and B2-27. Compare Swift 003 and 004 task counts with B2-19 and the serial and parallel reporting template. Link the detailed view in B2-19 to the Swift 004 timeline in B2-33. Compare B2-34 with the attempt table, pause records, queue states and handoff counts in B2-19, B2-23 and B2-33. Compare technical closeout, package checks and corrected B2 timing with B2-03, B2-04, B2-06, B2-22, B2-25, B2-31 and B2-34. Compare B2-36 with the Swift 005 terminal checks and the macOS termios header. Compare renewal after closeout with B2-25, B2-26 and B2-31. Check the report template and both runbook entry points. Compare the SwiftTUI 0.27.0 manifest and both native build workflows with the intake, framework guide, PS-01 and report.",
-      "finalReview": "Reviewed all six paths, bilingual text, linked status sections and equivalent chart values. B2-21 tests multiple retries and pauses without assuming a first attempt. B2-22 adds advance planning for overlapping deadlines to the review list. B2-23 through B2-25 distinguish queued work from starts, test reopening tasks and check receipt use. Separate file recovery from restart tests. B2-26 separates package availability across the series from target-specific build and test results. B2-27 distinguishes checkout links from package links. B2-28 separates circular evidence from ordinary navigation. B2-29 covers effective options and conflicting evidence. B2-30 covers bounded reads, stop requests and duplicate starts. B2-31 compares tested, packaged and launched files. B2-32 records the Rust 005 link recheck separately from log matches. B2-33 distinguishes provisional task counts from confirmed handoffs in Swift 003 and 004. No runtime or acceptance changes. Both languages distinguish completed tasks from pending validation and handoff. B2-34 proposes ten measures across three presets. It separates elapsed time, slot use, model estimates and unknown values. Extended existing cases for assistive tools, substitutes, debugger practice, expiry after handoff, package permissions and timing. B2-35 to B2-37 add distinct checks for final status, capture fidelity and findings in bundled runtimes. No receipts, products or acceptance decisions changed here. Both languages identify PENDIN as a terminal flag, explain the stty display and describe a repeatable comparison. The cause remains open. B2-22 separates historical completion and personal acceptance from technical reuse. B2-38 checks the effective offline cache. B2-39 ties supplementary inventory to exact binaries and states the limits of build evidence. Checked target-specific build settings in both languages against SwiftTUI 72e35cd327eaf4a17ca301a82f07cdb1e55dd1c5. Framework workflows and calculator runs are separate evidence.",
       "affectedDocuments": [
-        "docs/runbooks/preset-e2e/README.md",
-        "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
-        "docs/runbooks/preset-e2e/maintainer-order-template.md",
-        "docs/runbooks/preset-e2e/preset-review-candidates.md",
-        "docs/runbooks/preset-e2e/run-report-template.md",
-        "docs/runbooks/preset-e2e/tui-frameworks.md"
+        "docs/architecture/absdd-repository-template-ecosystem.md",
+        "docs/architecture/absdd-template-lab.md",
+        "docs/examples/repository-templates/README.md",
+        "docs/examples/repository-templates/qualification-1.1.md",
+        "docs/examples/repository-templates/qualification-stage2.md",
+        "docs/project-statistics.md"
       ],
       "reviewedDocuments": [
-        "docs/runbooks/preset-e2e/README.md",
-        "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
-        "docs/runbooks/preset-e2e/maintainer-order-template.md",
-        "docs/runbooks/preset-e2e/preset-review-candidates.md",
-        "docs/runbooks/preset-e2e/run-report-template.md",
-        "docs/runbooks/preset-e2e/tui-frameworks.md",
-        "docs/runbooks/preset-e2e/learner-review-template.md",
-        "docs/runbooks/preset-e2e/calculator-contract.md",
-        "docs/runbooks/preset-e2e/acceptance.md",
-        "docs/programming-handbooks.md",
-        "docs/runbooks/preset-e2e/shell-examples.md"
+        "docs/architecture/absdd-repository-template-ecosystem.md",
+        "docs/architecture/absdd-template-lab.md",
+        "docs/examples/repository-templates/README.md",
+        "docs/examples/repository-templates/acceptance.md",
+        "docs/examples/repository-templates/powershell.md",
+        "docs/examples/repository-templates/qualification-1.1.md",
+        "docs/examples/repository-templates/qualification-stage2.md",
+        "docs/project-statistics.md"
       ],
+      "owner": "Level 0 maintainer",
+      "audiences": [
+        "Apprentices",
+        "Trainers and training supervisors",
+        "Maintainers"
+      ],
+      "readerPaths": [
+        "Template overview -> version guide -> exercise 01 in a private copy",
+        "Architecture or early lab -> activation overview -> version-specific evidence"
+      ],
+      "canonicalSource": "docs/examples/repository-templates/README.md",
+      "navigationImpact": "Both qualification guides, the model and the historical lab link to the current bilingual overview.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German first, then English in the same documents.",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS ARM64, 2026-12-28. Checked GitHub privacy, template mode and main:template.json for each starter. Matched learning IDs to InstructorLab paths by project and version.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/examples/repository-templates/README.md",
+      "criticality": "Usage",
+      "risk": "Confusing historical pilot restrictions with the current template status or giving learners access to instructor materials.",
+      "reevaluationTrigger": "A template version, visibility, activation, task ID or instructor library mapping changes.",
+      "planningReview": "Follow the architecture and lab links to the starter README, both version guides, historical acceptance and PowerShell examples. Keep historical evidence scoped to its original tests. Reconcile documentation with main after the preceding PR and check the renderer preview.",
+      "finalReview": "Reviewed the five bilingual pages and the rendered statistics delta. Historical acceptance, commands, generator inputs, project code and runtime distribution remain unchanged. Verified the PR-only paths against 3e5eacf1478c and refreshed project statistics from the combined history. The eight current diagram nodes use the same style. Both language alternatives retain the pilot origins.",
+      "languageParity": "Compared both version tables, status links, text alternatives and limits of the original pilot.",
+      "exampleVerification": "The local qualifier reproduced all eight payloads twice. Verified both overview anchors and table headers with Pandoc.",
       "validationResults": [
+        "PASS GitHub metadata and 40 instructor mappings",
+        "PASS python3 -B docs/examples/repository-templates/qualify.py",
+        "PASS bilingual activation links and rendered overview headings",
         "PASS git diff --check",
-        "PASS local document links and both safe resume anchors",
-        "PASS eight review questions and matching B2-01 through B2-39 IDs and priorities in German and English including five stop and resume steps",
-        "PASS two status anchors and 14 sample bars checked against counts and percentages in both languages",
-        "PASS B2-19 and B2-33 detail view in DE/EN. Swift 004 at 19:33, 19:39 and 19:43 CET shows 55/78, 63/78 and 76/78 against 0/78. At 19:46 both show 78/78, with 28/30 confirmed handoffs.",
-        "PASS B2-34 DE/EN example with a shared pause, 15 minutes total, 10 net, 20 of 30 slot minutes, 10 minutes estimated saving and unknown autonomous share.",
-        "PASS bilingual closeout examples, 112 direct plus eight substitute checks, 36 package calls, six scanner findings across three runtime copies, and timing coverage for 88/90 attempts and 338/346 phases.",
-        "PASS B2-36 DE/EN stty -a, -pendin to pendin, four Bash changes and four unchanged PowerShell readings checked against the Swift 005 record.",
-        "PASS SwiftTUI 0.27.0 Package.swift, run-tests-linux.yml and windows-build.yml checked at the pinned revision. Linux sets DISABLE_EXPLICIT_PLATFORMS=1. The Windows workflow does not set it.",
-        "PASS local links and anchors, Bash syntax, PowerShell 7 syntax and Start-Process parameters, field calculator and handbook contract tests on macOS. No native Windows or Linux run."
+        "PASS rendered statistics match the current combined history (Bash --check-only)",
+        "PASS eight template payloads repeated twice and both activation headings verified with Pandoc",
+        "PASS eight active nodes, no pilot label or pilot-only styling, historical origins in both text alternatives."
       ],
-      "exampleVerification": "Checked harness and reader names against the tagged 0.27.0 sources. Execution belongs to B2.",
-      "languageParity": "Matched German and English review IDs, priorities, learner groups, progress examples and checks for repeated interruptions, receipt renewal and use, queues, reopened tasks, recovery limits, offline package checks, link visibility, circular evidence, effective options, state file recovery, outdated copies, existing broken links and provisional task counts. Matched B2-34 responsibilities, timing rules, example and evidence limits. Matched B2-35 to B2-37 and the eight extended review entries (B2-03, B2-04, B2-06, B2-19, B2-22, B2-31, B2-33, B2-34), including evidence limits. Matched B2-36 observation, instructions and uncertainty. Matched B2-22, B2-38 and B2-39 across languages, including deadlines, package counts and counterchecks. Matched SwiftTUI settings, commands, WSL2 classification and native evidence limits.",
-      "changedPaths": [
-        "docs/runbooks/preset-e2e/README.md",
-        "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
-        "docs/runbooks/preset-e2e/maintainer-order-template.md",
-        "docs/runbooks/preset-e2e/preset-review-candidates.md",
-        "docs/runbooks/preset-e2e/run-report-template.md",
-        "docs/runbooks/preset-e2e/tui-frameworks.md"
-      ]
-    },
-    {
-      "changeId": "CHG002",
-      "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
-      "owner": "Repository Maintainer",
-      "decision": "GeneratedUpdate",
-      "rationale": "B2-Dokumentation und Integrationstest ändern die Messwerte. / B2 documentation and integration test affect the totals.",
-      "documents": [
-        "docs/project-statistics.md"
-      ],
-      "affectedDocuments": [
-        "docs/project-statistics.md"
-      ],
-      "reviewedDocuments": [
-        "docs/project-statistics.md",
-        "docs/project-statistics.config.json",
-        "scripts/render-project-statistics.sh",
-        "scripts/render-project-statistics.ps1"
-      ],
-      "audiences": [
-        "Maintainers",
-        "Agents"
-      ],
-      "readerPaths": [
-        "constitution.md -> docs/project-statistics.md"
-      ],
-      "canonicalSource": "docs/project-statistics.config.json",
-      "navigationImpact": "Einstieg unverändert. / Entry point unchanged.",
-      "documentClass": "Generated",
-      "languageStrategy": "Deutsch vor Englisch / German before English",
-      "languagePartners": [],
-      "platformAndExampleProof": "macOS, Bash und PowerShell 7 / macOS, Bash and PowerShell 7",
-      "distributionClass": "sourceOnly",
-      "homeSyncRequired": false,
-      "evidence": "docs/project-statistics.md",
-      "risk": "Veraltete Messwerte / Stale metrics",
-      "criticality": "Normal",
-      "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
-      "planningReview": "Nach dem SwiftTUI-Plattformvergleich Abweichung und Vorschau geprüft. / Checked drift and preview after the SwiftTUI platform comparison.",
-      "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
-      "validationResults": [
-        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
-        "PASS pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -CheckOnly -Json (CURRENT)"
-      ],
-      "exampleVerification": "Keine geänderten Befehle. / No command changes.",
-      "languageParity": "Zweisprachige Textalternative geprüft. / Checked the bilingual text alternative.",
-      "changedPaths": [
-        "docs/project-statistics.md"
-      ],
-      "generatedSource": {
-        "path": "docs/project-statistics.config.json",
-        "renderer": "bash scripts/render-project-statistics.sh --repo .",
-        "outputs": {
-          "docs/project-statistics.md": "e26774680276710088bb859137bffe427a89b50e317e9df1a115ed0ad353835f"
+      "exampleChecks": [
+        {
+          "document": "docs/examples/repository-templates/README.md",
+          "contains": [
+            "1.1.0 | StackLab, SheetLab, InventoryLab, TerminalLab",
+            "1.0.0 | CommandLab, PresetLab, SandboxLab, HandoffLab",
+            "40 Aufgaben",
+            "40 exercises"
+          ],
+          "workingDirectory": "docs/examples/repository-templates",
+          "file": "qualification-stage2.md"
         }
-      }
-    },
-    {
-      "changeId": "CHG003",
-      "scope": "Test bundle transport in isolation and independently verify the canonical sandbox contract.",
-      "decision": "NoUpdateRequired",
-      "rationale": "Separate tests cover synthetic transport and the unmodified manifest at the documented approval boundary. No runtime policy, command or owner decision changes.",
-      "documents": [],
-      "owner": "Level 0 maintainers",
-      "audiences": [
-        "Maintainers",
-        "Reviewers"
-      ],
-      "readerPaths": [
-        "docs/maintenance/container-delegation-2026-09-20.md -> scripts/config/maintenance-execution-contexts.json"
-      ],
-      "canonicalSource": "scripts/lib/maintenance_execution_context.py",
-      "navigationImpact": "No change to the delegation guide or user commands.",
-      "documentClass": "ActiveSemantic",
-      "languageStrategy": "Existing German and English instructions remain accurate.",
-      "languagePartners": [],
-      "platformAndExampleProof": "macOS unittest run with simulated transport. Native CI results are separate.",
-      "distributionClass": "sourceOnly",
-      "homeSyncRequired": false,
-      "evidence": "scripts/tests/test_maintenance_execution_context.py",
-      "risk": "A live expiry could mask transport regressions. Real approval remains mandatory.",
-      "criticality": "Normal",
-      "reevaluationTrigger": "Changes to transport, protected roots or approval validation.",
-      "planningReview": "Checked the delegation guide, owner record, production contract, target registry and CI checkout history.",
-      "finalReview": "Compared all 21 routes, the pinned Git package and the recorded approval. The next UTC day is rejected. Existing operating instructions remain accurate.",
-      "validationResults": [
-        "PASS canonical contract, pinned package, 21 routes and expiry boundary on macOS",
-        "PASS in-memory drift probes for container, source, sourceRevision and mount destination",
-        "PASS three maintenance test modules on macOS (56 passed, 12 skipped)"
-      ],
-      "exampleVerification": "No user commands changed.",
-      "languageParity": "No new user-facing text in this test.",
-      "reviewedDocuments": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-22.md"
-      ],
-      "affectedDocuments": [],
-      "changedPaths": [
-        "scripts/tests/test_maintenance_execution_context.py"
       ]
     }
-  ],
-  "changedPaths": [
-    "docs/project-statistics.md",
-    "docs/runbooks/preset-e2e/README.md",
-    "docs/runbooks/preset-e2e/intakes/cli-04-tui.md",
-    "docs/runbooks/preset-e2e/maintainer-order-template.md",
-    "docs/runbooks/preset-e2e/preset-review-candidates.md",
-    "docs/runbooks/preset-e2e/run-report-template.md",
-    "docs/runbooks/preset-e2e/tui-frameworks.md",
-    "scripts/tests/test_maintenance_execution_context.py"
-  ],
-  "changeSetSha256": "7650f336e34be63ac8f105db84e9c01c6ba24e9786bda71823723710005068eb"
+  ]
 }

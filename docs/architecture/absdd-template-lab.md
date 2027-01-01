@@ -12,6 +12,8 @@
 
 ## Deutsch
 
+Dieser Vorversuch betrifft die Referenzprojekte TinyPl0 und TinyCalc. Die offenen Punkte unten beziehen sich auf den damaligen Versuch. Die [acht aktiven GitHub-Vorlagen](../examples/repository-templates/README.md#aktive-github-vorlagen) liegen in eigenen privaten Repositories.
+
 Eine Vorlage liefert Startdateien für ein neues Projekt. Wir prüfen, ob ein einzelner Baustein nach der Umbenennung noch funktioniert. Ein Commit ist ein gespeicherter Projektstand. Die Prüfsumme SHA-256 macht Änderungen an den Startdateien erkennbar.
 
 Am 17.12.2026 hat Codex beide vollständigen Dateibäume aus getrennten, flachen Git-Klonen geprüft (git fsck, sauberer Arbeitsstand). Die laufende Entwicklung blieb außen vor. Beide nutzen SDK 11.0.101. Auf GitHub war das Vorlagenmerkmal jeweils aus. Offen waren die Release-Vorschläge TinyPl0 #151 und TinyCalc #149.
@@ -44,6 +46,8 @@ Am 17.12.2026 hat Codex beide vollständigen Dateibäume aus getrennten, flachen
 Das Labor nutzt nur die .NET-Standardbibliothek. Die feste Dateiliste und die Abbruchtests prüfen sichere Übernahme und Eingaben nach NIST SSDF und CWE Top 25. Die GSDB-Prüfung zur sicheren Entwicklung betrifft nur Home Baseline. Es gibt keinen Webdienst, keine Auslieferung, keine KI-Laufzeit und keinen Cloud-Betrieb. Deshalb entfallen hier Webtests (ASVS), Stücklisten (SBOM, AI-SBOM), Schwachstellenbewertungen für Lieferungen (VEX) und Cloud-Prüfungen (BSI C3A/C5). Das ist keine Aussage über die Sicherheit des Container-Images. Überschriften, Tabellenköpfe und Textalternativen unterstützen WCAG 2.2 AA. Ein praktischer Screenreader-Test steht aus.
 
 ## English
+
+This early experiment covers the reference projects TinyPl0 and TinyCalc. The open items below refer to that experiment. The [eight active GitHub templates](../examples/repository-templates/README.md#active-github-templates) have their own private repositories.
 
 A template supplies starting files for a new project. We test whether one component still works after renaming it. A commit records a project version. A SHA-256 checksum reveals changes to the starting files.
 
