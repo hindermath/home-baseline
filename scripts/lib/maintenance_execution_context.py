@@ -349,6 +349,20 @@ def filter_registry(router, registry):
                                          if not router.mapping(router.home / entry["path"])]}
 
 
+def verify_preset_inputs(source: pathlib.Path, bindings: dict) -> None:
+    """Require the approved worker to use the same profile inputs as Level 0."""
+    current = source_bindings(source)
+    catalog = "scripts/config/spec-kit-preset-profiles.json"
+    matrices = {path for path in current if path.startswith("scripts/config/spec-kit-")
+                and path.endswith("-presets.json")}
+    if not matrices or catalog not in current or any(
+        bindings.get(path) != current[path] for path in matrices | {catalog}
+    ):
+        raise ExecutionContextError(
+            "PresetMatrixDrift: delegated preset checks and repair require a matching approved package"
+        )
+
+
 def run_phase(args):
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     router = ExecutionContexts(args.contract, args.home_dir, manifest["targets"])
@@ -380,6 +394,8 @@ def run_phase(args):
     bindings = router.package_bindings(args.source)
     if source_binding_sha256(bindings) != evidence["sourceSha256"]:
         raise ExecutionContextError("Source package changed after phase preflight")
+    if args.phase == "preset-profiles":
+        verify_preset_inputs(args.source, bindings)
     router.inspect()
     payload = {"source": router.data["source"], "mode": mode, "phase": args.phase,
                "entries": entries, "bindings": bindings, "runId": report["runId"],

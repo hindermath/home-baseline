@@ -94,7 +94,7 @@ class ExecutionContextTests(unittest.TestCase):
             "SecureServiceHarvesterProjects": "/secure-service-harvester-projects",
         }
         # Use the documented last day, never a renewed or re-signed test manifest.
-        last_day = datetime.date(2026, 12, 31)
+        last_day = datetime.date(2027, 1, 31)
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory).resolve()
             with patch.object(context, "datetime", wraps=datetime) as clock:
@@ -118,9 +118,11 @@ class ExecutionContextTests(unittest.TestCase):
                     routed += 1
             self.assertEqual(routed, 21)
 
-        approval = source / "docs/maintenance/secure-trader-owner-approval-2026-12-22.md"
+        approval = source / "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+        self.assertEqual(data["approvalPath"], "home-baseline-source/" + approval.relative_to(source).as_posix())
         decision = approval.read_text(encoding="utf-8")
         self.assertEqual(context.hashlib.sha256(decision.encode("utf-8")).hexdigest(), data["approvalSha256"])
+        self.assertIn(data["approvedImage"], decision)
         self.assertIn(data["sourceRevision"], decision)
         self.assertIn(data["approvedSourceSha256"], decision)
         self.assertEqual(context.source_binding_sha256(router.package_bindings(source)),
@@ -717,6 +719,33 @@ class ExecutionContextTests(unittest.TestCase):
             registry=registry, report=report, phase="registry", mode=mode, repair_drift=False, cleanup_profile="none",
             confirm_deep_cleanup=False, output=root / "host-registry.json")
         return args, evidence
+
+    @central_only
+    def test_delegation_rejects_stale_profile_inputs_before_worker_launch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args, evidence = self.phase_fixture(Path(directory).resolve())
+            args.phase = "preset-profiles"
+            current = context.source_bindings(args.source)
+            context.verify_preset_inputs(args.source, current)
+            for path in ("scripts/config/spec-kit-preset-profiles.json",
+                         "scripts/config/spec-kit-constitution-governance-presets.json"):
+                self.assertIn(path, current)
+                stale = {**current, path: "0" * 64}
+                evidence["sourceSha256"] = context.source_binding_sha256(stale)
+                args.report.write_text(json.dumps({"runId": "fixture", "executionContexts": [evidence],
+                                                  "mutationBarrier": {"domainMutationAllowed": True}}))
+                before = args.registry.read_bytes(), args.report.read_bytes()
+                for mode, repair in (("check-only", False), ("dry-run", False), ("update", True)):
+                    args.mode, args.repair_drift = mode, repair
+                    with self.subTest(path=path, mode=mode), \
+                            patch.object(context.ExecutionContexts, "preflight", return_value=evidence), \
+                            patch.object(context.ExecutionContexts, "package_bindings", return_value=stale), \
+                            patch.object(context.ExecutionContexts, "inspect", return_value={}), \
+                            patch.object(context.subprocess, "run") as worker_run, \
+                            self.assertRaisesRegex(context.ExecutionContextError, "PresetMatrixDrift"):
+                        context.run_phase(args)
+                    worker_run.assert_not_called()
+                    self.assertEqual(before, (args.registry.read_bytes(), args.report.read_bytes()))
 
     @central_only
     def test_registry_return_is_translated_and_host_entries_are_preserved(self):

@@ -1,12 +1,12 @@
 {
-  "approvalBindingSha256": "96e3fc00fbe9c2723d6442b4ddc1d5602adaa6d5c4d8ad1cfd20283e8a0912e8",
-  "approvalPath": "home-baseline-source/docs/maintenance/secure-trader-owner-approval-2026-12-22.md",
-  "approvalSha256": "33f88f9eb398cfe8228563bf57d442a572955f5b0f971f88cff5f5a1fad0ee13",
+  "approvalBindingSha256": "b8a03b90c86eb12450eb805d3413e0d1169943013216cca4979a38a91e929091",
+  "approvalPath": "home-baseline-source/docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
+  "approvalSha256": "09dad75c992967770e694c77b2196b89c1b2293878f1fa4ffc63301b4ed5cd16",
   "approvalTrustState": "OwnerApproved",
-  "approvedImage": "sha256:624c3bfb420586fd363b9674bd7e1419e495742a0cae2bb9d46ac4b4d58be230",
+  "approvedImage": "sha256:5668724ec04731816a29434f81d18a1394933674cf29e4e5b70f61cd2cca2572",
   "approvedSourceSha256": "b48a9815d997002c113b49da8b9f7c82c8dbb10edfb2e4a7899ca665c34d51a3",
   "container": "absdd-image-sandbox_ade_1",
-  "expiresOn": "2026-12-31",
+  "expiresOn": "2027-01-31",
   "mounts": [
     {
       "container": "/secure-case-tracker-projects",

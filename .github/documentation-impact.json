@@ -1,181 +1,235 @@
 {
+  "changedPaths": [
+    "docs/maintenance/container-delegation-2026-09-20.md",
+    "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
+    "docs/man/maintain-agentic-workspace.1.md",
+    "docs/project-statistics.md",
+    "scripts/config/agentic-workspace-fleet.json",
+    "scripts/config/ci-budget-profiles.json",
+    "scripts/config/maintenance-execution-contexts.json",
+    "scripts/lib/maintenance_execution_context.py",
+    "scripts/tests/stage-b-rollout/fixtures/preflight/valid/fleet-set.json",
+    "scripts/tests/test_maintenance_contracts.py",
+    "scripts/tests/test_maintenance_execution_context.py"
+  ],
+  "changeSetSha256": "bc7bc76e31629ae2521a8a9f99b056ebe53db119a7a47674a7fc77e845fc707c",
   "schemaVersion": "1.2",
-  "feature": "preset-learner-documentation",
+  "feature": "Fleet inventory and maintenance approval",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Align cross-platform learner rules, templates and entry paths to seven projects",
+      "scope": "16 Preset-Quellen im Flotten- und CI-Inventar / 16 preset sources in fleet and CI inventories",
+      "owner": "Repository Maintainer",
       "decision": "UpdateRequired",
-      "rationale": "Learners need the same starting conditions, instructions and limits across languages and projects.",
       "documents": [
-        ".github/agents/copilot-instructions.md",
-        ".github/copilot-instructions.md",
-        "AGENTS.md",
-        "CLAUDE.md",
-        "GEMINI.md",
-        "README.en.md",
-        "README.md",
-        "docs/README.en.md",
-        "docs/README.md",
-        "docs/documentation-governance.md",
-        "docs/getting-started.en.md",
-        "docs/getting-started.md",
-        "docs/project-statistics.md",
-        "scripts/templates/AGENTS.md.tmpl",
-        "scripts/templates/CLAUDE.md.tmpl",
-        "scripts/templates/GEMINI.md.tmpl",
-        "scripts/templates/copilot-instructions.tmpl",
-        "scripts/templates/project-readme-template.md"
+        "docs/man/maintain-agentic-workspace.1.md"
       ],
-      "owner": "Maintainer",
-      "audiences": [
-        "Apprentices",
-        "Trainers",
-        "Contributors"
-      ],
-      "readerPaths": [
-        "AGENTS.md -> docs/documentation-governance.md",
-        "README.md -> docs/getting-started.md",
-        "README.en.md -> docs/getting-started.en.md"
-      ],
-      "canonicalSource": "docs/documentation-governance.md",
-      "navigationImpact": "Entry links from source README and documentation portal to the project chooser in both languages.",
-      "documentClass": "ActiveSemantic",
-      "languageStrategy": "German first, English in linked partner files and bilingual shared guidance.",
-      "languagePartners": [
-        "README.en.md",
-        "docs/README.en.md",
-        "docs/getting-started.en.md"
-      ],
-      "platformAndExampleProof": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Native Windows and Linux execution and assistive technology acceptance remain unverified locally. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
-      "distributionClass": "homeRuntime",
-      "homeSyncRequired": true,
-      "evidence": "docs/documentation-governance.md",
-      "risk": "Outdated instructions can cause users to work in the wrong project or apply the wrong version.",
-      "criticality": "Usage",
-      "reevaluationTrigger": "A command, version, learner requirement or supported platform changes.",
-      "planningReview": "Compare the audience, learning goals and accessibility rules with the templates and agent instructions. Reconcile documentation with main after the preceding PR and check the renderer preview.",
-      "finalReview": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS. Refreshed the tracked statistics block from the reviewed source commit and compared it with the renderer preview. Verified the PR-only paths against 8187b60e408a and refreshed project statistics from the combined history. Beide Sprachfassungen ordnen die Verteilung Level 0 und die Übung Level 2 zu. / Both guides assign distribution to Level 0 and the exercise to Level 2.",
       "affectedDocuments": [
-        ".github/agents/copilot-instructions.md",
-        ".github/copilot-instructions.md",
-        "AGENTS.md",
-        "CLAUDE.md",
-        "GEMINI.md",
-        "README.en.md",
-        "README.md",
-        "docs/README.en.md",
-        "docs/README.md",
-        "docs/documentation-governance.md",
-        "docs/getting-started.en.md",
-        "docs/getting-started.md",
-        "docs/project-statistics.md",
-        "scripts/templates/AGENTS.md.tmpl",
-        "scripts/templates/CLAUDE.md.tmpl",
-        "scripts/templates/GEMINI.md.tmpl",
-        "scripts/templates/copilot-instructions.tmpl",
-        "scripts/templates/project-readme-template.md"
+        "docs/man/maintain-agentic-workspace.1.md"
       ],
       "reviewedDocuments": [
-        ".github/agents/copilot-instructions.md",
-        ".github/copilot-instructions.md",
-        "AGENTS.md",
-        "CLAUDE.md",
-        "GEMINI.md",
-        "README.en.md",
+        "docs/man/maintain-agentic-workspace.1.md",
         "README.md",
-        "docs/README.en.md",
-        "docs/README.md",
-        "docs/documentation-governance.md",
-        "docs/getting-started.en.md",
-        "docs/getting-started.md",
-        "docs/project-statistics.md",
-        "scripts/templates/AGENTS.md.tmpl",
-        "scripts/templates/CLAUDE.md.tmpl",
-        "scripts/templates/GEMINI.md.tmpl",
-        "scripts/templates/copilot-instructions.tmpl",
-        "scripts/templates/project-readme-template.md"
+        "README.en.md",
+        "docs/maintenance/README.md",
+        "docs/maintenance/README.en.md",
+        "docs/maintenance/preset-source-lock.json"
       ],
+      "changedPaths": [
+        "docs/man/maintain-agentic-workspace.1.md",
+        "scripts/config/agentic-workspace-fleet.json",
+        "scripts/config/ci-budget-profiles.json",
+        "scripts/tests/stage-b-rollout/fixtures/preflight/valid/fleet-set.json",
+        "scripts/tests/test_maintenance_contracts.py"
+      ],
+      "canonicalSource": "scripts/config/agentic-workspace-fleet.json",
+      "evidence": "docs/man/maintain-agentic-workspace.1.md",
+      "rationale": "Quellenliste und Standardprofil haben unterschiedliche Aufgaben. / The source inventory and default profile serve different purposes.",
+      "criticality": "Usage",
+      "risk": "Fehlende Quellzuordnung / Missing source assignment",
+      "reevaluationTrigger": "Geänderte Quellen oder Profile / Source or profile changes",
       "validationResults": [
-        "PASS macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template.",
-        "PASS Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
-        "PASS rendered statistics match the current combined history (Bash --check-only)",
-        "PASS nine matching learner guidance blocks, both seven-project guides, 22 documentation, bootstrap and size checks",
-        "PASS bilingual review correction checked against the three workspace levels and TinyCalc, documentation architecture and bootstrap tests rerun."
+        "PASS 30 maintenance contracts",
+        "PASS 42 CI budget tests",
+        "PASS 104 Stage B tests",
+        "PASS source repositories, paths and CI assignments match all 16 releases",
+        "PASS host provisioning example matches the fleet entry and both source links use Level 0"
       ],
-      "exampleVerification": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
-      "languageParity": "German and English cover the same audience and steps. Manual accessibility verification remains open.",
+      "documentClass": "ActiveSemantic",
+      "audiences": [
+        "Maintainers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "README.md -> docs/maintenance/README.md -> docs/man/maintain-agentic-workspace.1.md"
+      ],
+      "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
+      "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
+      "languagePartners": [
+        "README.en.md",
+        "docs/maintenance/README.en.md"
+      ],
+      "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "platformAndExampleProof": "macOS ARM64. Native Windows-Prüfung in CI. / macOS ARM64. Native Windows check in CI.",
+      "planningReview": "Quellenliste und Standardprofil haben unterschiedliche Aufgaben. / The source inventory and default profile serve different purposes.",
+      "finalReview": "16 Quellen sind ausgeschlossen. Standardprofil und Zielauswahl bleiben gleich. / All 16 sources remain excluded. Default profile and target selection are unchanged. Die manuelle Einrichtung erhält die Sandbox-Sperre. / Manual provisioning preserves the sandbox barrier.",
+      "exampleVerification": "Lokales Manifest, CI-Zuordnungen und Registry getrennt abgeglichen. / Checked the local manifest, CI assignments and registry independently. Verified the host-only clone command against the path, remote and branch of preset-security-scan and checked both source links.",
       "exampleChecks": [
         {
-          "document": "docs/documentation-governance.md",
-          "contains": [
-            "CEFR B2",
-            "WCAG 2.2 Level AA",
-            "Digitale Vernetzung"
-          ],
+          "document": "docs/man/maintain-agentic-workspace.1.md",
           "workingDirectory": ".",
-          "file": "scripts/templates/AGENTS.md.tmpl"
-        },
-        {
-          "document": "docs/getting-started.md",
+          "file": "docs/maintenance/preset-source-lock.json",
           "contains": [
-            "git rev-parse --show-toplevel",
-            "--dry-run Ausbildung",
-            "-WorkspaceName Ausbildung -WhatIf",
-            "TinyCalc",
-            "TinyPl0",
-            "Show-CommandTui400",
-            "TuiVision",
-            "agent-operations-cockpit",
-            "InventarWorkerService",
-            "absdd-image-sandbox",
-            "Level 0 liefert die gemeinsamen Werkzeuge und legt fest, wie Skripte",
-            "Auf Level 2 löst du eine konkrete Aufgabe."
-          ],
-          "workingDirectory": ".",
-          "file": "scripts/bootstrap-workspace.sh"
-        },
-        {
-          "document": "docs/getting-started.en.md",
-          "contains": [
-            "git rev-parse --show-toplevel",
-            "--dry-run Ausbildung",
-            "-WorkspaceName Ausbildung -WhatIf",
-            "TinyCalc",
-            "TinyPl0",
-            "Show-CommandTui400",
-            "TuiVision",
-            "agent-operations-cockpit",
-            "InventarWorkerService",
-            "absdd-image-sandbox",
-            "Level 0 provides shared tools and sets the rules for distributing scripts.",
-            "At Level 2,"
-          ],
-          "workingDirectory": ".",
-          "file": "scripts/bootstrap-workspace.sh"
+            "--manifest",
+            "-ManifestPath",
+            "HB_CI_PROFILES",
+            "https://github.com/hindermath/home-baseline/blob/main/docs/maintenance/preset-source-lock.json",
+            "WOULD_CLONE",
+            "git clone --branch main --origin origin --"
+          ]
         }
       ]
+    },
+    {
+      "changeId": "CHG002",
+      "scope": "Freigabe für das ARM64-Wartungsimage / ARM64 maintenance image approval",
+      "owner": "Repository Maintainer",
+      "decision": "UpdateRequired",
+      "documents": [
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+      ],
+      "affectedDocuments": [
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+      ],
+      "reviewedDocuments": [
+        "docs/learning-units/Secure-Trader-Sandbox-Preflight.md",
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/maintenance/secure-trader-owner-approval-2026-12-22.md",
+        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+      ],
+      "changedPaths": [
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
+        "scripts/config/maintenance-execution-contexts.json",
+        "scripts/lib/maintenance_execution_context.py",
+        "scripts/tests/test_maintenance_execution_context.py"
+      ],
+      "canonicalSource": "scripts/config/maintenance-execution-contexts.json",
+      "evidence": "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
+      "rationale": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together.",
+      "criticality": "Security",
+      "risk": "Eine veraltete Freigabe sperrt die Wartung. / An outdated approval blocks maintenance.",
+      "reevaluationTrigger": "Neues Gerät, Image, Paket, Mounts oder Ablaufdatum / Device, image, package, mount or expiry change",
+      "validationResults": [
+        "PASS macOS integration. 217 passed, 1 skipped across execution context, maintenance contracts, CI budget and stage B rollout.",
+        "PASS owner approval file digest and contract binding",
+        "PASS 2027-01-31 accepted and 2027-02-01 rejected",
+        "PASS Podman preflight for three mounts and the unchanged 176-file maintenance package (prior preflight, not repeated during merge reconciliation)",
+        "PASS pinned package rejected before delegated preset work. Stale catalog or matrix blocks check, dry run and repair without a worker call.",
+        "PASS workspace owner confirmation limited to the approved ARM64 device, image, package and three mounts through 2027-01-31 UTC. Build revision and SBOM digest checked.",
+        "PASS separate read-only root filesystem probe on 2027-01-01. Same image without network or project mounts. Original stopped. Verified runtime.json digest against the local measurement record."
+      ],
+      "documentClass": "ActiveSemantic",
+      "audiences": [
+        "Maintainers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "scripts/config/maintenance-execution-contexts.json -> docs/maintenance/secure-trader-owner-approval-2026-12-31.md -> docs/maintenance/secure-trader-owner-approval-2026-12-22.md",
+        "docs/man/maintain-agentic-workspace.1.md -> docs/maintenance/container-delegation-2026-09-20.md -> scripts/config/maintenance-execution-contexts.json"
+      ],
+      "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
+      "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
+      "languagePartners": [],
+      "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "platformAndExampleProof": "macOS ARM64. Native Windows-Prüfung in CI. / macOS ARM64. Native Windows check in CI.",
+      "planningReview": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together. Compare the new canonical test on main with the documented approval date and image. Compare the owner record and build provenance with the current guide and check delegation against obsolete matrices.",
+      "finalReview": "Freigabe bis 31. Januar 2027 UTC, drei unveränderte Mounts, separates Zielprofil. / Approval through January 31, 2027 UTC, three unchanged mounts and a separate target profile. The integration test checks the January boundary, owner record path, image and pinned package for 21 routes. Die Bestätigung gilt nur für das gebundene Paket. Veraltete Preset-Eingaben sperren die Phase. / Confirmed the pinned package scope and verified that stale preset inputs block the delegated phase.",
+      "exampleVerification": "Verweise auf Wartungsquelle und geprüfte Zielmatrix verglichen. / Checked the maintenance source and verified target matrix links. Checked the build reference, the UTC expiry boundary and the package mismatch against the pinned source.",
+      "exampleChecks": [
+        {
+          "document": "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
+          "workingDirectory": ".",
+          "file": "scripts/config/maintenance-execution-contexts.json",
+          "contains": [
+            "5668724ec047",
+            "31. Januar 2027",
+            "January 31, 2027",
+            "ce2b87c454a83a75fa698f2ef21527e8ab353dc0",
+            "d27b2f5a746705601652627b42e3d033a3c2076e",
+            "PresetMatrixDrift"
+          ]
+        },
+        {
+          "document": "docs/maintenance/container-delegation-2026-09-20.md",
+          "workingDirectory": ".",
+          "file": "scripts/config/maintenance-execution-contexts.json",
+          "contains": [
+            "expiresOn",
+            "approvalPath",
+            "PresetMatrixDrift"
+          ]
+        }
+      ]
+    },
+    {
+      "changeId": "CHG003",
+      "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
+      "owner": "Repository Maintainer",
+      "decision": "GeneratedUpdate",
+      "documents": [
+        "docs/project-statistics.md"
+      ],
+      "affectedDocuments": [
+        "docs/project-statistics.md"
+      ],
+      "reviewedDocuments": [
+        "docs/project-statistics.md",
+        "docs/project-statistics.config.json"
+      ],
+      "changedPaths": [
+        "docs/project-statistics.md"
+      ],
+      "canonicalSource": "docs/project-statistics.config.json",
+      "evidence": "docs/project-statistics.md",
+      "rationale": "Git-Stand aktualisieren. / Refresh counted Git revision.",
+      "criticality": "Normal",
+      "risk": "Veraltete Messwerte / Stale metrics",
+      "reevaluationTrigger": "Neue gezählte Revision / New counted revision",
+      "validationResults": [
+        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)"
+      ],
+      "documentClass": "Generated",
+      "audiences": [
+        "Maintainers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "constitution.md -> docs/project-statistics.md"
+      ],
+      "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
+      "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
+      "languagePartners": [],
+      "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "platformAndExampleProof": "macOS ARM64, Bash",
+      "planningReview": "Git-Stand aktualisieren. / Refresh counted Git revision. Recompute from the combined history after PR #454.",
+      "finalReview": "Nur generierter Block / Generated block only",
+      "exampleVerification": "Keine Änderung der Befehlssyntax. / No command syntax change.",
+      "generatedSource": {
+        "path": "docs/project-statistics.config.json",
+        "renderer": "bash scripts/render-project-statistics.sh",
+        "outputs": {
+          "docs/project-statistics.md": "e71c6738ac11e78b47907162f3fbe32a7bbe8b63ffaa2582682d4a095af41f96"
+        }
+      }
     }
-  ],
-  "changedPaths": [
-    ".github/agents/copilot-instructions.md",
-    ".github/copilot-instructions.md",
-    "AGENTS.md",
-    "CLAUDE.md",
-    "GEMINI.md",
-    "README.en.md",
-    "README.md",
-    "docs/README.en.md",
-    "docs/README.md",
-    "docs/documentation-governance.md",
-    "docs/getting-started.en.md",
-    "docs/getting-started.md",
-    "docs/project-statistics.md",
-    "scripts/templates/AGENTS.md.tmpl",
-    "scripts/templates/CLAUDE.md.tmpl",
-    "scripts/templates/GEMINI.md.tmpl",
-    "scripts/templates/copilot-instructions.tmpl",
-    "scripts/templates/project-readme-template.md"
-  ],
-  "changeSetSha256": "bb14eb475902fcbb95cb70a27532877717f9618882cb22025bbd4ebe7368743d"
+  ]
 }
