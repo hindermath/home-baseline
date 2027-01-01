@@ -37,6 +37,12 @@ Variablen, Schleifen und Bedingungen gehören zur PowerShell-Sprache.
 - Starte notwendige externe Programme mit `Start-Process`. `-NoNewWindow`
   hält den Dialog im selben Terminal. `-Wait` wartet auf das Ende.
   `-PassThru` liefert das Prozessobjekt. Lies daran `ExitCode` ab.
+- Trenne die Blöcke für PowerShell und Bash auch bei der Fehlerkorrektur.
+  In PowerShell zeigt `Write-Output -InputObject $run.ExitCode` den
+  Zahlenwert des beendeten Prozesses `$run`. `$?` meldet hier nur wahr
+  oder falsch. In Bash zeigt `printf '%s\n' "$?"` den Rückgabecode in
+  einer eigenen Zeile. Frage ihn sofort ab. Ein anderer Befehl ersetzt
+  den Wert. Erkläre die Bedeutung am jeweiligen Programm.
 - Prüfe jeden Befehlsnamen in einer frischen Sitzung mit `Get-Command`.
   Der Befehlstyp muss `Cmdlet` sein. Kopiere danach die Beispiele beider
   Sprachen aus Schnellstart und PDF und vergleiche die Ergebnisse am Paket.
@@ -54,6 +60,12 @@ conditions are part of the PowerShell language.
 - Launch required external programs with `Start-Process`. `-NoNewWindow`
   keeps the dialogue in the same terminal. `-Wait` waits for the program
   to finish. `-PassThru` returns the process object. Read its `ExitCode`.
+- Keep PowerShell and Bash blocks separate even during recovery.
+  In PowerShell, `Write-Output -InputObject $run.ExitCode` shows the
+  numeric code of the finished process `$run`. Here `$?` only indicates
+  true or false. In Bash, `printf '%s\n' "$?"` prints the exit code on
+  a separate line. Read it immediately. Another command replaces the
+  value. Explain its meaning for the specific program.
 - Check every command name in a fresh session with `Get-Command`.
   The command type must be `Cmdlet`. Then copy both language versions
   from the quick start and PDF and compare the results on the package.
@@ -397,12 +409,12 @@ If a font is missing, pause handoff until the issue is fixed.
   title: "Rechner / Calculator",
   caption: "Rechner / Calculator · 005",
 )
-= Schnellstart <de>
-Hier beginnt die deutsche Anleitung.
+= Prüfweg vor dem Start <de>
+Prüfe Rechner, Ordner, Laufzeit und Dateien. Halte bei Abweichungen an.
 #pagebreak()
 #set text(lang: "en")
-= Quick start <en>
-The English guide starts here.
+= Checks before starting <en>
+Check the computer, folder, runtime and files. Stop on any mismatch.
 ```
 
 Die Marken `<de>` und `<en>` setzen die Ziele der Sprachwahl. Die Vorlage

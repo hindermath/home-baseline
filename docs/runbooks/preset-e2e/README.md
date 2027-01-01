@@ -32,6 +32,7 @@ Sie gelten für jede Programmiersprache und jede beauftragte Plattform.
   vor dem Ordnerwechsel und nach jedem Umgebungswechsel. Nenne in privaten
   Anleitungen den geprüften Namen. Zeige bei hilfreichen Abläufen eine
   [Mermaid-Grafik mit Textalternative](../../documentation-style.md#grafiken-und-erstellung).
+- **[Prüfweg vor dem Start](../../programming-handbooks.md#prüfweg-vor-dem-start) (A–D)** · Stelle in jeder Sprache die Prüfungen mit Sollwerten und Abbruch vor den ersten Programmaufruf. Prüfe PDF und QuickStart jeweils für sich, auch über direkte Einstiege.
 - **PS-01 (A–D)**. Zeige PowerShell 7 zuerst. In jedem PowerShell-Beispiel
   sind ausschließlich vollständig ausgeschriebene [Cmdlets](shell-examples.md#ps-01)
   erlaubt. Das gilt für Runbook, Schnellstart, Handbuchquelle, PDF und Bericht.
@@ -425,6 +426,7 @@ They apply to every programming language and each requested platform.
   before changing folders and after switching environments. Include the
   verified name in private guides. When it clarifies a workflow, include a
   [Mermaid diagram with equivalent text](../../documentation-style.md#diagrams-and-publishing).
+- **[Checks before starting](../../programming-handbooks.md#checks-before-starting) (A–D)** · In each language, place checks with expected values and stop conditions before the first program call. Test the PDF and QuickStart separately, including direct entry points.
 - **PS-01 (A–D)**. Show PowerShell 7 first. Use only fully spelled out
   [cmdlets](shell-examples.md#ps-01) in every PowerShell example in the runbook,
   quick start, handbook source, PDF and report. Check both languages against

@@ -18,6 +18,8 @@ Complete this sheet **before later cleanup** in an approved local test project. 
 1. Finde die fünf Lastenhefte für A/B oder die vier für C/D. Erkläre die Reihenfolge und welche Nachweise das Handbuch voraussetzt.
 2. Suche die Rechenlogik und den zugehörigen Unit-Test. Rechne `6 + 2` und `1 / 2` selbst nach.
    - Prüfe vor dem Start den [Rechnernamen](shell-examples.md#host-check). Arbeitest du auf dem Host oder im Container? Vergleiche den vollständigen Paketpfad.
+   - Notiere je Ausgabe und Sprache, wo die Voraussetzungen stehen und wo der erste Start folgt. Kommst du vom Inhaltsverzeichnis und vom Schnellstart zu allen Prüfungen? Halte bei fehlendem Ziel vor dem Start an.
+   - Kopiere jeden Block einzeln in die angegebene Shell. Prüfe auch Dialog, Formular und Rückgabecode. Trenne das Ergebnis, die Fehlermeldung und die Zahl für den Programmstatus. Vergleiche bei Webanfragen zusätzlich den HTTP-Status. Notiere jeweils Fehler und Korrektur.
 3. Führe einen dokumentierten Integrationstest aus. Notiere Shell, Befehl, erwartetes und tatsächliches Ergebnis. Nutze bei Bedarf die [Bash- und PowerShell-7-Beispiele](shell-examples.md).
 4. Vergleiche bei A/B den Befehl, den Dialog und das Formular mit derselben Rechnung. Prüfe in der TUI die Fokusfolge und korrigiere `6 / 0` zu `6 / 2`. Bei C/D prüfe die Korrektur im Browser und über HTTP. Wenn ein Hilfsmittel nicht verfügbar ist, notiere `nicht geprüft` mit Grund.
    - **[HTTP-01 (C/D)](shell-examples.md#service-check)**. Wie erkennst du, ob dein Paket schon läuft? Wann darfst du es einmal starten? Was tust du bei „Adresse belegt“? Welchen Dienst darfst du beenden?
@@ -43,6 +45,8 @@ Complete this sheet **before later cleanup** in an approved local test project. 
 1. Find the five intakes for A/B or the four for C/D. Explain the order and which checks must precede the handbook.
 2. Find the calculator logic and its unit test. Check `6 + 2` and `1 / 2` yourself.
    - Before starting, check the [computer name](shell-examples.md#host-check). Are you on the host or in the container? Compare the full package path.
+   - For each format and language, record where prerequisites appear and where the first launch follows. Can you reach all checks from the contents and the quick start? Stop before launching if the target is missing.
+   - Copy each block separately into the named shell. Include dialogue, form and exit code checks. Distinguish the result, error message and numeric exit code. Also compare HTTP status for web requests. Record the error and correction in each case.
 3. Run one documented integration test. Record the shell, command, expected result and actual result. See the [Bash and PowerShell 7 examples](shell-examples.md#english) if needed.
 4. For A/B compare the command, dialogue and form using the same calculation. Check keyboard focus in the TUI and correct `6 / 0` to `6 / 2`. For C/D check recovery in the browser and over HTTP. If an assistive tool is unavailable, write `not tested` with a reason.
    - **[HTTP-01 (C/D)](shell-examples.md#service-check)**. How do you know your package is already running? When may you start it once? What do you do if the address is in use? Which service may you stop?

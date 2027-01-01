@@ -20,7 +20,9 @@ Sprachfassungen vor der Übergabe.
   Anleitungen den geprüften Namen. Zeige bei hilfreichen Abläufen eine
   [Mermaid-Grafik mit Textalternative](../../../documentation-style.md#grafiken-und-erstellung).
 
-**Start aus dem Abnahmepaket:** Zeige auf der ersten Seite jeder Sprache zuerst PowerShell 7 (`pwsh`), auf macOS und Linux danach Bash als eigene Alternative. Gib den konkreten Ordnerwechsel vom Benutzerordner, die Pfad- und Dateiprüfung, Start, Beispiel mit Sollwert und Beenden an. Rufe Startdateien als Ganzes auf. Trenne Entwicklerbefehle vom Einstieg. Prüfe die aus dem fertigen PDF kopierten Befehle mit dem tatsächlich übergebenen Paket in jeder gezeigten Shell.
+**Prüfweg vor dem Start** · Beginne jede Sprache in PDF, QuickStart und Web mit Voraussetzungen, Prüfschritten, Sollwerten und Abbruch bei Abweichungen. Auch `--help` ist ein Programmstart. Erkläre bei Fehler und Korrektur die Zahl für den Programmstatus getrennt von Ergebnis und Fehlerausgabe.
+
+**Start aus dem Abnahmepaket** · Zeige danach PowerShell 7 (`pwsh`) zuerst, auf macOS und Linux zusätzlich Bash. Beschrifte jeden Kopierblock mit genau einer Shell. Trenne gemeinsame Bedienhinweise und Programmeingaben davon. Gib den konkreten Ordnerwechsel vom Benutzerordner, die Pfad- und Dateiprüfung, Start, Beispiel mit Sollwert und Beenden an. Rufe Startdateien als Ganzes auf. Trenne Entwicklerbefehle vom Einstieg. Prüfe die aus dem fertigen PDF kopierten Befehle mit dem tatsächlich übergebenen Paket in jeder gezeigten Shell.
 
 Verwende für den zeilenweisen Terminaldialog den Namen `calc-dlg` (bei .NET `calc-dlg.dll`). Gleiche Paket, Startdatei, Schnellstart und PDF mit dem gebauten Programm ab. Zeige dieselbe Rechnung in allen drei Programmen. Zeige den einmaligen Aufruf mit Argumenten und den interaktiven Dialog mit Eingabereihenfolge, Wiederholung und Beenden. Erkläre beim Formular `calc-tui` (bei .NET `calc-tui.dll`) Fokuswechsel, Auswahl, Berechnen, Fehlerkorrektur, Zurücksetzen und Beenden. Benenne jeweils Datei, Startordner und Zweck.
 
@@ -109,7 +111,9 @@ before handoff.
   verified name in private guides. When it clarifies a workflow, include a
   [Mermaid diagram with equivalent text](../../../documentation-style.md#diagrams-and-publishing).
 
-**Start from the acceptance package:** On the first page of each language, show PowerShell 7 (`pwsh`) first and a separate Bash alternative on macOS and Linux. Give the exact folder change from the home folder, path and file checks, launch, example with expected output and exit. Run launcher files as a whole. Separate developer commands from startup. Test commands copied from the final PDF against the actual delivery package in every documented shell.
+**Checks before starting** · Begin each language in the PDF, QuickStart and web guide with prerequisites, checks, expected values and when to stop on a mismatch. Even `--help` launches the program. For errors and corrections, explain the numeric exit code separately from the result and diagnostic output.
+
+**Start from the acceptance package** · Next show PowerShell 7 (`pwsh`) first and also Bash on macOS and Linux. Label each copyable block for exactly one shell. Keep shared instructions and program input separate. Give the exact folder change from the home folder, path and file checks, launch, example with expected output and exit. Run launcher files as a whole. Separate developer commands from startup. Test commands copied from the final PDF against the actual delivery package in every documented shell.
 
 For a line-based terminal dialogue use `calc-dlg` (`calc-dlg.dll` in .NET). Check the package, launcher, quick start and PDF against the built program. Use the same calculation to explain all three programs. Show a single invocation with arguments and an interactive dialogue with input order, repeat and exit. For the `calc-tui` form (`calc-tui.dll` in .NET), cover focus changes, selection, calculation, error correction, reset and exit. Give the file name, launch folder and purpose of each.
 

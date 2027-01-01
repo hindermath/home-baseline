@@ -78,6 +78,9 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-42 | Hoch | **Programmierhandbücher · Startwerte in VS Code.** In C# fehlte der Weg zu den drei Argumenten vor F5. Zeige Datei, Ordner, Auswahl und Eingaben einzeln. Prüfe einen gemeinsamen statt drei getrennter Werte als Fehlerfall. Eine geprüfte Konfiguration belegt noch keinen Halt im Editor. |
 | B2-43 | Hoch | **Cross-Platform · Debugger im Terminal.** In C# fehlte der LLDB-Weg. Prüfe Argumente, Halt, Aufrufliste, Fortsetzung, Ergebnis und Rückkehr. Der Halt am nativen .NET-Einstieg auf dem Mac ist unabhängig vom C#-Haltepunkt im Editor. |
 | B2-44 | Hoch | **Level 0 · Aussagekräftige Diagnose.** Die feste Marke `Probe / Check` zeigte keine Werte. Erkläre Zweck und Einfügestelle. Vergleiche Diagnose und Ergebnis mit zwei synthetischen Eingaben und prüfe nach Entfernen und Neubau den Ausgangsstand. |
+| B2-45 | Hoch | **Level 0 · Prüfweg vor dem Start.** In C# folgte der Prüfweg erst nach den Selbsttests. Prüfe je Sprache in PDF, QuickStart und Web den Weg von der Sprachwahl über Voraussetzungen, Sollwerte und Abbruch bis zum ersten Aufruf. Auch `--help` startet das Programm. Verschiebe in einer Testkopie eine Pflichtprüfung hinter den Aufruf. Die Lernprüfung muss dies erkennen. |
+| B2-46 | Hoch | **Level 0 · Ein Befehlsblock je Shell.** Bei Rückgabecode, Dialog und Formular standen PowerShell und Bash zusammen. Kopiere in jeder Ausgabe jeden beschrifteten Block einzeln in die passende Shell. Prüfe auch Folgeseiten. Halte die Eingaben im Programm getrennt. Erkenne als Gegenprobe eine Bash-Zeile im PowerShell-Block. |
+| B2-47 | Hoch | **Level 0 · Rückgabecode erklären.** Ein unkommentierter Zahlenwert nach einem Fehler wirkte wie ein Ergebnis. Vergleiche bei Fehler und Korrektur Ergebnis, Fehlermeldung und Programmstatus getrennt. Prüfe nach [PS-01](shell-examples.md#ps-01) den Zahlenwert des Prozesses und in Bash die unmittelbare Abfrage. Erkenne eine zwischenzeitlich überschriebene Rückgabe. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -605,8 +608,18 @@ Bei den korrigierten B2-Fassungen gelangen auf macOS 24/24 Starts aus
 den QuickStarts (sechs Pakete, zwei Shells, zwei Ausgangsordner).
 `1 divide 2` ergab `0.5`. Bei Java ergänzte der Test die Rechnung nach
 dem Startblock. Die Startzeilen beider Sprachen wurden mit
-dem PDF-Text verglichen. Eigenständige PDF-Läufe und die Gegenprobe
-mit fehlendem Ziel sind damit noch offen.
+dem PDF-Text verglichen. Diese Messung prüfte weder eigenständige
+PDF-Starts noch einen fehlenden Zielordner.
+
+**Nachprüfung für C# zu B2-40 und B2-45 bis B2-47.** Auf macOS gelangen
+16/16 Starts mit Hilfe und `1 divide 2` aus dem Text von PDF und QuickStart
+(Deutsch und Englisch, PowerShell 7 und Bash 5, je zwei Ausgangsordner).
+Beide Ausgaben enthalten die 53 geprüften Dateipfade und SHA-256-Werte.
+In acht isolierten Versuchen mit fehlendem Ziel startete kein Ersatzprogramm.
+Bei `6 divide 0` kam `zero` auf dem Fehlerkanal und Code 2 ohne Ergebnis,
+bei `6 divide 2` das Ergebnis `3` und Code 0. Die Codes gelten für dieses
+Paket. Die fünf anderen Sprachen und die praktische Bedienung im PDF-Betrachter
+bleiben für diese Nachprüfung offen.
 
 ### Stopp und Wiederaufnahme erneut erproben
 
@@ -729,6 +742,9 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-42 | High | **Programming handbooks · VS Code arguments.** C# lacked instructions for setting three arguments before F5. Show the file, folder, selection and separate inputs. Test a single combined argument as a failure case. Checking a configuration does not prove a stop in the editor. |
 | B2-43 | High | **Cross-Platform · Terminal debugger.** C# lacked an LLDB walkthrough. Check arguments, stop, call stack, resume, result and return. A stop at native .NET entry on a Mac is independent of the C# source breakpoint in the editor. |
 | B2-44 | High | **Level 0 · Useful diagnostics.** The fixed `Probe / Check` marker showed no values. Explain purpose and location. Compare diagnostic and result for two synthetic inputs. Verify the starting state after removal and rebuild. |
+| B2-45 | High | **Level 0 · Checks before starting.** In C# the checks followed the self-tests. For each language in the PDF, QuickStart and web guide, follow the path from language selection through prerequisites, expected values and stop conditions to the first call. Even `--help` launches the program. Move a required check after launch in a test copy. The learner review must catch this. |
+| B2-46 | High | **Level 0 · One command block per shell.** PowerShell and Bash shared blocks for the exit code, dialogue and form. Copy each labelled block separately into its own shell in each format, including later pages. Keep input to the program separate. As a negative test, detect a Bash line in a PowerShell block. |
+| B2-47 | High | **Level 0 · Explain the exit code.** An unexplained number after an error looked like a result. Compare the result, diagnostic and process status separately after a failure and a correction. Follow [PS-01](shell-examples.md#ps-01) to read the numeric process code and check it immediately in Bash. Detect a status overwritten by another command. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -1236,7 +1252,17 @@ The corrected B2 QuickStarts passed 24/24 launches on macOS (six
 packages, two shells, two starting folders). `1 divide 2` returned `0.5`.
 For Java the test added the calculation after the startup block.
 The startup lines in both languages were compared with the PDF text.
-Independent PDF runs and the missing-folder test remain open.
+That measurement did not cover standalone PDF launches or a missing folder.
+
+**C# recheck for B2-40 and B2-45 through B2-47.** On macOS, 16/16 starts
+with help and `1 divide 2` passed using text from the PDF and QuickStart
+(German and English, PowerShell 7 and Bash 5, two starting folders each).
+Both formats include all 53 verified file paths and SHA-256 checksums.
+No substitute program launched in eight isolated trials with a missing target.
+`6 divide 0` produced `zero` on the error stream and code 2 with no result.
+`6 divide 2` gave `3` and code 0. These codes apply to this package.
+The other five languages and hands-on PDF viewer use remain untested
+in this recheck.
 
 ### Repeating the stop and resume exercise
 

@@ -4,36 +4,43 @@
   "changedPaths": [
     "docs/programming-handbooks.md",
     "docs/project-statistics.md",
+    "docs/runbooks/preset-e2e/README.md",
     "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
     "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
     "docs/runbooks/preset-e2e/learner-review-template.md",
     "docs/runbooks/preset-e2e/preset-review-candidates.md",
+    "docs/runbooks/preset-e2e/shell-examples.md",
     "scripts/templates/documentation/programming-practice.md"
   ],
-  "changeSetSha256": "f365cb914c2c53931370f159a32e75f8a6c25d9b7fac48ec1c7431ef814aa7cf",
+  "changeSetSha256": "004be4889380b0f71187e43a0fea707a4543ad7e35980441f8ae8abf233512b5",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "B2-06, B2-31 and B2-40 through B2-44. Cover independent starts, per-language folders and debugging from the first year of training onwards.",
+      "scope": "B2-06, B2-31 and B2-40 through B2-47. Independent starts, practice and debugging from the first year of training onwards, checks before launch, shell-specific examples and exit codes.",
       "decision": "UpdateRequired",
-      "rationale": "Hidden setup and unexplained debugger inputs prevented learners from following the steps independently.",
+      "rationale": "Hidden setup, late checks, mixed command blocks and unexplained process codes can make the instructions fail or mislead readers.",
       "documents": [
         "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
         "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
         "docs/runbooks/preset-e2e/learner-review-template.md",
         "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/shell-examples.md",
         "scripts/templates/documentation/programming-practice.md"
       ],
       "affectedDocuments": [
         "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
         "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
         "docs/runbooks/preset-e2e/learner-review-template.md",
         "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/shell-examples.md",
         "scripts/templates/documentation/programming-practice.md"
       ],
       "reviewedDocuments": [
+        "docs/documentation-style.md",
         "docs/programming-handbooks.md",
         "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/acceptance.md",
@@ -56,7 +63,7 @@
         "CLI and web handbook intakes -> programming handbooks -> practice template"
       ],
       "canonicalSource": "docs/programming-handbooks.md",
-      "navigationImpact": "The E2E entry point, links to the handbook guide, practice template and learner review remain valid.",
+      "navigationImpact": "E2E entry points link to the new checks before starting in both languages. Existing handbook and learner links remain valid.",
       "documentClass": "ActiveSemantic",
       "languageStrategy": "German then English in the same document.",
       "languagePartners": [],
@@ -65,16 +72,17 @@
       "homeSyncRequired": false,
       "evidence": "docs/runbooks/preset-e2e/preset-review-candidates.md",
       "criticality": "Usage",
-      "risk": "Implicit setup, reused practice folders and missing debugger arguments can prevent a repeatable exercise.",
+      "risk": "Hidden setup, late checks, mixed command blocks and unexplained process codes can make the instructions fail or mislead readers.",
       "reevaluationTrigger": "Changes to the launch path, debugger, practice structure or example inputs.",
-      "planningReview": "Checked both handbook intakes, editor instructions, practice template and learner review against the C# acceptance findings.",
-      "finalReview": "Compared both handbook intakes, the bilingual review list, learner checklist, handbook guide and practice template against the updated main branch. Existing B2-31 and B2-40 evidence limits are retained.",
-      "languageParity": "Compared the paired requirements, 44 IDs, priorities, start and debugging scenarios.",
-      "exampleVerification": "Checked language folders, occupied destination, three arguments, single argument failure, LLDB stop and resume, two diagnostic values and restoration in isolated copies.",
+      "planningReview": "Checked prerequisites and order from E2E entry through both intakes, handbook and practice guides, shell examples and learner review. Included the earlier debugger and folder findings.",
+      "finalReview": "Compared German and English, the two intake templates, the practice template, startup examples and the C# recheck. Verified links, navigation and scope limits.",
+      "languageParity": "Compared 47 IDs, priorities, prerequisites, shell choices, errors, corrections, practice and debugging in both languages.",
+      "exampleVerification": "Checked language folders, occupied destination, debugger inputs, LLDB and diagnostics. Rechecked C# in both languages from PDF and QuickStart with two shells and two starting folders, including missing targets and exit codes.",
       "validationResults": [
-        "PASS 44 IDs and priorities in German and English",
+        "PASS 47 IDs and priorities in German and English",
         "PASS guide, template, both intakes, learner review and local links",
-        "PASS isolated macOS exercise and terminal debugger in PowerShell and Bash"
+        "PASS isolated macOS exercise and terminal debugger in PowerShell and Bash",
+        "PASS C# macOS 16/16 starts, 8 missing-folder cases, 8 error and recovery pairs, 53 checksums and 135 internal PDF link destinations"
       ],
       "exampleChecks": [
         {
@@ -96,7 +104,11 @@
             "B2-42",
             "B2-43",
             "B2-44",
-            "Probe_CSharp"
+            "B2-45",
+            "B2-46",
+            "B2-47",
+            "Probe_CSharp",
+            "16/16"
           ],
           "workingDirectory": "docs/runbooks/preset-e2e",
           "file": "learner-review-template.md"
@@ -107,18 +119,33 @@
             "Probe_CSharp",
             "Probe_Swift",
             "Start in VS Code",
-            "Before starting in VS Code"
+            "Before starting in VS Code",
+            "Prüfweg vor dem Start",
+            "Checks before starting"
           ],
           "workingDirectory": "scripts/templates/documentation",
           "file": "programming-practice.md"
+        },
+        {
+          "document": "docs/runbooks/preset-e2e/shell-examples.md",
+          "contains": [
+            "$run.ExitCode",
+            "printf",
+            "Prüfweg vor dem Start",
+            "Checks before starting"
+          ],
+          "workingDirectory": "docs/runbooks/preset-e2e",
+          "file": "README.md"
         }
       ],
       "changedPaths": [
         "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/README.md",
         "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
         "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
         "docs/runbooks/preset-e2e/learner-review-template.md",
         "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/shell-examples.md",
         "scripts/templates/documentation/programming-practice.md"
       ]
     },

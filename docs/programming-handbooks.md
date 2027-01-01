@@ -11,6 +11,23 @@ und Web. Grundlage ist der persönlich abgenommene Swift-Lernteil aus
 Feldtest B. Das Projektteam passt die [Vorlage](../scripts/templates/documentation/programming-practice.md)
 an den eigenen Quellcode an. Archivierte Fassungen bleiben erhalten.
 
+### Prüfweg vor dem Start
+
+Beginne jede Sprachfassung mit den Voraussetzungen. Zeige für den Rechner,
+den Arbeitsordner, die Laufzeit und die Dateien jeweils den Prüfschritt,
+den erwarteten Wert und die Hilfe bei Abweichungen. Bei einem Fehler
+anhalten, korrigieren und erneut prüfen. Erst dann darf der erste Aufruf
+folgen, auch bei `--help`. Verlinke die Prüfschritte von jedem Direkteinstieg.
+Stelle nötige Vergleichswerte in jeder Ausgabe bereit.
+
+Führe in PDF, QuickStart und Web jeweils von der Prüfung über die Wahl der
+Shell zum Start, zur Übung und zur Fehlerkorrektur. Schließe Selbsttests
+und Lernteil an. Zeige unter jeder Shell-Überschrift nur deren Befehle,
+PowerShell 7 zuerst, Bash gesondert. Erkläre Eingaben im Programm separat.
+Unterscheide Ergebnis, Fehlerausgabe und den Rückgabecode, die Zahl für
+den Abschluss des Programms. Prüfe die Reihenfolge und die kopierten
+Befehle in jeder fertigen Ausgabe und in beiden Sprachen.
+
 ### Was lernen die Leserinnen und Leser?
 
 Schreibe für alle [vier IT-Ausbildungsberufe und vier Fachrichtungen](documentation-style.md#auf-welchem-rechner-beginne-ich)
@@ -103,6 +120,22 @@ every programming language and format provided, including Markdown, PDF
 and web. The personally accepted Swift section from field test B is the
 model. Adapt the [template](../scripts/templates/documentation/programming-practice.md#english)
 to your project code. Preserve archived editions.
+
+### Checks before starting
+
+Begin each language version with prerequisites. For the computer, working
+folder, runtime and files, show how to check each item, what to expect
+and how to recover. Stop on errors, fix them and check again. Only then
+show the first call, including `--help`. Link back to the checks from
+each direct entry point. Include required reference values in each format.
+
+In the PDF, QuickStart and web guide, lead readers from checks through
+shell choice to launch, practice and error recovery. Follow with self-tests
+and development exercises. Under each shell heading show only its commands,
+PowerShell 7 first and Bash separately. Explain input to the program
+separately. Distinguish the result, error output and exit code, the number
+that tells you how the program ended. Check the order and copied commands
+in each finished format and both languages.
 
 ### What will readers learn?
 

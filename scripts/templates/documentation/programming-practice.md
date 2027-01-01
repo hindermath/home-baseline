@@ -9,6 +9,12 @@
 
 **Dein Ziel** · _Was soll die Änderung im Projekt bewirken?_
 
+**Prüfweg vor dem Start** · _Welche Umgebung, welcher Ordner und welche
+Dateien sind richtig? Zeige Prüfungen und Sollwerte vor dem ersten Aufruf,
+auch vor der Hilfe. Wann hältst du an? Wie behebst du den Fehler?
+Zeige PowerShell 7 und Bash in getrennten, beschrifteten Blöcken.
+Trenne Programmeingaben und Ausgaben von den Befehlen._
+
 ### 1 · Richte deine Übungskopie ein
 
 _Erkläre die Schritte ab dem ersten Ausbildungsjahr. Verlinke die Vertiefung
@@ -21,7 +27,8 @@ PowerShell 7. Zeige Bash für macOS und Ubuntu getrennt._
 ### 2 · Prüfe den ersten Lauf
 
 _Wie übersetzt oder startest du die unveränderte Kopie? Welches Ergebnis
-siehst du? Wann musst du anhalten?_
+siehst du? Zeige einen Fehler und die Korrektur. Erkläre für beide Fälle
+Ergebnis, Fehlerausgabe und Rückgabecode oder HTTP-Status getrennt._
 
 ### 3 · Ändere eine Kleinigkeit
 
@@ -48,6 +55,12 @@ _Stelle den Ausgangsstand wieder her und prüfe ihn._ [Zu den Lösungen](#lösun
 
 **Your goal** · _What should your project change do?_
 
+**Checks before starting** · _Which environment, folder and files should
+you use? Show checks and expected values before the first call, even for
+help. When do you stop? How do you fix the problem? Give PowerShell 7
+and Bash separate labelled blocks. Keep input to the program and output
+separate from commands._
+
 ### 1 · Prepare a practice copy
 
 _Explain the steps for first-year apprentices and beyond. Link to further
@@ -60,7 +73,8 @@ first, then separate Bash examples for macOS and Ubuntu._
 ### 2 · Check the first run
 
 _How do you compile or run the unchanged copy? What result do you see?
-When should you stop?_
+Show an error and a correction. Explain the result, error output and
+exit code or HTTP status separately in both cases._
 
 ### 3 · Make a small change
 
