@@ -55,7 +55,7 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-19 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance · Plattformübergreifende Statusberichte.** Übernimm das B2-Berichtsformat in beide Statusbefehle. Vergleiche die Berichte für denselben Teststand unter macOS, Windows und Linux/Ubuntu ohne persönliche Agentenvorgaben. |
 | B2-20 | Hoch | **Autonomous Run und Parallel Autonomous Run · Hängende Testprozesse.** Prüfe gezielt den zuvor fehlgeschlagenen Bereinigungspfad. Die Übergabe bleibt offen, bis das fristgerechte Beenden der eigenen Testprozesse belegt ist. |
 | B2-21 | Hoch | **Autonomous Run und Parallel Autonomous Run · Wiederholte Unterbrechungen.** Prüfe, ob die Steuerung nach mehreren Fehlversuchen und Halten den letzten gültigen Stand jeder Serie erkennt, auch wenn sich die Übergabe aus dem vorigen Schritt geändert hat. |
-| B2-22 | Hoch | **Security Scan, Autonomous Run und Parallel Autonomous Run · Prüfbestätigungen rechtzeitig erneuern.** Plane unabhängige Nachprüfungen im laufenden Betrieb mit genügend Vorlauf ein. Berücksichtige mehrere fast gleichzeitig ablaufende Bestätigungen und ihre Abhängigkeiten. |
+| B2-22 | Hoch | **Security Scan, Autonomous Run und Parallel Autonomous Run · Prüfbestätigungen nach Bedarf erneuern.** Plane unabhängige Nachprüfungen vor technischen Übergaben. Sichere den Abschluss und prüfe vor technischer Wiederverwendung erneut. |
 | B2-23 | Hoch | **Parallel Autonomous Run · Freigabe und tatsächlicher Start.** Kläre, welche Serie nach einer Freigabe noch auf einen Platz wartet, auch wenn sie lokal noch als pausiert gilt. |
 | B2-24 | Hoch | **Autonomous Run und Project Statistics · Aufgabe erneut öffnen.** Prüfe, ob Aufgabenliste, Prüfphase und Statistik nach einer fehlgeschlagenen Prüfung zusammenpassen, auch bei einem weiteren Halt. |
 | B2-25 | Hoch | **Security Scan, Autonomous Run und Parallel Autonomous Run · Erneuerte Bestätigung verwenden.** Prüfe am Folgeschritt, welche Bestätigung tatsächlich verwendet wurde. |
@@ -71,6 +71,8 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-35 | Hoch | **Autonomous Run und Parallel Autonomous Run · Abschluss nach Nachprüfung.** Verknüpfe den früheren Fehlversuch mit dem bestätigten Endstand je Feature. |
 | B2-36 | Hoch | **Cross-Platform und Autonomous Run · Terminalausgaben.** Prüfe Darstellung, unveränderte Ausgabedaten und Rückkehr zur Shell getrennt. |
 | B2-37 | Hoch | **Security Scan und Secure Development Assurance · Treffer in Laufzeitdateien.** Prüfe jeden Fund gegen die vertrauenswürdige Originalfassung. |
+| B2-38 | Hoch | **Cross-Platform, Security Scan und Autonomous Run (seriell und parallel) · Paketpfad der Nachprüfung.** Prüfe, welchen Offline-Bestand der unabhängige Prüfprozess tatsächlich nutzt. |
+| B2-39 | Hoch | **Security Scan und Secure Development Assurance · Aussagekraft der Stückliste.** Kläre leere Binärscans und binde ergänzende Nachweise an die konkreten Programmdateien. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -160,7 +162,7 @@ welche Lücke im Skript und welche im installierten Preset liegt.
   hat Vorrang. Belege Start und Übergabe je Versuch getrennt (B2-07, B2-12
   bis B2-18).
 
-#### B2-22 · Prüfbestätigungen vor Ablauf erneuern
+#### B2-22 · Prüfbestätigungen nach Bedarf erneuern
 
 In B2 lagen die Fristen für zehn der 19 bestätigten Übergaben nur 27 Sekunden
 auseinander. Prüfe in einer Testkopie, ob die Steuerung auch während eines
@@ -168,7 +170,11 @@ Laufs rechtzeitig reagiert. Ergänze damit die Prüfung beim Wiederanlauf
 (B2-16) und den Umgang mit geänderten Übergaben (B2-07).
 
 - **Planen.** Erfasse je Schritt die geprüfte Fassung, die Vorgänger und die
-  Ablaufzeit mit Zeitzone. Plane vom frühesten Bedarf oder Ablauf zurück.
+  Ablaufzeit mit Zeitzone. Ermittle für die nächste technische Übergabe
+  die früheste Frist der benötigten Nachweiskette. Reicht die Gültigkeit
+  samt Zeitpuffer nicht aus, plane die unabhängige Nachprüfung automatisch
+  im freigegebenen Umfang ein. Rechne vom früheren der beiden Termine
+  zurück, dem nächsten Einsatz oder dem Ablauf.
   Berücksichtige Wartezeit, Prüfdauer, freie Plätze und einen Zeitpuffer.
   Aktualisiere den Plan nach jeder Übergabe und nach einer Pause.
 - **Prüfen.** Lass die Quellen und betroffenen Abhängigkeiten unabhängig
@@ -184,15 +190,25 @@ Laufs rechtzeitig reagiert. Ergänze damit die Prüfung beim Wiederanlauf
 - **Berichten.** Zeige die nächste Frist, laufende Nachprüfungen, erneuerte
   Bestätigungen und offene Sperren je Serie (B2-19). Zähle ein bereits
   bestätigtes Feature bei der Erneuerung kein zweites Mal.
-
-- **Nach der letzten Übergabe.** Auch bei leerer Warteschlange können
-  Bestätigungen vor der persönlichen Abnahme ablaufen. In B2 lagen die
-  sechs Fristen am 01.01.2027 zwischen 15:18:35 und 15:23:53 Uhr MEZ.
-  Benenne Zuständigkeit und nächsten Prüftermin. Prüfe in einer Kopie
-  einen abgelaufenen Vorgänger bei noch gültigem Endschritt. Belege nach
-  beauftragter Nachprüfung die tatsächlich verwendete Kette (B2-25).
-  Erhalte den historischen Abschluss. Weise die aktuelle Nutzbarkeit
-  und die persönliche Abnahme separat aus.
+- **Nach der letzten technischen Übergabe.** Sichere den damaligen Stand
+  dauerhaft mit Fassung, Prüfsummen, Richtlinie, Ergebnissen, Fristen und
+  Vorgängern. In B2 lagen die sechs ursprünglichen Fristen am 01.01.2027
+  zwischen 15:18:35 und 15:23:53 Uhr MEZ. Ein späterer Ablauf lässt den
+  belegten Abschluss bestehen. Persönliche Abnahme, Rückblick und
+  Archivierung allein lösen keine regelmäßigen Nachprüfungen aus.
+- **Technische Wiederverwendung.** Prüfe vor Wiederaufnahme, weiterer
+  Übergabe oder neuer Lieferung die Fassung, die geltende Richtlinie und
+  alle benötigten Vorgänger. Bei abgelaufenen oder geänderten Nachweisen
+  lasse die betroffenen Schritte in Abhängigkeitsreihenfolge unabhängig
+  nachprüfen. Belege die tatsächlich verwendete Kette (B2-25). Berichte
+  historischen Abschluss, aktuelle Nutzbarkeit und persönliche Abnahme
+  getrennt.
+- **Gegenprobe nach Abschluss.** Lass in einer Testkopie die früheste
+  Frist verstreichen. Beim Lesen des Berichts und bei der persönlichen
+  Abnahme bleiben alle Prüfprozesse inaktiv. Fordere dann eine neue
+  technische Nutzung an. Auch wenn der letzte Einzelbericht jünger ist,
+  muss der abgelaufene Vorgänger die Nutzung sperren. Prüfe, dass sie
+  erst mit gültiger Kette gelingt und die Zahl der Übergaben gleich bleibt.
 
 #### B2-23 · Wer wartet, wer arbeitet?
 
@@ -515,6 +531,44 @@ für TLS und QUIC. Diese Bewertung gilt nur für die geprüfte Fassung.
   fehlender Referenz oder ungeklärtem Fund bleibt die Prüfung offen.
   Keine pauschale Ausnahme für Dateien, Verzeichnisse oder Scannerregeln.
 
+#### B2-38 · Den Paketpfad im Prüfprozess nachweisen
+
+Bei der Erneuerung von Rust 004 fehlte im verwendeten Standardverzeichnis
+`bumpalo 3.20.4`. Cargo brach mit Code 101 ab. Der vorbereitete Bestand
+war vollständig. Erst mit dem richtigen Pfad konnte die unabhängige Prüfung
+alle 189 externen Pakete aus `Cargo.lock` offline auflösen.
+
+- Ergänze B2-26 und B2-22. Prüfe bei jeder Nachprüfung aus dem tatsächlichen
+  Prüfprozess, welchen Paketbestand er liest. Vergleiche dessen Herkunft,
+  Versionen und Prüfsummen mit der freigegebenen Liste. Halte den Nachweis
+  ohne private Pfade fest. Trenne Paketauflösung und erfolgreichen Bau.
+- **Gegenprobe.** Stelle in einer isolierten Kopie zwei Verzeichnisse bereit.
+  Das Standardverzeichnis enthält ein indirektes Paket zu wenig. Wähle es
+  absichtlich aus. Die Prüfung muss den Fehler ohne Netz- oder privaten
+  Ersatzbestand melden. Wähle im selben Prüfkontext den vollständigen
+  Bestand, prüfe erneut und bewahre beide Ergebnisse auf. Bis zur gültigen
+  Bestätigung warten die abhängigen Schritte.
+
+#### B2-39 · Eine leere Stückliste für Programmdateien klären
+
+Bei Rust 004 fand der Scan der drei Programmdateien keine Komponenten.
+Die unabhängige Prüfung hielt an. Eine ergänzende Softwarestückliste
+(SBOM) im Format CycloneDX verband die drei Dateien mit zwei lokalen
+Paketen und 162 externen Paketen für macOS. Dazu gehörten auch Bau- und
+Testabhängigkeiten. Die drei Programme stimmten in Bauausgabe, Archiv
+und Abnahmepaket bytegenau überein. Rust 004 und 005 bestanden danach.
+
+- Vergleiche den Scan mit Paketliste und Abhängigkeiten des Zielsystems.
+  Belege die Zuordnung zur geprüften Ausgabe mit Prüfsummen (B2-31).
+  Kennzeichne getrennt, was zum Bauen oder Testen benötigt wurde und was
+  nachweislich im Programm steckt. Die genaue Auswahl des Linkers, der
+  Programmteile zusammenfügt, blieb hier offen.
+- **Gegenprobe.** Prüfe ein Programm mit bekannten Abhängigkeiten und
+  leerem Scan. Halte die Übergabe bis zur unabhängigen Klärung an. Bewahre
+  den leeren Scan neben der Ergänzung auf. Tausche in einer Testkopie eine
+  Programmdatei aus. Die frühere Zuordnung darf nicht mehr gelten. Prüfe
+  auch einen belegten Fall ohne externe Abhängigkeiten.
+
 ### Stopp und Wiederaufnahme erneut erproben
 
 Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
@@ -613,7 +667,7 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-19 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance · Cross-platform status reports.** Adopt the B2 reporting format in both status commands. Compare reports for the same test state on macOS, Windows and Linux/Ubuntu without personal agent instructions. |
 | B2-20 | High | **Autonomous Run and Parallel Autonomous Run · Stalled test processes.** Exercise the cleanup path that failed. Keep the handoff pending until timely termination of the test's own processes is verified. |
 | B2-21 | High | **Autonomous Run and Parallel Autonomous Run · Repeated interruptions.** Check that each series resumes from its last valid state after several failures and pauses, even when the previous step issued a new handoff. |
-| B2-22 | High | **Security Scan, Autonomous Run and Parallel Autonomous Run · Renew review receipts in time.** Schedule independent checks early during a run. Allow for several receipts expiring close together and for dependencies between them. |
+| B2-22 | High | **Security Scan, Autonomous Run and Parallel Autonomous Run · Renew review receipts when needed.** Plan independent checks before technical handoffs. Preserve the completion record and check again before technical reuse. |
 | B2-23 | High | **Parallel Autonomous Run · Approval and actual start.** Identify series still waiting for a slot after approval, even when their local state still says paused. |
 | B2-24 | High | **Autonomous Run and Project Statistics · Reopen a task.** Check that the task list, review phase and statistics agree after a failed check, even after another pause. |
 | B2-25 | High | **Security Scan, Autonomous Run and Parallel Autonomous Run · Use a renewed receipt.** Check which receipt the next step actually used. |
@@ -629,6 +683,8 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-35 | High | **Autonomous Run and Parallel Autonomous Run · Completion after a recheck.** Link the earlier failed attempt to the confirmed final state of each feature. |
 | B2-36 | High | **Cross-Platform and Autonomous Run · Terminal output.** Check screen content, exact output bytes and return to the shell separately. |
 | B2-37 | High | **Security Scan and Secure Development Assurance · Runtime file findings.** Check each finding against a trusted original. |
+| B2-38 | High | **Cross-Platform, Security Scan and Autonomous Run (serial and parallel) · Package path during rechecks.** Verify which offline cache the independent checking process actually uses. |
+| B2-39 | High | **Security Scan and Secure Development Assurance · Inventory coverage.** Investigate empty binary scans and tie supplementary evidence to the exact executables. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -713,7 +769,7 @@ and the installed preset separately.
   free. A new stop takes priority. Record the start and handoff separately
   for each attempt (B2-07 and B2-12 through B2-18).
 
-#### B2-22 · Renew review receipts before they expire
+#### B2-22 · Renew review receipts when needed
 
 In B2, ten of the 19 confirmed handoffs had expiry times within 27 seconds
 of each other. Use a test copy to check whether the controller acts in time
@@ -721,9 +777,12 @@ during a run. This builds on checks at resume (B2-16) and checks after a
 handoff changes (B2-07).
 
 - **Plan.** Record the reviewed version, earlier steps and expiry time with
-  time zone for each step. Work back from the next use or expiry, whichever
-  comes first. Allow for waiting time, review duration, available slots and
-  extra time for delays. Update the plan after each handoff and pause.
+  time zone for each step. Find the earliest expiry in the chain needed
+  for the next technical handoff. If validity does not cover that handoff
+  plus a safety margin, automatically schedule an independent recheck
+  within the approved scope. Work back from the next use or expiry,
+  whichever comes first. Allow for waiting time, review duration, available
+  slots and delays. Update the plan after each handoff and pause.
 - **Check.** Have an independent reviewer check the sources and affected
   dependencies. Keep both receipts. Changing the date alone is insufficient.
   Before each use, check that the receipt is still valid and matches the
@@ -736,14 +795,24 @@ handoff changes (B2-07).
 - **Report.** Show the next deadline, checks in progress, renewed receipts and
   remaining blocks for each series (B2-19). Count each confirmed feature
   only once, even after renewal.
-
-- **After final handoff.** Even with an empty queue, receipts can expire
-  before personal acceptance. The six B2 deadlines fell between 15:18:35
-  and 15:23:53 CET on 1 January 2027. Name the owner and next check time.
-  In a copy, let an earlier receipt expire while the final one stays valid.
-  After an authorised recheck, show which chain was used (B2-25). Preserve
-  the original completion record. Report current eligibility for reuse
-  and personal acceptance separately.
+- **After the final technical handoff.** Keep a lasting record of the
+  version, checksums, policy, results, deadlines and earlier steps.
+  The six original B2 deadlines fell between 15:18:35 and 15:23:53 CET
+  on 1 January 2027. Later expiry leaves that record intact. Personal
+  acceptance, retrospective review and archiving alone trigger no
+  periodic rechecks.
+- **Technical reuse.** Before resuming, handing off again or making a
+  new delivery, check the version, applicable policy and all required
+  earlier steps. If evidence has expired or changed, have the affected
+  steps independently rechecked in dependency order. Show which chain
+  was used (B2-25). Report historical completion, current eligibility
+  for reuse and personal acceptance separately.
+- **Test after completion.** In a test copy, let the earliest deadline
+  pass. Reading the report and performing personal acceptance must leave
+  all review processes idle. Then request technical reuse. An expired
+  earlier receipt must block reuse even if the last individual report
+  is newer. Check that reuse succeeds only with a valid chain and that
+  the handoff count stays the same.
 
 #### B2-23 · Who is waiting and who is working?
 
@@ -1055,6 +1124,43 @@ only to the checked version.
   the finding. The old decision must no longer apply. Keep the check open
   if the reference is missing or a finding is unresolved. Avoid blanket
   exceptions for files, directories or scanner rules.
+
+#### B2-38 · Verify the package path inside the checking process
+
+When renewing Rust 004, the default directory used by Cargo lacked
+`bumpalo 3.20.4`. Cargo exited with code 101. The prepared cache was
+complete. With the correct path, the independent check resolved all
+189 external packages in `Cargo.lock` offline.
+
+- Extend B2-26 and B2-22. For each recheck, verify which cache the checking
+  process actually reads. Compare its origin, versions and checksums with
+  the approved list. Record evidence without private paths. Distinguish
+  successful package resolution from a successful build.
+- **Countercheck.** Prepare two directories in an isolated copy. Leave one
+  indirect dependency out of the default directory. Select it deliberately.
+  The check must report the error without using the network or a private
+  fallback cache. Select the complete cache in the same context, recheck
+  and keep both results. Dependent steps wait for a valid confirmation.
+
+#### B2-39 · Investigate an empty inventory of executable files
+
+In Rust 004 the scan of the three executables found no components.
+Independent review stopped the handoff. A supplementary software bill
+of materials (SBOM) in CycloneDX format linked the three files to two local
+packages and 162 external macOS packages. These included build and test
+dependencies. All three executables matched byte for byte in the build
+output, archive and acceptance package. Rust 004 and 005 then passed.
+
+- Compare the scan with the package list and target dependencies. Use
+  checksums to connect it to the checked output (B2-31). Distinguish
+  build and test dependencies from components proven to be in the program.
+  The exact selection made by the linker, which combines program parts,
+  remained unknown here.
+- **Countercheck.** Test a program with known dependencies and an empty
+  scan. Hold the handoff until independent review resolves the gap. Keep
+  the empty scan alongside the supplement. Replace one executable in a
+  test copy. The previous mapping must no longer apply. Also test a
+  verified case with no external dependencies.
 
 ### Repeating the stop and resume exercise
 
