@@ -386,7 +386,9 @@ only the bound package.
 Für die delegierte Vorschau und Reparatur nutzt der Worker ausschließlich den
 separaten Generator unter `/opt/home-baseline-cli/bin/specify`. Er entspricht
 der [CI-Version](../../.github/workflows/assurance-preset.yml) von Spec Kit
-0.12.11. Der interaktive Befehl bleibt getrennt. Auch ein gültiges Manifest
+0.12.11. Der Worker prüft, dass der Generator ausführbar ist. Weder die
+Datei noch ihre übergeordneten Ordner dürfen für ihn beschreibbar oder
+symbolische Links sein. Der interaktive Befehl bleibt getrennt. Auch ein gültiges Manifest
 kann verlorene Agentenbefehle oder Ausführungsrechte verdecken. Der Kandidat
 muss die bisherigen Befehls- und Skill-Zuordnungen und unter POSIX die
 Ausführungsbits aus den geprüften Archiven erhalten. Änderungen daran
@@ -395,7 +397,9 @@ erfordern eine Prüfung. Den datierten Owner-Nachweis immer über
 
 The worker uses a separate generator at `/opt/home-baseline-cli/bin/specify`
 for delegated preview and repair. It matches the [CI pin](../../.github/workflows/assurance-preset.yml)
-for Spec Kit 0.12.11. The interactive CLI remains separate. A valid manifest can
+for Spec Kit 0.12.11. The worker requires an executable generator and rejects
+writable files, writable parent directories or symbolic links along this path.
+The interactive CLI remains separate. A valid manifest can
 hide lost commands or executable permissions. The candidate must preserve
 existing command and skill registrations and, on POSIX, the verified archives'
 execute bits. Changes require review. Resolve the dated owner record using

@@ -62,6 +62,39 @@ class OfflineTests(unittest.TestCase):
         dest.chmod(0o755)
         repair.verify_modes(self.repo, {"first": self.cache})
 
+        dest.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing executable"):
+            repair.verify_modes(self.repo, {"first": self.cache})
+
+    def test_candidate_skill_loss_before_finalize(self):
+        old = {"first": {"registered_skills": ["a", "b"]}}
+        registry = self.repo / repair.REGISTRY
+        registry.parent.mkdir(parents=True)
+        for skills in (["a"], ["b", "c", "a"]):
+            registry.write_text(json.dumps({"presets": {"first": {"registered_skills": skills}}}))
+            with patch.object(repair, "compose_skills"):
+                if len(skills) == 1:
+                    with self.assertRaisesRegex(ValueError, "Skill registration loss"):
+                        repair.finalize(self.repo, {}, old)
+                else:
+                    self.assertIn(repair.REGISTRY, repair.finalize(self.repo, {}, old))
+
+    @unittest.skipIf(sys.platform == "win32", "POSIX executable bit")
+    def test_missing_executable_stops_candidate_before_publish(self):
+        (self.repo / ".specify").mkdir()
+        matrix = json.loads(repair.MATRIX.read_bytes())["presets"]
+        packages = {item["id"]: self.cache for item in matrix}
+        tool = self.cache / "check.sh"
+        tool.write_text("exit 0")
+        tool.chmod(0o755)
+        with (patch.object(repair, "prepare", return_value=packages),
+              patch.object(repair, "revision", return_value="a"*40),
+              patch.object(repair, "require_clean"), patch.object(repair, "validate"),
+              patch.object(repair.subprocess, "run"), patch.object(repair, "publish") as publish):
+            with self.assertRaisesRegex(ValueError, "Missing executable"):
+                repair.repair(self.repo, repair.MATRIX, self.cache, False)
+            publish.assert_not_called()
+
     def test_hash_and_identity(self):
         self.assertEqual(list(self.unpack()), ["first", "second"])
 
@@ -154,6 +187,19 @@ class OfflineTests(unittest.TestCase):
             self.assertEqual(results["records"][0]["repairPreview"]["output"], "replace test")
             self.assertEqual(results["status"], "Blocked")
             self.assertEqual(calls.call_args.args[0][-1], "--dry-run")
+        generator = Path("/opt/home-baseline-cli/bin/specify")
+        for missing, executable, writable in ((True, True, None), (False, False, None),
+                                              (False, True, generator), (False, True, generator.parent),
+                                              (False, True, generator.parent.parent)):
+            regular.return_value = not missing
+            access.side_effect = lambda path, mode: executable if mode == worker.os.X_OK else path == writable
+            for mode in ("dry-run", "update"):
+                with self.subTest(missing=missing, executable=executable, writable=writable, mode=mode):
+                    with patch.object(worker.subprocess, "run", side_effect=run) as calls:
+                        result = worker.execute(dict(payload, mode=mode))
+                        self.assertEqual(result["records"][0]["reason"], "MissingOrWritablePresetGenerator")
+                        self.assertEqual(calls.call_count, 4)
+                        self.assertFalse(any("--force" in c.args[0] for c in calls.call_args_list))
         (config / "spec-kit-preset-profiles.json").write_text(json.dumps({
             "profiles": {"standard": {"presetConfig": "scripts/config/other.json"}}}))
         with patch.object(worker.subprocess, "run", side_effect=run) as calls:

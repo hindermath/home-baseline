@@ -141,7 +141,9 @@ def _execute(payload: dict) -> dict:
                         continue
                     # Only the delegated preset phase uses the unpatched multi-agent generator.
                     generator = pathlib.Path("/opt/home-baseline-cli/bin/specify")
-                    if not generator.is_file() or not os.access(generator, os.X_OK) or os.access(generator, os.W_OK):
+                    if (not generator.is_file() or not os.access(generator, os.X_OK)
+                            or any(path.is_symlink() or os.access(path, os.W_OK)
+                                   for path in (generator, *generator.parents))):
                         records[-1].update(status="Blocked", reason="MissingOrWritablePresetGenerator")
                         continue
                     environment["PATH"] = str(generator.parent) + os.pathsep + os.environ["PATH"]
