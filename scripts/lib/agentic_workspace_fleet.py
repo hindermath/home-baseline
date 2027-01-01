@@ -3087,15 +3087,13 @@ def classify_repository(
         expected = snapshot["refs"][f"refs/heads/{branch_name}"]
         freshness = network_attempt("bundle-fetch", subprocess.CompletedProcess([], 0, "", ""), 1, 0)
         tracking = run_git(path, "rev-parse", "--verify", f"refs/remotes/origin/{branch_name}", check=False)
-        if tracking.returncode or tracking.stdout.strip() != expected:
-            if EXECUTION_CONTEXTS.bundle_mode == "dry-run":
-                return target_result(target, status="BEHIND", action="WOULD_FETCH", result="Warning",
-                                     findingCode="RemoteSnapshotPending", freshnessAttempt=freshness,
-                                     nextAction="Bundle im Update- oder Check-Modus importieren / import bundle in update or check mode.")
+        read_only = EXECUTION_CONTEXTS.bundle_mode in ("dry-run", "check-only")
+        if not read_only and (tracking.returncode or tracking.stdout.strip() != expected):
             return target_result(target, status="UNAVAILABLE", result="Failed", findingCode="BundleTrackingMismatch")
         default_evidence = {"source": "VerifiedBundle", "symbolicRef": f"refs/heads/{branch_name}",
                             "trackingRef": f"refs/remotes/origin/{branch_name}", "remoteCommit": expected,
-                            "trackingCommit": expected, "validatedAt": snapshot["createdAt"], "remoteHeadAttempt": None}
+                            "trackingCommit": tracking.stdout.strip() if not tracking.returncode else None,
+                            "validatedAt": snapshot["createdAt"], "remoteHeadAttempt": None}
         fetch_attempts = 1
         default_error = None
     else:
@@ -3202,7 +3200,17 @@ def classify_repository(
             defaultBranchEvidence=default_evidence,
             nextAction="Upstream auf den kanonischen origin-Branch ausrichten / align upstream with the canonical origin branch.",
         )
-    counts = run_git(path, "rev-list", "--left-right", "--count", f"HEAD...{upstream_name}").stdout.split()
+    compare = expected if delegated and read_only else upstream_name
+    comparison = run_git(path, "rev-list", "--left-right", "--count", f"HEAD...{compare}", check=False)
+    if comparison.returncode:
+        if delegated and read_only:
+            return target_result(target, status="UNAVAILABLE", action="WOULD_FETCH",
+                                 result="Warning" if mode == "dry-run" else "Blocked",
+                                 findingCode="RemoteSnapshotPending", freshnessAttempt=freshness,
+                                 defaultBranchEvidence=default_evidence,
+                                 nextAction="Lokalen Objektstand separat prüfen / review local object availability.")
+        raise ValueError("Git comparison failed")
+    counts = comparison.stdout.split()
     ahead, behind = map(int, counts)
     if ahead and behind:
         return target_result(

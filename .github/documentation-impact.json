@@ -1,29 +1,29 @@
 {
   "changedPaths": [
     "docs/maintenance/container-delegation-2026-09-20.md",
-    "docs/man/install-spec-kit-governance-presets.1.md",
+    "docs/man/maintain-agentic-workspace.1.md",
     "docs/project-statistics.md",
-    "scripts/lib/maintenance_container_worker.py",
-    "scripts/lib/maintenance_preset_repair.py",
+    "scripts/lib/agentic_workspace_fleet.py",
+    "scripts/lib/maintenance_execution_context.py",
     "scripts/tests/test_maintenance_execution_context.py",
-    "scripts/tests/test_offline_preset_repair.py"
+    "scripts/tests/test_maintenance_git_bundle.py"
   ],
-  "changeSetSha256": "53c95d8a212a9733293520d08e287b9396860432a8f419335d3c1f60fa8cf05e",
+  "changeSetSha256": "9d95b5442705adeece4685ddedee41ffed40918e46c31a01a0060d5c3a82e84c",
   "schemaVersion": "1.2",
-  "feature": "offline-agent-and-executable-parity",
+  "feature": "bounded-preview-device",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Offline-Generator und Dateirechte / Offline generator and file modes",
+      "scope": "Gerätebindung und schreibfreie Prüfung / Device-bound preview",
       "owner": "Repository Maintainer",
       "decision": "UpdateRequired",
       "documents": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/man/install-spec-kit-governance-presets.1.md"
+        "docs/man/maintain-agentic-workspace.1.md"
       ],
       "affectedDocuments": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/man/install-spec-kit-governance-presets.1.md"
+        "docs/man/maintain-agentic-workspace.1.md"
       ],
       "reviewedDocuments": [
         "README.en.md",
@@ -37,24 +37,20 @@
       ],
       "changedPaths": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/man/install-spec-kit-governance-presets.1.md",
-        "scripts/lib/maintenance_container_worker.py",
-        "scripts/lib/maintenance_preset_repair.py",
+        "docs/man/maintain-agentic-workspace.1.md",
+        "scripts/lib/agentic_workspace_fleet.py",
+        "scripts/lib/maintenance_execution_context.py",
         "scripts/tests/test_maintenance_execution_context.py",
-        "scripts/tests/test_offline_preset_repair.py"
+        "scripts/tests/test_maintenance_git_bundle.py"
       ],
-      "canonicalSource": "scripts/lib/maintenance_preset_repair.py",
+      "canonicalSource": "scripts/lib/maintenance_execution_context.py",
       "evidence": "docs/maintenance/container-delegation-2026-09-20.md",
-      "rationale": "Offline-Reparatur an das geprüfte Paket binden. / Bind offline repair to the verified package.",
+      "rationale": "Freigabe auf Gerät und Vorschau begrenzen. / Enforce device identity and read-only scope.",
       "criticality": "Security",
       "risk": "Ungeprüfte oder teilweise Installation / Unverified or partial install",
       "reevaluationTrigger": "Worker, Archive oder Matrix geändert / Changes to worker, archives or matrix",
       "validationResults": [
-        "PASS Bash syntax and repository PowerShell analyzer",
-        "PASS 112 tests, one skipped",
-        "PASS macOS Bash and PowerShell preview, isolated installation, composed surfaces and matrix checks",
-        "PASS interrupted publication, concurrent write, checkout guard, dry-run and unsupported profile regressions",
-        "PASS isolated generator experiment with zero executable differences and all command and skill registrations retained"
+        "PASS 126 tests, one skipped, including bundle transport, scope, local key and snapshot comparison"
       ],
       "documentClass": "ActiveSemantic",
       "audiences": [
@@ -73,20 +69,17 @@
       "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
       "distributionClass": "homeRuntime",
       "homeSyncRequired": true,
-      "platformAndExampleProof": "macOS ARM64, Bash, pwsh. Container and Windows validation separate.",
+      "platformAndExampleProof": "macOS ARM64 fixtures. Operational validation after owner decision.",
       "planningReview": "Optionen und Vertrauensgrenzen prüfen. / Review options and trust boundaries.",
-      "finalReview": "Generator, Sperren und datierten Nachweis erklärt. / Described generator, guards and dated approval.",
-      "exampleVerification": "15 Archive, isolierte Testkopien / 15 archives, isolated fixtures",
+      "finalReview": "Git-Vergleich und Geräteprüfung erklärt. / Described Git comparison and device checks.",
+      "exampleVerification": "Lesemodus in Testkopien / Read modes in fixtures",
       "exampleChecks": [
         {
-          "document": "docs/man/install-spec-kit-governance-presets.1.md",
+          "document": "docs/man/maintain-agentic-workspace.1.md",
           "workingDirectory": ".",
-          "file": "scripts/install-spec-kit-governance-presets.sh",
+          "file": "scripts/lib/maintenance_execution_context.py",
           "contains": [
-            "--offline-dir",
-            "-OfflineDir",
-            "--dry-run",
-            "-WhatIf"
+            "PresetPreviewOnly"
           ]
         }
       ]
@@ -140,7 +133,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "dc112bdd347e7bd1d036b814387810f0bcf30acfddce919793720c4e24ae922c"
+          "docs/project-statistics.md": "997fd958160043f7487b5416ff65f467c8e3bf2410022e4103b013c0c0ab22e0"
         }
       }
     }
