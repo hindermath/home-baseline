@@ -9,7 +9,7 @@
     "docs/examples/repository-templates/qualification-stage2.md",
     "docs/project-statistics.md"
   ],
-  "changeSetSha256": "6c251721e21a3213d1cdca69dbf67804306ebbaf3141fb63d6e03cacae85ffdd",
+  "changeSetSha256": "de8d1930e7d0dc89f4d2d12ebea837a9577d0f3166c1ea17999b941629a7d15d",
   "entries": [
     {
       "changeId": "CHG001",
@@ -64,15 +64,17 @@
       "criticality": "Usage",
       "risk": "Confusing historical pilot restrictions with the current template status or giving learners access to instructor materials.",
       "reevaluationTrigger": "A template version, visibility, activation, task ID or instructor library mapping changes.",
-      "planningReview": "Follow the architecture and lab links to the starter README, both version guides, historical acceptance and PowerShell examples. Keep historical evidence scoped to its original tests.",
-      "finalReview": "Reviewed the five bilingual pages and the rendered statistics delta. Historical acceptance, commands, generator inputs, project code and runtime distribution remain unchanged.",
+      "planningReview": "Follow the architecture and lab links to the starter README, both version guides, historical acceptance and PowerShell examples. Keep historical evidence scoped to its original tests. Reconcile documentation with main after the preceding PR and check the renderer preview.",
+      "finalReview": "Reviewed the five bilingual pages and the rendered statistics delta. Historical acceptance, commands, generator inputs, project code and runtime distribution remain unchanged. Verified the PR-only paths against 3e5eacf1478c and refreshed project statistics from the combined history.",
       "languageParity": "Compared both version tables, status links, text alternatives and limits of the original pilot.",
       "exampleVerification": "The local qualifier reproduced all eight payloads twice. Verified both overview anchors and table headers with Pandoc.",
       "validationResults": [
         "PASS GitHub metadata and 40 instructor mappings",
         "PASS python3 -B docs/examples/repository-templates/qualify.py",
         "PASS bilingual activation links and rendered overview headings",
-        "PASS git diff --check"
+        "PASS git diff --check",
+        "PASS rendered statistics match the current combined history (Bash --check-only)",
+        "PASS eight template payloads repeated twice and both activation headings verified with Pandoc"
       ],
       "exampleChecks": [
         {
