@@ -36,10 +36,10 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 |---|---|---|
 | B2-01 | Hoch | **Architecture und Secure Development Assurance.** Verfolge eine Regel von der Begründung im Entscheidungsprotokoll (ADR) über die ausführbare Prüfung bis zur unabhängigen Gegenprobe. Prüfe bei Ablösung, welche Ausnahmen und Tests entfallen. Bestehende Nachweise verknüpfen und ihre Historie bewahren. |
 | B2-02 | Hoch | **Level 0 und Runbook A/B.** Vergleiche Eingabe, Fokus, Größenwechsel und Fehlerkorrektur über alle sechs Sprachpfade. Prüfe, ob ein gemeinsamer Interaktionsvertrag mit je einem Framework-Adapter genügt. Vergleiche erwartete und beobachtete Bildschirminhalte je Schritt, ohne identische Gestaltung zu verlangen. |
-| B2-03 | Mittel | **A11Y und Runbook A–D.** Verknüpfe über dieselbe Fall-ID die semantische Prüfung mit den getrennten Beobachtungen zu Tastatur, Screenreader und Braille. Fehlende Prüfungen bleiben offen. Automatische Ergebnisse allein belegen keine Konformität. |
-| B2-04 | Mittel | **Cross-Platform und CI/CD.** Trenne Testergebnis und Herkunft. Zähle ausgeführte, übersprungene und wiederverwendete Prüfungen getrennt. Prüfe, ob ein Paket pro exakter Build-Konfiguration genügt. Vor Wiederverwendung Quellstand, Plattform, Architektur, Toolchain, Abhängigkeiten, Optionen und Paketprüfsumme abgleichen. Pflichtprüfungen bleiben verbindlich. |
+| B2-03 | Mittel | **A11Y und Runbook A–D.** Verknüpfe über dieselbe Fall-ID die semantische Prüfung mit den getrennten Beobachtungen zu Tastatur, Screenreader und Braille. Fehlende Prüfungen bleiben offen. Automatische Ergebnisse allein belegen keine Konformität. Swift 005 zeigt, warum wir sichtbare Seitenränder und die Textauswahl auf der Titelseite getrennt prüfen. Die Auswahl mit PDFKit sowie Praxistests mit VoiceOver und Braille bleiben offen. |
+| B2-04 | Mittel | **Cross-Platform und CI/CD.** Trenne Testergebnis und Herkunft. Zähle ausgeführte, übersprungene und wiederverwendete Prüfungen getrennt. Prüfe, ob ein Paket pro exakter Build-Konfiguration genügt. Vor Wiederverwendung Quellstand, Plattform, Architektur, Toolchain, Abhängigkeiten, Optionen und Paketprüfsumme abgleichen. Pflichtprüfungen bleiben verbindlich. Kennzeichne Ersatzprüfungen mit Fall-ID, Grund und verbleibender Lücke. Bei Swift waren 112 von 120 Fällen direkt und acht über die Befehlszeile abgedeckt. Prüfe, welche Anforderungen an die Oberfläche dabei offenbleiben. |
 | B2-05 | Niedrig | **Agent Parity.** Prüfe zuerst, ob unabhängiger Sollbestand und Paritätsprüfung eine veraltete Kopie erkennen. Gemeinsame Quellen beobachten und Windows-Portabilität beachten. Keine Umstellung auf symbolische Links vorgesehen. |
-| B2-06 | Niedrig | **Level 0 und Programmierhandbücher.** Prüfe anhand einer passenden Übung, ob Lernende das Ergebnis vorhersagen, eine Änderung durchführen und das Ergebnis selbst nachprüfen können. Den [bestehenden Lernteil](../../programming-handbooks.md) nutzen und nur bei einer belegten Lücke ergänzen. |
+| B2-06 | Niedrig | **Level 0 und Programmierhandbücher.** Prüfe anhand einer passenden Übung, ob Lernende das Ergebnis vorhersagen, eine Änderung durchführen und das Ergebnis selbst nachprüfen können. Den [bestehenden Lernteil](../../programming-handbooks.md) nutzen und nur bei einer belegten Lücke ergänzen. Teste die Anleitung in frischen Übungskopien. Prüfe im Debugger Start, Halt, Variablen, Fortsetzung und Ergebnis einzeln. Bei Swift 005 gelang die Nachprüfung mit LLDB in vier Kopien. Die Warnung zur Auswertung von Ausdrücken bleibt dokumentiert. |
 | B2-07 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance.** Prüfe, wie sich eine erneut ausgestellte Übergabe auf abhängige Nachweise auswirkt. Siehe Gegenprobe unten. |
 | B2-08 | Hoch | **Autonomous Run und Cross-Platform.** Bei Rust 003 fehlte das ursprüngliche Build-Artefakt für den Bytevergleich. Prüfe vor der Übergabe, welche Dateien der Folgeschritt braucht. Stelle sie mit Herkunft und Prüfsummen in einer leeren Arbeitskopie wieder her. Fehlt das Original, muss die Prüfung das vor dem Build melden. Ein neuer Build belegt keine Identität mit dem Original. |
 | B2-09 | Hoch | **Secure Development Assurance und Security Scan.** Bei C# 004 meldete die Prüfung eine fehlende .NET-Lockdatei, bei Java 004 scheiterte die Compilerprüfung. Prüfe Abhängigkeiten und Compileroptionen früh im tatsächlichen Prüfverzeichnis. Vergleiche vollständige und unvollständige Pakete. Kann die Diagnose einen Paketierungsfehler von einem Produktfehler unterscheiden? |
@@ -68,6 +68,9 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-32 | Hoch | **Autonomous Run und Parallel Autonomous Run · Bestehende Verweisfehler.** Vergleiche den Ausgangsstand mit dem aktuellen Stand. Prüfe bei jedem Fehler, ob er die Übergabe betrifft. |
 | B2-33 | Hoch | **Autonomous Run und Parallel Autonomous Run · Fortschritt während der Implementierung.** Vergleiche die Aufgabenliste mit dem gespeicherten Zähler desselben Versuchs. Zeige Abweichungen in beiden Statusberichten. |
 | B2-34 | Hoch | **Project Statistics Governance, Autonomous Run Governance und Parallel Autonomous Run Governance · Laufzeit und Autonomie.** Belege Dauer, Wartezeiten, Auslastung und Eingriffe. Kennzeichne den Vergleich mit einem seriellen Lauf als Modellrechnung. |
+| B2-35 | Hoch | **Autonomous Run und Parallel Autonomous Run · Abschluss nach Nachprüfung.** Verknüpfe den früheren Fehlversuch mit dem bestätigten Endstand je Feature. |
+| B2-36 | Hoch | **Cross-Platform und Autonomous Run · Terminalausgaben.** Prüfe Darstellung, unveränderte Ausgabedaten und Rückkehr zur Shell getrennt. |
+| B2-37 | Hoch | **Security Scan und Secure Development Assurance · Treffer in Laufzeitdateien.** Prüfe jeden Fund gegen die vertrauenswürdige Originalfassung. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -99,6 +102,13 @@ von 001 noch auf den alten Stand. Bei C# betraf das die geprüften Änderungen
 - Beginne mit Kurzfazit, Datum, Uhrzeit und Zeitzone. Zeige je Feature Phase,
   erledigte und gesamte Aufgaben sowie den Status mit Textlegende. Trenne
   Aufgabenabschluss, Vorprüfung, bestätigte Übergabe und persönliche Abnahme.
+- Zeige nach der Übersicht für jedes aktive oder blockierte Feature eine
+  Detailansicht. Liste die Phasen mit Status und Zeitpunkt des letzten
+  Wechsels auf. Nenne erledigte und offene Aufgaben, die wichtigsten
+  Prüfergebnisse, noch fehlende Bestätigungen und den nächsten Schritt.
+  Verlinke die Belege. Zeige den Verlauf der beiden Aufgabenzähler aus
+  B2-33 mit Zeitangaben. Ein eigener Balken mit Anzahl und Prozent zeigt
+  den Aufgabenfortschritt. Die Gesamtquote zählt nur bestätigte Übergaben.
 - Nenne je Blocker Ursache, Korrektur, Gegenprobe und offene Bestätigung.
   Zeige aktuelle und nächste Arbeit. Unterscheide Stoppwunsch, tatsächlichen
   Halt und Wiederaufnahme.
@@ -174,6 +184,15 @@ Laufs rechtzeitig reagiert. Ergänze damit die Prüfung beim Wiederanlauf
 - **Berichten.** Zeige die nächste Frist, laufende Nachprüfungen, erneuerte
   Bestätigungen und offene Sperren je Serie (B2-19). Zähle ein bereits
   bestätigtes Feature bei der Erneuerung kein zweites Mal.
+
+- **Nach der letzten Übergabe.** Auch bei leerer Warteschlange können
+  Bestätigungen vor der persönlichen Abnahme ablaufen. In B2 lagen die
+  sechs Fristen am 01.01.2027 zwischen 15:18:35 und 15:23:53 Uhr MEZ.
+  Benenne Zuständigkeit und nächsten Prüftermin. Prüfe in einer Kopie
+  einen abgelaufenen Vorgänger bei noch gültigem Endschritt. Belege nach
+  beauftragter Nachprüfung die tatsächlich verwendete Kette (B2-25).
+  Erhalte den historischen Abschluss. Weise die aktuelle Nutzbarkeit
+  und die persönliche Abnahme separat aus.
 
 #### B2-23 · Wer wartet, wer arbeitet?
 
@@ -328,6 +347,15 @@ ausgeliefertes veraltetes Programm ist damit nicht belegt.
   melden und diese sperren. Stelle die geprüfte Fassung in einem leeren
   Zielordner bereit. Wiederhole den Vergleich und den dokumentierten Start.
 
+- Prüfe auch das bereitgestellte Abnahmepaket. Vergleiche für alle
+  erwarteten Dateien Pfad, Inhalt und erforderliche Zugriffsrechte.
+  Entferne in einer Testkopie ein Ausführungsrecht oder eine benötigte
+  Datei. Der Fehler muss vor dem Start sichtbar sein. In B2 stimmten
+  318 Dateien überein. Aus dem Benutzerordner gelangen in frischen
+  Sitzungen mit PowerShell 7 und Bash 36/36 Aufrufe (sechs Pakete,
+  zwei Shells, drei Fälle). Dokumentiere lokale Werkzeugabhängigkeiten
+  und prüfe Dialog und Formular gesondert (siehe [Abnahme](acceptance.md)).
+
 #### B2-32 · Bereits vorhandene Verweisfehler einordnen
 
 Bei Rust 005 ließen sich zunächst 36 ältere Verweise lokal nicht auflösen.
@@ -355,11 +383,20 @@ Bei Swift 003 waren am 31.12.2026 um 17:52 Uhr MEZ in `tasks.md` 26 von
 Später zeigten beide Quellen 60 von 60. Die Abweichung betraf die laufende
 Anzeige und konnte bei einer reinen Abschlussprüfung unentdeckt bleiben.
 
-Bei Swift 004 wiederholte sich die Abweichung am selben Tag. Um 19:33 Uhr
-MEZ zeigte `tasks.md` 55/78, um 19:39 Uhr 63/78. In beiden Fällen stand
-in `autonomous-run-state.json` noch 0/78 (Stand 19:03 Uhr MEZ). Die acht
-zusätzlich abgehakten Aufgaben belegen Fortschritt innerhalb desselben
-Versuchs. Die Übergabe des Features war zu beiden Zeitpunkten offen.
+**Beispiel für die Detailansicht aus B2-19 · Swift 004 am 31.12.2026**
+
+| Uhrzeit (MEZ) | Phase | Aufgabenliste (`tasks.md`) | Gespeicherter Stand (`autonomous-run-state.json`) |
+|---|---|---|---|
+| 19:33 | Umsetzung | 55/78 | 0/78 |
+| 19:39 | Umsetzung | 63/78 | 0/78 |
+| 19:43 | Umsetzung | 76/78 | 0/78 |
+| 19:46 | Validierung | 78/78 | 78/78 |
+
+Der gespeicherte Zähler blieb während der Umsetzung auf dem Stand von
+19:03 Uhr. Um 19:44:18 Uhr begann die Validierung. Um 19:46 Uhr waren
+alle Aufgaben erledigt (100 %). Die Übergabe war noch offen. Deshalb
+blieb der Gesamtstand bei 28 von 30 bestätigten Features (93,3 %).
+Das Handbuch wartete auf die Übergabe.
 
 - Ergänze B2-19 für `speckit.autonomous-status` und
   `speckit.parallel-autonomous-status`. Prüfe, ob die Ausführung den Zähler
@@ -412,6 +449,66 @@ Dokumentiere Quelle, Start und Ende mit Zeitzone je Versuch.
 sind das 15 Minuten brutto, 10 Minuten netto und 20 von 30 Platzminuten
 (66,7 %). Das serielle Modell ergibt 20 Minuten, also 10 Minuten Zeitgewinn.
 Ohne Angaben zu Eingriffen bleibt der autonome Anteil offen.
+
+**Messgrenzen aus B2.** Nutze für beide Wiederaufnahmen den ersten
+belegten Arbeitsstart (`WorkerStarted`). Bei Go begann die Modellphase
+7,518 Sekunden später. 88/90 Versuche und 338/346 Phasen hatten beide
+Zeitangaben. Fehlt ein Ende, kennzeichne die Dauer bis zur letzten
+belegten Aktivität als Untergrenze oder lasse die Dauer offen.
+Rechne vor dem Runden. Vergleiche die Summe der belegten Zeiten mit
+der Zeit, in der mindestens eine Serie arbeitete. Die geschätzten
+54,8 % Zeitgewinn sagen nichts über den Anteil autonomer Arbeit aus.
+
+#### B2-35 · Eindeutiger Abschluss nach einer Nachprüfung
+
+Bei Swift 005 steht im Zwischenbericht des ersten Versuchs weiterhin
+`Blocked` mit 71/74 Aufgaben. Im zweiten Versuch wurden sieben geprüfte
+Phasen übernommen und 74/74 Aufgaben erreicht. Die frühere Steuerung
+und der erste Rust-Fehlversuch blieben als historische Belege erhalten.
+
+- Ergänze B2-13, B2-21 und B2-33 um einen Abschlussindex. Ordne jeder
+  Kombination aus Serie und Feature genau eine gültige Übergabe zu.
+  Verknüpfe Auftrag, Versuch, Vorgänger, Arbeitsstand, Prüfsummen,
+  Dokumentationsprüfung und unabhängige Bestätigung. Begründe, welche
+  Phasen übernommen wurden. Prüfe deren Eingaben erneut.
+- Teste alte Einträge wie „läuft“ oder „gesperrt“ neben einem bestätigten
+  Folgestand. Weder der jüngste Zeitstempel noch eine volle Aufgabenliste
+  reicht aus. Fehlt die Verbindung oder widersprechen sich zwei gültige
+  Ergebnisse, kennzeichne den Stand als ungeklärt. Bewahre frühere
+  Berichte unverändert auf. Zähle 30 Übergaben bei 90 Versuchen genau
+  einmal je Feature. Nenne Korrekturen an der Steuerung und die Grenzen
+  der Aussage zur autonomen Ausführung.
+
+#### B2-36 · Terminalbild, Ausgabedaten und Abbruch
+
+Bei Swift 004 sahen zehn unterschiedliche Datenströme auf dem Bildschirm
+gleich aus. Bei Swift 005 fehlte bei der direkten PowerShell-Umleitung
+eine Leerzeile (637 statt 638 Byte). Die Aufzeichnung des gesamten
+Shellprozesses erhielt alle 638 Byte.
+
+- Lege je Test fest, ob Bild, Text oder unveränderte Bytes maßgeblich sind.
+  Prüfe die Aufzeichnung vorab mit Leerzeilen und Zeilenenden. Vergleiche
+  Standardausgabe, Fehlerausgabe und Rückgabecode getrennt. Bei Byteprüfung
+  keine Abweichung durch nachträgliche Textumwandlung verdecken.
+- Prüfe in beiden Shells den Abbruch mit Strg+C vor dem Absenden und einen
+  weiteren Befehl in derselben Sitzung. Vergleiche die Terminaleinstellungen
+  davor und danach. Halte die offene Prüfung von `pendin` in Bash getrennt
+  fest. Konkrete Tastensequenzen gehören ins Runbook (B2-02, B2-20).
+
+#### B2-37 · Scanner-Treffer in mitgelieferten Laufzeiten
+
+In drei Java-Laufzeiten meldete Gitleaks je zwei Stellen in
+`java.security`. Die vollständigen Dateien entsprachen der geprüften
+JDK-Vorlage. Die Werte in Zeile 994 und 1021 waren öffentliche Grenzwerte
+für TLS und QUIC. Diese Bewertung gilt nur für die geprüfte Fassung.
+
+- Ordne jeden Treffer seiner Paketkopie, Version und Prüfsumme zu.
+  Belege die Herkunft der Referenz und die fachliche Bewertung ohne
+  sensible Inhalte. Dokumentiere Einzelentscheidung und Zuständigkeit.
+- Ändere in einer Testkopie eine Datei bei gleichem Namen und gleicher
+  Fundstelle. Die alte Bewertung darf nicht übernommen werden. Bei
+  fehlender Referenz oder ungeklärtem Fund bleibt die Prüfung offen.
+  Keine pauschale Ausnahme für Dateien, Verzeichnisse oder Scannerregeln.
 
 ### Stopp und Wiederaufnahme erneut erproben
 
@@ -492,10 +589,10 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 |---|---|---|
 | B2-01 | High | **Architecture and Secure Development Assurance.** Trace a rule from its rationale in an architecture decision record (ADR) to an executable check and an independent counterexample. When replacing a rule, identify obsolete exceptions and tests. Link existing evidence and retain its history. |
 | B2-02 | High | **Level 0 and A/B runbook.** Compare input, focus, resizing and error recovery across all six language tracks. Assess a shared interaction contract with one adapter per framework. Compare expected and observed screen content at each step without requiring identical styling. |
-| B2-03 | Medium | **A11Y and A–D runbook.** Use the same case ID to link semantic checks to separate keyboard, screen reader and Braille observations. Keep missing checks open. Automated results alone cannot establish conformance. |
-| B2-04 | Medium | **Cross-Platform and CI/CD.** Separate test outcome from origin. Count executed, skipped and reused checks separately. Assess building one package per exact build configuration. Before reuse, match source state, platform, architecture, toolchain, dependencies, options and package digest. Required checks remain mandatory. |
+| B2-03 | Medium | **A11Y and A–D runbook.** Use the same case ID to link semantic checks to separate keyboard, screen reader and Braille observations. Keep missing checks open. Automated results alone cannot establish conformance. Swift 005 shows why visible page margins and text selection on the cover need separate checks. PDFKit selection, VoiceOver and braille tests remain open. |
+| B2-04 | Medium | **Cross-Platform and CI/CD.** Separate test outcome from origin. Count executed, skipped and reused checks separately. Assess building one package per exact build configuration. Before reuse, match source state, platform, architecture, toolchain, dependencies, options and package digest. Required checks remain mandatory. Label substitute checks with the case ID, reason and remaining gap. Swift covered 112 of 120 cases directly and eight through the command line. Check which interface requirements remain open. |
 | B2-05 | Low | **Agent Parity.** First check whether the independent inventory and parity checker detect a stale copy. Monitor shared source approaches and Windows portability. No switch to symbolic links is planned. |
-| B2-06 | Low | **Level 0 and programming handbooks.** Use a relevant exercise to check whether learners can predict an outcome, make a change and verify the result themselves. Expand the [existing practice section](../../programming-handbooks.md) only for a demonstrated gap. |
+| B2-06 | Low | **Level 0 and programming handbooks.** Use a relevant exercise to check whether learners can predict an outcome, make a change and verify the result themselves. Expand the [existing practice section](../../programming-handbooks.md) only for a demonstrated gap. Test the instructions in fresh practice copies. Check debugger launch, breakpoint, variables, resume and result separately. Swift 005 passed the LLDB recheck in four copies. Keep the warning about expression evaluation visible. |
 | B2-07 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance.** Check how reissuing a handoff affects dependent evidence. See the test below. |
 | B2-08 | High | **Autonomous Run and Cross-Platform.** Rust 003 lacked the original build artifact for a byte comparison. Identify files needed by the next step before handoff. Restore them with provenance and digests in an empty working copy. A missing original should be reported before building. A fresh build cannot establish identity with a missing original. |
 | B2-09 | High | **Secure Development Assurance and Security Scan.** C# 004 reported a missing .NET lockfile and Java 004 failed the compiler check. Check dependencies and compiler options early in the actual verification directory. Compare complete and incomplete packages. Can the diagnostic distinguish packaging errors from product defects? |
@@ -524,6 +621,9 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-32 | High | **Autonomous Run and Parallel Autonomous Run · Existing broken links.** Compare the starting point with the current version. Check how each issue affects handoff. |
 | B2-33 | High | **Autonomous Run and Parallel Autonomous Run · Progress during implementation.** Compare the task list with the saved count for the same attempt. Show differences in both status reports. |
 | B2-34 | High | **Project Statistics Governance, Autonomous Run Governance and Parallel Autonomous Run Governance · Duration and autonomy.** Report evidence for elapsed time, waiting, capacity use and interventions. Label the serial comparison as an estimate. |
+| B2-35 | High | **Autonomous Run and Parallel Autonomous Run · Completion after a recheck.** Link the earlier failed attempt to the confirmed final state of each feature. |
+| B2-36 | High | **Cross-Platform and Autonomous Run · Terminal output.** Check screen content, exact output bytes and return to the shell separately. |
+| B2-37 | High | **Security Scan and Secure Development Assurance · Runtime file findings.** Check each finding against a trusted original. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -554,6 +654,12 @@ step 001 issued a new handoff. This affected the verified change set in C#
 - Start with a summary, date, time and time zone. Show each feature’s phase,
   completed and total tasks, and status with a text legend. Distinguish task
   completion, preflight, confirmed handoff and personal acceptance.
+- Follow the overview with a detailed view of each active or blocked
+  feature. List the phases, their status and the time of the last change.
+  Show completed and open tasks, key test results, pending confirmations
+  and the next step. Link the evidence. Show both task counts from B2-33
+  over time with timestamps. Use a separate bar with counts and a percentage
+  for task progress. Only confirmed handoffs count towards overall progress.
 - For each blocker, state the cause, fix, recheck and pending confirmation.
   Show current and next work. Distinguish a stop request, an actual pause
   and a resume.
@@ -625,6 +731,14 @@ handoff changes (B2-07).
 - **Report.** Show the next deadline, checks in progress, renewed receipts and
   remaining blocks for each series (B2-19). Count each confirmed feature
   only once, even after renewal.
+
+- **After final handoff.** Even with an empty queue, receipts can expire
+  before personal acceptance. The six B2 deadlines fell between 15:18:35
+  and 15:23:53 CET on 1 January 2027. Name the owner and next check time.
+  In a copy, let an earlier receipt expire while the final one stays valid.
+  After an authorised recheck, show which chain was used (B2-25). Preserve
+  the original completion record. Report current eligibility for reuse
+  and personal acceptance separately.
 
 #### B2-23 · Who is waiting and who is working?
 
@@ -775,6 +889,14 @@ verified version. This finding does not show that an old copy was delivered.
   version in an empty target directory. Repeat the comparison and follow
   the startup instructions again.
 
+- Check the delivered acceptance package too. Compare each expected
+  file's path, content and required permissions. In a test copy, remove
+  execute permission or a required file. Detect this before launch. In B2,
+  318 files matched. From the home directory, 36/36 calls passed in fresh
+  PowerShell 7 and Bash sessions (six packages, two shells, three cases).
+  List local tool dependencies. Test the dialogue and form separately
+  (see [acceptance](acceptance.md)).
+
 #### B2-32 · Assess existing broken links
 
 In Rust 005, 36 existing links did not resolve locally at first. The review
@@ -802,11 +924,19 @@ For Swift 003 at 17:52 CET on 31 December 2026, `tasks.md` showed 26 of
 0 of 60. Later both sources showed 60 of 60. A check at the end alone
 could have missed the difference during implementation.
 
-Swift 004 showed the same difference that day. At 19:33 CET, `tasks.md`
-showed 55/78. At 19:39 CET it showed 63/78. Both times the count in
-`autonomous-run-state.json` was still 0/78 (last updated at 19:03 CET).
-The eight additional tasks checked off show progress within the same
-attempt. Feature handoff was still pending at both times.
+**Example of the B2-19 detailed view · Swift 004 on 31 December 2026**
+
+| Time (CET) | Phase | Task list (`tasks.md`) | Saved count (`autonomous-run-state.json`) |
+|---|---|---|---|
+| 19:33 | Implementation | 55/78 | 0/78 |
+| 19:39 | Implementation | 63/78 | 0/78 |
+| 19:43 | Implementation | 76/78 | 0/78 |
+| 19:46 | Validation | 78/78 | 78/78 |
+
+The saved count stayed at its 19:03 value during implementation.
+Validation began at 19:44:18. At 19:46 all tasks were complete (100 %).
+Handoff was still pending, so overall progress remained at 28 of 30
+confirmed features (93.3 %). The handbook was waiting for handoff.
 
 - Extend B2-19 for `speckit.autonomous-status` and
   `speckit.parallel-autonomous-status`. Assess whether the running job
@@ -859,6 +989,62 @@ three slots available. A shared pause of 5 minutes gives 15 minutes total,
 10 minutes net and 20 of 30 slot minutes used (66.7%). The serial estimate
 is 20 minutes, so the estimated saving is 10 minutes. Without intervention
 data, the autonomous share remains unknown.
+
+**Measurement limits in B2.** Use the first recorded worker start
+(`WorkerStarted`) for both resumes. In Go, the model phase began 7.518
+seconds later. Both timestamps were available for 88/90 attempts and
+338/346 phases. If the end is missing, label time up to the last observed
+activity as a lower bound or leave duration unknown. Calculate before
+rounding. Compare summed occupied time with the time when at least one
+series was working. The estimated 54.8% saving says nothing about the
+share of autonomous work.
+
+#### B2-35 · Clear completion records after a recheck
+
+The Swift 005 interim report still shows `Blocked` at 71/74 tasks for
+the first attempt. The second reused seven verified phases and reached
+74/74 tasks. The previous controller and the first Rust failure remained
+available as historical evidence.
+
+- Extend B2-13, B2-21 and B2-33 with a completion index. Match each series
+  and feature to exactly one valid handoff. Link the request, attempt,
+  predecessor, working copy, checksums, documentation check and independent
+  receipt. Explain which phases were reused and recheck their inputs.
+- Test old “running” or “blocked” entries alongside a confirmed later
+  result. Neither the latest timestamp nor a full task list is sufficient.
+  Mark missing links or conflicting valid results as unresolved. Keep
+  earlier reports unchanged. Count 30 handoffs across 90 attempts once
+  per feature. Document controller fixes and limits on claims of autonomy.
+
+#### B2-36 · Terminal display, output data and cancellation
+
+In Swift 004 ten different data streams produced the same screen content.
+In Swift 005 direct PowerShell redirection lost a blank line (637 instead
+of 638 bytes). Capturing the whole shell process preserved all 638 bytes.
+
+- Define whether the test requires matching screen content, text or exact
+  bytes. Test the capture method with blank lines and line endings first.
+  Compare standard output, error output and exit code separately. Avoid
+  text conversions that hide differences in a byte comparison.
+- In both shells, press Ctrl+C before submitting input and run another
+  command in the same session. Compare terminal settings before and after.
+  Track the open Bash `pendin` check separately. Keep specific key
+  sequences in the runbook (B2-02, B2-20).
+
+#### B2-37 · Scanner findings in bundled runtimes
+
+Gitleaks flagged two locations in `java.security` in each of three Java
+runtimes. Each complete file matched the checked JDK template. Lines 994
+and 1021 contained public limits for TLS and QUIC. This assessment applies
+only to the checked version.
+
+- Map each finding to its package copy, version and checksum. Record the
+  source of the trusted reference, the reason for the decision and the
+  responsible reviewer for each finding. Omit sensitive content.
+- In a test copy, change a file while keeping its name and the location of
+  the finding. The old decision must no longer apply. Keep the check open
+  if the reference is missing or a finding is unresolved. Avoid blanket
+  exceptions for files, directories or scanner rules.
 
 ### Repeating the stop and resume exercise
 
