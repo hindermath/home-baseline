@@ -1,13 +1,13 @@
 {
   "id": "intake-authoring-governance",
-  "version": "0.3.15",
+  "version": "0.3.17",
   "priority": 64,
   "readers": [
     "docs/user-guide.md",
     "docs/user-guide.EN.md",
     "docs/documentation-closeout.md"
   ],
-  "sourceBaseCommit": "aaf8da25c7545a2e69ca120d5147a0159c3a1caf",
+  "sourceBaseCommit": "4deda0656852ad72154d9e110032c27743fe6b3e",
   "preserveHistoricalEvidence": true,
   "publicationEvidenceVersion": "0.3.9"
 }

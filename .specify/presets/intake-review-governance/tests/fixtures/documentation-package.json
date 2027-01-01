@@ -1,13 +1,13 @@
 {
   "id": "intake-review-governance",
-  "version": "0.2.10",
+  "version": "0.2.12",
   "priority": 65,
   "readers": [
     "docs/user-guide.md",
     "docs/user-guide.EN.md",
     "docs/documentation-closeout.md"
   ],
-  "sourceBaseCommit": "53bc9f6eeb84b1a51b8967a2c9e45e9be210c021",
+  "sourceBaseCommit": "8e03a47c5d6bf99850a4121c4f98beb70759316e",
   "preserveHistoricalEvidence": true,
   "publicationEvidenceVersion": "0.2.6"
 }

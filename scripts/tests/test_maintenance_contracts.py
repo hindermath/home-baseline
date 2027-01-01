@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate maintenance registries and supported preset-profile contracts."""
 
+# Wartungsregeln, Profile und Handbücher prüfen. / Verify maintenance rules, profiles and handbooks.
 from __future__ import annotations
 
 import json
@@ -44,6 +45,100 @@ def preset_helper_source() -> str:
 
 
 class MaintenanceContractTests(unittest.TestCase):
+    def test_programming_handbook_guidance_and_templates(self) -> None:
+        # DE: Prüft Leserpfade und Sprachfassungen. Praxisprüfungen bleiben separat.
+        # EN: Check reader paths and language editions. Test the actual exercises separately.
+        guide = "programming-handbooks.md"
+        for relative in (
+            "AGENTS.md", "CLAUDE.md", "GEMINI.md",
+            ".github/copilot-instructions.md", ".github/agents/copilot-instructions.md",
+            "docs/maintenance/agent-guidance-reference.md",
+            "scripts/templates/AGENTS.md.tmpl", "scripts/templates/CLAUDE.md.tmpl",
+            "scripts/templates/GEMINI.md.tmpl", "scripts/templates/copilot-instructions.tmpl",
+            "scripts/templates/agent-guidance.md.tmpl",
+        ):
+            with self.subTest(entry=relative):
+                entry = (REPOSITORY / relative).read_text(encoding="utf-8")
+                self.assertGreaterEqual(entry.count("docs/" + guide), 2)
+
+        for name in (
+            "documentation-governance.md", "documentation-style.md",
+            "runbooks/preset-e2e/README.md", "runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+            "runbooks/preset-e2e/intakes/web-04-handbuch.md",
+            "runbooks/preset-e2e/run-report-template.md", "runbooks/preset-e2e/acceptance.md",
+            "runbooks/preset-e2e/learner-review-template.md",
+        ):
+            with self.subTest(document=name):
+                text = (REPOSITORY / "docs" / name).read_text(encoding="utf-8")
+                self.assertIn(guide + ")", text)
+                self.assertIn(guide + "#english)", text)
+
+        template = "scripts/templates/documentation/programming-practice.md"
+        for relative in ("docs/" + guide, template):
+            with self.subTest(source=relative):
+                text = (REPOSITORY / relative).read_text(encoding="utf-8")
+                german, english = text.split("\n## Deutsch\n", 1)[1].split("\n## English\n")
+                for edition in (german, english):
+                    for term in ("macOS", "Windows", "Linux/Ubuntu", "VS Code", "Vim", "PowerShell 7", "Bash"):
+                        self.assertIn(term, edition)
+                if relative == template:
+                    headings = [line for line in text.splitlines() if line.startswith("## ")]
+                    self.assertEqual(headings[-2:], ["## Lösungen", "## Answers"])
+                else:
+                    self.assertIn(template + ")", german)
+                    self.assertIn(template + "#english)", english)
+
+    def test_field_calculator_contract(self) -> None:
+        from decimal import Decimal, ROUND_HALF_UP, localcontext
+        import re
+
+        root = REPOSITORY / "docs/runbooks/preset-e2e"
+        cases = read_json(root / "calculator-cases.json")
+        expected = [f"{letter}{i:02}" for letter, count in (("Z", 13), ("E", 17))
+                    for i in range(1, count + 1)]
+        number = re.compile(r"[+-]?[0-9]{1,12}([.,][0-9]{1,12})?")
+
+        def verify(rows):
+            self.assertEqual([row["id"] for row in rows], expected)
+            for row in rows:
+                self.assertFalse(row.get("skipped"))
+                args = row["args"]
+                if len(args) != 3:
+                    error = "arity"
+                elif args[1] not in ("add", "subtract", "multiply", "divide"):
+                    error = "operation"
+                elif not all(number.fullmatch(x) for x in args[::2]):
+                    error = "input"
+                else:
+                    x, y = (Decimal(v.replace(",", ".")) for v in args[::2])
+                    error = "zero" if args[1] == "divide" and not y else None
+                if error:
+                    self.assertTrue(row["id"].startswith("E"))
+                    self.assertEqual((row["error"], row["correctTo"]), (error, "Z04"))
+                    self.assertNotIn("result", row)
+                    continue
+                self.assertTrue(row["id"].startswith("Z"))
+                with localcontext() as ctx:
+                    ctx.prec = 80
+                    result = getattr(ctx, args[1])(x, y).quantize(Decimal("1e-12"), rounding=ROUND_HALF_UP)
+                    self.assertEqual(row["result"], format(result.normalize(), "f") if result else "0")
+
+        verify(cases)
+        for invalid in (cases[:-1], cases + [cases[0]], [dict(cases[0], skipped=True)] + cases[1:]):
+            with self.assertRaises(AssertionError):
+                verify(invalid)
+        intakes = list((root / "intakes").glob("*.md"))
+        self.assertEqual(len(intakes), 9)
+        for intake in intakes:
+            for language in ("deutsch", "english"):
+                self.assertIn(f"../calculator-contract.md#{language}", intake.read_text(encoding="utf-8"))
+        coverage = (root / "preset-coverage-template.md").read_text(encoding="utf-8")
+        for profile, count in (("constitution", 15), ("security-scan", 16)):
+            matrix = read_json(CONFIG / f"spec-kit-{profile}-governance-presets.json")
+            self.assertEqual(len(matrix["presets"]), count)
+            for item in matrix["presets"]:
+                self.assertEqual(coverage.count("| " + item["id"] + " |"), 1)
+
     def test_environment_registry_covers_active_canonical_projects(self) -> None:
         fleet = read_json(CONFIG / "agentic-workspace-fleet.json")
         expected = sorted(row["path"] for row in fleet["targets"]
@@ -304,7 +399,7 @@ class MaintenanceContractTests(unittest.TestCase):
         self.assertEqual(len({entry["priority"] for entry in expanded}), 16)
         additional = expanded[3]
         self.assertEqual((additional["id"], additional["version"], additional["priority"]),
-                         ("security-scan-governance", "v0.1.0", 16))
+                         ("security-scan-governance", "v0.2.1", 16))
         registry = read_json(REPOSITORY / ".specify/presets/.registry")["presets"]
         self.assertEqual(set(registry), {entry["id"] for entry in base})
         self.assertNotIn(additional["id"], registry)

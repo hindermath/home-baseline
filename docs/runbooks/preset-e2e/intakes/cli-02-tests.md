@@ -6,6 +6,8 @@
 
 ## Deutsch
 
+Binde den [Rechnervertrag](../calculator-contract.md#deutsch) mit Katalog-Hash, Z01–Z13 und E01–E17. Prüfe Division durch null und Korrektur auch bei der Übergabe.
+
 **Auftrag:** Ergänze passende Unit-Tests für die Rechenlogik und Integrationstests für den tatsächlichen CLI-Aufruf in `<MSL>`. Prüfe alle vier Grundrechenarten, `1 / 2 = 0.5`, ungültige Eingaben und Division durch null.
 
 **Abnahme:** Tests laufen ohne Benutzereingriff und vergleichen Ergebnis, Text-Fehler und Exit-Code. Dokumentiere Befehle, Anzahl, Plattform und fehlgeschlagene oder übersprungene Tests. Ein grüner Build ohne ausgeführte Tests genügt nicht.
@@ -13,6 +15,8 @@
 **Abhängigkeit:** Bindend nach CLI-Vorlage 1. Danach folgt der [Terminaldialog](cli-03-dialog.md).
 
 ## English
+
+Bind the [calculator contract](../calculator-contract.md#english) with catalog digest, Z01–Z13 and E01–E17. Check division by zero and recovery at handoff too.
 
 **Request:** Add suitable unit tests for the domain logic and integration tests for the real `<MSL>` CLI invocation. Cover all four operations, `1 / 2 = 0.5`, invalid input and division by zero.
 

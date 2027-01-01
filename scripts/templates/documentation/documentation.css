@@ -1,0 +1,85 @@
+/* Nur für Dokumentationsinhalte. Siehe docs/documentation-style.md im Level-0-Klon.
+   Scope to documentation. See docs/documentation-style.md in the Level 0 checkout. */
+/* Pfade relativ zu dieser Datei. Die Schriftdateien stellt das Projekt bereit.
+   Paths are relative to this file. The project supplies the font files. */
+@font-face {
+  font-family: "Project Docs NewCM";
+  src: url("fonts/NewCM10-Web.otf") format("opentype"), local("NewCM10-Regular");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Project Docs NewCM";
+  src: url("fonts/NewCM10-Bold.otf") format("opentype"), local("NewCM10-Bold");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Project Docs Mono";
+  src: url("fonts/DejaVuSansMono.ttf") format("truetype"), local("DejaVuSansMono");
+  font-weight: 400;
+  font-display: swap;
+}
+.project-docs {
+  --doc-ink: #12304a;
+  --doc-blue: #084d89;
+  --doc-code: #edf5ff;
+  --doc-paper: #fff;
+  color: var(--doc-ink);
+  background: var(--doc-paper);
+  font-family: "Project Docs NewCM", "New Computer Modern", "Latin Modern Roman", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.53;
+  max-inline-size: 72ch;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.project-docs :where(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  color: var(--doc-blue);
+  font-weight: 700;
+  line-height: 1.24;
+  margin-block: 1em .4em;
+}
+.project-docs h1 { font-size: 2rem; }
+.project-docs h2 { font-size: 1.5rem; }
+.project-docs h3 { font-size: 1.25rem; }
+.project-docs p { margin-block: .72em; }
+.project-docs a {
+  color: var(--doc-blue);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.project-docs :focus-visible {
+  outline: .18rem solid var(--doc-blue);
+  outline-offset: .18rem;
+}
+.project-docs :where(pre, code, kbd, samp) {
+  font-family: "Project Docs Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 1rem;
+  font-variant-ligatures: none;
+  line-height: 1.5;
+}
+.project-docs pre {
+  background: var(--doc-code);
+  color: var(--doc-ink);
+  border-inline-start: .17rem solid var(--doc-blue);
+  border-radius: .17rem;
+  padding: .6rem .85rem;
+  margin-block: .5rem .67rem;
+}
+.project-docs pre,
+.project-docs pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.project-docs :where(img, svg, video) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+@media (forced-colors: active) {
+  .project-docs :focus-visible { outline-color: Highlight; }
+  .project-docs pre { border-color: CanvasText; }
+}

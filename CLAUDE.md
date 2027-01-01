@@ -34,13 +34,15 @@ and the reference for your task below.
   checks. Technical evidence is separate from product, accessibility, platform
   and rollout approval.
 - DE: Bereite Community-Preset-Einreichungen nur aus Level 0 vor. Trenne
-  praktischen Einsatz, commitgebundene E2E-Feldevidence und Aussagegrenze.
+  praktischen Einsatz, commitgebundene Feldtests, kontinuierliche Verbesserung
+  und Aussagegrenzen in Produkt-README und Einreichung.
   Nenne Version, Plattform, Szenario, Versionsbeziehung und
   `Positive`/`Partial`/`NotCovered`; nur `Positive` ist ein begrenzter
   Funktionsnachweis. Verwende die zentrale Vorlage unter
   `docs/runbooks/preset-e2e/README.md`.
   EN: Prepare community preset submissions only from Level 0. Separate
-  practical use, commit-bound E2E field evidence, and the claim boundary.
+  practical use, commit-bound field testing, continuous improvement and
+  evidence boundaries in the product README and submission.
   State version, platform, scenario, version relation, and evidence status;
   only `Positive` is a bounded functional result. Use the central E2E template.
 - DE: `sync-home.*` verteilt nur `homeRuntime`. Prüfe zuerst mit
@@ -105,6 +107,20 @@ and the reference for your task below.
   decision under Principle XX. If the documentation remains accurate, name
   the areas checked and briefly explain why. Update the statistics ledger
   after a feature or Spec Kit phase closes.
+
+- DE: Für PDF- und Webdokumentation aller Projekte gilt der Level-0-Standard
+  in `docs/documentation-style.md`. Verwende die Typst-Vorlage und die
+  entsprechenden HTML-Stile aus `scripts/templates/documentation/`.
+  EN: All projects producing PDF or web documentation follow the Level 0
+  guide in `docs/documentation-style.md`. Use the Typst template and matching
+  HTML styles in `scripts/templates/documentation/`.
+
+- DE: Jedes neue oder neu aufgelegte Programmierhandbuch braucht den Lernteil
+  gemäß `docs/programming-handbooks.md` im Level-0-Quellklon. Berücksichtige
+  macOS, Windows und Linux/Ubuntu. Lösungen stehen ganz am Ende.
+  EN: Every new or revised programming handbook requires the practice section
+  in `docs/programming-handbooks.md` in the Level 0 source checkout. Cover
+  macOS, Windows and Linux/Ubuntu. Put answers at the very end.
 
 - DE: Bei Level-0-PRs die Prüfung `Documentation Impact` mit einem aktuellen
   Nachweis 1.2 in `.github/documentation-impact.json` und einer passenden
@@ -300,9 +316,9 @@ across Spec Kit updates.*
 
 DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
 `constitution-fifteen-governance-presets`. Die 15 Presets enthalten
-`secure-development-assurance-governance` v0.1.12 (Priorität 15),
-`project-statistics-governance` v0.1.6 (90) und
-`constitution-governance` v0.2.0 (5). Die Quellrepos der Klasse
+`secure-development-assurance-governance` v0.1.13 (Priorität 15),
+`project-statistics-governance` v0.1.8 (90) und
+`constitution-governance` v0.2.2 (5). Die Quellrepos der Klasse
 `preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
 eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
 Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
@@ -310,9 +326,9 @@ bleibt maßgeblich. Keine Bewertung von Lernenden durch Statistik.
 
 EN: Level 0 and all canonical Level 1/2 targets use
 `constitution-fifteen-governance-presets`. The 15 presets include
-`secure-development-assurance-governance` v0.1.12 (priority 15),
-`project-statistics-governance` v0.1.6 (90) and
-`constitution-governance` v0.2.0 (5). Source repositories in the
+`secure-development-assurance-governance` v0.1.13 (priority 15),
+`project-statistics-governance` v0.1.8 (90) and
+`constitution-governance` v0.2.2 (5). Source repositories in the
 `preset` class stay excluded. Select a trusted Level 0 source for
 constitution commands on Levels 1/2. Installation does not change a
 constitution or start measurement or rollout. Existing statistics stay
@@ -320,13 +336,13 @@ authoritative. Never use statistics to rate learners.
 <!-- project-statistics-pilot:end -->
 
 DE: Nur für isolierte Tests mit Freigabe ist `security-scan-sixteen-governance-presets`
-verfügbar. Es ergänzt `security-scan-governance` v0.1.0 (Priorität 16).
+verfügbar. Es ergänzt `security-scan-governance` v0.2.1 (Priorität 16).
 Nach Funktionstests benötigt jedes Feature vor der Übergabe ein aktuelles
 `Pass` aus `speckit.security-scan-review`. Prüfberichte stellt das Projekt bereit.
 Installation startet keinen Cloud-Auftrag. Das 15er-Profil bleibt Standard.
 
 EN: For approved isolated tests only, `security-scan-sixteen-governance-presets`
-adds `security-scan-governance` v0.1.0 (priority 16). After functional tests
+adds `security-scan-governance` v0.2.1 (priority 16). After functional tests
 each feature needs a current `Pass` from `speckit.security-scan-review`
 before handoff. Projects supply the reports. Installation starts no cloud
 job. The fifteen-preset profile remains the default.

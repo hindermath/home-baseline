@@ -78,18 +78,50 @@ These steps cover the fifteen-preset field test. The earlier four-feature series
 
 ## Beispiel / Example
 
-Die Variablen bezeichnen geprüfte absolute Pfade und einen unabhängig bestätigten
-SHA-256. Verwende einen neuen Ausgabepfad. Der Befehl erzeugt nur das Profil.
-Die zweite Zeile prüft es ohne Modellstart.
+Verwende geprüfte absolute Pfade und einen unabhängig bestätigten SHA-256.
+Wähle für `$newProfile` eine neue Datei im privaten Profilordner.
+`Start-Process` startet die Skripte in PowerShell 7. Der erste Schritt
+erzeugt ein Profil. Der zweite prüft es ohne Modellstart. Verwende eine
+unvollständige Ausgabe nach einem Fehler nicht weiter.
 
-Use reviewed absolute paths and an independently confirmed SHA-256. Select a new
-output file. The first command only generates a profile. The second validates
-it without starting a model.
+Use reviewed absolute paths and an independently confirmed SHA-256.
+Choose a new file in the private profile directory for `$newProfile`.
+`Start-Process` runs the scripts in PowerShell 7. The first step generates
+a profile. The second checks it without starting a model. Discard partial
+output after a failure.
 
 ```powershell
-$runner = & ./scripts/resolve-model-routing-runner.ps1 -ConfigPath $sourceProfile -RoutingRoot $catalog -Worktree $worker -PostflightPath $gate -PostflightSha256 $digest
-if (!$runner) { throw 'No runner configuration' }
-$runner | Out-File -LiteralPath $newProfile -NoClobber -Encoding utf8NoBOM
-pwsh -NoProfile -File "$catalog/autonomous-run-governance/scripts/invoke-autonomous-model-phase.ps1" -Action Validate -RoutingRoot $catalog -State $stateFile -RunnerConfig $newProfile
-if ($LASTEXITCODE -ne 0) { throw 'Validation failed' }
+$paths = $sourceProfile, $catalog, $worker, $gate, $newProfile, $stateFile
+foreach ($path in $paths) {
+    if (-not $path -or $path -match '["\r\n]' -or $path -match '[\\/]$') {
+        throw 'Check the paths and remove trailing separators.'
+    }
+}
+if ($digest -notmatch '^[a-fA-F0-9]{64}$') { throw 'Check the digest.' }
+$options = @{
+    FilePath = 'pwsh'
+    Wait = $true
+    PassThru = $true
+    NoNewWindow = $true
+    ErrorAction = 'Stop'
+}
+$createArgs = @(
+    '-NoProfile -File ./scripts/resolve-model-routing-runner.ps1'
+    ('-ConfigPath "{0}" -RoutingRoot "{1}"' -f $sourceProfile, $catalog)
+    ('-Worktree "{0}" -PostflightPath "{1}"' -f $worker, $gate)
+    "-PostflightSha256 $digest"
+)
+$target = New-Item -Path $newProfile -ItemType File -ErrorAction Stop
+$create = Start-Process @options -ArgumentList $createArgs -RedirectStandardOutput $target.FullName
+if ($create.ExitCode -ne 0 -or -not (Get-Content -LiteralPath $newProfile -Raw -ErrorAction Stop)) {
+    throw 'Profile creation failed.'
+}
+$script = Join-Path $catalog 'autonomous-run-governance/scripts/invoke-autonomous-model-phase.ps1'
+$checkArgs = @(
+    ('-NoProfile -File "{0}" -Action Validate' -f $script)
+    ('-RoutingRoot "{0}" -State "{1}"' -f $catalog, $stateFile)
+    ('-RunnerConfig "{0}"' -f $newProfile)
+)
+$check = Start-Process @options -ArgumentList $checkArgs
+if ($check.ExitCode -ne 0) { throw 'Validation failed.' }
 ```

@@ -69,7 +69,7 @@ zusammen.
 | Einstieg und Lernen | [Erste Schritte](getting-started.md), [Lernreihen](learning-units/README.md) |
 | Betrieb und Wartung | [Wartung](maintenance/README.md), [Copilot-Review-Governance](operations/copilot-review-governance.md), [Effizienzleitfaden](maintenance/agentic-workspace-efficiency-guide.md), [Manpages](man/) |
 | Architektur | [ABS-DD Repository-Vorlagenmodell](architecture/absdd-repository-template-ecosystem.md), [Source und Home Runtime](architecture/source-and-home-runtime.md), [Copilot-Review-Governance](architecture/copilot-review-governance.md), [Wartungs-TUI](architecture/maintenance-tui.md) |
-| Governance und sichere Entwicklung | [Praxisleitfaden für sichere Entwicklung](secure-development/praxisleitfaden-sichere-entwicklung.md), [Dokumentations-Governance](documentation-governance.md), [Security](security/README.md), [Secure Development](secure-development/) |
+| Governance und sichere Entwicklung | [Praxisleitfaden für sichere Entwicklung](secure-development/praxisleitfaden-sichere-entwicklung.md), [Dokumentations-Governance](documentation-governance.md), [PDF- und Webgestaltung](documentation-style.md), [Lernteil für Programmierhandbücher](programming-handbooks.md), [Security](security/README.md), [Secure Development](secure-development/) |
 | AEPS-Programme | [Engineering Controls Framework](aeps/engineering-controls/README.md) |
 | Technische Referenz | [Skripte](scripts/README.md), [vollständige Skriptreferenz](scripts/reference.md) |
 | Prüfung und Fehleranalyse | [Wiederholbarer Integrationstest mit Lernübung](runbooks/security-baseline-integration-test.md), [Preset-Praxistest A–D](runbooks/preset-e2e/README.md), [Troubleshooting](troubleshooting/README.md), [Projektstatistik](project-statistics.md) |

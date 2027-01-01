@@ -132,13 +132,13 @@ Vom Wurzelordner des Level-0-Quellklons aus arbeiten. Benutze eine eigene
 Git-Testkopie im Nachbarordner `pilot`, initialisiert mit Spec Kit 0.12.11,
 und einem geprüften 15er-Ausgangsstand. Vorher Registry, Presets und
 generierte Befehle außerhalb der Testkopie sichern. Die Vorschau darf
-nur Security Scan Governance v0.1.0 mit Priorität 16 ergänzen. Bei Drift
+nur Security Scan Governance v0.2.1 mit Priorität 16 ergänzen. Bei Drift
 der anderen 15 Einträge anhalten. Die Beispiele verändern keine Installation.
 
 Start in the Level 0 source root. Use a separate Git copy in the sibling
 directory `pilot`, initialized with Spec Kit 0.12.11 and a verified 15-preset
 baseline. Save the registry, presets and commands outside the pilot first.
-Expect only Security Scan Governance v0.1.0 at priority 16 in the preview.
+Expect only Security Scan Governance v0.2.1 at priority 16 in the preview.
 Stop on any other drift. The examples below are read-only.
 
 ### PowerShell 7
@@ -165,7 +165,7 @@ Erwartet werden genau 16 Einträge. `speckit.security-scan-status` liest den Sta
 `speckit.security-scan` erstellt den Auftrag und `speckit.security-scan-review`
 wertet unabhängig bestätigte Berichte aus. Nur ein aktuelles `Pass` erlaubt
 die abhängige Übergabe. Das Projekt verantwortet Quellen und Ausführung.
-[Bedienung und Grenzen](https://github.com/hindermath/spec-kit-preset-security-scan-governance/blob/v0.1.0/docs/guide.md).
+[Bedienung und Grenzen](https://github.com/hindermath/spec-kit-preset-security-scan-governance/blob/v0.2.1/docs/guide.md).
 Der Pilot bleibt bis zur persönlichen Abnahme erhalten.
 
 **Agenten prüfen.** Wechsle im Terminal in den Stamm der Pilotkopie.

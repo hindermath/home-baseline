@@ -11,6 +11,31 @@ Dokumentation nicht vom Gedächtnis einzelner Personen oder Agenten ab.
 must update documentation. The decision is recorded in the feature, tasks, and
 pull request so current documentation does not depend on individual memory.*
 
+## PDF und Web / PDF and web
+
+Für alle Projekte auf Level 0, 1 und 2 gilt der [Gestaltungsstandard für PDF
+und Web](documentation-style.md), sobald sie Dokumentation in einem dieser
+Formate erzeugen. Das Projektteam prüft die Ausgabe bei Änderungen an Inhalt,
+Vorlage, Schriften oder Werkzeugen. Die inhaltliche Verantwortung bleibt beim Projekt.
+
+All Level 0, 1 and 2 projects must follow the [PDF and web style guide](documentation-style.md#english)
+when they produce documentation in either format. Project teams check the output
+after content, template, font or tool changes. They retain ownership of the content.
+
+## Programmierhandbücher / Programming handbooks
+
+Der [Lernteil](programming-handbooks.md) ist in jedem neuen oder neu
+aufgelegten Programmierhandbuch verbindlich, auch in reinen Textausgaben.
+Prüfe für macOS, Windows und Linux/Ubuntu die Wege vom Schnellstart bis
+zu den Lösungen. Der Level-0-Maintainer pflegt den Standard. Die Projektteams
+pflegen die Beispiele und belegen ihre Prüfungen je Plattform.
+
+The [practice section](programming-handbooks.md#english) is mandatory in
+every new or revised programming handbook, including text-only editions.
+Check each path from quick start to answers for macOS, Windows and
+Linux/Ubuntu. The Level 0 maintainer owns the standard. Project teams
+maintain the examples and record checks for each platform.
+
 ## Vier Entscheidungen / Four Decisions
 
 | Entscheidung | Wann? | Pflichtnachweis |
@@ -48,6 +73,7 @@ or are generated deterministically.*
 | Spec-Kit Workflow | `.specify/templates/` | Spec-Kit Maintainer | Neuer Pflichtnachweis | Agent-/Command-Oberflächen | `specify check`, Paritätsprüfung | Bei Preset- oder Template-Update |
 | Skriptreferenz | `scripts/config/script-catalog.json` und Skripte | Script Maintainer | Skript hinzugefügt/geändert | `docs/scripts/*.md` | `render-script-reference.*` | Bei jeder Skriptänderung |
 | Projektstatistik | `docs/project-statistics.config.json` und Git-Historie | Repository Maintainer | Feature-/Lieferabschluss | `docs/project-statistics.md` | `render-project-statistics.*` | Nach jedem Feature |
+| Programmierhandbücher | [Lernteil](programming-handbooks.md) und Projektquellen | Level 0 und Projektteam | Neue Ausgabe, Werkzeug- oder Plattformwechsel | Schnellstart, Übungskopie, Handbuch und Lösungen | Plattformvergleich und A11Y-Prüfung | Vor jeder Ausgabe |
 | Produktdokumentation | Level-2-Code und validiertes Verhalten | Produktteam | Runtime, API, Command oder UX ändert sich | README, Guides, API-Doku | Produkt-, Link- und A11Y-Gates | Vor Merge und Release |
 | Lernmaterial | Blueprint, Register und Rahmenlehrplan-Mapping | Lehrende und Maintainer | Lernziel oder Referenz ändert sich | Unit- und ZIP-Pakete | Lernpaket- und A11Y-Gates | Vor Veröffentlichung |
 | Security Evidence | `docs/security/` und reale Gates | Security Owner | Trust-, Release-, Cloud- oder Risikogrenze ändert sich | Checklists, ADR, PR-Evidence | Security Review | Nach Trigger oder Frist |
@@ -264,3 +290,19 @@ depending on a historical Level-0 feature directory.*
 führen vom neuen Lastenheft zum belegten Feature-Ergebnisbericht. / The linked
 rules explain accessible intake diagrams and evidence-based feature reports.
 <!-- END spec-kit-diagrams-completion -->
+
+## Serien und Ausgaben / Series and outputs
+
+DE: Jede betroffene Datei hat genau eine Entscheidung in `affectedDocuments`.
+`reviewedDocuments` benennt auch nur gelesene Verweise. Bei einer geänderten
+Erzeugungsquelle wähle `UpdateRequired`. Nur das Ergebnis erhält `GeneratedUpdate`
+mit `generatedSource.path`, Renderer und Ausgabehash. Prüfe relative Zielpfade,
+Git-Sichtbarkeit und praktische Beispiele erneut am gerenderten Stand.
+Prüfe vor jeder Übergabe kumulativ und erhalte alte Nachweise bei Nachprüfungen.
+
+EN: Assign one decision per affected file in `affectedDocuments`.
+`reviewedDocuments` also includes read-only references. Use `UpdateRequired`
+for an edited source. Only its output gets `GeneratedUpdate` with
+`generatedSource.path`, renderer and output hash. Recheck relative targets,
+Git visibility and practical examples after rendering. Review cumulative
+changes before each handoff and preserve previous evidence during rechecks.
