@@ -8,7 +8,7 @@
     "scripts/tests/test_maintenance_execution_context.py",
     "scripts/tests/test_maintenance_git_bundle.py"
   ],
-  "changeSetSha256": "63dd4fb95416c4aba178079af80e7383e5b1393fd2064abc394e9ea16d550dd9",
+  "changeSetSha256": "9d95b5442705adeece4685ddedee41ffed40918e46c31a01a0060d5c3a82e84c",
   "schemaVersion": "1.2",
   "feature": "bounded-preview-device",
   "entries": [
@@ -133,7 +133,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "22f4eda62e213cd9d75cd6c9e103e511263fe570709692f66d5838d403539556"
+          "docs/project-statistics.md": "997fd958160043f7487b5416ff65f467c8e3bf2410022e4103b013c0c0ab22e0"
         }
       }
     }
