@@ -41,7 +41,7 @@ PREVIEW_SCOPE = "PresetPreviewOnly"
 
 
 def mac_identity() -> str:
-    # Never log or store the raw hardware identifier.
+    """Never log or store the raw hardware identifier."""
     raw = subprocess.check_output(
         ["/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice"], text=True, timeout=10)
     matches = re.findall(r'"IOPlatformUUID"\s*=\s*"([0-9A-Fa-f-]{36})"', raw)
