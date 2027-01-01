@@ -7,9 +7,10 @@
     "scripts/config/ci-budget-profiles.json",
     "scripts/config/maintenance-execution-contexts.json",
     "scripts/tests/stage-b-rollout/fixtures/preflight/valid/fleet-set.json",
-    "scripts/tests/test_maintenance_contracts.py"
+    "scripts/tests/test_maintenance_contracts.py",
+    "scripts/tests/test_maintenance_execution_context.py"
   ],
-  "changeSetSha256": "7804288a2c1fcd5153944358e7b93985596204cd3c77312d47d746e418c6f214",
+  "changeSetSha256": "7189810d7fc7e8a11e200054f05e0cca90c7094a8aa356fbe9dc0c120403d7b3",
   "schemaVersion": "1.2",
   "feature": "Fleet inventory and maintenance approval",
   "entries": [
@@ -104,7 +105,8 @@
       ],
       "changedPaths": [
         "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
-        "scripts/config/maintenance-execution-contexts.json"
+        "scripts/config/maintenance-execution-contexts.json",
+        "scripts/tests/test_maintenance_execution_context.py"
       ],
       "canonicalSource": "scripts/config/maintenance-execution-contexts.json",
       "evidence": "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
@@ -113,10 +115,10 @@
       "risk": "Eine veraltete Freigabe sperrt die Wartung. / An outdated approval blocks maintenance.",
       "reevaluationTrigger": "Neues Gerät, Image, Paket, Mounts oder Ablaufdatum / Device, image, package, mount or expiry change",
       "validationResults": [
-        "PASS 39 execution-context tests on macOS, one native Windows case excluded",
+        "PASS macOS integration after merging main. 216 passed, 1 skipped across execution context, maintenance contracts, CI budget and stage B rollout.",
         "PASS owner approval file digest and contract binding",
         "PASS 2027-01-31 accepted and 2027-02-01 rejected",
-        "PASS Podman preflight for three mounts and the unchanged 176-file maintenance package"
+        "PASS Podman preflight for three mounts and the unchanged 176-file maintenance package (prior preflight, not repeated during merge reconciliation)"
       ],
       "documentClass": "ActiveSemantic",
       "audiences": [
@@ -133,8 +135,8 @@
       "distributionClass": "homeRuntime",
       "homeSyncRequired": true,
       "platformAndExampleProof": "macOS ARM64. Native Windows-Prüfung in CI. / macOS ARM64. Native Windows check in CI.",
-      "planningReview": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together.",
-      "finalReview": "Freigabe bis 31. Januar 2027 UTC, drei unveränderte Mounts, separates Zielprofil. / Approval through January 31, 2027 UTC, three unchanged mounts and a separate target profile.",
+      "planningReview": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together. Compare the new canonical test on main with the documented approval date and image.",
+      "finalReview": "Freigabe bis 31. Januar 2027 UTC, drei unveränderte Mounts, separates Zielprofil. / Approval through January 31, 2027 UTC, three unchanged mounts and a separate target profile. The integration test checks the January boundary, owner record path, image and pinned package for 21 routes.",
       "exampleVerification": "Verweise auf Wartungsquelle und geprüfte Zielmatrix verglichen. / Checked the maintenance source and verified target matrix links.",
       "exampleChecks": [
         {
@@ -192,14 +194,14 @@
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "platformAndExampleProof": "macOS ARM64, Bash",
-      "planningReview": "Git-Stand aktualisieren. / Refresh counted Git revision.",
+      "planningReview": "Git-Stand aktualisieren. / Refresh counted Git revision. Recompute from the combined history after PR #454.",
       "finalReview": "Nur generierter Block / Generated block only",
       "exampleVerification": "Keine Änderung der Befehlssyntax. / No command syntax change.",
       "generatedSource": {
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "630f726be8ac31399d65baaf1367e8d8613d3a1f6d2ec56fe8406a09d2c9d098"
+          "docs/project-statistics.md": "66495ac114d9ce73963eaeec643ad2e5c5e456001fe65066825c5b0a8ffa250b"
         }
       }
     }
