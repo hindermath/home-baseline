@@ -13,6 +13,7 @@ OPT_DRY_RUN=false
 OPT_FORCE=false
 OPT_CHECK_ONLY=false
 OPT_REPOS=()
+OFFLINE_DIR=""
 
 usage() {
   cat <<'EOF'
@@ -27,6 +28,8 @@ Options:
                           Optional pilot / optionaler Pilot: scripts/config/spec-kit-security-scan-governance-presets.json.
   --check-only           Validate the exact installed matrix without writing.
   --force                 Remove existing presets first, then install configured versions.
+  --offline-dir PATH      Geprüfte lokale ZIPs für das 15er-Profil, nur mit --force.
+                          Verified local ZIPs for the default 15, requires --force.
   --dry-run               Show actions only.
   -h, --help              Show this help.
 EOF
@@ -314,6 +317,10 @@ while [ $# -gt 0 ]; do
       OPT_CONFIG="$(normalize_path "$2")"
       shift 2
       ;;
+    --offline-dir)
+      OFFLINE_DIR="${2:?--offline-dir requires a directory}"
+      shift 2
+      ;;
     --force)
       OPT_FORCE=true
       shift
@@ -352,5 +359,15 @@ if [ "${#OPT_REPOS[@]}" -eq 0 ]; then
 fi
 
 for repo in "${OPT_REPOS[@]}"; do
-  install_for_repo "$repo"
+  if [ -e "$repo/.specify/.preset-repair" ]; then
+    die "Unterbrochene Reparatur prüfen / review interrupted repair"
+  fi
+  if [ -n "$OFFLINE_DIR" ]; then
+    $OPT_FORCE || die "--offline-dir requires --force"
+    args=(--repo "$repo" --config "$OPT_CONFIG" --offline-dir "$OFFLINE_DIR")
+    if $OPT_DRY_RUN; then args+=(--dry-run); fi
+    python3 -I -B "$SCRIPT_DIR/lib/maintenance_preset_repair.py" "${args[@]}"
+  else
+    install_for_repo "$repo"
+  fi
 done

@@ -98,6 +98,10 @@ def _execute(payload: dict) -> dict:
                 if profile == "none":
                     records.append({"targetId": entry["targetId"], "status": "Skipped", "reason": "ProfileNone"})
                     continue
+                if (pathlib.Path(repo) / ".specify/.preset-repair").exists():
+                    records.append({"targetId": entry["targetId"], "status": "Blocked",
+                                    "reason": "InterruptedPresetRepairRequiresReview"})
+                    continue
                 catalog = json.loads((source / "scripts/config/spec-kit-preset-profiles.json").read_text())
                 profiles = catalog["profiles"]
                 selected = profiles[profile]
@@ -128,12 +132,15 @@ def _execute(payload: dict) -> dict:
                 if dirty.stdout:
                     records[-1].update(status="Blocked", reason="DirtyWorktreeRequiresReview")
                     continue
-                preview = command[:-1] + ["--dry-run"]
+                update = command[:-1]
+                if phase == "preset-profiles":
+                    update += ["--force", "--offline-dir", "/opt/home-baseline-presets"]
+                preview = update + ["--dry-run"]
                 preview_result = subprocess.run(preview, capture_output=True, text=True, timeout=600)
                 if preview_result.returncode:
-                    records[-1]["status"] = "Failed"
+                    records[-1].update(status="Failed", exitCode=preview_result.returncode,
+                                       output=output + preview_result.stdout + preview_result.stderr)
                     continue
-                update = command[:-1] + (["--force"] if phase == "preset-profiles" else [])
                 applied = subprocess.run(update, capture_output=True, text=True, timeout=600)
                 checked = subprocess.run(command, capture_output=True, text=True, timeout=600) if applied.returncode == 0 else applied
                 records[-1].update(status="Passed" if checked.returncode == 0 else "Failed", exitCode=checked.returncode,

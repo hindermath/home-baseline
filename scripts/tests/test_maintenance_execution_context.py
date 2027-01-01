@@ -727,7 +727,8 @@ class ExecutionContextTests(unittest.TestCase):
             args.phase = "preset-profiles"
             current = context.source_bindings(args.source)
             context.verify_preset_inputs(args.source, current)
-            for path in ("scripts/config/spec-kit-preset-profiles.json",
+            for path in ("docs/maintenance/preset-source-lock.json",
+                         "scripts/config/spec-kit-preset-profiles.json",
                          "scripts/config/spec-kit-constitution-governance-presets.json"):
                 self.assertIn(path, current)
                 stale = {**current, path: "0" * 64}

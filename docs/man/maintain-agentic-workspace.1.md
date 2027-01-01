@@ -586,6 +586,24 @@ completion event must match the report and process exit. Under macOS system
 Bash 3.2, the Home Runtime delegates an argument-free invocation without an
 unsafe empty-array expansion.*
 
+## Delegierte Preset-Wartung / Delegated preset maintenance
+
+Für `preset-profiles` prüft der Host auch die Quellenliste. Abweichungen
+sperren die Phase. Nur im ausdrücklich freigegebenen Update mit `--repair-drift`
+oder `-RepairDrift` nutzt der Worker bei Abweichung die 15 geprüften Archive
+unter `/opt/home-baseline-presets`. Zuerst Vorschau, dann lokaler Ersatz und
+Nachprüfung im Container. Bei unterbrochener Reparatur die Sicherung prüfen.
+Siehe [Offline-Reparatur](install-spec-kit-governance-presets.1.md).
+Kein Commit oder Push durch den Worker.
+
+For `preset-profiles` the host also compares the source lock. Drift blocks
+the phase. Only an authorized update with `--repair-drift` or `-RepairDrift`
+allows the worker to repair drift from the 15 verified archives under
+`/opt/home-baseline-presets`. Preview, replace locally and recheck inside the
+container. Review the backup after interruption. See
+[offline repair](install-spec-kit-governance-presets.1.md).
+The worker never commits or pushes.
+
 ## EXIT STATUS
 
 | Code | Bedeutung / Meaning |

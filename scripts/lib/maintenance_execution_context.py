@@ -355,8 +355,9 @@ def verify_preset_inputs(source: pathlib.Path, bindings: dict) -> None:
     catalog = "scripts/config/spec-kit-preset-profiles.json"
     matrices = {path for path in current if path.startswith("scripts/config/spec-kit-")
                 and path.endswith("-presets.json")}
-    if not matrices or catalog not in current or any(
-        bindings.get(path) != current[path] for path in matrices | {catalog}
+    lock = "docs/maintenance/preset-source-lock.json"
+    if not matrices or not {catalog, lock} <= current.keys() or any(
+        bindings.get(path) != current[path] for path in matrices | {catalog, lock}
     ):
         raise ExecutionContextError(
             "PresetMatrixDrift: delegated preset checks and repair require a matching approved package"

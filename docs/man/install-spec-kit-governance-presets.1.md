@@ -9,11 +9,11 @@
 ## Synopsis
 
 ```bash
-bash scripts/install-spec-kit-governance-presets.sh [--repo PATH] [--preset-config PATH] [--check-only] [--force] [--dry-run]
+bash scripts/install-spec-kit-governance-presets.sh [--repo PATH] [--preset-config PATH] [--check-only] [--force [--offline-dir PATH]] [--dry-run]
 ```
 
 ```powershell
-pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 [-Repo PATH] [-PresetConfig PATH] [-CheckOnly | -Force [-WhatIf]]
+pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 [-Repo PATH] [-PresetConfig PATH] [-CheckOnly | -Force [-OfflineDir PATH] [-WhatIf]]
 ```
 
 ## Beschreibung / Description
@@ -74,6 +74,31 @@ nicht mit `--force` / `-Force` oder `--dry-run` / `-WhatIf` kombiniert werden.
 
 *`--check-only` / `-CheckOnly` is an exclusively read-only mode and cannot be
 combined with `--force` / `-Force` or `--dry-run` / `-WhatIf`.*
+
+## Offline-Reparatur / Offline repair
+
+Im vollständigen Level-0-Quellklon prüft `--offline-dir` mit `--force`
+die 15 ZIPs (`<id>.zip`) anhand von Matrix und
+[Quellenliste](https://github.com/hindermath/home-baseline/blob/main/docs/maintenance/preset-source-lock.json).
+Nutze zuerst `--check-only`, bei Abweichung die Vorschau mit `--dry-run`.
+Erst nach Freigabe entfällt die Vorschau. PowerShell 7 verwendet `-CheckOnly`,
+`-OfflineDir`, `-Force` und `-WhatIf`. Prüfe danach erneut. Ein sauberer
+Git-Arbeitsbaum, Python 3 und die Spec-Kit-CLI sind erforderlich. Die Vorschau
+prüft die Archive und zeigt die geplanten Ersetzungen. Der Schreibmodus baut
+einen separaten Kandidaten auf. Er ersetzt die verwalteten Preset-Dateien
+einschließlich der Registry und aktualisiert generierte Agentenbefehle.
+Eine unterbrochene Reparatur erfordert eine manuelle Prüfung der Sicherung
+unter `.specify/.preset-repair`. Keine direkte Host-Reparatur von Sandbox-Zielen.
+
+In the complete Level 0 source checkout, `--offline-dir` with `--force` checks
+15 local ZIPs (`<id>.zip`) against the matrix and source lock. Start with
+`--check-only`. On drift, preview with `--dry-run`, apply only after approval,
+then check again. PowerShell 7 uses `-CheckOnly`, `-OfflineDir`, `-Force`
+and `-WhatIf`. A clean Git tree, Python 3 and the Spec Kit CLI are required.
+Preview checks archives and lists replacements. Apply builds a separate
+candidate before replacing managed preset files including the registry and
+updating generated agent commands. After interruption, review the backup in
+`.specify/.preset-repair` manually. Never repair sandbox targets on the host.
 
 ## Beispiele / Examples
 
