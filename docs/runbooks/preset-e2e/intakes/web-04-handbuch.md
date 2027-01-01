@@ -30,6 +30,12 @@ Zeige im API-Abschnitt zuerst einen vollständigen Aufruf mit `Invoke-WebRequest
 
 ### Geführte Übung
 
+Benenne die [Tastaturübung](../../../programming-handbooks.md#tastaturübungen-schritt-für-schritt)
+nach ihrem Ziel, etwa „Mit der Tastatur rechnen und einen Fehler korrigieren“.
+Erkläre zuerst die sichtbaren Feldnamen, den Startfokus und die Tasten.
+Zeige nacheinander und gleichzeitig gedrückte Tasten eindeutig. Prüfe
+nach jedem Schritt den Fokus und die erwartete Rückmeldung im Browser.
+
 **PDF-01** · Führe in beiden Sprachen in Quelle, Schnellstart und PDF durch
 Browser und HTTP. Schreibe zu jedem Schritt, was zu tun ist, was erscheint
 und wie es weitergeht. Beginne mit `1 ÷ 2`. Erwarte `0.5` oder die angezeigte
@@ -95,6 +101,12 @@ before handoff.
 In the API section, show a complete PowerShell 7 example using `Invoke-WebRequest` first, then equivalent curl commands in Bash. Explain the second terminal, working folder and the verified host port even without a new startup message. Cover success, invalid input and correction with the same data. Display and verify HTTP status and body in both shells using commands copied from the final PDF.
 
 ### Guided exercise
+
+Name the [keyboard exercise](../../../programming-handbooks.md#keyboard-exercises-step-by-step)
+by its goal, such as “Calculate and correct an error using the keyboard”.
+First explain the visible field labels, initial focus and keys. Distinguish
+keys pressed in order from keys held together. Check focus and expected
+feedback in the browser after each step.
 
 **PDF-01** · In both languages, guide readers through the browser and HTTP
 in the source, quick start and PDF. For each step give the action, expected

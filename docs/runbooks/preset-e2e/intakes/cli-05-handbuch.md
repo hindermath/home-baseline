@@ -42,15 +42,20 @@ in Quelle, Schnellstart und PDF. Ordne jeder Eingabe das erwartete Ergebnis zu.
    `Enter`. Die Folge `1 divide 2` ergibt `0.5`. Mit `n` beginnst du neu.
    Nach `6 divide 0` korrigierst du nur die zweite Zahl mit `2` und erhältst
    `3`. Mit `q` kehrst du zur Shell zurück.
-3. **`calc-tui` – ein Formular.** Zeige die vollständige Tastenfolge ab
-   dem ersten Feld. Erkläre `Shift+Tab` (Umschalt+Tab), Pfeile und
-   `Backspace` (Rücktaste). Markiere den erreichten Fokus und den Sollwert
-   nach jedem Teil. Prüfe dieselben Rechnungen, `F2`, die Fehlermeldung
+3. **`calc-tui` – das Formular Schritt für Schritt bedienen und testen.**
+   Beginne mit leeren Feldern, der gewählten Rechenart und dem Fokus im
+   ersten Feld. Erkläre vor der ersten Folge die sichtbaren Feldnamen,
+   die Fokusmarkierung und jede verwendete Taste. Nutze die Regeln für
+   [Tastaturübungen](../../../programming-handbooks.md#tastaturübungen-schritt-für-schritt).
+   Zeige die vollständige Folge in kurzen Schritten mit Fokus und Sollwert. Prüfe dieselben Rechnungen, `F2`, die Fehlermeldung
    ohne altes Ergebnis, Korrektur im zweiten Feld und `Esc`.
 
 Beispiel für Java in B, sofern Pfeil links von Plus zu Teilen wechselt
-und `Enter` in der Auswahl rechnet. Drücke die Tasten einzeln.
-`Left` bedeutet Pfeil links. Prüfe die Folge mit jeder Umsetzung neu.
+und `Enter` in der Auswahl rechnet. Tippe die Ziffern ein. `Tab` geht vor,
+`Shift+Tab` zurück (Umschalt halten und Tab drücken). `Left` bedeutet
+Pfeil links. `Backspace` löscht links von der Schreibmarke. `F2` setzt
+zurück, `Esc` beendet. Leerzeichen trennen die Schritte. Prüfe die Folge
+mit jeder Umsetzung neu.
 
 - `1 Tab 2 Tab Left Enter` ergibt `0.5`. `F2` leert das Formular.
 - `6 Tab 0 Tab Left Tab Shift+Tab Enter` meldet den Fehler. Der Fokus liegt auf der zweiten Zahl.
@@ -131,14 +136,18 @@ Pair each input with its expected outcome.
 2. **`calc-dlg` – one answer per line.** Press `Enter` after each item.
    `1 divide 2` gives `0.5`. Start again with `n`. After `6 divide 0`
    change only the second number to `2` and expect `3`. Use `q` to exit.
-3. **`calc-tui` – a form.** Give the complete sequence from the first field.
-   Explain `Shift+Tab`, arrows and `Backspace`. Identify focus and the expected
-   outcome at each step. Check the same calculations, `F2`, the error with no
+3. **`calc-tui` – how to use and test the form step by step.**
+   Start with empty fields, the selected operation and focus in the first
+   field. Explain visible labels, the focus marker and each key before the
+   first sequence. Follow the [keyboard exercise guide](../../../programming-handbooks.md#keyboard-exercises-step-by-step).
+   Show the full sequence in short steps with focus and expected results. Check the same calculations, `F2`, the error with no
    previous result, correction in the second field and `Esc`.
 
 Example from Java in B, where Left moves from addition to division and
-`Enter` calculates from the selector. Press one key at a time. Left means
-left arrow. Verify the sequence separately for each implementation.
+`Enter` calculates from the selector. Type the digits. `Tab` moves forward.
+`Shift+Tab` moves back (hold Shift and press Tab). `Left` means left arrow.
+`Backspace` deletes to the left of the cursor. `F2` resets and `Esc` exits.
+Spaces separate steps. Verify the sequence for each implementation.
 
 - `1 Tab 2 Tab Left Enter` gives `0.5`. `F2` clears the form.
 - `6 Tab 0 Tab Left Tab Shift+Tab Enter` shows the error. Focus returns to the second number.

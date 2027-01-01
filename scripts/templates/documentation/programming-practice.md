@@ -30,6 +30,12 @@ _Wie übersetzt oder startest du die unveränderte Kopie? Welches Ergebnis
 siehst du? Zeige einen Fehler und die Korrektur. Erkläre für beide Fälle
 Ergebnis, Fehlerausgabe und Rückgabecode oder HTTP-Status getrennt._
 
+**Falls du die Tastatur benutzt** · _Gib der Übung einen Titel mit ihrem
+Ziel. Wo steht der Fokus zu Beginn? Erkläre die sichtbaren Feldnamen und
+Tasten vor der ersten Folge. Was drückst du nacheinander, mehrfach oder
+gleichzeitig? Zeige pro Schritt die Eingabe, die erwartete Wirkung und
+den nächsten Schritt. Wie korrigierst du einen Fehler und kehrst zurück?_
+
 ### 3 · Ändere eine Kleinigkeit
 
 - **VS Code** · _Datei öffnen, Stelle finden, ändern, speichern, Hilfe zur Barrierefreiheit öffnen._
@@ -75,6 +81,12 @@ first, then separate Bash examples for macOS and Ubuntu._
 _How do you compile or run the unchanged copy? What result do you see?
 Show an error and a correction. Explain the result, error output and
 exit code or HTTP status separately in both cases._
+
+**If you use the keyboard** · _Give the exercise a title that states its
+goal. Where is focus at the start? Explain visible field labels and keys
+before the first sequence. What do you press in order, repeatedly or
+together? For each step show the input, expected effect and next step.
+How do you fix an error and return?_
 
 ### 3 · Make a small change
 

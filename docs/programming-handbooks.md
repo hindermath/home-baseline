@@ -28,6 +28,21 @@ Unterscheide Ergebnis, Fehlerausgabe und den Rückgabecode, die Zahl für
 den Abschluss des Programms. Prüfe die Reihenfolge und die kopierten
 Befehle in jeder fertigen Ausgabe und in beiden Sprachen.
 
+### Tastaturübungen Schritt für Schritt
+
+Benenne die Tätigkeit in der Überschrift, etwa „Das Formular Schritt für
+Schritt bedienen und testen“. Die Zahl der Eingaben sagt wenig über die
+Aufgabe aus. Beschreibe zuerst, was auf dem Bildschirm steht. Erkläre den
+Fokus, also die Stelle, an der die nächste Eingabe wirkt. Nutze die im
+Programm sichtbaren Feldnamen und erkläre die verwendeten Tasten.
+
+Zeige, welche Tasten man nacheinander drückt und welche man zusammen hält.
+Bei `Shift+Tab` hältst du die Umschalttaste und drückst einmal Tab.
+`Tab Tab` bedeutet zweimal nacheinander Tab. Leerzeichen trennen hier
+Schritte. Nenne eine tatsächlich einzugebende Leertaste ausdrücklich.
+Gliedere die Übung in kurze Schritte mit erwarteter Wirkung, Fehlerkorrektur
+und Rückweg. Prüfe die Folge aus jeder Ausgabe am gelieferten Programm.
+
 ### Was lernen die Leserinnen und Leser?
 
 Schreibe für alle [vier IT-Ausbildungsberufe und vier Fachrichtungen](documentation-style.md#auf-welchem-rechner-beginne-ich)
@@ -136,6 +151,20 @@ PowerShell 7 first and Bash separately. Explain input to the program
 separately. Distinguish the result, error output and exit code, the number
 that tells you how the program ended. Check the order and copied commands
 in each finished format and both languages.
+
+### Keyboard exercises step by step
+
+Name the activity in the heading, for example “How to use and test the form
+step by step”. An input count says little about the task. First describe
+what is on screen. Explain focus, the place where the next input takes
+effect. Use the labels shown in the program and explain the keys used.
+
+Show which keys to press in order and which to hold together. For
+`Shift+Tab`, hold Shift and press Tab once. `Tab Tab` means press Tab
+twice in succession. Spaces here separate steps. Name the space bar
+explicitly when readers need to press it. Use short steps with expected
+effects, error recovery and a way back. Test the sequence from each
+format with the delivered program.
 
 ### What will readers learn?
 
