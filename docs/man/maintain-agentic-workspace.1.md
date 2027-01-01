@@ -45,7 +45,7 @@ Bei `SandboxPreflightBlocked` zuerst den Bericht prüfen und das geprüfte
 Quellpaket ausdrücklich veröffentlichen sowie im Sandbox-Image pinnen.
 Das Wartungsskript baut oder ersetzt kein Image automatisch.
 Arbeits- und Freigabestand:
-[Container-Delegation](../maintenance/container-delegation-2026-09-20.md).
+[Container-Delegation](https://github.com/hindermath/home-baseline/blob/main/docs/maintenance/container-delegation-2026-09-20.md).
 
 *Secure Trader targets use the approved Podman sandbox declared in
 `scripts/config/maintenance-execution-contexts.json`. Podman is the container
@@ -204,9 +204,29 @@ deklarierten Legacy-Repositories erneut registrieren oder propagieren.
 Die private Level-1-Baseline `SpecKitPresetProjects` nutzt den Branch `main`
 von `hindermath/spec-kit-preset-baseline`. Die Flotte erfasst alle 16
 Preset-Quellen als eigenständige Level-2-Repositories der Klasse `preset`.
-Ein Test vergleicht Pfade und Remotes mit der [Quellenliste](../maintenance/preset-source-lock.json).
+Ein Test vergleicht Pfade und Remotes mit der [Quellenliste](https://github.com/hindermath/home-baseline/blob/main/docs/maintenance/preset-source-lock.json).
 Die Quellen erhalten das Standardprofil selbst nicht. Das 15er-Profil bleibt
 Standard. Security Scan ist nur für freigegebene isolierte Tests vorgesehen.
+
+**Fehlende Quelle einrichten.** Bei aktiver Sandbox bleibt ein fehlendes
+Host-Ziel auch im Update-Modus auf `WOULD_CLONE`. Für `preset-security-scan`
+prüfe zuerst den Eintrag in `scripts/config/agentic-workspace-fleet.json`.
+Wechsle auf dem Host in den geprüften Ordner `SpecKitPresetProjects` unter
+dem konfigurierten Home. Brich bei einem Link, einem abweichenden Pfad oder
+einem bereits vorhandenen Ziel ab. Klone dort nur die unten genannte Quelle.
+
+```bash
+git clone --branch main --origin origin -- https://github.com/hindermath/spec-kit-preset-security-scan-governance.git spec-kit-preset-security-scan-governance
+```
+
+Prüfe im neuen Repository mit `git remote get-url origin` die exakte URL und
+mit `git status -sb` den sauberen Branch `main` auf `origin/main`. Wiederhole
+vom Level-0-Quellordner aus zuerst `--check-only`, dann `--dry-run`.
+Bei Abweichungen anhalten. Die Sandbox-Sperre bleibt wirksam.
+
+Bei `PresetMatrixDrift` sind die delegierte Preset-Prüfung und Reparatur
+gesperrt. Verwende erst nach erneuter Freigabe ein Paket mit passendem
+Katalog und passenden Matrizen. Die Host-Prüfung ersetzt diese Freigabe nicht.
 
 Für rein lokale Ergänzungen das vollständige Manifest mit `--manifest`
 oder `-ManifestPath` wählen. Die zugehörigen CI-Profile über
@@ -226,9 +246,24 @@ propagate undeclared legacy repositories. The private Level 1 baseline
 `SpecKitPresetProjects` tracks `main` at `hindermath/spec-kit-preset-baseline`.
 The fleet tracks all 16 preset sources as independent Level 2 repositories
 in the `preset` class. A test compares paths and remotes with the
-[source list](../maintenance/preset-source-lock.json). The source repositories
+[source list](https://github.com/hindermath/home-baseline/blob/main/docs/maintenance/preset-source-lock.json). The source repositories
 do not receive the default profile. The default still contains 15 presets.
 Security Scan remains reserved for approved isolated tests.*
+
+**Provision a missing source.** With sandbox delegation active, a missing
+host target stays at `WOULD_CLONE` even in update mode. Check the
+`preset-security-scan` entry in `scripts/config/agentic-workspace-fleet.json`.
+On the host, enter the verified `SpecKitPresetProjects` folder under the
+configured home. Stop on a link, a different path or an existing destination.
+Run the Bash clone command above only for this host source. In the new
+repository, verify the exact URL with `git remote get-url origin` and clean
+`main` tracking `origin/main` with `git status -sb`. From the Level 0 source
+directory rerun `--check-only`, then `--dry-run`. Stop on any mismatch.
+Keep the sandbox barrier in place.
+
+`PresetMatrixDrift` blocks delegated preset checks and repair. Resume only
+with an approved package whose catalog and matrices match the host source.
+Host checks alone cannot authorize delegation.
 
 *For local additions, select the full manifest with `--manifest` or
 `-ManifestPath` and set `HB_CI_PROFILES` to the corresponding CI profiles.

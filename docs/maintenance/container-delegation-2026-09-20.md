@@ -63,8 +63,15 @@ technischer Pruefung werden Dokumenthash, tatsaechliche Image-ID,
 Paketfingerabdruck, Mounts und Ablaufdatum zusammengestellt; erst die konkrete
 Owner-Entscheidung erlaubt `OwnerApproved`. Anschliessend wird der kanonische
 Vertrags-Binding-Hash berechnet. Kein automatisches Uebernehmen eines neueren
-Images und kein pauschales Deaktivieren von Gates. Das Ablaufdatum bleibt
-31.12.2026 einschliesslich (UTC); ab 01.01.2027 ist die Freigabe ungueltig.
+Images und kein pauschales Deaktivieren von Gates. Maßgeblich ist
+`expiresOn` im [Vertrag](../../scripts/config/maintenance-execution-contexts.json)
+einschließlich dieses UTC-Tages. Prüfe den dort unter `approvalPath` genannten
+Nachweis. Ab dem Folgetag bleibt die Delegation gesperrt.
+
+Vor `preset-profiles` vergleicht der Host den Profilkatalog und die
+Preset-Matrizen mit dem freigegebenen Paket. Bei `PresetMatrixDrift` startet
+der Worker für diese Phase weder Prüfung noch Vorschau oder Reparatur.
+Eine verlinkte neuere Matrix aktualisiert das eingebaute Paket nicht.
 
 Die Sandbox muss non-root, ohne zusaetzliche Capabilities, mit vollstaendigem
 Drop der Podman-Default-Capabilities (oder `ALL`) und `no-new-privileges`
@@ -91,8 +98,13 @@ provenance only. Documentation outside the package does not change approval;
 bound package changes do. Schema 2 requires explicit migration. Review the
 document hash, actual image, package fingerprint, mounts and expiry before an
 explicit owner decision permits `OwnerApproved`; then compute the contract
-binding hash. No automatic image approval or gate bypass is allowed. Approval
-remains valid through 31 December 2026 UTC and expires on 1 January 2027.
+binding hash. No automatic image approval or gate bypass is allowed. Check
+`expiresOn` in the [contract](../../scripts/config/maintenance-execution-contexts.json)
+and the record at `approvalPath`. Approval includes that UTC day and expires
+the next day. Before `preset-profiles`, the host compares the profile catalog
+and preset matrices with the approved package. On `PresetMatrixDrift`, the
+worker cannot start this phase for checks, previews or repairs. Linking to a
+newer matrix does not update the embedded package.
 Non-root execution, no added capabilities, the complete Podman default
 capability drop set or ALL, no-new-privileges and an immutable embedded or
 read-only mounted reference remain required. Missing reference, package drift
@@ -148,7 +160,7 @@ Neu bewerten / reevaluate: Image, Paket, Dokument, Mounts, Benutzer oder Frist.
 - Leaf-Worker führen einzelne Phasen aus, niemals rekursive Vollwartung.
 - Container-Storage beschränkt sich auf Projektartefakte; keine globalen
   Caches, Images oder Agentenvolumes. Vor Änderungen erfolgt eine Vorschau.
-- Die Owner-Freigabe endet am 31.12.2026. Sie ersetzt keine ausstehende
+- Die Owner-Freigabe gilt bis einschließlich `expiresOn` (UTC). Sie ersetzt keine ausstehende
   CISO-/ISB-/KIB-Freigabe.
 
 *The host owns network Git and the central registry; credentials are not
@@ -164,7 +176,7 @@ user. Secure Trader fast-forwards report `HostGitTransportBlocked` until that
 transport exists. Leaf workers execute individual phases, never
 recursive full maintenance. Container storage covers only project artifacts,
 not global caches, images or agent volumes; changes require a preview. Owner
-approval expires on 31 December 2026 and does not replace pending approval
+approval includes the UTC day in `expiresOn` and does not replace pending approval
 by the designated security or AI governance roles.*
 
 ## Noch ausstehend / Still pending
