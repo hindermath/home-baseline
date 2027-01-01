@@ -1,59 +1,71 @@
 {
   "changedPaths": [
     "docs/maintenance/container-delegation-2026-09-20.md",
-    "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
+    "docs/man/install-spec-kit-governance-presets.1.md",
     "docs/man/maintain-agentic-workspace.1.md",
     "docs/project-statistics.md",
-    "scripts/config/agentic-workspace-fleet.json",
-    "scripts/config/ci-budget-profiles.json",
-    "scripts/config/maintenance-execution-contexts.json",
+    "docs/scripts/reference.md",
+    "scripts/config/agentic-toolchain-maintenance-files.json",
+    "scripts/install-spec-kit-governance-presets.ps1",
+    "scripts/install-spec-kit-governance-presets.sh",
+    "scripts/lib/maintenance_container_worker.py",
     "scripts/lib/maintenance_execution_context.py",
-    "scripts/tests/stage-b-rollout/fixtures/preflight/valid/fleet-set.json",
-    "scripts/tests/test_maintenance_contracts.py",
-    "scripts/tests/test_maintenance_execution_context.py"
+    "scripts/lib/maintenance_preset_repair.py",
+    "scripts/tests/test_maintenance_execution_context.py",
+    "scripts/tests/test_offline_preset_repair.py"
   ],
-  "changeSetSha256": "bc7bc76e31629ae2521a8a9f99b056ebe53db119a7a47674a7fc77e845fc707c",
+  "changeSetSha256": "9bd80c0cee92bd9b7b78a59f6f0f4d85c751eeaa82c6cb8e14dd31ed3ffb572a",
   "schemaVersion": "1.2",
-  "feature": "Fleet inventory and maintenance approval",
+  "feature": "delegated-offline-preset-repair",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "16 Preset-Quellen im Flotten- und CI-Inventar / 16 preset sources in fleet and CI inventories",
+      "scope": "Delegierte Offline-Reparatur / Delegated offline repair",
       "owner": "Repository Maintainer",
       "decision": "UpdateRequired",
       "documents": [
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/man/install-spec-kit-governance-presets.1.md",
         "docs/man/maintain-agentic-workspace.1.md"
       ],
       "affectedDocuments": [
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/man/install-spec-kit-governance-presets.1.md",
         "docs/man/maintain-agentic-workspace.1.md"
       ],
       "reviewedDocuments": [
-        "docs/man/maintain-agentic-workspace.1.md",
-        "README.md",
         "README.en.md",
-        "docs/maintenance/README.md",
+        "README.md",
         "docs/maintenance/README.en.md",
-        "docs/maintenance/preset-source-lock.json"
+        "docs/maintenance/README.md",
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/maintenance/preset-source-lock.json",
+        "docs/man/install-spec-kit-governance-presets.1.md",
+        "docs/man/maintain-agentic-workspace.1.md"
       ],
       "changedPaths": [
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/man/install-spec-kit-governance-presets.1.md",
         "docs/man/maintain-agentic-workspace.1.md",
-        "scripts/config/agentic-workspace-fleet.json",
-        "scripts/config/ci-budget-profiles.json",
-        "scripts/tests/stage-b-rollout/fixtures/preflight/valid/fleet-set.json",
-        "scripts/tests/test_maintenance_contracts.py"
+        "scripts/config/agentic-toolchain-maintenance-files.json",
+        "scripts/install-spec-kit-governance-presets.ps1",
+        "scripts/install-spec-kit-governance-presets.sh",
+        "scripts/lib/maintenance_container_worker.py",
+        "scripts/lib/maintenance_execution_context.py",
+        "scripts/lib/maintenance_preset_repair.py",
+        "scripts/tests/test_maintenance_execution_context.py",
+        "scripts/tests/test_offline_preset_repair.py"
       ],
-      "canonicalSource": "scripts/config/agentic-workspace-fleet.json",
-      "evidence": "docs/man/maintain-agentic-workspace.1.md",
-      "rationale": "Quellenliste und Standardprofil haben unterschiedliche Aufgaben. / The source inventory and default profile serve different purposes.",
-      "criticality": "Usage",
-      "risk": "Fehlende Quellzuordnung / Missing source assignment",
-      "reevaluationTrigger": "Geänderte Quellen oder Profile / Source or profile changes",
+      "canonicalSource": "scripts/lib/maintenance_preset_repair.py",
+      "evidence": "docs/maintenance/container-delegation-2026-09-20.md",
+      "rationale": "Offline-Reparatur an das geprüfte Paket binden. / Bind offline repair to the verified package.",
+      "criticality": "Security",
+      "risk": "Ungeprüfte oder teilweise Installation / Unverified or partial install",
+      "reevaluationTrigger": "Worker, Archive oder Matrix geändert / Changes to worker, archives or matrix",
       "validationResults": [
-        "PASS 30 maintenance contracts",
-        "PASS 42 CI budget tests",
-        "PASS 104 Stage B tests",
-        "PASS source repositories, paths and CI assignments match all 16 releases",
-        "PASS host provisioning example matches the fleet entry and both source links use Level 0"
+        "PASS Bash syntax and repository PowerShell analyzer",
+        "PASS 103 tests, one skipped",
+        "PASS macOS Bash and PowerShell preview, isolated installation, composed surfaces and matrix checks"
       ],
       "documentClass": "ActiveSemantic",
       "audiences": [
@@ -72,111 +84,76 @@
       "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
       "distributionClass": "homeRuntime",
       "homeSyncRequired": true,
-      "platformAndExampleProof": "macOS ARM64. Native Windows-Prüfung in CI. / macOS ARM64. Native Windows check in CI.",
-      "planningReview": "Quellenliste und Standardprofil haben unterschiedliche Aufgaben. / The source inventory and default profile serve different purposes.",
-      "finalReview": "16 Quellen sind ausgeschlossen. Standardprofil und Zielauswahl bleiben gleich. / All 16 sources remain excluded. Default profile and target selection are unchanged. Die manuelle Einrichtung erhält die Sandbox-Sperre. / Manual provisioning preserves the sandbox barrier.",
-      "exampleVerification": "Lokales Manifest, CI-Zuordnungen und Registry getrennt abgeglichen. / Checked the local manifest, CI assignments and registry independently. Verified the host-only clone command against the path, remote and branch of preset-security-scan and checked both source links.",
+      "platformAndExampleProof": "macOS ARM64, Bash, pwsh. Container and Windows validation separate.",
+      "planningReview": "Optionen und Vertrauensgrenzen prüfen. / Review options and trust boundaries.",
+      "finalReview": "Vorschau, Rücknahme und getrennte Freigabe erklärt. / Described preview, rollback and separate approval.",
+      "exampleVerification": "15 Archive, isolierte Testkopien / 15 archives, isolated fixtures",
       "exampleChecks": [
         {
-          "document": "docs/man/maintain-agentic-workspace.1.md",
+          "document": "docs/man/install-spec-kit-governance-presets.1.md",
           "workingDirectory": ".",
-          "file": "docs/maintenance/preset-source-lock.json",
+          "file": "scripts/install-spec-kit-governance-presets.sh",
           "contains": [
-            "--manifest",
-            "-ManifestPath",
-            "HB_CI_PROFILES",
-            "https://github.com/hindermath/home-baseline/blob/main/docs/maintenance/preset-source-lock.json",
-            "WOULD_CLONE",
-            "git clone --branch main --origin origin --"
+            "--offline-dir",
+            "-OfflineDir",
+            "--dry-run",
+            "-WhatIf"
           ]
         }
       ]
     },
     {
       "changeId": "CHG002",
-      "scope": "Freigabe für das ARM64-Wartungsimage / ARM64 maintenance image approval",
+      "scope": "Skriptreferenz / Script reference",
       "owner": "Repository Maintainer",
-      "decision": "UpdateRequired",
+      "decision": "GeneratedUpdate",
       "documents": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+        "docs/scripts/reference.md"
       ],
       "affectedDocuments": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+        "docs/scripts/reference.md"
       ],
       "reviewedDocuments": [
-        "docs/learning-units/Secure-Trader-Sandbox-Preflight.md",
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-22.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+        "scripts/config/script-catalog.json",
+        "docs/scripts/reference.md"
       ],
       "changedPaths": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
-        "scripts/config/maintenance-execution-contexts.json",
-        "scripts/lib/maintenance_execution_context.py",
-        "scripts/tests/test_maintenance_execution_context.py"
+        "docs/scripts/reference.md"
       ],
-      "canonicalSource": "scripts/config/maintenance-execution-contexts.json",
-      "evidence": "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
-      "rationale": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together.",
-      "criticality": "Security",
-      "risk": "Eine veraltete Freigabe sperrt die Wartung. / An outdated approval blocks maintenance.",
-      "reevaluationTrigger": "Neues Gerät, Image, Paket, Mounts oder Ablaufdatum / Device, image, package, mount or expiry change",
+      "canonicalSource": "scripts/config/script-catalog.json",
+      "evidence": "docs/scripts/reference.md",
+      "rationale": "Optionen nachführen / Refresh options",
+      "criticality": "Normal",
+      "risk": "Veraltete Hilfe / Stale help",
+      "reevaluationTrigger": "Skripthilfe / Script help",
       "validationResults": [
-        "PASS macOS integration. 217 passed, 1 skipped across execution context, maintenance contracts, CI budget and stage B rollout.",
-        "PASS owner approval file digest and contract binding",
-        "PASS 2027-01-31 accepted and 2027-02-01 rejected",
-        "PASS Podman preflight for three mounts and the unchanged 176-file maintenance package (prior preflight, not repeated during merge reconciliation)",
-        "PASS pinned package rejected before delegated preset work. Stale catalog or matrix blocks check, dry run and repair without a worker call.",
-        "PASS workspace owner confirmation limited to the approved ARM64 device, image, package and three mounts through 2027-01-31 UTC. Build revision and SBOM digest checked.",
-        "PASS separate read-only root filesystem probe on 2027-01-01. Same image without network or project mounts. Original stopped. Verified runtime.json digest against the local measurement record."
+        "PASS bash scripts/render-script-reference.sh --check-only"
       ],
-      "documentClass": "ActiveSemantic",
+      "documentClass": "Generated",
       "audiences": [
         "Maintainers",
         "Agents"
       ],
       "readerPaths": [
-        "scripts/config/maintenance-execution-contexts.json -> docs/maintenance/secure-trader-owner-approval-2026-12-31.md -> docs/maintenance/secure-trader-owner-approval-2026-12-22.md",
-        "docs/man/maintain-agentic-workspace.1.md -> docs/maintenance/container-delegation-2026-09-20.md -> scripts/config/maintenance-execution-contexts.json"
+        "docs/scripts/README.md -> docs/scripts/reference.md"
       ],
       "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
       "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
       "languagePartners": [],
       "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
-      "distributionClass": "homeRuntime",
-      "homeSyncRequired": true,
-      "platformAndExampleProof": "macOS ARM64. Native Windows-Prüfung in CI. / macOS ARM64. Native Windows check in CI.",
-      "planningReview": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together. Compare the new canonical test on main with the documented approval date and image. Compare the owner record and build provenance with the current guide and check delegation against obsolete matrices.",
-      "finalReview": "Freigabe bis 31. Januar 2027 UTC, drei unveränderte Mounts, separates Zielprofil. / Approval through January 31, 2027 UTC, three unchanged mounts and a separate target profile. The integration test checks the January boundary, owner record path, image and pinned package for 21 routes. Die Bestätigung gilt nur für das gebundene Paket. Veraltete Preset-Eingaben sperren die Phase. / Confirmed the pinned package scope and verified that stale preset inputs block the delegated phase.",
-      "exampleVerification": "Verweise auf Wartungsquelle und geprüfte Zielmatrix verglichen. / Checked the maintenance source and verified target matrix links. Checked the build reference, the UTC expiry boundary and the package mismatch against the pinned source.",
-      "exampleChecks": [
-        {
-          "document": "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
-          "workingDirectory": ".",
-          "file": "scripts/config/maintenance-execution-contexts.json",
-          "contains": [
-            "5668724ec047",
-            "31. Januar 2027",
-            "January 31, 2027",
-            "ce2b87c454a83a75fa698f2ef21527e8ab353dc0",
-            "d27b2f5a746705601652627b42e3d033a3c2076e",
-            "PresetMatrixDrift"
-          ]
-        },
-        {
-          "document": "docs/maintenance/container-delegation-2026-09-20.md",
-          "workingDirectory": ".",
-          "file": "scripts/config/maintenance-execution-contexts.json",
-          "contains": [
-            "expiresOn",
-            "approvalPath",
-            "PresetMatrixDrift"
-          ]
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "platformAndExampleProof": "macOS ARM64, Bash",
+      "planningReview": "Optionen abgleichen / Compare options",
+      "finalReview": "Nur generierter Block / Generated block only",
+      "exampleVerification": "OfflineDir und Vorschau / OfflineDir and preview",
+      "generatedSource": {
+        "path": "scripts/config/script-catalog.json",
+        "renderer": "bash scripts/render-script-reference.sh",
+        "outputs": {
+          "docs/scripts/reference.md": "13bf9c932c028f3c4e444bd2bcb0567c81aa57bd71a82baa80f4cba0fc3da90f"
         }
-      ]
+      }
     },
     {
       "changeId": "CHG003",
@@ -220,14 +197,14 @@
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "platformAndExampleProof": "macOS ARM64, Bash",
-      "planningReview": "Git-Stand aktualisieren. / Refresh counted Git revision. Recompute from the combined history after PR #454.",
+      "planningReview": "Git-Stand aktualisieren. / Refresh counted Git revision.",
       "finalReview": "Nur generierter Block / Generated block only",
       "exampleVerification": "Keine Änderung der Befehlssyntax. / No command syntax change.",
       "generatedSource": {
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "e71c6738ac11e78b47907162f3fbe32a7bbe8b63ffaa2582682d4a095af41f96"
+          "docs/project-statistics.md": "8f189df7b759b7c52b5a6effa31dd30ed57bbfec9e2ee7a61c26cf364dd0a76b"
         }
       }
     }
