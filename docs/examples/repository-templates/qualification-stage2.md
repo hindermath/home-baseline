@@ -36,7 +36,9 @@ Nutze PowerShell ab 7.4 und für PresetLab die Spec-Kit-Befehlszeile. HandoffLab
 
 Erzeuge jede Vorlage zweimal. Vergleiche die SHA-256-Prüfsummen, also die digitalen Fingerabdrücke der Dateien. Teste anschließend in einer frischen Kopie die acht Regelpakete, den Geheimnisscan und die Statistik. Die fünf Aufgaben je Projekt beginnen mit gemeinsamen Grundlagen. Danach folgen Fachinformatik, IT-System-Elektronik, IT-System-Management und Digitalisierungsmanagement. Ausbildende wählen im privaten Begleitmaterial Projekt, Version und Kennung. Bewerte die Begründung und die sichere Durchführung. Die Zeitangaben dienen der Planung.
 
-Der Level-0-Maintainer pflegt den Generator. Prüfe vor jedem Wechsel die Herkunft, Rechte und Änderungen der Dateien. Bei Fehlern verwende die letzte geprüfte Kopie und nimm die Änderung über einen eigenen Pull Request zurück. Die neuen Projekte bleiben bis zur gesonderten Freigabe privat und als Vorlage inaktiv.
+Der Level-0-Maintainer pflegt den Generator. Prüfe vor jedem Wechsel die Herkunft, Rechte und Änderungen der Dateien. Bei Fehlern verwende die letzte geprüfte Kopie und nimm die Änderung über einen eigenen Pull Request zurück.
+
+Nach gesonderter Freigabe sind CommandLab, PresetLab, SandboxLab und HandoffLab als private GitHub-Vorlagen der Version 1.0.0 aktiv. Den [Aktivierungsstand aller acht Vorlagen](README.md#aktive-github-vorlagen) haben wir am 28.12.2026 geprüft.
 
 </div>
 
@@ -65,6 +67,8 @@ Use PowerShell 7.4 or later and the Spec Kit command line for PresetLab. Handoff
 
 Generate each project twice. Compare SHA-256 checksums, the digital fingerprints of the files. In a fresh copy, check the eight presets, secret scan and statistics. Each project starts with common skills. Exercises 02 to 05 cover IT specialists, IT systems electronics, IT systems management and digitalisation management. Instructors use project, version and exercise ID to find private guidance. Assess the reasoning and safe execution. Use the times for planning.
 
-The Level 0 maintainer owns the generator. Check origin, permissions and file changes before updating. If a check fails, keep the last verified copy and revert the change in a separate pull request. The new projects remain private with template mode off until separate approval.
+The Level 0 maintainer owns the generator. Check origin, permissions and file changes before updating. If a check fails, keep the last verified copy and revert the change in a separate pull request.
+
+Following separate approval, CommandLab, PresetLab, SandboxLab and HandoffLab are active private GitHub templates at version 1.0.0. We checked the [status of all eight templates](README.md#active-github-templates) on 28 December 2026.
 
 </div>
