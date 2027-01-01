@@ -83,11 +83,63 @@ class ExecutionContextTests(unittest.TestCase):
             self.assertEqual(checked, verified)
 
     @central_only
+    def test_canonical_contract_routes_registered_targets_at_approval_boundary(self):
+        source = MODULE.parents[2]
+        config = source / context.EXECUTION_CONTRACT_PATH
+        fleet_path = source / "scripts/config/agentic-workspace-fleet.json"
+        targets = json.loads(fleet_path.read_text(encoding="utf-8"))["targets"]
+        mounts = {
+            "SecureCaseTrackerProjects": "/secure-case-tracker-projects",
+            "SecureOrderDeskProjects": "/secure-order-desk-projects",
+            "SecureServiceHarvesterProjects": "/secure-service-harvester-projects",
+        }
+        # Use the documented last day, never a renewed or re-signed test manifest.
+        last_day = datetime.date(2026, 12, 31)
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            with patch.object(context, "datetime", wraps=datetime) as clock:
+                clock.date = datetime.date
+                clock.timezone = datetime.timezone
+                clock.datetime.now.return_value = datetime.datetime.combine(
+                    last_day, datetime.time.min, datetime.timezone.utc)
+                router = context.ExecutionContexts(config, home, targets)
+            data = router.data
+            self.assertEqual(data["container"], "absdd-image-sandbox_ade_1")
+            self.assertEqual(data["user"], "adedev")
+            self.assertEqual(data["source"], "/opt/home-baseline")
+            self.assertEqual({m["host"]: m["container"] for m in data["mounts"]}, mounts)
+            routed = 0
+            for relative in router.targets:
+                root, _, suffix = relative.partition("/")
+                if root in mounts:
+                    destination = mounts[root]
+                    expected = str(PurePosixPath(destination) / suffix)
+                    self.assertEqual(router.mapping(home / relative), (destination, expected))
+                    routed += 1
+            self.assertEqual(routed, 21)
+
+        approval = source / "docs/maintenance/secure-trader-owner-approval-2026-12-22.md"
+        decision = approval.read_text(encoding="utf-8")
+        self.assertEqual(context.hashlib.sha256(decision.encode("utf-8")).hexdigest(), data["approvalSha256"])
+        self.assertIn(data["sourceRevision"], decision)
+        self.assertIn(data["approvedSourceSha256"], decision)
+        self.assertEqual(context.source_binding_sha256(router.package_bindings(source)),
+                         data["approvedSourceSha256"])
+        with self.assertRaisesRegex(context.ExecutionContextError, "Sandbox approval expired"):
+            context.validate_contract(data, today=last_day + datetime.timedelta(days=1))
+
+    @central_only
     def test_bundle_transport_finishes_all_downloads_before_import_and_closes_on_failure(self):
         targets = json.loads((MODULE.parents[2] / "scripts/config/agentic-workspace-fleet.json").read_text())["targets"]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
-            data = json.loads((MODULE.parents[2] / context.EXECUTION_CONTRACT_PATH).read_text())
+            # Exercise all registered targets without depending on live owner approval.
+            data = contract()
+            data["mounts"] = [
+                {"host": host, "container": f"/fixture-{index}"}
+                for index, host in enumerate(sorted(context.PROTECTED_WORKSPACE_ROOTS))
+            ]
+            data["approvalBindingSha256"] = context.approval_binding_sha256(data)
             config = root / "contract.json"
             config.write_text(json.dumps(data))
             router = context.ExecutionContexts(config, root, targets)

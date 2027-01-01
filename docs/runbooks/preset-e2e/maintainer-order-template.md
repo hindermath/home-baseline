@@ -15,6 +15,7 @@ This template is **not an approved request**. Fill all required fields, check cu
 | Sprache bei A oder C / Language for A or C | _auszufüllen oder B/D: alle sechs / to fill or B/D: all six_ |
 | Serie je Sprache / Series per language | A/B 1–5 · C/D 1–4 |
 | A/B [TUI-Framework](tui-frameworks.md) | _je Sprache Paket, Version, Quelle, Lizenz, Zielterminal und Prüfnachweis / per language package, version, source, licence, target terminal and evidence. C# · Terminal.Gui v2. C/D · N/A_ |
+| B2 · SwiftTUI 004 | _[Prüfwege](tui-frameworks.md#swift-b2-de), Testziel, Terminal, Lesemodus, verfügbare Hilfsmittel und Nachweispfade vorab festlegen. / Plan [checks](tui-frameworks.md#swift-b2-en), test target, terminal, reader mode, available assistive technology and evidence paths in advance._ |
 | Level-0-Revision und Preset-Matrix-Hash / Level 0 commit and preset matrix hash | _auszufüllen / to fill_ |
 | Ablage des Installationsnachweises / Location for installation evidence | _außerhalb des Test-HOME, A/C je Lauf, B/D je Sprachpfad plus gemeinsamer Level-1-Beleg / outside the test HOME, per run for A/C, per track plus shared Level 1 evidence for B/D. [Abdeckungsmatrix / Coverage matrix](preset-coverage-template.md#preset-evidence-fields)_ |
 | Profil, Paketstände, Prüfsummen / Profile, packages, digests | _ausfüllen / fill in_ |

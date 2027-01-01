@@ -4,6 +4,69 @@ Diese Vorlage bleibt leer, bis ein Maintainer einen konkreten Lauf beauftragt. D
 
 Keep this template blank until a maintainer requests an exact run. Save the completed report **outside the test HOME**. Before public release, review and remove personal, device and local-path details and unsafe log content. Wait for [personal acceptance](acceptance.md#english) before closeout. Agree on retention separately.
 
+<a id="status-de"></a>
+
+## Fortschritt auf einen Blick
+
+**_Kurzfazit · Datum · Uhrzeit und Zeitzone_**
+
+_Letzter bestätigter Schritt, Änderung seit dem letzten Bericht und nächster Schritt._
+
+Schreibe zuerst Deutsch, dann Englisch auf Sprachniveau B2 (GER/CEFR).
+Erkläre Fachwörter beim ersten Gebrauch. Die Berichte richten sich ab dem
+ersten Ausbildungsjahr an alle vier IT-Berufe der IHK.
+
+- Fachinformatikerinnen und Fachinformatiker aller vier Fachrichtungen
+  (Anwendungsentwicklung, Systemintegration, Daten- und Prozessanalyse,
+  Digitale Vernetzung)
+- IT-System-Elektronikerinnen und IT-System-Elektroniker
+- Kaufleute für IT-System-Management
+- Kaufleute für Digitalisierungsmanagement
+
+**Vorlage für den Status.** Eine Übergabe bestätigt, dass ein Schritt die
+vorgeschriebenen Prüfungen bestanden hat. Trenne erledigte Aufgaben, Vorprüfung,
+Übergabe und persönliche Abnahme. Zeige bei seriellen Läufen je Feature
+(Funktion oder Arbeitspaket) eine Zeile in Reihenfolge. Zeige bei parallelen
+Läufen je Serie eine Zeile und je Feature eine Spalte. Nenne Phase, Aufgaben
+(erledigt/gesamt), Status in Worten, belegte und maximale Plätze sowie die
+Warteschlange. Erkläre Probleme, Korrektur, Gegenprobe und offene Bestätigung.
+Trenne Freigabe, tatsächlichen Start, Stoppwunsch und Halt. Verlinke Nachweise
+und markiere ältere oder fehlende Angaben.
+
+**Übersichtsgrafik.** Ersetze alle Beispielwerte durch aktuelle Zahlen.
+Zeige je Serie und insgesamt die bestätigten Übergaben im Verhältnis zu
+allen geplanten Features. Bei einem seriellen Lauf genügt ein Gesamtbalken.
+Zähle jedes Feature einmal. Berechne die Gesamtquote aus den Summen. Runde
+nur die Balkenlänge auf 20 Felder. Ein volles Feld entspricht 5 Prozentpunkten.
+Bei unbekanntem Umfang schreibe „offen“ und lasse den Balken weg.
+
+**Textbeispiel.** C# und Python erreichen je 4 von 5 (80 %), Java, Rust und Go
+je 3 von 5 (60 %), Swift 1 von 5 (20 %). Insgesamt sind 18 von 30 bestätigt (60 %).
+
+<details>
+<summary>Beispielgrafik anzeigen oder überspringen</summary>
+
+```text
+C#      ████████████████░░░░  80 %  4/5
+Java    ████████████░░░░░░░░  60 %  3/5
+Rust    ████████████░░░░░░░░  60 %  3/5
+Go      ████████████░░░░░░░░  60 %  3/5
+Python  ████████████████░░░░  80 %  4/5
+Swift   ████░░░░░░░░░░░░░░░░  20 %  1/5
+
+Gesamt  ████████████░░░░░░░░  60 %  18/30
+```
+
+</details>
+
+**Barrierefreiheit.** Prüfe die anwendbaren Kriterien der
+[WCAG 2.2, Stufe AA](https://www.w3.org/TR/WCAG22/). Gib allen Balken
+gleichwertige Textwerte und nutze beschriftete Tabellen. Vermeide Ansagen
+einzelner Blockzeichen. Blende rein dekorative Balken im Web für Hilfsmittel
+aus und markiere sie im PDF als Artefakte. Kennzeichne den Sprachwechsel.
+Prüfe Kontrast, schmale Ansicht, Vergrößerung, Tastatur, Fokus, Lesereihenfolge,
+Screenreader und Braille. Halte Ergebnisse und Prüflücken getrennt fest.
+
 ## Deutsch: Auftrag und Quellenstand
 
 | Feld | Eintrag |
@@ -88,6 +151,7 @@ freigegeben sind. Fehlende Angaben als offen kennzeichnen.
 | Start aus dem übergebenen Paket, beide Sprachen | _PDF-Prüfsumme, pwsh zuerst, je Shell Version, Start- und Zielordner, Dateiprüfung, Soll und Ist, Beenden_ |
 | [HTTP-01 (C/D)](shell-examples.md#service-check) je Sprachpfad | _Host-Port, Ziel, Status, Seitenmerkmal und Paket. Schnellstart und PDF je Shell prüfen. Wiederverwendung, einmaliger Start mit Gegenprüfung und Konflikt getrennt belegen. Wer hat gestartet und beendet? Offene Prüfungen nennen._ |
 | TUI-01 (A/B) je Umsetzung und Terminal | _Tastenhinweise und tatsächliche Wirkung, Fokus, breite und schmale Ansicht, Fehler, Größenwechsel und Beenden. Soll, Ist und Beleg._ |
+| [B2 · SwiftTUI 004](tui-frameworks.md#swift-b2-de) | _Je eine Zeile für Testumgebung, semantische Lesereihenfolge, echtes Terminal, Lesemodus, VoiceOver und Braille. Jeweils Version, Aufgabe, Soll, Ist, Beleg oder Grund der Prüflücke._ |
 | PDF-01 (A–D) je Sprachfassung und Bedienweg | _PDF-Seite, Paketstand, Eingaben oder Tastenfolge, Erfolg, Fehler ohne altes Ergebnis, Korrektur und Beenden. Soll, Ist, Beleg und offene Schritte._ |
 | [WebCalc C3](scenario-c-webcalc.md) | _Gestaltung, schmale Ansicht, Fokus und Ansagen. Falls WAVE genutzt wurde, Browser, Versionen, Fehler, Kontrastfehler, Warnungen und AIM Score je geprüftem Zustand (Start, Ergebnis, Fehler, Korrektur) angeben._ |
 | [PS-01](shell-examples.md#ps-01) (A–D) je Sprache und Plattform | _Geprüfte Beispiele, Cmdlet-Namen und Befehlstypen, Test aus Schnellstart und PDF, Abweichungen und Nachprüfung_ |
@@ -127,6 +191,66 @@ Gib je Beobachtung das [Ziel der Verbesserung](README.md#aus-dem-lauf-lernen) an
 **Abschluss** · _Absoluter Berichtspfad, tatsächlich entfernte Ressourcen und Grenzen der Nachprüfung. Bei reiner Berichtsablage entfallene Links ersetzen und auf den erforderlichen neuen Lauf hinweisen._
 
 ---
+
+<a id="status-en"></a>
+
+## Progress at a glance
+
+**_Summary · date · time and time zone_**
+
+_Last confirmed step, change since the previous report and next step._
+
+Write in German first, then English at CEFR B2 level. Explain terms when they
+first appear. Include first-year apprentices in all four IHK IT occupations.
+
+- IT specialists in application development, systems integration, data and
+  process analysis, or digital networking
+- IT systems electronics technicians
+- IT systems management assistants
+- Digitalisation management assistants
+
+**Status template.** A handoff confirms that a step passed the required checks.
+Distinguish completed tasks, preflight checks, handoff and personal acceptance.
+For serial runs, use one row per feature (a function or work package) in order.
+For parallel runs, use one row per series and one column per feature. Include
+phase, tasks (done/total), status in words, occupied and maximum slots, and
+queue order. Explain problems, fixes, rechecks and pending confirmation.
+Distinguish approval, actual start, stop request and pause. Link evidence
+and flag stale or missing information.
+
+**Overview chart.** Replace all sample values with current figures. Show
+confirmed handoffs out of planned features per series and overall. A single
+total bar is enough for serial runs. Count each feature once. Divide the
+combined counts for the overall percentage. Round only the bar length to
+20 cells. Each filled cell represents 5 percentage points. If the total
+is unknown, write “unknown” and omit the bar.
+
+**Text example.** C# and Python each have 4 of 5 (80%), Java, Rust and Go
+each have 3 of 5 (60%), and Swift has 1 of 5 (20%). Overall, 18 of 30
+features are confirmed (60%).
+
+<details>
+<summary>Show or skip the example chart</summary>
+
+```text
+C#      ████████████████░░░░  80 %  4/5
+Java    ████████████░░░░░░░░  60 %  3/5
+Rust    ████████████░░░░░░░░  60 %  3/5
+Go      ████████████░░░░░░░░  60 %  3/5
+Python  ████████████████░░░░  80 %  4/5
+Swift   ████░░░░░░░░░░░░░░░░  20 %  1/5
+
+Total   ████████████░░░░░░░░  60 %  18/30
+```
+
+</details>
+
+**Accessibility.** Check applicable [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/)
+criteria. Give each bar an equivalent text value. Label table headers.
+Avoid reading individual block characters aloud. Hide decorative bars from
+assistive technology on the web and mark them as artifacts in PDFs. Identify
+language changes. Check contrast, narrow views, zoom, keyboard use, focus,
+reading order, screen readers and braille. Record test results and gaps separately.
 
 ## English: request and source state
 
@@ -194,6 +318,7 @@ and submission. Mark missing information as open.
 | [WebCalc C3](scenario-c-webcalc.md) | _Design, narrow layout, focus and announcements. If using WAVE, record browser, versions, errors, contrast errors, alerts and AIM Score for each tested state (initial, success, error, correction)._ |
 | [HTTP-01 (C/D)](shell-examples.md#service-check) per language track | _Host port, target, status, page marker and package. Check quick start and PDF in each shell. Record reuse, single startup with recheck and conflict separately. Who started and stopped the service? Identify pending checks._ |
 | TUI-01 (A/B) per implementation and terminal | _Key hints and actual actions, focus, wide and narrow views, error, resize and exit. Expected and observed results with evidence._ |
+| [B2 · SwiftTUI 004](tui-frameworks.md#swift-b2-en) | _One row each for harness, semantic reading order, real terminal, reader mode, VoiceOver and Braille. Include version, task, expected and actual outcome, evidence or reason for missing coverage._ |
 | PDF-01 (A–D) per language edition and interface | _PDF page, package revision, inputs or keys, success, error with no stale result, correction and exit. Expected and observed results, evidence and pending steps._ |
 | [PS-01](shell-examples.md#ps-01) (A–D) per language and platform | _Examples checked, cmdlet names and command types, quick start and PDF tests, differences and retest_ |
 | Web API (C/D) from the PDF | _pwsh with `Invoke-WebRequest` and Bash with curl, local port selection, success, error and correction with HTTP status and body per language_ |
