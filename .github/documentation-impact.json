@@ -120,7 +120,7 @@
       "risk": "Veraltete Messwerte / Stale metrics",
       "criticality": "Normal",
       "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
-      "planningReview": "Nach der Korrektur von B2-36 und des Transporttests die Statistik und Vorschau geprüft. / Checked statistics and preview after the B2-36 and transport test fixes.",
+      "planningReview": "Nach B2-22, B2-38 und B2-39 die Abweichung im Prüfmodus festgestellt und die Vorschau geprüft. / After B2-22, B2-38 and B2-39, confirmed drift in check mode and reviewed the preview.",
       "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
       "validationResults": [
         "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
@@ -135,7 +135,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh --repo .",
         "outputs": {
-          "docs/project-statistics.md": "0d1b8db36ace9a782eb863e37da4f876dc7896ddfc231796bcf978deafb65115"
+          "docs/project-statistics.md": "eb01adfeff2727a860f0484e68f0da7ed5ecebe4d4cfa465aa60401bd021fa17"
         }
       }
     },
@@ -192,5 +192,5 @@
     "docs/runbooks/preset-e2e/tui-frameworks.md",
     "scripts/tests/test_maintenance_execution_context.py"
   ],
-  "changeSetSha256": "a64ff830d663e568e7a952806607694abba076635ea06bf91f3fd5ff08a79b08"
+  "changeSetSha256": "9ae6b7848f6d97c50a3f7fa9ddc996c1e8367e06cd8e9dcdae58b8b2dffed8c1"
 }
