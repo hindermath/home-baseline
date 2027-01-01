@@ -27,8 +27,8 @@ gesperrt, damit deren Repository-Konfiguration keine Host-Prozesse auswaehlen
 kann. Der begrenzte Bundle-Transport verwendet stattdessen frische Bare-Repos
 auf dem Host und die 21 kanonischen HTTPS-Adressen. Er liest keine lokale
 Secure-Trader-Konfiguration. Alle Snapshots werden vor Fast-forwards geladen;
-Hash und Ref-Menge werden in der Sandbox geprueft. Nur origin-Tracking-Refs
-werden importiert; lokale Branches und Tags bleiben erhalten. Ohne gueltigen
+Hash und Ref-Menge werden in der Sandbox geprueft. Bei Prüfung und Vorschau bleibt der Import
+aus. Nur im zugelassenen Update werden origin-Tracking-Refs importiert. Lokale Branches und Tags bleiben erhalten. Ohne gueltigen
 Preflight und vorbereiteten Transport bleibt `HostGitTransportBlocked` aktiv.
 Zugangsdaten werden nicht
 in den Container kopiert. Vor spaeteren Fetches und Änderungen müssen Mounts,
@@ -55,7 +55,7 @@ targets so repository-controlled configuration cannot select host processes.
 The bounded bundle transport instead uses fresh host bare repositories and
 the 21 canonical HTTPS URLs, never local Secure Trader configuration. All
 snapshots are downloaded before fast-forwards; hashes and refs are verified
-inside the sandbox. Imports update only origin tracking refs, preserving local
+inside the sandbox. Checks and previews do not import. Only an authorized update imports origin tracking refs, preserving local
 branches and tags. Without valid preflight and prepared transport, targets
 still report `HostGitTransportBlocked`. Credentials are not copied into the
 container. Before later fetches or changes, mounts, Owner approval,
@@ -672,3 +672,17 @@ pwsh -NoProfile -File scripts/maintain-agentic-workspace.ps1 -ScriptsOnly -Repai
 `maintain-agentic-winget-apps(1)`,
 `propagate-agentic-toolchain-maintenance(1)`, `register-level2-repository(1)`,
 `sync-home(1)`
+
+### Begrenzte Freigabe / Limited approval
+
+Bei `PresetPreviewOnly` prüft der Host Gerät und Umfang vor der Delegation.
+Nur delegierte Preset-Prüfung und Vorschau einschließlich ihrer Leseprüfungen
+sind erlaubt. Kein Update, keine Reparatur und keine Änderung von Git-Verweisen.
+Ein fehlender Remote-Commit ergibt `RemoteSnapshotPending`. Bei einer Sperre
+die [Gerätebindung](../maintenance/container-delegation-2026-09-20.md) prüfen.
+
+With `PresetPreviewOnly`, the host checks the device and scope before delegation.
+Only delegated preset checks, preview and supporting reads are permitted.
+Updates, repairs and Git ref changes stay blocked. A missing remote commit
+returns `RemoteSnapshotPending`. Review the
+[device binding](../maintenance/container-delegation-2026-09-20.md) on refusal.

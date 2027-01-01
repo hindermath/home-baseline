@@ -227,8 +227,9 @@ Tracking-Refs; lokale Branches und Tags bleiben erhalten. Ausser origin/HEAD
 sind symbolische Tracking-Refs verboten. Hooks und Credential-Helper bleiben
 auch beim Import deaktiviert.
 
-Dry-run prueft das Bundle ohne Ziel-Ref-, Index- oder Worktree-Aenderung;
-Check-only importiert Tracking-Metadaten ohne Fast-forward. Update erlaubt
+Dry-run und Check-only prüfen das Bundle ohne Import. Fehlt der geprüfte
+Remote-Commit lokal, bleibt der Vergleich offen (`RemoteSnapshotPending`).
+Nur ein gesondert zugelassenes Update importiert die Tracking-Refs und erlaubt
 nur saubere kanonische Branches mit passendem Upstream und ausschliesslich
 Fast-forward gegen die gepruefte Commit-ID. Dirty-Resume-Ausnahmen gelten
 nicht fuer Secure Trader. Die gemeinsame Mutationsbarriere bleibt erhalten:
@@ -275,9 +276,10 @@ hour maximum), digest, exact refs and bundle verification. Prerequisite bundles
 and unexpected refs are rejected. Local unbundle needs no network or remote
 URL. Atomic no-dereference transactions update only origin tracking refs;
 local branches and tags are preserved. Only origin/HEAD may be symbolic.
-Import hooks and credential helpers are disabled. Dry-run leaves target refs,
-index and worktree unchanged; check-only imports metadata without merging.
-Update permits only clean canonical branches with correct upstream and an
+Import hooks and credential helpers are disabled. Dry-run and check-only verify bundles
+without importing objects or refs. If the verified remote commit is missing
+locally, comparison remains open (`RemoteSnapshotPending`). Only a separately
+authorized update imports tracking refs and permits clean canonical branches with correct upstream and an
 exact-OID fast-forward. Dirty resume exceptions do not apply. The shared
 fleet barrier can block all fast-forwards if a target is not ready. No reset,
 stash, branch switch, commit or push is performed. Limits are 1 GiB per bundle
@@ -414,3 +416,36 @@ hide lost commands or executable permissions. The candidate must preserve
 existing command and skill registrations and, on POSIX, the verified archives'
 execute bits. Changes require review. Resolve the dated owner record using
 the contract's `approvalPath` and check its digest.
+
+### Gerät und Leseumfang / Device and read-only scope
+
+`PresetPreviewOnly` bindet die delegierten Prüfungen und die Vorschau der
+Presets an den freigegebenen Mac. Die Bindung umfasst den Wert
+`deviceBinding` und das Feld `operationScope` im Vertrag. Der Host berechnet
+den Wert aus der lokalen Plattform-ID und 32 zufälligen Bytes in
+`~/.home-baseline/evidence/maintenance-device.key` mit HMAC-SHA-256.
+Nur der Besitzer darf die Datei lesen. Keine Links, keine Veröffentlichung
+des Schlüssels oder der Plattform-ID. Das erkennt einen Gerätewechsel und
+ersetzt keine Anmeldung. Bei Verlust, Wechsel oder fehlendem Umfang anhalten
+und eine neue Entscheidung einholen. Die bisherige Freigabe ohne diese
+Felder reicht für geschützte Projekte nicht mehr.
+
+Mit dieser Freigabe sind nur die Preset-Prüfung, ihre Vorschau und die
+zugehörigen Leseprüfungen möglich. Der allgemeine Wartungslauf mit weiteren
+Phasen kann deshalb anhalten. Updates, Reparatur und Fast-forward bleiben
+gesperrt. Der Host kann für eine Git-Prüfung temporäre Kopien laden.
+Die Sandbox prüft diese ohne Import in die Zielprojekte.
+
+`PresetPreviewOnly` binds delegated preset checks and preview to the approved
+Mac. Both `deviceBinding` and `operationScope` belong to the contract.
+The host computes HMAC-SHA-256 from the platform ID and a private 32-byte
+random key in `~/.home-baseline/evidence/maintenance-device.key`. Limit access
+to its owner. Never link the file or publish the key or platform ID. This
+detects a device change and does not authenticate a person. Stop and seek a
+new decision if the key changes, is lost or the scope is missing. Previous
+approval without these fields is insufficient for protected projects.
+
+This scope allows only delegated preset checks, preview and supporting read
+operations. A full maintenance run may stop at other phases. Updates, repairs
+and fast-forward merges stay blocked. The host can download temporary Git
+snapshots. The sandbox checks them without importing into target projects.
