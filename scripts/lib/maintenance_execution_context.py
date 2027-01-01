@@ -13,6 +13,7 @@ import pathlib
 import re
 import subprocess
 import hashlib
+import hmac
 import argparse
 import os
 import sys
@@ -35,6 +36,62 @@ EXECUTION_CONTRACT_PATH = "scripts/config/maintenance-execution-contexts.json"
 LOCAL_APPROVAL_FIELDS = {"approvedImage", "approvalPath", "approvalSha256", "approvalBindingSha256"}
 
 
+DEVICE_KEY = ".home-baseline/evidence/maintenance-device.key"
+PREVIEW_SCOPE = "PresetPreviewOnly"
+
+
+def mac_identity() -> str:
+    # Never log or store the raw hardware identifier.
+    raw = subprocess.check_output(
+        ["/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice"], text=True, timeout=10)
+    matches = re.findall(r'"IOPlatformUUID"\s*=\s*"([0-9A-Fa-f-]{36})"', raw)
+    if len(matches) != 1:
+        raise ExecutionContextError("Cannot identify the approved device")
+    return matches[0].lower()
+
+
+def device_digest(home: pathlib.Path) -> str:
+    key = home / DEVICE_KEY
+    if sys.platform != "darwin" or key.resolve() != key:
+        raise ExecutionContextError("Missing or invalid private device binding")
+    try:
+        with os.fdopen(os.open(key, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+            info = os.fstat(stream.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                    or info.st_mode & 0o077 or info.st_nlink != 1):
+                raise ExecutionContextError("Unsafe private device binding")
+            secret = stream.read(33)
+    except OSError as exc:
+        raise ExecutionContextError("Missing private device binding") from exc
+    if len(secret) != 32:
+        raise ExecutionContextError("Invalid private device key")
+    return hmac.digest(secret, ("hb-device-v1:" + mac_identity()).encode("ascii"), "sha256").hex()
+
+
+def verify_device(data: dict, home: pathlib.Path) -> None:
+    protected = any(m["host"] in PROTECTED_WORKSPACE_ROOTS for m in data["mounts"])
+    if protected and data.get("operationScope") != PREVIEW_SCOPE:
+        raise ExecutionContextError("Missing device and operation scope for protected workspaces")
+    if "operationScope" in data and not hmac.compare_digest(device_digest(home), data["deviceBinding"]):
+        raise ExecutionContextError("Unapproved device")
+
+
+def require_readonly_git(arguments):
+    fixed = {("remote", "get-url", "origin"), ("rev-parse", "HEAD"),
+             ("symbolic-ref", "--quiet", "--short", "HEAD"),
+             ("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"),
+             ("-c", "core.quotePath=false", "status", "--porcelain=v1", "--untracked-files=all")}
+    if tuple(arguments) in fixed:
+        return
+    if tuple(arguments[:2]) == ("rev-parse", "--verify") and len(arguments) == 3 and re.fullmatch(
+            r"refs/remotes/origin/[A-Za-z0-9._/-]+", arguments[-1]):
+        return
+    if tuple(arguments[:3]) == ("rev-list", "--left-right", "--count") and len(arguments) == 4 and re.fullmatch(
+            r"HEAD\.\.\.[0-9a-f]{40,64}", arguments[-1]):
+        return
+    raise ExecutionContextError("Git operation outside preview scope")
+
+
 def relative_path(value: str) -> pathlib.PurePosixPath:
     if not isinstance(value, str) or not value or "\\" in value or ":" in value or any(ord(c) < 32 for c in value):
         raise ExecutionContextError("Invalid relative path")
@@ -52,8 +109,12 @@ def validate_contract(data: dict, today: datetime.date | None = None, *, check_e
         "approvalSha256", "approvalBindingSha256", "approvedImage",
         "approvedSourceSha256", "approvalTrustState", "expiresOn", "mounts",
     }
-    if not isinstance(data, dict) or set(data) - {"sourceRevision"} != expected or type(data["schemaVersion"]) is not int or data["schemaVersion"] != 3:
+    if not isinstance(data, dict) or set(data) - {"sourceRevision", "operationScope", "deviceBinding"} != expected or type(data["schemaVersion"]) is not int or data["schemaVersion"] != 3:
         raise ExecutionContextError("Invalid execution context contract")
+    if "operationScope" in data or "deviceBinding" in data:
+        if (data.get("operationScope") != PREVIEW_SCOPE or not isinstance(data.get("deviceBinding"), str)
+                or not re.fullmatch(r"[a-f0-9]{64}", data["deviceBinding"])):
+            raise ExecutionContextError("Invalid operation scope or device binding")
     if "sourceRevision" in data and (
         not isinstance(data["sourceRevision"], str) or not re.fullmatch(r"[0-9a-f]{40}", data["sourceRevision"])
     ):
@@ -115,6 +176,8 @@ def approval_binding_sha256(data: dict) -> str:
             "expiresOn", "mounts",
         )
     }
+    if "operationScope" in data:
+        bound.update(operationScope=data["operationScope"], deviceBinding=data["deviceBinding"])
     if "sourceRevision" in data:
         bound["sourceRevision"] = data["sourceRevision"]
     return hashlib.sha256(
@@ -131,6 +194,8 @@ def prepare_local_approval(canonical: pathlib.Path, candidate: pathlib.Path,
         raise ExecutionContextError("Local approval contract must be a regular file under private Home Baseline evidence")
     base = validate_contract(json.loads(canonical.read_text(encoding="utf-8")))
     local = validate_contract(json.loads(candidate.read_text(encoding="utf-8")))
+    if "operationScope" in base:
+        raise ExecutionContextError("Scoped approval requires the canonical image and decision")
     if {k: v for k, v in base.items() if k not in LOCAL_APPROVAL_FIELDS} != {
         k: v for k, v in local.items() if k not in LOCAL_APPROVAL_FIELDS
     }:
@@ -201,7 +266,7 @@ elif p["action"] == "git":
         raise SystemExit("Only bounded fast-forward merge is allowed")
     # Reset inherited trust (including '*') and trust only this validated repo.
     # Command-scope configuration survives recreation without writing .gitconfig.
-    result = subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
+    result = subprocess.run(["git", "--no-optional-locks", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
                              "-c", "submodule.recurse=false", "-c", "protocol.allow=never",
                              "-c", "credential.helper=", "-c", "safe.directory=", "-c", "safe.directory=" + str(repo),
                              "-C", str(repo), *args], capture_output=True, text=True)
@@ -367,6 +432,7 @@ def verify_preset_inputs(source: pathlib.Path, bindings: dict) -> None:
 def run_phase(args):
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     router = ExecutionContexts(args.contract, args.home_dir, manifest["targets"])
+    router.authorize(args.mode, args.phase, args.repair_drift)
     report = json.loads(args.report.read_text(encoding="utf-8"))
     evidence = router.preflight(args.source)
     previous = next((item for item in report.get("executionContexts", []) if item["context"] == "container"), None)
@@ -515,8 +581,16 @@ class ExecutionContexts:
         self.bundle_snapshots = {}
         self.bundle_mode = None
 
+    def authorize(self, mode, phase, repair):
+        if self.data.get("operationScope") == PREVIEW_SCOPE and (
+            mode not in ("check-only", "dry-run") or repair or
+            phase not in ("preset-profiles", "host-registry", "bundle-verification")
+        ):
+            raise ExecutionContextError("Operation outside approved preview scope")
+
     def prepare_bundles(self, targets: list[dict], run_id: str, mode: str):
         """Download every snapshot before importing; never open host target repos."""
+        self.authorize(mode, "bundle-verification", False)
         from maintenance_git_bundle import download, transport_workspace
         if mode not in ("dry-run", "check-only", "update"):
             raise ExecutionContextError("Invalid bundle mode")
@@ -553,14 +627,14 @@ class ExecutionContexts:
                 root, repository = self.mapping(self.home / target["path"])
                 payload = {"source": self.data["source"], "bindings": bindings,
                            "root": root, "repository": repository, "target": target,
-                           "snapshot": snapshot, "runId": run_id, "dryRun": mode == "dry-run"}
+                           "snapshot": snapshot, "runId": run_id, "dryRun": mode != "update"}
                 body = json.dumps(payload).encode("utf-8") + b"\n" + bundle.read_bytes()
                 response = subprocess.run(["podman", "exec", "-i", self.container_id, "python3", "-c", BUNDLE_PROGRAM],
                                           input=body, capture_output=True, timeout=300)
                 if response.returncode:
                     raise ExecutionContextError("Sandbox bundle verification/import failed for " + target["id"])
                 result = json.loads(response.stdout)
-                if result.get("status") != ("Verified" if mode == "dry-run" else "Imported"):
+                if result.get("status") != ("Verified" if mode != "update" else "Imported"):
                     raise ExecutionContextError("Unexpected bundle worker response")
                 self.bundle_snapshots[target["path"]] = snapshot
         self.bundle_mode = mode
@@ -598,6 +672,11 @@ class ExecutionContexts:
         if self.data["user"] in ("root", "0") or self.data["user"].split(":", 1)[0] in ("root", "0"):
             raise ExecutionContextError("Sandbox user must be non-root")
         host_config = info.get("HostConfig", {})
+        if self.data.get("operationScope") == PREVIEW_SCOPE and (
+            host_config.get("NetworkMode") != "none" or host_config.get("ReadonlyRootfs") is not True
+            or len(info.get("Mounts", [])) != len(self.data["mounts"])
+        ):
+            raise ExecutionContextError("Preview requires offline, read-only root and exact mount set")
         options = host_config.get("SecurityOpt") or []
         dropped = set(host_config.get("CapDrop") or [])
         # Accept ALL or the complete Podman default capability drop set, but
@@ -632,9 +711,10 @@ class ExecutionContexts:
         # Pending remains pending even when every technical test succeeds.
         if self.data["approvalTrustState"] != OWNER_APPROVAL_TRUST_STATE_ACTIVE:
             raise ExecutionContextError("Owner-Freigabe fehlt / Explicit documented owner approval is pending")
+        verify_device(self.data, self.home)
         approval = self.home.joinpath(*relative_path(self.data["approvalPath"]).parts)
         info = self.inspect()
-        self.container_id, self.image = info["Id"], info["Image"]
+        observed_id, observed_image = info["Id"], info["Image"]
         source_root = (source or pathlib.Path(__file__).resolve().parents[2]).resolve()
         try:
             revision = self.data.get("sourceRevision") or subprocess.run(
@@ -652,7 +732,7 @@ class ExecutionContexts:
         if self.data.get("sourceRevision"):
             payload["revision"] = revision
         result = subprocess.run(
-            ["podman", "exec", "-i", self.container_id, "python3", "-c", SOURCE_PROGRAM],
+            ["podman", "exec", "-i", observed_id, "python3", "-c", SOURCE_PROGRAM],
             input=json.dumps(payload),
             text=True, capture_output=True, timeout=60)
         if result.returncode:
@@ -662,6 +742,7 @@ class ExecutionContexts:
                      "Missing or writable source:", "Source binding mismatch:")
             reason = next((message for message in known if detail.startswith(message)), "Reference source unavailable or invalid")
             raise ExecutionContextError("Sandbox reference preflight blocked: " + reason)
+        self.container_id, self.image = observed_id, observed_image
         return {"context": "container", "containerId": self.container_id, "image": self.image,
                 "expiresOn": self.data["expiresOn"], "approvalPath": self.data["approvalPath"],
                 "approvalSha256": approval_sha256,
@@ -673,6 +754,11 @@ class ExecutionContexts:
         mapping = self.mapping(repository)
         if mapping is None:
             raise ExecutionContextError("Target is not delegated")
+        if self.data.get("operationScope") == PREVIEW_SCOPE:
+            if action == "git":
+                require_readonly_git(arguments)
+            elif action != "probe":
+                raise ExecutionContextError("Operation outside preview scope")
         if self.container_id is None:
             raise ExecutionContextError("Sandbox preflight required")
         validate_contract(self.data)
