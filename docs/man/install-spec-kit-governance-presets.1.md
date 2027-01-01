@@ -89,7 +89,8 @@ prüft die Archive und zeigt die geplanten Ersetzungen. Der Schreibmodus baut
 einen separaten Kandidaten auf. Er ersetzt die verwalteten Preset-Dateien
 einschließlich der Registry und aktualisiert generierte Agentenbefehle.
 Eine unterbrochene Reparatur erfordert eine manuelle Prüfung der Sicherung
-unter `.specify/.preset-repair`. Keine direkte Host-Reparatur von Sandbox-Zielen.
+unter `.specify/.preset-repair`. Fehlende bisherige Agentenbefehle oder geänderte Ausführungsrechte gegenüber
+den ZIPs (POSIX) sperren den Ersatz. Keine direkte Host-Reparatur von Sandbox-Zielen.
 
 In the complete Level 0 source checkout, `--offline-dir` with `--force` checks
 15 local ZIPs (`<id>.zip`) against the matrix and source lock. Start with
@@ -100,7 +101,8 @@ with hard links are required. Repair locks the Git index while publishing.
 Preview checks archives and lists replacements. Apply builds a separate
 candidate before replacing managed preset files including the registry and
 updating generated agent commands. After interruption, review the backup in
-`.specify/.preset-repair` manually. Never repair sandbox targets on the host.
+`.specify/.preset-repair` manually. Loss of prior agent registrations or executable modes differing from the ZIPs
+(POSIX) blocks replacement. Never repair sandbox targets on the host.
 
 ## Beispiele / Examples
 

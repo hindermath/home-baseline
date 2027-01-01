@@ -118,7 +118,10 @@ class ExecutionContextTests(unittest.TestCase):
                     routed += 1
             self.assertEqual(routed, 21)
 
-        approval = source / "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+        # Approval records rotate independently from the pinned worker package.
+        decision_name = PurePosixPath(data["approvalPath"]).name
+        self.assertRegex(decision_name, r"^secure-trader-owner-approval-\d{4}-\d{2}-\d{2}\.md$")
+        approval = source / "docs/maintenance" / decision_name
         self.assertEqual(data["approvalPath"], "home-baseline-source/" + approval.relative_to(source).as_posix())
         decision = approval.read_text(encoding="utf-8")
         self.assertEqual(context.hashlib.sha256(decision.encode("utf-8")).hexdigest(), data["approvalSha256"])

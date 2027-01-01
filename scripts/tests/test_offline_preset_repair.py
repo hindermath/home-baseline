@@ -41,6 +41,60 @@ class OfflineTests(unittest.TestCase):
     def unpack(self):
         return repair.prepare(self.matrix, self.lock, self.cache, self.root / "packages")
 
+    def test_missing_registered_surface_blocks(self):
+        old = {"first": {"registered_commands": {"codex": ["one"], "claude": ["one"]}}}
+        new = {"first": {"registered_commands": {"codex": ["one"]}}}
+        with self.assertRaisesRegex(ValueError, "registration"):
+            repair.verify_surfaces(old, new)
+        repair.verify_surfaces(old, old)
+
+    @unittest.skipIf(sys.platform == "win32", "POSIX executable bit")
+    def test_metadata_stripping_copy_is_rejected(self):
+        source = self.cache / "check.sh"
+        source.write_text("exit 0")
+        source.chmod(0o755)
+        dest = self.repo / repair.PRESETS / "first" / source.name
+        dest.parent.mkdir(parents=True)
+        dest.write_bytes(source.read_bytes())
+        dest.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            repair.verify_modes(self.repo, {"first": self.cache})
+        dest.chmod(0o755)
+        repair.verify_modes(self.repo, {"first": self.cache})
+
+        dest.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing executable"):
+            repair.verify_modes(self.repo, {"first": self.cache})
+
+    def test_candidate_skill_loss_before_finalize(self):
+        old = {"first": {"registered_skills": ["a", "b"]}}
+        registry = self.repo / repair.REGISTRY
+        registry.parent.mkdir(parents=True)
+        for skills in (["a"], ["b", "c", "a"]):
+            registry.write_text(json.dumps({"presets": {"first": {"registered_skills": skills}}}))
+            with patch.object(repair, "compose_skills"):
+                if len(skills) == 1:
+                    with self.assertRaisesRegex(ValueError, "Skill registration loss"):
+                        repair.finalize(self.repo, {}, old)
+                else:
+                    self.assertIn(repair.REGISTRY, repair.finalize(self.repo, {}, old))
+
+    @unittest.skipIf(sys.platform == "win32", "POSIX executable bit")
+    def test_missing_executable_stops_candidate_before_publish(self):
+        (self.repo / ".specify").mkdir()
+        matrix = json.loads(repair.MATRIX.read_bytes())["presets"]
+        packages = {item["id"]: self.cache for item in matrix}
+        tool = self.cache / "check.sh"
+        tool.write_text("exit 0")
+        tool.chmod(0o755)
+        with (patch.object(repair, "prepare", return_value=packages),
+              patch.object(repair, "revision", return_value="a"*40),
+              patch.object(repair, "require_clean"), patch.object(repair, "validate"),
+              patch.object(repair.subprocess, "run"), patch.object(repair, "publish") as publish):
+            with self.assertRaisesRegex(ValueError, "Missing executable"):
+                repair.repair(self.repo, repair.MATRIX, self.cache, False)
+            publish.assert_not_called()
+
     def test_hash_and_identity(self):
         self.assertEqual(list(self.unpack()), ["first", "second"])
 
@@ -103,7 +157,9 @@ class OfflineTests(unittest.TestCase):
             self.unpack()
         self.assertFalse((self.root / "packages/escape").exists())
 
-    def test_preview_has_same_repair_parameters(self):
+    @patch.object(worker.pathlib.Path, "is_file", return_value=True)
+    @patch.object(worker.os, "access", side_effect=lambda path, mode: mode == worker.os.X_OK)
+    def test_preview_has_same_repair_parameters(self, access, regular):
         config = self.root / "scripts/config"
         config.mkdir(parents=True)
         (config / "spec-kit-preset-profiles.json").write_text(json.dumps({
@@ -120,6 +176,8 @@ class OfflineTests(unittest.TestCase):
             results = worker.execute(payload)
         self.assertTrue(results["repaired"])
         preview, write = [c.args[0] for c in calls.call_args_list[-3:-1]]
+        self.assertEqual(calls.call_args_list[-2].kwargs["env"]["PATH"].split(worker.os.pathsep)[0],
+                         str(Path("/opt/home-baseline-cli/bin")))
         self.assertIn("--force", preview)
         self.assertIn("--offline-dir", preview)
         self.assertEqual(preview, write + ["--dry-run"])
@@ -129,6 +187,19 @@ class OfflineTests(unittest.TestCase):
             self.assertEqual(results["records"][0]["repairPreview"]["output"], "replace test")
             self.assertEqual(results["status"], "Blocked")
             self.assertEqual(calls.call_args.args[0][-1], "--dry-run")
+        generator = Path("/opt/home-baseline-cli/bin/specify")
+        for missing, executable, writable in ((True, True, None), (False, False, None),
+                                              (False, True, generator), (False, True, generator.parent),
+                                              (False, True, generator.parent.parent)):
+            regular.return_value = not missing
+            access.side_effect = lambda path, mode: executable if mode == worker.os.X_OK else path == writable
+            for mode in ("dry-run", "update"):
+                with self.subTest(missing=missing, executable=executable, writable=writable, mode=mode):
+                    with patch.object(worker.subprocess, "run", side_effect=run) as calls:
+                        result = worker.execute(dict(payload, mode=mode))
+                        self.assertEqual(result["records"][0]["reason"], "MissingOrWritablePresetGenerator")
+                        self.assertEqual(calls.call_count, 4)
+                        self.assertFalse(any("--force" in c.args[0] for c in calls.call_args_list))
         (config / "spec-kit-preset-profiles.json").write_text(json.dumps({
             "profiles": {"standard": {"presetConfig": "scripts/config/other.json"}}}))
         with patch.object(worker.subprocess, "run", side_effect=run) as calls:
