@@ -54,8 +54,8 @@
       "risk": "Outdated instructions can cause users to work in the wrong project or apply the wrong version.",
       "criticality": "Usage",
       "reevaluationTrigger": "A command, version, learner requirement or supported platform changes.",
-      "planningReview": "Compare the audience, learning goals and accessibility rules with the templates and agent instructions.",
-      "finalReview": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS. Refreshed the tracked statistics block from the reviewed source commit and compared it with the renderer preview.",
+      "planningReview": "Compare the audience, learning goals and accessibility rules with the templates and agent instructions. Reconcile documentation with main after the preceding PR and check the renderer preview.",
+      "finalReview": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS. Refreshed the tracked statistics block from the reviewed source commit and compared it with the renderer preview. Verified the PR-only paths against 8187b60e408a and refreshed project statistics from the combined history.",
       "affectedDocuments": [
         ".github/agents/copilot-instructions.md",
         ".github/copilot-instructions.md",
@@ -99,7 +99,8 @@
       "validationResults": [
         "PASS macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template.",
         "PASS Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
-        "PASS Statistics block matches the dry run for b2fcc3c562ec"
+        "PASS rendered statistics match the current combined history (Bash --check-only)",
+        "PASS nine matching learner guidance blocks, both seven-project guides, 22 documentation, bootstrap and size checks"
       ],
       "exampleVerification": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
       "languageParity": "German and English cover the same audience and steps. Manual accessibility verification remains open.",
@@ -171,5 +172,5 @@
     "scripts/templates/copilot-instructions.tmpl",
     "scripts/templates/project-readme-template.md"
   ],
-  "changeSetSha256": "acf8ae9a8d89a3710023dd828a5cf6f1682e9b0db2d31d793eeb12f216b43877"
+  "changeSetSha256": "6ca27be5bab9efa3b58b5a432841aeddba58eb370a30136ec5e58b9d430c06ed"
 }
