@@ -123,7 +123,7 @@
       "risk": "Veraltete Messwerte / Stale metrics",
       "criticality": "Normal",
       "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
-      "planningReview": "Nach dem Integrationstest Abweichung und Vorschau geprüft. / Checked drift and preview after the integration test.",
+      "planningReview": "Nach dem SwiftTUI-Plattformvergleich Abweichung und Vorschau geprüft. / Checked drift and preview after the SwiftTUI platform comparison.",
       "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
       "validationResults": [
         "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
@@ -138,7 +138,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh --repo .",
         "outputs": {
-          "docs/project-statistics.md": "7f5e40e7ad1152ac08adb54e9af0909914d4933395eae259913865988b91b2e9"
+          "docs/project-statistics.md": "e26774680276710088bb859137bffe427a89b50e317e9df1a115ed0ad353835f"
         }
       }
     },
@@ -197,5 +197,5 @@
     "docs/runbooks/preset-e2e/tui-frameworks.md",
     "scripts/tests/test_maintenance_execution_context.py"
   ],
-  "changeSetSha256": "c05ef41e14a62380b8b9c6953489017c4b825631d3e7e3a3715bf9e308fff292"
+  "changeSetSha256": "7650f336e34be63ac8f105db84e9c01c6ba24e9786bda71823723710005068eb"
 }
