@@ -2,6 +2,16 @@
 
 ## Stand und Grenze / Status and boundary
 
+Die [Freigabe vom 01.01.2027](secure-trader-owner-approval-2027-01-01.md)
+umfasst den gesicherten Wechsel, Prüfung und Vorschau für 21 Ziele.
+Eine Reparatur in echten Projekten benötigt einen eigenen Auftrag.
+Die folgenden Angaben vom September sind historisch.
+
+The [January 1, 2027 approval](secure-trader-owner-approval-2027-01-01.md)
+covers the controlled switch, checks and preview for 21 targets.
+Repair in live projects requires a separate request.
+The September entries below are historical.
+
 Der Owner hat Container-Delegation und den vollständigen Wartungslauf
 beauftragt. Die Umsetzung wird über
 `codex/container-maintenance-delegation` geliefert. Code-Lieferung und

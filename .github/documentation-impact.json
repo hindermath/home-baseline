@@ -1,56 +1,49 @@
 {
   "changedPaths": [
     "docs/maintenance/container-delegation-2026-09-20.md",
-    "docs/man/maintain-agentic-workspace.1.md",
+    "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
     "docs/project-statistics.md",
-    "scripts/lib/agentic_workspace_fleet.py",
-    "scripts/lib/maintenance_execution_context.py",
-    "scripts/tests/test_maintenance_execution_context.py",
-    "scripts/tests/test_maintenance_git_bundle.py"
+    "scripts/config/maintenance-execution-contexts.json"
   ],
-  "changeSetSha256": "9d95b5442705adeece4685ddedee41ffed40918e46c31a01a0060d5c3a82e84c",
+  "changeSetSha256": "15b16f16810b0cd6d3f64b2bdd40d6b7625d66920be69a041d80c698190604a6",
   "schemaVersion": "1.2",
-  "feature": "bounded-preview-device",
+  "feature": "approve-offline-preset-worker",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Gerätebindung und schreibfreie Prüfung / Device-bound preview",
+      "scope": "Freigabe für das ARM64-Wartungsimage / ARM64 maintenance image approval",
       "owner": "Repository Maintainer",
       "decision": "UpdateRequired",
       "documents": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/man/maintain-agentic-workspace.1.md"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
       ],
       "affectedDocuments": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/man/maintain-agentic-workspace.1.md"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
       ],
       "reviewedDocuments": [
-        "README.en.md",
-        "README.md",
-        "docs/maintenance/README.en.md",
-        "docs/maintenance/README.md",
+        "docs/learning-units/Secure-Trader-Sandbox-Preflight.md",
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/preset-source-lock.json",
-        "docs/man/install-spec-kit-governance-presets.1.md",
-        "docs/man/maintain-agentic-workspace.1.md"
+        "docs/maintenance/secure-trader-owner-approval-2026-12-22.md",
+        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
+        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
       ],
       "changedPaths": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/man/maintain-agentic-workspace.1.md",
-        "scripts/lib/agentic_workspace_fleet.py",
-        "scripts/lib/maintenance_execution_context.py",
-        "scripts/tests/test_maintenance_execution_context.py",
-        "scripts/tests/test_maintenance_git_bundle.py"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
+        "scripts/config/maintenance-execution-contexts.json"
       ],
-      "canonicalSource": "scripts/lib/maintenance_execution_context.py",
-      "evidence": "docs/maintenance/container-delegation-2026-09-20.md",
-      "rationale": "Freigabe auf Gerät und Vorschau begrenzen. / Enforce device identity and read-only scope.",
+      "canonicalSource": "scripts/config/maintenance-execution-contexts.json",
+      "evidence": "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
+      "rationale": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together.",
       "criticality": "Security",
-      "risk": "Ungeprüfte oder teilweise Installation / Unverified or partial install",
-      "reevaluationTrigger": "Worker, Archive oder Matrix geändert / Changes to worker, archives or matrix",
+      "risk": "Eine veraltete Freigabe sperrt die Wartung. / An outdated approval blocks maintenance.",
+      "reevaluationTrigger": "Neues Gerät, Image, Paket, Mounts oder Ablaufdatum / Device, image, package, mount or expiry change",
       "validationResults": [
-        "PASS 126 tests, one skipped, including bundle transport, scope, local key and snapshot comparison"
+        "PASS 126 tests, one skipped",
+        "PASS document, package and approval binding, matrix and expiry boundary",
+        "PASS isolated ARM64 fixture, CLI checks, agent and mode parity, SBOM digest"
       ],
       "documentClass": "ActiveSemantic",
       "audiences": [
@@ -58,28 +51,40 @@
         "Agents"
       ],
       "readerPaths": [
-        "README.md -> docs/maintenance/README.md -> docs/man/maintain-agentic-workspace.1.md"
+        "scripts/config/maintenance-execution-contexts.json -> docs/maintenance/secure-trader-owner-approval-2027-01-01.md -> docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
+        "docs/man/maintain-agentic-workspace.1.md -> docs/maintenance/container-delegation-2026-09-20.md -> scripts/config/maintenance-execution-contexts.json"
       ],
       "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
       "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
-      "languagePartners": [
-        "README.en.md",
-        "docs/maintenance/README.en.md"
-      ],
+      "languagePartners": [],
       "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
       "distributionClass": "homeRuntime",
       "homeSyncRequired": true,
-      "platformAndExampleProof": "macOS ARM64 fixtures. Operational validation after owner decision.",
-      "planningReview": "Optionen und Vertrauensgrenzen prüfen. / Review options and trust boundaries.",
-      "finalReview": "Git-Vergleich und Geräteprüfung erklärt. / Described Git comparison and device checks.",
-      "exampleVerification": "Lesemodus in Testkopien / Read modes in fixtures",
+      "platformAndExampleProof": "macOS ARM64, isolated Linux ARM64 approval and offline repair fixture. Operational checks follow after activation.",
+      "planningReview": "Bisherigen Vertrag und Gerätebindung prüfen. / Check previous contract and device scope.",
+      "finalReview": "Nur Wechsel, Prüfung und Vorschau. Gerätebindung, Paket, Freigabe und Frist geprüft. / Only switch, checks and preview. Device, package, approval and expiry verified.",
+      "exampleVerification": "Quellcommit und Paket geprüft. / Source revision and package checked.",
       "exampleChecks": [
         {
-          "document": "docs/man/maintain-agentic-workspace.1.md",
+          "document": "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
           "workingDirectory": ".",
-          "file": "scripts/lib/maintenance_execution_context.py",
+          "file": "scripts/config/maintenance-execution-contexts.json",
           "contains": [
-            "PresetPreviewOnly"
+            "e42fee34718898334092d3fd244c8682d2acdb8df4cf2f766e9760a553ede019",
+            "31. Januar 2027",
+            "January 31, 2027",
+            "4e82a9c29ccd0075b49626303c4b95c6ce7005f8",
+            "a1b6e82c7be22b75d20ff92088a079450b087110e9bb3070e58fc2d1f9cc79ee"
+          ]
+        },
+        {
+          "document": "docs/maintenance/container-delegation-2026-09-20.md",
+          "workingDirectory": ".",
+          "file": "scripts/config/maintenance-execution-contexts.json",
+          "contains": [
+            "expiresOn",
+            "approvalPath",
+            "PresetMatrixDrift"
           ]
         }
       ]
@@ -133,7 +138,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "997fd958160043f7487b5416ff65f467c8e3bf2410022e4103b013c0c0ab22e0"
+          "docs/project-statistics.md": "ad0bf8a9118970d281dfd9708c349cf45b6c6b10672e3cab64af600263390ee6"
         }
       }
     }
