@@ -73,6 +73,7 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-37 | Hoch | **Security Scan und Secure Development Assurance · Treffer in Laufzeitdateien.** Prüfe jeden Fund gegen die vertrauenswürdige Originalfassung. |
 | B2-38 | Hoch | **Cross-Platform, Security Scan und Autonomous Run (seriell und parallel) · Paketpfad der Nachprüfung.** Prüfe, welchen Offline-Bestand der unabhängige Prüfprozess tatsächlich nutzt. |
 | B2-39 | Hoch | **Security Scan und Secure Development Assurance · Aussagekraft der Stückliste.** Kläre leere Binärscans und binde ergänzende Nachweise an die konkreten Programmdateien. |
+| B2-40 | Hoch | **Autonomous Run, Parallel Autonomous Run und Cross-Platform · Handbuchstart.** Prüfe PDF und QuickStart einzeln aus dem echten Benutzerordner und einem fremden Ordner. Fehlt das Ziel, darf kein Programm starten. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -367,10 +368,12 @@ ausgeliefertes veraltetes Programm ist damit nicht belegt.
   erwarteten Dateien Pfad, Inhalt und erforderliche Zugriffsrechte.
   Entferne in einer Testkopie ein Ausführungsrecht oder eine benötigte
   Datei. Der Fehler muss vor dem Start sichtbar sein. In B2 stimmten
-  318 Dateien überein. Aus dem Benutzerordner gelangen in frischen
-  Sitzungen mit PowerShell 7 und Bash 36/36 Aufrufe (sechs Pakete,
-  zwei Shells, drei Fälle). Dokumentiere lokale Werkzeugabhängigkeiten
-  und prüfe Dialog und Formular gesondert (siehe [Abnahme](acceptance.md)).
+  318 Dateien überein. Die 36/36 Aufrufe mit PowerShell 7 und Bash
+  (sechs Pakete, zwei Shells, drei Fälle) liefen mit umgeleitetem `HOME`.
+  Damit war die Funktion im vorbereiteten Test belegt. Ob die Anleitung
+  allein zum richtigen Paket führt, prüft B2-40 gesondert. Dokumentiere
+  lokale Werkzeugabhängigkeiten und prüfe Dialog und Formular getrennt
+  (siehe [Abnahme](acceptance.md)).
 
 #### B2-32 · Bereits vorhandene Verweisfehler einordnen
 
@@ -569,6 +572,38 @@ und Abnahmepaket bytegenau überein. Rust 004 und 005 bestanden danach.
   Programmdatei aus. Die frühere Zuordnung darf nicht mehr gelten. Prüfe
   auch einen belegten Fall ohne externe Abhängigkeiten.
 
+#### B2-40 · Handbuchstart ohne vorbereitete Testumgebung
+
+Bei der Abnahme von B2 suchte die PowerShell-Anleitung für C# unter
+`$HOME/CalcCSharp`. Das Paket lag im Berichtsordner unter `Abnahme/CalcCSharp`.
+`Set-Location` scheiterte vor der ersten Rechnung. Die Vorbereitung in
+B2-31 hatte den falschen Pfad verdeckt.
+
+- Prüfe das fertige PDF und `QuickStart.md` jeweils allein, auf Deutsch
+  und Englisch. Beginne für jeden Weg in einer frischen Sitzung ohne
+  Profil, einmal im echten Benutzerordner und einmal in einem fremden
+  Ordner. Lass `HOME` unverändert. Verwende nur die sichtbaren Schritte
+  des jeweiligen Dokuments, zuerst in PowerShell 7, getrennt davon in Bash.
+  Keine vorab gesetzten Variablen, zusätzlichen Startdateien oder
+  stillschweigenden Ordnerwechsel durch das Prüfskript.
+- Nenne Zielgerät, Voraussetzungen, Zielordner und erwartete Ausgabe.
+  Persönliche Pfade gehören nur in private lokale Fassungen. Protokolliere
+  je Versuch Dokumentfassung, Sprache, Plattform, Shell, Ausgangsordner,
+  erreichten Ordner, gestartete Datei, Ausgabe und Rückgabecode.
+  Gleiche die Datei mit dem geprüften Paket ab (B2-31).
+- Lass in einer isolierten Testkopie den Zielordner fehlen. Lege im
+  Ausgangsordner ein gleichnamiges Testprogramm ab, das einen Start
+  protokolliert. Die Anleitung muss den fehlenden Ordner klar melden
+  und vor dem Programmstart anhalten. Prüfe, dass kein Start erfolgte.
+  Sperre bei Abweichungen die betroffene Übergabe bis zur Gegenprobe.
+
+Bei den korrigierten B2-Fassungen gelangen auf macOS 24/24 Starts aus
+den QuickStarts (sechs Pakete, zwei Shells, zwei Ausgangsordner).
+`1 divide 2` ergab `0.5`. Bei Java ergänzte der Test die Rechnung nach
+dem Startblock. Die Startzeilen beider Sprachen wurden mit
+dem PDF-Text verglichen. Eigenständige PDF-Läufe und die Gegenprobe
+mit fehlendem Ziel sind damit noch offen.
+
 ### Stopp und Wiederaufnahme erneut erproben
 
 Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
@@ -685,6 +720,7 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-37 | High | **Security Scan and Secure Development Assurance · Runtime file findings.** Check each finding against a trusted original. |
 | B2-38 | High | **Cross-Platform, Security Scan and Autonomous Run (serial and parallel) · Package path during rechecks.** Verify which offline cache the independent checking process actually uses. |
 | B2-39 | High | **Security Scan and Secure Development Assurance · Inventory coverage.** Investigate empty binary scans and tie supplementary evidence to the exact executables. |
+| B2-40 | High | **Autonomous Run, Parallel Autonomous Run and Cross-Platform · Starting from the handbook.** Test the PDF and QuickStart separately from the real home folder and an unrelated folder. If the target is missing, no program may start. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -966,9 +1002,11 @@ verified version. This finding does not show that an old copy was delivered.
 - Check the delivered acceptance package too. Compare each expected
   file's path, content and required permissions. In a test copy, remove
   execute permission or a required file. Detect this before launch. In B2,
-  318 files matched. From the home directory, 36/36 calls passed in fresh
-  PowerShell 7 and Bash sessions (six packages, two shells, three cases).
-  List local tool dependencies. Test the dialogue and form separately
+  318 files matched. The 36/36 calls in PowerShell 7 and Bash (six
+  packages, two shells, three cases) used a redirected `HOME`. They
+  showed that the programs worked in that setup. B2-40 checks separately
+  whether each guide alone leads to the correct package. List local tool
+  dependencies. Test the dialogue and form separately
   (see [acceptance](acceptance.md)).
 
 #### B2-32 · Assess existing broken links
@@ -1161,6 +1199,36 @@ output, archive and acceptance package. Rust 004 and 005 then passed.
   the empty scan alongside the supplement. Replace one executable in a
   test copy. The previous mapping must no longer apply. Also test a
   verified case with no external dependencies.
+
+#### B2-40 · Starting from the handbook without a prepared test environment
+
+During B2 acceptance, the C# PowerShell instructions looked for
+`$HOME/CalcCSharp`. The package was under `Abnahme/CalcCSharp` in the
+report folder. `Set-Location` failed before the first calculation.
+The setup in B2-31 had hidden the wrong path.
+
+- Test the final PDF and `QuickStart.md` independently in German and
+  English. Use a fresh session without a profile for each test, once
+  from the real home folder and once from an unrelated folder. Leave
+  `HOME` unchanged. Follow only the steps visible in that document,
+  first in PowerShell 7 and separately in Bash. The test script must
+  not preset variables, use extra startup files or silently change folders.
+- Give the target device, prerequisites, target folder and expected output.
+  Keep personal paths in private local editions only. For each attempt,
+  record document version, language, platform, shell, starting folder,
+  actual folder, file launched, output and exit code. Compare the file
+  with the tested package (B2-31).
+- In an isolated test copy, leave the target folder missing. Put a test
+  program with the same name in the starting folder that logs any launch.
+  The instructions must clearly report the missing folder and stop before
+  launch. Verify that no program ran. Block the affected handoff on any
+  mismatch until a recheck passes.
+
+The corrected B2 QuickStarts passed 24/24 launches on macOS (six
+packages, two shells, two starting folders). `1 divide 2` returned `0.5`.
+For Java the test added the calculation after the startup block.
+The startup lines in both languages were compared with the PDF text.
+Independent PDF runs and the missing-folder test remain open.
 
 ### Repeating the stop and resume exercise
 
