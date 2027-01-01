@@ -22,20 +22,47 @@ rollout nor merges in the target projects.
 - Paket / Package (176 Dateien / files, SHA-256): `b48a9815d997002c113b49da8b9f7c82c8dbb10edfb2e4a7899ca665c34d51a3`
 - CycloneDX (28 897 Komponenten / components, SHA-256): `92ccd5dabd5c4f05c32a60d0a653600bc9f9f2aee9e98ed6b9414fedea338545`
 
-Die dokumentierte Vorprüfung dieses Images bestätigte den Benutzer
-`adedev` ohne Root-Rechte, keine wirksamen Linux-Zusatzrechte, die Sperre
-neuer Privilegien, ein schreibgeschütztes Dateisystem für das eingebettete
-Paket, alle 176 Dateibindungen und die drei vereinbarten Projekt-Mounts.
-Für PR #456 wurden die vorhandenen Nachweise geprüft. Es gab keinen neuen
-Live-Test. Die Owner-Entscheidung ersetzt keine formelle Sicherheitsfreigabe
-durch CISO, ISB oder KIB.
+## Prüfumfang / Verification scope
 
-The recorded preflight of this image confirmed non-root user `adedev`,
-no effective capabilities, no new privileges, a read-only filesystem for
-the embedded package, all 176 file bindings and the three agreed project
-mounts. PR #456 checked existing records without a new live run. The owner
-decision does not replace formal sign-off by the security or AI governance
-roles (CISO, ISB or KIB).
+Die Offline-Probe im Dezember lief als `adedev` ohne Root-Rechte, ohne
+wirksame Linux-Zusatzrechte und mit gesperrtem Privilegiengewinn.
+`/opt/home-baseline` und alle 176 gebundenen Dateien waren für diesen
+Benutzer schreibgeschützt. `match: false` verglich den Neubau mit dem
+[damaligen Vertrag](https://github.com/hindermath/home-baseline/blob/8f9de628e2c9a97d87e55e7c006728f0caaf6c68/scripts/config/maintenance-execution-contexts.json)
+für das Vorgänger-Image `624c3bfb`. Der spätere Worker mit dem oben genannten
+Image bestätigte die drei vereinbarten Projekt-Mounts.
+
+Am 1. Januar 2027 um 15:17:13 UTC lief eine eigene Probe desselben Images
+mit `--read-only`, ohne Netzwerk und ohne Projekt-Mounts. Der Kernel meldete
+`/` und `/opt/home-baseline` als schreibgeschützt (Root-Mount `ro`,
+`statvfs` mit `ST_RDONLY`). Schreibversuche unter
+`/` und im Benutzerordner scheiterten mit `EROFS`. Separate Mounts wie
+`/tmp` blieben beschreibbar. Podman meldete für beide Instanzen
+`ReadonlyRootfs=true`. Das Original blieb gestoppt. Die Probe belegt weder
+den Kernelzustand im Dezember noch eine erneute Prüfung der Projekt-Mounts.
+Die Owner-Entscheidung ersetzt keine Freigabe durch CISO, ISB oder KIB.
+
+The December offline probe ran as non-root `adedev` with no effective
+capabilities and no new privileges. The user could not write to
+`/opt/home-baseline` or any of the 176 bound files. The `match: false`
+result compared the new build with the previous contract linked above
+for image `624c3bfb`. A later worker using the image listed here confirmed
+the three agreed project mounts.
+
+On January 1, 2027 at 15:17:13 UTC a separate probe used the same image
+with `--read-only`, no network and no project mounts. The kernel reported
+`/` and `/opt/home-baseline` as read-only (root mount `ro`,
+`statvfs` with `ST_RDONLY`). Write attempts under `/` and
+the user home failed with `EROFS`. Separate mounts such as `/tmp` stayed
+writable. Podman reported `ReadonlyRootfs=true` for both instances.
+The original stayed stopped. This probe cannot establish the December
+kernel state or revalidate the three project mounts. Owner approval does
+not replace sign-off by the security or AI governance roles (CISO, ISB or KIB).
+
+Lokaler Messbericht / Local measurement record (`runtime.json`, SHA-256)
+`3ca943cf52d8ce6d816cd182496863e0fd9da580eaccda8d8783a86d1536df52`
+
+## Grenzen der Wartung / Maintenance limits
 
 Vor Projektzugriff Uhr, Image, Benutzer, Mounts und schreibgeschütztes
 Wartungspaket prüfen. Die eingebettete Matrix ist älter. Die delegierte
@@ -50,8 +77,7 @@ Before project access check the clock, image, user, mounts and read-only
 maintenance package. The embedded matrix is older. Delegated `preset-profiles`
 checks, previews and repairs stay blocked (`PresetMatrixDrift`) until an
 approved package has a matching catalog and matrices. For the separate
-proposal, bind
-the target matrix and archive digests separately to the reviewed revision
+proposal, bind the target matrix and archive digests separately to the reviewed revision
 of PR #455 linked above. Preserve the maintenance package unchanged.
 Provider credentials stay on the host.
 
