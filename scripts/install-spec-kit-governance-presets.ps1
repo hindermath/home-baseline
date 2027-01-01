@@ -45,6 +45,10 @@ installieren.
 
 Remove existing presets first, then install the configured versions.
 
+.PARAMETER OfflineDir
+Geprüfte lokale ZIPs für das 15er-Profil, nur mit -Force. Vorschau mit -WhatIf.
+Verified local ZIPs for the default 15, requires -Force. Preview with -WhatIf.
+
 .PARAMETER CheckOnly
 Prueft IDs, Versionen, Prioritaeten, Aktivstatus und Preset-Verzeichnisse
 exakt gegen die Matrix, ohne Dateien zu schreiben.
@@ -65,6 +69,7 @@ pwsh -NoProfile -File scripts/install-spec-kit-governance-presets.ps1 -Repo ~/Se
 param(
     [string[]]$Repo = @($PWD.Path),
     [string]$PresetConfig = '',
+    [string]$OfflineDir,
     [switch]$Force,
     [switch]$CheckOnly
 )
@@ -289,6 +294,20 @@ foreach ($repoItem in $Repo) {
         throw "Spec Kit ist nicht initialisiert / Spec Kit is not initialized: ${repository}"
     }
 
+    if (Test-Path -LiteralPath (Join-Path $repository '.specify/.preset-repair')) {
+        throw 'Unterbrochene Reparatur prüfen / Review interrupted repair'
+    }
+    if ($PSBoundParameters.ContainsKey('OfflineDir')) {
+        if (-not $Force -or -not $OfflineDir) { throw 'OfflineDir requires a directory and -Force' }
+        $pythonCommand = if ($IsWindows) { 'python' } else { 'python3' }
+        $repairArguments = @('-I', '-B', (Join-Path $ScriptDir 'lib/maintenance_preset_repair.py'),
+            '--repo', $repository, '--config', $PresetConfig, '--offline-dir', (Resolve-HBPath $OfflineDir))
+        if ($WhatIfPreference) { $repairArguments += '--dry-run' }
+        elseif (-not $PSCmdlet.ShouldProcess($repository, 'Offline preset repair')) { continue }
+        & $pythonCommand @repairArguments
+        if ($LASTEXITCODE -ne 0) { throw 'Offline-Reparatur fehlgeschlagen / Offline repair failed' }
+        continue
+    }
     Write-Host "## $repository"
     if ($CheckOnly) {
         Test-RepositoryPresetMatrix -Repository $repository -Matrix $matrix

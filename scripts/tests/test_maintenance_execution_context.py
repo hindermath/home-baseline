@@ -118,7 +118,10 @@ class ExecutionContextTests(unittest.TestCase):
                     routed += 1
             self.assertEqual(routed, 21)
 
-        approval = source / "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+        # Approval records rotate independently from the pinned worker package.
+        decision_name = PurePosixPath(data["approvalPath"]).name
+        self.assertRegex(decision_name, r"^secure-trader-owner-approval-\d{4}-\d{2}-\d{2}\.md$")
+        approval = source / "docs/maintenance" / decision_name
         self.assertEqual(data["approvalPath"], "home-baseline-source/" + approval.relative_to(source).as_posix())
         decision = approval.read_text(encoding="utf-8")
         self.assertEqual(context.hashlib.sha256(decision.encode("utf-8")).hexdigest(), data["approvalSha256"])
@@ -166,6 +169,12 @@ class ExecutionContextTests(unittest.TestCase):
                     patch.object(context.subprocess, "run", side_effect=receive) as process:
                 router.prepare_bundles(targets, "fixture", "dry-run")
                 self.assertEqual(process.call_count, 21)
+                count.clear()
+                process.reset_mock()
+                router.prepare_bundles(targets, "fixture", "check-only")
+                self.assertEqual(process.call_count, 21)
+                for call in process.call_args_list:
+                    self.assertIs(json.loads(call.kwargs["input"].splitlines()[0])["dryRun"], True)
             count.clear()
             def failed(target, run_id, workspace):
                 raise ValueError("download failed")
@@ -398,6 +407,73 @@ class ExecutionContextTests(unittest.TestCase):
                     with worker.repository_trust([entry]):
                         self.fail("Unsafe target accepted")
                 self.assertEqual(dict(os.environ), before)
+
+    def test_bound_device_and_preview_scope(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            device = home / context.DEVICE_KEY
+            device.parent.mkdir(parents=True)
+            data = contract()
+            data["mounts"][0]["host"] = "SecureOrderDeskProjects"
+            with self.assertRaisesRegex(context.ExecutionContextError, "scope"):
+                context.verify_device(data, home)
+            data["operationScope"] = "PresetPreviewOnly"
+            data["deviceBinding"] = "d"*64
+            with self.assertRaisesRegex(context.ExecutionContextError, "binding"):
+                context.validate_contract(data)
+            data["approvalBindingSha256"] = context.approval_binding_sha256(data)
+            context.validate_contract(data)
+            with self.assertRaises(context.ExecutionContextError):
+                context.verify_device(data, home)
+            with patch.object(context, "device_digest", return_value="c"*64):
+                with self.assertRaisesRegex(context.ExecutionContextError, "device"):
+                    context.verify_device(data, home)
+            with patch.object(context, "device_digest", return_value="d"*64):
+                context.verify_device(data, home)
+            for key in ("operationScope", "deviceBinding"):
+                invalid = data.copy()
+                del invalid[key]
+                with self.assertRaises(context.ExecutionContextError):
+                    context.validate_contract(invalid)
+            with self.assertRaises(context.ExecutionContextError):
+                context.validate_contract(dict(data, operationScope="Update"))
+            path = home / "contract.json"
+            path.write_text(json.dumps(data))
+            router = context.ExecutionContexts(path, home, [])
+            with patch.object(router, "preflight") as preflight:
+                with self.assertRaisesRegex(context.ExecutionContextError, "scope"):
+                    router.prepare_bundles([], "test", "update")
+                preflight.assert_not_called()
+            for mode in ("dry-run", "check-only"):
+                router.authorize(mode, "preset-profiles", False)
+                for phase, repair in (("storage-cleanup", False), ("preset-profiles", True)):
+                    with self.assertRaises(context.ExecutionContextError):
+                        router.authorize(mode, phase, repair)
+            with self.assertRaises(context.ExecutionContextError):
+                router.authorize("update", "preset-profiles", False)
+            for args in (("merge", "--ff-only", "a"*40), ("log", "--output=out"),
+                         ("status", "--short"), ("-c", "core.quotePath=false", "merge")):
+                with self.assertRaisesRegex(context.ExecutionContextError, "scope"):
+                    context.require_readonly_git(args)
+
+    @unittest.skipIf(os.name != "posix", "POSIX private device key")
+    def test_device_key_is_private_and_bound_to_machine(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            key = home / context.DEVICE_KEY
+            key.parent.mkdir(parents=True)
+            key.write_bytes(b"k"*32)
+            key.chmod(0o600)
+            with patch.object(context.sys, "platform", "darwin"), patch.object(context, "mac_identity", return_value="A"):
+                a = context.device_digest(home)
+                key.write_bytes(b"x"*32)
+                self.assertNotEqual(a, context.device_digest(home))
+                key.write_bytes(b"k"*32)
+                with patch.object(context, "mac_identity", return_value="B"):
+                    self.assertNotEqual(a, context.device_digest(home))
+                key.write_bytes(b"short")
+                with self.assertRaises(context.ExecutionContextError):
+                    context.device_digest(home)
 
     def test_strict_contract_and_expiry(self):
         self.assertEqual(context.validate_contract(contract()), contract())
@@ -727,7 +803,8 @@ class ExecutionContextTests(unittest.TestCase):
             args.phase = "preset-profiles"
             current = context.source_bindings(args.source)
             context.verify_preset_inputs(args.source, current)
-            for path in ("scripts/config/spec-kit-preset-profiles.json",
+            for path in ("docs/maintenance/preset-source-lock.json",
+                         "scripts/config/spec-kit-preset-profiles.json",
                          "scripts/config/spec-kit-constitution-governance-presets.json"):
                 self.assertIn(path, current)
                 stale = {**current, path: "0" * 64}

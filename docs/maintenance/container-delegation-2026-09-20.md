@@ -2,6 +2,16 @@
 
 ## Stand und Grenze / Status and boundary
 
+Die [Freigabe vom 01.01.2027](secure-trader-owner-approval-2027-01-01.md)
+umfasst den gesicherten Wechsel, Prüfung und Vorschau für 21 Ziele.
+Eine Reparatur in echten Projekten benötigt einen eigenen Auftrag.
+Die folgenden Angaben vom September sind historisch.
+
+The [January 1, 2027 approval](secure-trader-owner-approval-2027-01-01.md)
+covers the controlled switch, checks and preview for 21 targets.
+Repair in live projects requires a separate request.
+The September entries below are historical.
+
 Der Owner hat Container-Delegation und den vollständigen Wartungslauf
 beauftragt. Die Umsetzung wird über
 `codex/container-maintenance-delegation` geliefert. Code-Lieferung und
@@ -69,7 +79,7 @@ einschließlich dieses UTC-Tages. Prüfe den dort unter `approvalPath` genannten
 Nachweis. Ab dem Folgetag bleibt die Delegation gesperrt.
 
 Vor `preset-profiles` vergleicht der Host den Profilkatalog und die
-Preset-Matrizen mit dem freigegebenen Paket. Bei `PresetMatrixDrift` startet
+Preset-Matrizen sowie die Quellenliste mit dem freigegebenen Paket. Bei `PresetMatrixDrift` startet
 der Worker für diese Phase weder Prüfung noch Vorschau oder Reparatur.
 Eine verlinkte neuere Matrix aktualisiert das eingebaute Paket nicht.
 
@@ -102,7 +112,7 @@ binding hash. No automatic image approval or gate bypass is allowed. Check
 `expiresOn` in the [contract](../../scripts/config/maintenance-execution-contexts.json)
 and the record at `approvalPath`. Approval includes that UTC day and expires
 the next day. Before `preset-profiles`, the host compares the profile catalog
-and preset matrices with the approved package. On `PresetMatrixDrift`, the
+and preset matrices plus the source lock with the approved package. On `PresetMatrixDrift`, the
 worker cannot start this phase for checks, previews or repairs. Linking to a
 newer matrix does not update the embedded package.
 Non-root execution, no added capabilities, the complete Podman default
@@ -217,8 +227,9 @@ Tracking-Refs; lokale Branches und Tags bleiben erhalten. Ausser origin/HEAD
 sind symbolische Tracking-Refs verboten. Hooks und Credential-Helper bleiben
 auch beim Import deaktiviert.
 
-Dry-run prueft das Bundle ohne Ziel-Ref-, Index- oder Worktree-Aenderung;
-Check-only importiert Tracking-Metadaten ohne Fast-forward. Update erlaubt
+Dry-run und Check-only prüfen das Bundle ohne Import. Fehlt der geprüfte
+Remote-Commit lokal, bleibt der Vergleich offen (`RemoteSnapshotPending`).
+Nur ein gesondert zugelassenes Update importiert die Tracking-Refs und erlaubt
 nur saubere kanonische Branches mit passendem Upstream und ausschliesslich
 Fast-forward gegen die gepruefte Commit-ID. Dirty-Resume-Ausnahmen gelten
 nicht fuer Secure Trader. Die gemeinsame Mutationsbarriere bleibt erhalten:
@@ -265,9 +276,10 @@ hour maximum), digest, exact refs and bundle verification. Prerequisite bundles
 and unexpected refs are rejected. Local unbundle needs no network or remote
 URL. Atomic no-dereference transactions update only origin tracking refs;
 local branches and tags are preserved. Only origin/HEAD may be symbolic.
-Import hooks and credential helpers are disabled. Dry-run leaves target refs,
-index and worktree unchanged; check-only imports metadata without merging.
-Update permits only clean canonical branches with correct upstream and an
+Import hooks and credential helpers are disabled. Dry-run and check-only verify bundles
+without importing objects or refs. If the verified remote commit is missing
+locally, comparison remains open (`RemoteSnapshotPending`). Only a separately
+authorized update imports tracking refs and permits clean canonical branches with correct upstream and an
 exact-OID fast-forward. Dirty resume exceptions do not apply. The shared
 fleet barrier can block all fast-forwards if a target is not ready. No reset,
 stash, branch switch, commit or push is performed. Limits are 1 GiB per bundle
@@ -347,3 +359,93 @@ second. This file is source-only. Runtime/package distribution is required
 but has not been performed pending verification and source binding. Reevaluate
 before publication and whenever image, mounts or approval change. Platform
 evidence currently covers macOS, not Windows acceptance.*
+
+## Offline-Reparatur / Offline repair
+
+Das Image benötigt 15 geprüfte ZIPs unter `/opt/home-baseline-presets`.
+Der Worker prüft im freigegebenen Container den Git-Stand, bei Reparatur
+zusätzlich die Sauberkeit des Arbeitsbaums. Ohne Netz prüft er Quelle,
+Tag, Commit, SHA-256 und Manifest vor der Installation. Nur im Update mit
+`--repair-drift` darf er eine Abweichung nach Vorschau lokal beheben.
+Die [Installationsanleitung](../man/install-spec-kit-governance-presets.1.md)
+beschreibt die Optionen. Die schreibfreie Vorschau zeigt `repairPreview` im Phasenbericht.
+Vor dem Schreiben sperrt der Worker den Git-Index und prüft Branch sowie Commit
+erneut. Bei regulären Fehlern versucht er die Rücknahme. Bei Abbruch zuerst
+prüfen, ob ein Prozess die Sperre noch hält. Sicherungen liegen unter
+`old/`, neue Kandidaten unter `new/`. Bei Unterbrechung oder konkurrierenden Änderungen die Sicherung und
+`changes.json` unter `.specify/.preset-repair` mit Git und dem Arbeitsbaum
+vergleichen. Fremde Änderungen erhalten und vor erneutem Start den Zustand
+klären. Keine automatische Löschung einer verbliebenen Sicherung.
+Die Freigabe des bisherigen Images gilt nur für das dort gebundene Paket.
+
+The image needs 15 verified ZIPs in `/opt/home-baseline-presets`.
+The worker checks the Git revision in the approved container and requires
+a clean tree for repair. Before installing offline it verifies source, tag,
+commit, SHA-256 and manifest. Only update with `--repair-drift` can repair
+drift locally after preview. See the [installer guide](../man/install-spec-kit-governance-presets.1.md).
+Read-only preview exposes `repairPreview` in the phase report.
+Before publication the worker locks the Git index and checks the branch and
+commit again. On ordinary failure it attempts rollback. After interruption
+first check whether a process still holds the lock. Backups are under
+`old/`, candidates under `new/`. After interruption or concurrent edits,
+compare the backup and `changes.json` in `.specify/.preset-repair` with Git and
+the working tree. Preserve concurrent edits and reconcile before retrying.
+Never automatically delete a retained backup. Existing image approval covers
+only the bound package.
+
+### Agenten und Ausführungsrechte / Agents and executable modes
+
+Für die delegierte Vorschau und Reparatur nutzt der Worker ausschließlich den
+separaten Generator unter `/opt/home-baseline-cli/bin/specify`. Er entspricht
+der [CI-Version](../../.github/workflows/assurance-preset.yml) von Spec Kit
+0.12.11. Der Worker prüft, dass der Generator ausführbar ist. Weder die
+Datei noch ihre übergeordneten Ordner dürfen für ihn beschreibbar oder
+symbolische Links sein. Der interaktive Befehl bleibt getrennt. Auch ein gültiges Manifest
+kann verlorene Agentenbefehle oder Ausführungsrechte verdecken. Der Kandidat
+muss die bisherigen Befehls- und Skill-Zuordnungen und unter POSIX die
+Ausführungsbits aus den geprüften Archiven erhalten. Änderungen daran
+erfordern eine Prüfung. Den datierten Owner-Nachweis immer über
+`approvalPath` im Vertrag ermitteln und mit seiner Prüfsumme abgleichen.
+
+The worker uses a separate generator at `/opt/home-baseline-cli/bin/specify`
+for delegated preview and repair. It matches the [CI pin](../../.github/workflows/assurance-preset.yml)
+for Spec Kit 0.12.11. The worker requires an executable generator and rejects
+writable files, writable parent directories or symbolic links along this path.
+The interactive CLI remains separate. A valid manifest can
+hide lost commands or executable permissions. The candidate must preserve
+existing command and skill registrations and, on POSIX, the verified archives'
+execute bits. Changes require review. Resolve the dated owner record using
+the contract's `approvalPath` and check its digest.
+
+### Gerät und Leseumfang / Device and read-only scope
+
+`PresetPreviewOnly` bindet die delegierten Prüfungen und die Vorschau der
+Presets an den freigegebenen Mac. Die Bindung umfasst den Wert
+`deviceBinding` und das Feld `operationScope` im Vertrag. Der Host berechnet
+den Wert aus der lokalen Plattform-ID und 32 zufälligen Bytes in
+`~/.home-baseline/evidence/maintenance-device.key` mit HMAC-SHA-256.
+Nur der Besitzer darf die Datei lesen. Keine Links, keine Veröffentlichung
+des Schlüssels oder der Plattform-ID. Das erkennt einen Gerätewechsel und
+ersetzt keine Anmeldung. Bei Verlust, Wechsel oder fehlendem Umfang anhalten
+und eine neue Entscheidung einholen. Die bisherige Freigabe ohne diese
+Felder reicht für geschützte Projekte nicht mehr.
+
+Mit dieser Freigabe sind nur die Preset-Prüfung, ihre Vorschau und die
+zugehörigen Leseprüfungen möglich. Der allgemeine Wartungslauf mit weiteren
+Phasen kann deshalb anhalten. Updates, Reparatur und Fast-forward bleiben
+gesperrt. Der Host kann für eine Git-Prüfung temporäre Kopien laden.
+Die Sandbox prüft diese ohne Import in die Zielprojekte.
+
+`PresetPreviewOnly` binds delegated preset checks and preview to the approved
+Mac. Both `deviceBinding` and `operationScope` belong to the contract.
+The host computes HMAC-SHA-256 from the platform ID and a private 32-byte
+random key in `~/.home-baseline/evidence/maintenance-device.key`. Limit access
+to its owner. Never link the file or publish the key or platform ID. This
+detects a device change and does not authenticate a person. Stop and seek a
+new decision if the key changes, is lost or the scope is missing. Previous
+approval without these fields is insufficient for protected projects.
+
+This scope allows only delegated preset checks, preview and supporting read
+operations. A full maintenance run may stop at other phases. Updates, repairs
+and fast-forward merges stay blocked. The host can download temporary Git
+snapshots. The sandbox checks them without importing into target projects.

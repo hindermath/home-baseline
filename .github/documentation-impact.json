@@ -3,14 +3,13 @@
   "feature": "b2-handbook-start-and-debugging",
   "changedPaths": [
     "docs/programming-handbooks.md",
-    "docs/project-statistics.md",
     "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
     "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
     "docs/runbooks/preset-e2e/learner-review-template.md",
     "docs/runbooks/preset-e2e/preset-review-candidates.md",
     "scripts/templates/documentation/programming-practice.md"
   ],
-  "changeSetSha256": "8984d2a0e6a15cc5935f42065f683b7502eccf84f5a17b3847a05e48ec645328",
+  "changeSetSha256": "f28732803c29595dcb177e927e7be61ab720aeb472133954f17a5fff4099bf51",
   "entries": [
     {
       "changeId": "CHG001",
@@ -55,8 +54,8 @@
         "E2E runbook -> B2 candidates -> learner review",
         "CLI and web handbook intakes -> programming handbooks -> practice template"
       ],
-      "canonicalSource": "docs/runbooks/preset-e2e/preset-review-candidates.md",
-      "navigationImpact": "Existing runbook link and acceptance reference remain valid.",
+      "canonicalSource": "docs/programming-handbooks.md",
+      "navigationImpact": "The E2E entry point, links to the handbook guide, practice template and learner review remain valid.",
       "documentClass": "ActiveSemantic",
       "languageStrategy": "German then English in the same document.",
       "languagePartners": [],
@@ -65,10 +64,10 @@
       "homeSyncRequired": false,
       "evidence": "docs/runbooks/preset-e2e/preset-review-candidates.md",
       "criticality": "Usage",
-      "risk": "A prepared test can hide a missing folder or start an unintended program.",
-      "reevaluationTrigger": "Changes to package layout, start instructions or handoff checks.",
+      "risk": "Implicit setup, reused practice folders and missing debugger arguments can prevent a repeatable exercise.",
+      "reevaluationTrigger": "Changes to the launch path, debugger, practice structure or example inputs.",
       "planningReview": "Checked both handbook intakes, editor instructions, practice template and learner review against the C# acceptance findings.",
-      "finalReview": "Reviewed the bilingual additions to the guide, template, intakes, learner review and candidate list. No preset implementation or release. The generated ledger covers the last committed source and needs refreshing with the next source commit.",
+      "finalReview": "Compared both handbook intakes, the bilingual review list, learner checklist, handbook guide and practice template against the updated main branch. Existing B2-31 and B2-40 evidence limits are retained.",
       "languageParity": "Compared the paired requirements, 44 IDs, priorities, start and debugging scenarios.",
       "exampleVerification": "Checked language folders, occupied destination, three arguments, single argument failure, LLDB stop and resume, two diagnostic values and restoration in isolated copies.",
       "validationResults": [
@@ -121,62 +120,6 @@
         "docs/runbooks/preset-e2e/preset-review-candidates.md",
         "scripts/templates/documentation/programming-practice.md"
       ]
-    },
-    {
-      "changeId": "CHG002",
-      "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
-      "owner": "Repository Maintainer",
-      "decision": "GeneratedUpdate",
-      "rationale": "Die Änderungen an B2-31 und B2-40 verändern den Dokumentationsumfang. / B2-31 and B2-40 change the documentation totals.",
-      "documents": [
-        "docs/project-statistics.md"
-      ],
-      "affectedDocuments": [
-        "docs/project-statistics.md"
-      ],
-      "reviewedDocuments": [
-        "docs/project-statistics.md",
-        "docs/project-statistics.config.json",
-        "scripts/render-project-statistics.sh",
-        "scripts/render-project-statistics.ps1"
-      ],
-      "audiences": [
-        "Maintainers",
-        "Agents"
-      ],
-      "readerPaths": [
-        "constitution.md -> docs/project-statistics.md"
-      ],
-      "canonicalSource": "docs/project-statistics.config.json",
-      "navigationImpact": "Einstieg unverändert. / Entry point unchanged.",
-      "documentClass": "Generated",
-      "languageStrategy": "Deutsch vor Englisch / German before English",
-      "languagePartners": [],
-      "platformAndExampleProof": "macOS, Bash und PowerShell 7 / macOS, Bash and PowerShell 7",
-      "distributionClass": "sourceOnly",
-      "homeSyncRequired": false,
-      "evidence": "docs/project-statistics.md",
-      "risk": "Veraltete Messwerte / Stale metrics",
-      "criticality": "Normal",
-      "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
-      "planningReview": "Statistik nach dem Abgleich mit main geprüft und Vorschau gelesen. / Checked the statistics against main and reviewed the preview.",
-      "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
-      "validationResults": [
-        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
-        "PASS pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -CheckOnly -Json (CURRENT)"
-      ],
-      "exampleVerification": "Keine geänderten Befehle. / No command changes.",
-      "languageParity": "Zweisprachige Textalternative geprüft. / Checked the bilingual text alternative.",
-      "changedPaths": [
-        "docs/project-statistics.md"
-      ],
-      "generatedSource": {
-        "path": "docs/project-statistics.config.json",
-        "renderer": "bash scripts/render-project-statistics.sh --repo .",
-        "outputs": {
-          "docs/project-statistics.md": "bc171af30a2255e76bcbf11629273ada0de33374a24afd009c3b2b1317d548b1"
-        }
-      }
     }
   ]
 }

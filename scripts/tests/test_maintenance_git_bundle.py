@@ -91,6 +91,22 @@ class BundleTests(unittest.TestCase):
                     except bundle.BundleError:
                         return subprocess.CompletedProcess([], 1, "", "fixture")
             fleet.EXECUTION_CONTEXTS = Router()
+            head = snapshot["refs"]["refs/heads/main"]
+            self.git(target, "update-ref", "refs/remotes/origin/main", old)
+            for read_mode in ("check-only", "dry-run"):
+                fleet.EXECUTION_CONTEXTS.bundle_mode = read_mode
+                result = fleet.classify_repository(descriptor, target, read_mode)
+                self.assertEqual(result["status"], "BEHIND")
+                self.assertEqual(result["defaultBranchEvidence"]["remoteCommit"], head)
+                self.assertEqual(result["defaultBranchEvidence"]["trackingCommit"], old)
+                self.assertEqual(self.git(target, "rev-parse", "origin/main"), old)
+                snapshot["refs"]["refs/heads/main"] = "1" * 40
+                result = fleet.classify_repository(descriptor, target, read_mode)
+                self.assertEqual(result["findingCode"], "RemoteSnapshotPending")
+                self.assertNotEqual(result["result"], "Pass")
+                snapshot["refs"]["refs/heads/main"] = head
+            self.git(target, "update-ref", "refs/remotes/origin/main", head)
+            fleet.EXECUTION_CONTEXTS.bundle_mode = "update"
             (target / "local.txt").write_text("keep")
             self.assertEqual(fleet.classify_repository(descriptor, target, "update")["status"], "DIRTY")
             self.assertEqual(self.git(target, "rev-parse", "HEAD"), old)
