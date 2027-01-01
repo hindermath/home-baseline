@@ -141,9 +141,9 @@
     },
     {
       "changeId": "CHG003",
-      "scope": "Isolate the simulated bundle transport test from live sandbox approval.",
+      "scope": "Test bundle transport in isolation and independently verify the canonical sandbox contract.",
       "decision": "NoUpdateRequired",
-      "rationale": "The test uses synthetic mounts and the existing test contract. The owner decision, runtime expiry checks and operating instructions are unchanged.",
+      "rationale": "Separate tests cover synthetic transport and the unmodified manifest at the documented approval boundary. No runtime policy, command or owner decision changes.",
       "documents": [],
       "owner": "Level 0 maintainers",
       "audiences": [
@@ -165,16 +165,18 @@
       "risk": "A live expiry could mask transport regressions. Real approval remains mandatory.",
       "criticality": "Normal",
       "reevaluationTrigger": "Changes to transport, protected roots or approval validation.",
-      "planningReview": "Compared the test, delegation guide, contract validation and CI invocation.",
-      "finalReview": "Only test setup changed. All 21 targets, the failed download path and the expiry boundary checks remain covered.",
+      "planningReview": "Checked the delegation guide, owner record, production contract, target registry and CI checkout history.",
+      "finalReview": "Compared all 21 routes, the pinned Git package and the recorded approval. The next UTC day is rejected. Existing operating instructions remain accurate.",
       "validationResults": [
-        "PASS transport regression and expiry boundary on macOS",
-        "PASS three maintenance test modules on macOS (55 passed, 12 skipped)"
+        "PASS canonical contract, pinned package, 21 routes and expiry boundary on macOS",
+        "PASS in-memory drift probes for container, source, sourceRevision and mount destination",
+        "PASS three maintenance test modules on macOS (56 passed, 12 skipped)"
       ],
       "exampleVerification": "No user commands changed.",
       "languageParity": "No new user-facing text in this test.",
       "reviewedDocuments": [
-        "docs/maintenance/container-delegation-2026-09-20.md"
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/maintenance/secure-trader-owner-approval-2026-12-22.md"
       ],
       "affectedDocuments": [],
       "changedPaths": [
@@ -192,5 +194,5 @@
     "docs/runbooks/preset-e2e/tui-frameworks.md",
     "scripts/tests/test_maintenance_execution_context.py"
   ],
-  "changeSetSha256": "9ae6b7848f6d97c50a3f7fa9ddc996c1e8367e06cd8e9dcdae58b8b2dffed8c1"
+  "changeSetSha256": "e3f7ef2199d9a8e0058e29c309a0ab41ecf52dbd472fde91ba241b5294da31d8"
 }
