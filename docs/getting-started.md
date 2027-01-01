@@ -4,10 +4,10 @@
 
 ## Ein Projekt für die erste Übung wählen
 
-Level 0 liefert die gemeinsamen Werkzeuge. Level 1 bündelt Projekte in einem
-Arbeitsbereich wie `RiderProjects`. Auf Level 2 löst du eine konkrete Aufgabe.
-Die Regeln zum Verteilen von Skripten gehören zum Beispiel hierher. Wie eine
-Tabellenformel funktioniert, erklärt TinyCalc.
+Level 0 liefert die gemeinsamen Werkzeuge und legt fest, wie Skripte
+verteilt werden. Level 1 bündelt Projekte in einem Arbeitsbereich wie
+`RiderProjects`. Auf Level 2 löst du eine konkrete Aufgabe. In TinyCalc
+prüfst du zum Beispiel, wie eine Tabellenformel funktioniert.
 
 Öffne die README des Projekts. Dort findest du die Werkzeuge und den Startordner.
 Für die erste Orientierung in einer vorhandenen Kopie reichen Git und ein Terminal.

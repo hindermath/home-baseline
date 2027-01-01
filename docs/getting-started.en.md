@@ -4,10 +4,10 @@
 
 ## Choose a project for your first exercise
 
-Level 0 supplies common tools. Level 1 groups projects in a workspace such as
-`RiderProjects`. Level 2 is where you solve a specific problem. For example,
-the rules for sharing scripts belong here. The meaning of a spreadsheet
-formula belongs in TinyCalc.
+Level 0 provides shared tools and sets the rules for distributing scripts.
+Level 1 groups projects in a workspace such as `RiderProjects`. At Level 2,
+you solve a specific problem. For example, in TinyCalc you check how a
+spreadsheet formula works.
 
 Open the project README for the required tools and start folder. Git and a
 terminal are enough to check your location in an existing checkout. Enter
