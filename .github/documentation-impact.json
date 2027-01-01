@@ -88,7 +88,7 @@
       "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
       "owner": "Repository Maintainer",
       "decision": "GeneratedUpdate",
-      "rationale": "Die Änderungen an den B2-Dokumenten ändern die Messwerte. / The B2 documentation changes affect the measured totals.",
+      "rationale": "B2-Dokumentation und Integrationstest ändern die Messwerte. / B2 documentation and integration test affect the totals.",
       "documents": [
         "docs/project-statistics.md"
       ],
@@ -120,7 +120,7 @@
       "risk": "Veraltete Messwerte / Stale metrics",
       "criticality": "Normal",
       "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
-      "planningReview": "Nach B2-22, B2-38 und B2-39 die Abweichung im Prüfmodus festgestellt und die Vorschau geprüft. / After B2-22, B2-38 and B2-39, confirmed drift in check mode and reviewed the preview.",
+      "planningReview": "Nach dem Integrationstest Abweichung und Vorschau geprüft. / Checked drift and preview after the integration test.",
       "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
       "validationResults": [
         "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
@@ -135,7 +135,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh --repo .",
         "outputs": {
-          "docs/project-statistics.md": "eb01adfeff2727a860f0484e68f0da7ed5ecebe4d4cfa465aa60401bd021fa17"
+          "docs/project-statistics.md": "7f5e40e7ad1152ac08adb54e9af0909914d4933395eae259913865988b91b2e9"
         }
       }
     },
@@ -194,5 +194,5 @@
     "docs/runbooks/preset-e2e/tui-frameworks.md",
     "scripts/tests/test_maintenance_execution_context.py"
   ],
-  "changeSetSha256": "e3f7ef2199d9a8e0058e29c309a0ab41ecf52dbd472fde91ba241b5294da31d8"
+  "changeSetSha256": "d134a2342762bc7de0b7ab922d7056c5536b5341f592486793bfbdd99cc352c2"
 }

@@ -1909,24 +1909,24 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 846464 lines |
+| Textbasis / Text base | 846510 lines |
 | Textdateien / Text files | 4472 |
 | Beobachtbarer Zeitraum / Observable period | 2026-01-04..2027-01-01 |
 | Aktivtage / Active days | 168 |
-| Relevante Commits / Relevant commits | 1194 |
-| Zeilen je Aktivtag / Lines per active day | 5038.5 |
+| Relevante Commits / Relevant commits | 1195 |
+| Zeilen je Aktivtag / Lines per active day | 5038.8 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
 | Speedup vs. 80 lines/day | 63.0x |
 | Speedup vs. 100 lines/day | 50.4x |
-| Methodik / Methodology | v2; source `1c357174ca57` |
+| Methodik / Methodology | v2; source `da98920e8c02` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
-Tests                           [#...................]   4.4% | 37288
+Tests                           [#...................]   4.4% | 37334
 Dokumentation / Documentation   [###########.........]  56.1% | 474787
 Skripte / Scripts               [##..................]   8.0% | 67853
 Konfiguration / Configuration   [######..............]  31.1% | 263522
@@ -2208,7 +2208,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [##########..........] 5038.5
+Visible repository [##########..........] 5038.8
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -2234,6 +2234,6 @@ DE: Das Fenster beginnt am 2026-01-04 und endet am 2027-01-01. Es enthaelt 168 a
 | 2026-10 | 73816 |
 | 2026-11 | 60151 |
 | 2026-12 | 72362 |
-| 2027-01 | 475 |
+| 2027-01 | 521 |
 
 <!-- project-statistics-v2:end -->
