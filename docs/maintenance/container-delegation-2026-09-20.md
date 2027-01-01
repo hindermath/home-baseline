@@ -69,7 +69,7 @@ einschließlich dieses UTC-Tages. Prüfe den dort unter `approvalPath` genannten
 Nachweis. Ab dem Folgetag bleibt die Delegation gesperrt.
 
 Vor `preset-profiles` vergleicht der Host den Profilkatalog und die
-Preset-Matrizen mit dem freigegebenen Paket. Bei `PresetMatrixDrift` startet
+Preset-Matrizen sowie die Quellenliste mit dem freigegebenen Paket. Bei `PresetMatrixDrift` startet
 der Worker für diese Phase weder Prüfung noch Vorschau oder Reparatur.
 Eine verlinkte neuere Matrix aktualisiert das eingebaute Paket nicht.
 
@@ -102,7 +102,7 @@ binding hash. No automatic image approval or gate bypass is allowed. Check
 `expiresOn` in the [contract](../../scripts/config/maintenance-execution-contexts.json)
 and the record at `approvalPath`. Approval includes that UTC day and expires
 the next day. Before `preset-profiles`, the host compares the profile catalog
-and preset matrices with the approved package. On `PresetMatrixDrift`, the
+and preset matrices plus the source lock with the approved package. On `PresetMatrixDrift`, the
 worker cannot start this phase for checks, previews or repairs. Linking to a
 newer matrix does not update the embedded package.
 Non-root execution, no added capabilities, the complete Podman default
@@ -347,3 +347,36 @@ second. This file is source-only. Runtime/package distribution is required
 but has not been performed pending verification and source binding. Reevaluate
 before publication and whenever image, mounts or approval change. Platform
 evidence currently covers macOS, not Windows acceptance.*
+
+## Offline-Reparatur / Offline repair
+
+Das Image benötigt 15 geprüfte ZIPs unter `/opt/home-baseline-presets`.
+Der Worker prüft im freigegebenen Container den Git-Stand, bei Reparatur
+zusätzlich die Sauberkeit des Arbeitsbaums. Ohne Netz prüft er Quelle,
+Tag, Commit, SHA-256 und Manifest vor der Installation. Nur im Update mit
+`--repair-drift` darf er eine Abweichung nach Vorschau lokal beheben.
+Die [Installationsanleitung](../man/install-spec-kit-governance-presets.1.md)
+beschreibt die Optionen. Die schreibfreie Vorschau zeigt `repairPreview` im Phasenbericht.
+Vor dem Schreiben sperrt der Worker den Git-Index und prüft Branch sowie Commit
+erneut. Bei regulären Fehlern versucht er die Rücknahme. Bei Abbruch zuerst
+prüfen, ob ein Prozess die Sperre noch hält. Sicherungen liegen unter
+`old/`, neue Kandidaten unter `new/`. Bei Unterbrechung oder konkurrierenden Änderungen die Sicherung und
+`changes.json` unter `.specify/.preset-repair` mit Git und dem Arbeitsbaum
+vergleichen. Fremde Änderungen erhalten und vor erneutem Start den Zustand
+klären. Keine automatische Löschung einer verbliebenen Sicherung.
+Die Freigabe des bisherigen Images gilt nur für das dort gebundene Paket.
+
+The image needs 15 verified ZIPs in `/opt/home-baseline-presets`.
+The worker checks the Git revision in the approved container and requires
+a clean tree for repair. Before installing offline it verifies source, tag,
+commit, SHA-256 and manifest. Only update with `--repair-drift` can repair
+drift locally after preview. See the [installer guide](../man/install-spec-kit-governance-presets.1.md).
+Read-only preview exposes `repairPreview` in the phase report.
+Before publication the worker locks the Git index and checks the branch and
+commit again. On ordinary failure it attempts rollback. After interruption
+first check whether a process still holds the lock. Backups are under
+`old/`, candidates under `new/`. After interruption or concurrent edits,
+compare the backup and `changes.json` in `.specify/.preset-repair` with Git and
+the working tree. Preserve concurrent edits and reconcile before retrying.
+Never automatically delete a retained backup. Existing image approval covers
+only the bound package.

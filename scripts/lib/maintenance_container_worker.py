@@ -98,6 +98,10 @@ def _execute(payload: dict) -> dict:
                 if profile == "none":
                     records.append({"targetId": entry["targetId"], "status": "Skipped", "reason": "ProfileNone"})
                     continue
+                if (pathlib.Path(repo) / ".specify/.preset-repair").exists():
+                    records.append({"targetId": entry["targetId"], "status": "Blocked",
+                                    "reason": "InterruptedPresetRepairRequiresReview"})
+                    continue
                 catalog = json.loads((source / "scripts/config/spec-kit-preset-profiles.json").read_text())
                 profiles = catalog["profiles"]
                 selected = profiles[profile]
@@ -121,20 +125,40 @@ def _execute(payload: dict) -> dict:
                 status = "Blocked"
             records.append({"targetId": entry["targetId"], "status": status,
                             "exitCode": result.returncode, "output": output})
-            # No implicit repair. The caller must explicitly pass repairDrift.
-            if phase in ("propagation", "preset-profiles") and result.returncode == 1 and mode == "update" and payload["repairDrift"]:
-                dirty = subprocess.run(["git", "-C", repo, "status", "--porcelain=v1", "--untracked-files=all"],
+            # Drift remains visible during a read-only preview. Never fall back to online repair.
+            apply_repair = mode == "update" and payload["repairDrift"]
+            preview_only = phase == "preset-profiles" and mode == "dry-run"
+            if phase in ("propagation", "preset-profiles") and result.returncode == 1 and (apply_repair or preview_only):
+                environment = os.environ.copy()
+                if phase == "preset-profiles":
+                    if config != "scripts/config/spec-kit-constitution-governance-presets.json":
+                        records[-1].update(status="Blocked", reason="UnsupportedOfflineRepairProfile")
+                        continue
+                    branch = subprocess.run(["git", "-C", repo, "symbolic-ref", "--quiet", "HEAD"],
+                                            capture_output=True, text=True, timeout=30)
+                    if branch.returncode or not branch.stdout.strip() or not local.strip():
+                        records[-1].update(status="Blocked", reason="CanonicalPresetWorktreeRequired")
+                        continue
+                    environment.update(HB_OFFLINE_HEAD=local.strip(), HB_OFFLINE_BRANCH=branch.stdout.strip())
+                dirty = subprocess.run(["git", "--no-optional-locks", "-C", repo, "status", "--porcelain=v1", "--untracked-files=all"],
                                        capture_output=True, text=True, timeout=30, check=True)
                 if dirty.stdout:
                     records[-1].update(status="Blocked", reason="DirtyWorktreeRequiresReview")
                     continue
-                preview = command[:-1] + ["--dry-run"]
-                preview_result = subprocess.run(preview, capture_output=True, text=True, timeout=600)
+                update = command[:-1]
+                if phase == "preset-profiles":
+                    update += ["--force", "--offline-dir", "/opt/home-baseline-presets"]
+                preview = update + ["--dry-run"]
+                preview_result = subprocess.run(preview, capture_output=True, text=True, timeout=600, env=environment)
+                records[-1]["repairPreview"] = {"exitCode": preview_result.returncode,
+                                                "output": preview_result.stdout + preview_result.stderr}
                 if preview_result.returncode:
-                    records[-1]["status"] = "Failed"
+                    records[-1].update(status="Failed", exitCode=preview_result.returncode,
+                                       output=output + preview_result.stdout + preview_result.stderr)
                     continue
-                update = command[:-1] + (["--force"] if phase == "preset-profiles" else [])
-                applied = subprocess.run(update, capture_output=True, text=True, timeout=600)
+                if preview_only:
+                    continue
+                applied = subprocess.run(update, capture_output=True, text=True, timeout=600, env=environment)
                 checked = subprocess.run(command, capture_output=True, text=True, timeout=600) if applied.returncode == 0 else applied
                 records[-1].update(status="Passed" if checked.returncode == 0 else "Failed", exitCode=checked.returncode,
                                    repaired=checked.returncode == 0,

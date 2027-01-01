@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-27",
+  "updated": "2027-01-01",
   "description": "Canonical files propagated from Level-0 to existing Level-1 and Level-2 repositories.",
   "referenceFiles": [
+    "docs/maintenance/preset-source-lock.json",
     "scripts/variants/secure-casetracker-csharp/.github/workflows/maintenance-tui.yml"
   ],
   "caseTrackerCSharpWorkflowPredecessorSha256": "5ee1f627b4a9a1ee26d0f0932a6e8921f398f54f9a2a0016aab43edeeab88f23",
@@ -271,6 +272,10 @@
     },
     {
       "path": "scripts/lib/maintenance_execution_context.py",
+      "executable": false
+    },
+    {
+      "path": "scripts/lib/maintenance_preset_repair.py",
       "executable": false
     },
     {
