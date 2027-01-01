@@ -9,7 +9,7 @@
     "docs/examples/repository-templates/qualification-stage2.md",
     "docs/project-statistics.md"
   ],
-  "changeSetSha256": "de8d1930e7d0dc89f4d2d12ebea837a9577d0f3166c1ea17999b941629a7d15d",
+  "changeSetSha256": "c2f4ec691197c8c84b7cb04ea1789f934f5dad5e87fdfb83d9e87c62ac89fa15",
   "entries": [
     {
       "changeId": "CHG001",
@@ -65,7 +65,7 @@
       "risk": "Confusing historical pilot restrictions with the current template status or giving learners access to instructor materials.",
       "reevaluationTrigger": "A template version, visibility, activation, task ID or instructor library mapping changes.",
       "planningReview": "Follow the architecture and lab links to the starter README, both version guides, historical acceptance and PowerShell examples. Keep historical evidence scoped to its original tests. Reconcile documentation with main after the preceding PR and check the renderer preview.",
-      "finalReview": "Reviewed the five bilingual pages and the rendered statistics delta. Historical acceptance, commands, generator inputs, project code and runtime distribution remain unchanged. Verified the PR-only paths against 3e5eacf1478c and refreshed project statistics from the combined history.",
+      "finalReview": "Reviewed the five bilingual pages and the rendered statistics delta. Historical acceptance, commands, generator inputs, project code and runtime distribution remain unchanged. Verified the PR-only paths against 3e5eacf1478c and refreshed project statistics from the combined history. The eight current diagram nodes use the same style. Both language alternatives retain the pilot origins.",
       "languageParity": "Compared both version tables, status links, text alternatives and limits of the original pilot.",
       "exampleVerification": "The local qualifier reproduced all eight payloads twice. Verified both overview anchors and table headers with Pandoc.",
       "validationResults": [
@@ -74,7 +74,8 @@
         "PASS bilingual activation links and rendered overview headings",
         "PASS git diff --check",
         "PASS rendered statistics match the current combined history (Bash --check-only)",
-        "PASS eight template payloads repeated twice and both activation headings verified with Pandoc"
+        "PASS eight template payloads repeated twice and both activation headings verified with Pandoc",
+        "PASS eight active nodes, no pilot label or pilot-only styling, historical origins in both text alternatives."
       ],
       "exampleChecks": [
         {
