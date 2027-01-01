@@ -8,7 +8,7 @@
     "scripts/tests/test_maintenance_execution_context.py",
     "scripts/tests/test_offline_preset_repair.py"
   ],
-  "changeSetSha256": "65cca820a281e7ab00586b1943cfc2113facd86ee486bb063d7136f62a6d44d1",
+  "changeSetSha256": "53c95d8a212a9733293520d08e287b9396860432a8f419335d3c1f60fa8cf05e",
   "schemaVersion": "1.2",
   "feature": "offline-agent-and-executable-parity",
   "entries": [
@@ -51,7 +51,7 @@
       "reevaluationTrigger": "Worker, Archive oder Matrix geändert / Changes to worker, archives or matrix",
       "validationResults": [
         "PASS Bash syntax and repository PowerShell analyzer",
-        "PASS 110 tests, one skipped",
+        "PASS 112 tests, one skipped",
         "PASS macOS Bash and PowerShell preview, isolated installation, composed surfaces and matrix checks",
         "PASS interrupted publication, concurrent write, checkout guard, dry-run and unsupported profile regressions",
         "PASS isolated generator experiment with zero executable differences and all command and skill registrations retained"
@@ -140,7 +140,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "a3f96499a1278881483e568afccdcec81b9055b90f71833ba2c96cdfdbf0b1f1"
+          "docs/project-statistics.md": "dc112bdd347e7bd1d036b814387810f0bcf30acfddce919793720c4e24ae922c"
         }
       }
     }
