@@ -380,3 +380,23 @@ compare the backup and `changes.json` in `.specify/.preset-repair` with Git and
 the working tree. Preserve concurrent edits and reconcile before retrying.
 Never automatically delete a retained backup. Existing image approval covers
 only the bound package.
+
+### Agenten und Ausführungsrechte / Agents and executable modes
+
+Für die delegierte Vorschau und Reparatur nutzt der Worker ausschließlich den
+separaten Generator unter `/opt/home-baseline-cli/bin/specify`. Er entspricht
+der [CI-Version](../../.github/workflows/assurance-preset.yml) von Spec Kit
+0.12.11. Der interaktive Befehl bleibt getrennt. Auch ein gültiges Manifest
+kann verlorene Agentenbefehle oder Ausführungsrechte verdecken. Der Kandidat
+muss die bisherigen Befehls- und Skill-Zuordnungen und unter POSIX die
+Ausführungsbits aus den geprüften Archiven erhalten. Änderungen daran
+erfordern eine Prüfung. Den datierten Owner-Nachweis immer über
+`approvalPath` im Vertrag ermitteln und mit seiner Prüfsumme abgleichen.
+
+The worker uses a separate generator at `/opt/home-baseline-cli/bin/specify`
+for delegated preview and repair. It matches the [CI pin](../../.github/workflows/assurance-preset.yml)
+for Spec Kit 0.12.11. The interactive CLI remains separate. A valid manifest can
+hide lost commands or executable permissions. The candidate must preserve
+existing command and skill registrations and, on POSIX, the verified archives'
+execute bits. Changes require review. Resolve the dated owner record using
+the contract's `approvalPath` and check its digest.

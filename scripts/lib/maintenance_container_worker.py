@@ -139,6 +139,12 @@ def _execute(payload: dict) -> dict:
                     if branch.returncode or not branch.stdout.strip() or not local.strip():
                         records[-1].update(status="Blocked", reason="CanonicalPresetWorktreeRequired")
                         continue
+                    # Only the delegated preset phase uses the unpatched multi-agent generator.
+                    generator = pathlib.Path("/opt/home-baseline-cli/bin/specify")
+                    if not generator.is_file() or not os.access(generator, os.X_OK) or os.access(generator, os.W_OK):
+                        records[-1].update(status="Blocked", reason="MissingOrWritablePresetGenerator")
+                        continue
+                    environment["PATH"] = str(generator.parent) + os.pathsep + os.environ["PATH"]
                     environment.update(HB_OFFLINE_HEAD=local.strip(), HB_OFFLINE_BRANCH=branch.stdout.strip())
                 dirty = subprocess.run(["git", "--no-optional-locks", "-C", repo, "status", "--porcelain=v1", "--untracked-files=all"],
                                        capture_output=True, text=True, timeout=30, check=True)

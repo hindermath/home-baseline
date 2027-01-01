@@ -41,6 +41,27 @@ class OfflineTests(unittest.TestCase):
     def unpack(self):
         return repair.prepare(self.matrix, self.lock, self.cache, self.root / "packages")
 
+    def test_missing_registered_surface_blocks(self):
+        old = {"first": {"registered_commands": {"codex": ["one"], "claude": ["one"]}}}
+        new = {"first": {"registered_commands": {"codex": ["one"]}}}
+        with self.assertRaisesRegex(ValueError, "registration"):
+            repair.verify_surfaces(old, new)
+        repair.verify_surfaces(old, old)
+
+    @unittest.skipIf(sys.platform == "win32", "POSIX executable bit")
+    def test_metadata_stripping_copy_is_rejected(self):
+        source = self.cache / "check.sh"
+        source.write_text("exit 0")
+        source.chmod(0o755)
+        dest = self.repo / repair.PRESETS / "first" / source.name
+        dest.parent.mkdir(parents=True)
+        dest.write_bytes(source.read_bytes())
+        dest.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            repair.verify_modes(self.repo, {"first": self.cache})
+        dest.chmod(0o755)
+        repair.verify_modes(self.repo, {"first": self.cache})
+
     def test_hash_and_identity(self):
         self.assertEqual(list(self.unpack()), ["first", "second"])
 
@@ -103,7 +124,9 @@ class OfflineTests(unittest.TestCase):
             self.unpack()
         self.assertFalse((self.root / "packages/escape").exists())
 
-    def test_preview_has_same_repair_parameters(self):
+    @patch.object(worker.pathlib.Path, "is_file", return_value=True)
+    @patch.object(worker.os, "access", side_effect=lambda path, mode: mode == worker.os.X_OK)
+    def test_preview_has_same_repair_parameters(self, access, regular):
         config = self.root / "scripts/config"
         config.mkdir(parents=True)
         (config / "spec-kit-preset-profiles.json").write_text(json.dumps({
@@ -120,6 +143,8 @@ class OfflineTests(unittest.TestCase):
             results = worker.execute(payload)
         self.assertTrue(results["repaired"])
         preview, write = [c.args[0] for c in calls.call_args_list[-3:-1]]
+        self.assertEqual(calls.call_args_list[-2].kwargs["env"]["PATH"].split(worker.os.pathsep)[0],
+                         str(Path("/opt/home-baseline-cli/bin")))
         self.assertIn("--force", preview)
         self.assertIn("--offline-dir", preview)
         self.assertEqual(preview, write + ["--dry-run"])

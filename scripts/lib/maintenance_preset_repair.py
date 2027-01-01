@@ -294,11 +294,44 @@ def compose_skills(candidate, registry):
                     "Incomplete composition: " + name)
 
 
+def verify_modes(candidate, packages):
+    if os.name == "nt":
+        return
+    for name, folder in packages.items():
+        for source in folder.rglob("*"):
+            if not source.is_file():
+                continue
+            target = checked(candidate, PRESETS + "/" + name + "/" + source.relative_to(folder).as_posix())
+            if target.is_file():
+                require((source.stat().st_mode & 0o111) == (target.stat().st_mode & 0o111),
+                        "Changed executable bits: " + name)
+            else:
+                require(not (source.stat().st_mode & 0o111), "Missing executable: " + name)
+
+
+def verify_surfaces(old, records):
+    for name, previous in old.items():
+        for field in ("registered_commands", "registered_skills"):
+            prior = previous.get(field, {})
+            current = records[name].get(field, {})
+            if not prior:
+                continue
+            if isinstance(prior, dict):
+                require(isinstance(current, dict) and all(
+                    isinstance(commands, list) and isinstance(current.get(agent), list)
+                    and set(commands) <= set(current[agent]) for agent, commands in prior.items()),
+                    "Agent registration loss requires review: " + name)
+            else:
+                require(isinstance(prior, list) and isinstance(current, list)
+                        and set(prior) <= set(current), "Skill registration loss requires review: " + name)
+
+
 def finalize(candidate, before, old):
     registry = json.loads((candidate / REGISTRY).read_bytes())
     records = registry["presets"]
     compose_skills(candidate, records)
     require(old.keys() <= records.keys(), "Missing replacement")
+    verify_surfaces(old, records)
     for name in old.keys() & records.keys():
         if "installed_at" in old[name] and dict(records[name], installed_at=old[name]["installed_at"]) == old[name]:
             records[name] = old[name]
@@ -369,6 +402,7 @@ def repair(repo, config, cache, preview):
             if data != normalized:
                 path.write_bytes(normalized)
         validate(candidate, matrix)
+        verify_modes(candidate, packages)
         after = finalize(candidate, before, old)
         def verify():
             validate(repo, matrix)
