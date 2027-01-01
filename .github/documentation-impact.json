@@ -2,36 +2,28 @@
   "changedPaths": [
     "docs/maintenance/container-delegation-2026-09-20.md",
     "docs/man/install-spec-kit-governance-presets.1.md",
-    "docs/man/maintain-agentic-workspace.1.md",
     "docs/project-statistics.md",
-    "docs/scripts/reference.md",
-    "scripts/config/agentic-toolchain-maintenance-files.json",
-    "scripts/install-spec-kit-governance-presets.ps1",
-    "scripts/install-spec-kit-governance-presets.sh",
     "scripts/lib/maintenance_container_worker.py",
-    "scripts/lib/maintenance_execution_context.py",
     "scripts/lib/maintenance_preset_repair.py",
     "scripts/tests/test_maintenance_execution_context.py",
     "scripts/tests/test_offline_preset_repair.py"
   ],
-  "changeSetSha256": "ccedb378a03297991ceb0de87d3ea0de93448bd5c43c46469bc47bf9fffe5036",
+  "changeSetSha256": "65cca820a281e7ab00586b1943cfc2113facd86ee486bb063d7136f62a6d44d1",
   "schemaVersion": "1.2",
-  "feature": "delegated-offline-preset-repair",
+  "feature": "offline-agent-and-executable-parity",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Delegierte Offline-Reparatur / Delegated offline repair",
+      "scope": "Offline-Generator und Dateirechte / Offline generator and file modes",
       "owner": "Repository Maintainer",
       "decision": "UpdateRequired",
       "documents": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/man/install-spec-kit-governance-presets.1.md",
-        "docs/man/maintain-agentic-workspace.1.md"
+        "docs/man/install-spec-kit-governance-presets.1.md"
       ],
       "affectedDocuments": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/man/install-spec-kit-governance-presets.1.md",
-        "docs/man/maintain-agentic-workspace.1.md"
+        "docs/man/install-spec-kit-governance-presets.1.md"
       ],
       "reviewedDocuments": [
         "README.en.md",
@@ -46,12 +38,7 @@
       "changedPaths": [
         "docs/maintenance/container-delegation-2026-09-20.md",
         "docs/man/install-spec-kit-governance-presets.1.md",
-        "docs/man/maintain-agentic-workspace.1.md",
-        "scripts/config/agentic-toolchain-maintenance-files.json",
-        "scripts/install-spec-kit-governance-presets.ps1",
-        "scripts/install-spec-kit-governance-presets.sh",
         "scripts/lib/maintenance_container_worker.py",
-        "scripts/lib/maintenance_execution_context.py",
         "scripts/lib/maintenance_preset_repair.py",
         "scripts/tests/test_maintenance_execution_context.py",
         "scripts/tests/test_offline_preset_repair.py"
@@ -64,9 +51,10 @@
       "reevaluationTrigger": "Worker, Archive oder Matrix geändert / Changes to worker, archives or matrix",
       "validationResults": [
         "PASS Bash syntax and repository PowerShell analyzer",
-        "PASS 108 tests, one skipped",
+        "PASS 110 tests, one skipped",
         "PASS macOS Bash and PowerShell preview, isolated installation, composed surfaces and matrix checks",
-        "PASS interrupted publication, concurrent write, checkout guard, dry-run and unsupported profile regressions"
+        "PASS interrupted publication, concurrent write, checkout guard, dry-run and unsupported profile regressions",
+        "PASS isolated generator experiment with zero executable differences and all command and skill registrations retained"
       ],
       "documentClass": "ActiveSemantic",
       "audiences": [
@@ -87,7 +75,7 @@
       "homeSyncRequired": true,
       "platformAndExampleProof": "macOS ARM64, Bash, pwsh. Container and Windows validation separate.",
       "planningReview": "Optionen und Vertrauensgrenzen prüfen. / Review options and trust boundaries.",
-      "finalReview": "Vorschau, Rücknahme und getrennte Freigabe erklärt. / Described preview, rollback and separate approval.",
+      "finalReview": "Generator, Sperren und datierten Nachweis erklärt. / Described generator, guards and dated approval.",
       "exampleVerification": "15 Archive, isolierte Testkopien / 15 archives, isolated fixtures",
       "exampleChecks": [
         {
@@ -105,59 +93,6 @@
     },
     {
       "changeId": "CHG002",
-      "scope": "Skriptreferenz / Script reference",
-      "owner": "Repository Maintainer",
-      "decision": "GeneratedUpdate",
-      "documents": [
-        "docs/scripts/reference.md"
-      ],
-      "affectedDocuments": [
-        "docs/scripts/reference.md"
-      ],
-      "reviewedDocuments": [
-        "scripts/config/script-catalog.json",
-        "docs/scripts/reference.md"
-      ],
-      "changedPaths": [
-        "docs/scripts/reference.md"
-      ],
-      "canonicalSource": "scripts/config/script-catalog.json",
-      "evidence": "docs/scripts/reference.md",
-      "rationale": "Optionen nachführen / Refresh options",
-      "criticality": "Normal",
-      "risk": "Veraltete Hilfe / Stale help",
-      "reevaluationTrigger": "Skripthilfe / Script help",
-      "validationResults": [
-        "PASS bash scripts/render-script-reference.sh --check-only"
-      ],
-      "documentClass": "Generated",
-      "audiences": [
-        "Maintainers",
-        "Agents"
-      ],
-      "readerPaths": [
-        "docs/scripts/README.md -> docs/scripts/reference.md"
-      ],
-      "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
-      "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
-      "languagePartners": [],
-      "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
-      "distributionClass": "sourceOnly",
-      "homeSyncRequired": false,
-      "platformAndExampleProof": "macOS ARM64, Bash",
-      "planningReview": "Optionen abgleichen / Compare options",
-      "finalReview": "Nur generierter Block / Generated block only",
-      "exampleVerification": "OfflineDir und Vorschau / OfflineDir and preview",
-      "generatedSource": {
-        "path": "scripts/config/script-catalog.json",
-        "renderer": "bash scripts/render-script-reference.sh",
-        "outputs": {
-          "docs/scripts/reference.md": "13bf9c932c028f3c4e444bd2bcb0567c81aa57bd71a82baa80f4cba0fc3da90f"
-        }
-      }
-    },
-    {
-      "changeId": "CHG003",
       "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
       "owner": "Repository Maintainer",
       "decision": "GeneratedUpdate",
@@ -205,7 +140,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "40e64bf792bc74baa722cc58968dd41a196c94a2bcf364e0ae627a87c6a829f4"
+          "docs/project-statistics.md": "a3f96499a1278881483e568afccdcec81b9055b90f71833ba2c96cdfdbf0b1f1"
         }
       }
     }
