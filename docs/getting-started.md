@@ -2,6 +2,41 @@
 
 [English version](getting-started.en.md)
 
+## Ein Projekt für die erste Übung wählen
+
+Level 0 liefert die gemeinsamen Werkzeuge und legt fest, wie Skripte
+verteilt werden. Level 1 bündelt Projekte in einem Arbeitsbereich wie
+`RiderProjects`. Auf Level 2 löst du eine konkrete Aufgabe. In TinyCalc
+prüfst du zum Beispiel, wie eine Tabellenformel funktioniert.
+
+Öffne die README des Projekts. Dort findest du die Werkzeuge und den Startordner.
+Für die erste Orientierung in einer vorhandenen Kopie reichen Git und ein Terminal.
+Gib in PowerShell 7 oder Bash `git rev-parse --show-toplevel` ein. Vergleiche den
+Pfad mit dem gewünschten Projekt. Findet Git kein Repository, öffne zuerst den
+Projektordner. Lege zur Fehlerbehebung kein neues Repository an.
+
+- [TinyPl0](https://github.com/hindermath/TinyPl0) – Programmablauf und Bedingungen
+- [TinyCalc](https://github.com/hindermath/TinyCalc) – Tabellenkalkulation
+- [TuiVision](https://github.com/hindermath/TuiVision) – Textfenster und Tastatur
+- [Show-CommandTui400](https://github.com/hindermath/Show-CommandTui400) – PowerShell-Modul und Sitzung
+- [InventarWorkerService](https://github.com/hindermath/InventarWorkerService) – Inventardaten und Feldnamen
+- [agent-operations-cockpit](https://github.com/hindermath/agent-operations-cockpit) – Freigaben und Eingabefehler
+- [absdd-image-sandbox](https://github.com/hindermath/absdd-image-sandbox) – Host und Container
+
+### Eine Frage aus deiner Ausbildung wählen
+
+- Fachinformatik für Anwendungsentwicklung – Wann gibt ein PL/0-Programm dieselbe Zahl mehrfach aus?
+- Fachinformatik für Systemintegration – Welche PowerShell-Version braucht das Modul?
+- Fachinformatik für Daten- und Prozessanalyse – Wie heißt ein Inventarfeld nach der Umwandlung in Text?
+- Fachinformatik für Digitale Vernetzung – Wie arbeiten Container und Host zusammen?
+- IT-System-Elektronik – Welche Terminalgröße braucht die Anwendung?
+- IT-System-Management – Welche Angaben helfen bei einer Supportanfrage?
+- Digitalisierungsmanagement – Wie ersetzt du eine manuelle Rechnung durch eine Tabellenformel?
+
+Für eine einzelne Übung geht es im gewählten Projekt weiter. Die folgende
+Einrichtung ist für eine neue Kopie von Home Baseline gedacht. Wenn du bereits
+eine Kopie hast, behalte sie und überspringe den Befehl `git clone`.
+
 ## Zweck und Modell
 
 `home-baseline` trennt drei Ebenen: die versionierte Level-0-Quelle, daraus

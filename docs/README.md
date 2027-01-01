@@ -2,6 +2,8 @@
 
 [English documentation portal](README.en.md)
 
+[Erste Übung in einem von sieben Projekten wählen](getting-started.md#ein-projekt-für-die-erste-übung-wählen)
+
 Dieses Portal führt nach Aufgabe und Zielgruppe zu den kanonischen Dokumenten.
 Ein **kanonisches Dokument** ist die verbindliche Quelle, die bei Änderungen
 zuerst gepflegt wird. Abgeleitete oder generierte Dateien verlinken dorthin.

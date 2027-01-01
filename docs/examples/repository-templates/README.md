@@ -8,17 +8,25 @@
 
 ## Deutsch
 
-[CommandLab, PresetLab, SandboxLab und HandoffLab](qualification-stage2.md) benötigen für die gemeinsame Prüfung PowerShell ab 7.4 und Spec Kit.
+### Aktive GitHub-Vorlagen
 
-[Aufbau, Prüfungen und Grenzen der Version 1.1.0](qualification-1.1.md)
+Eine Vorlage liefert Startdateien für ein eigenes Projekt. Am 28.12.2026 haben wir auf GitHub geprüft, dass alle acht freigegebenen Vorlagen privat und aktiv sind. Du brauchst Zugriff auf die jeweilige Vorlage. Verwende für deine Übungen eine private Kopie. Öffne in deiner Übungskopie zuerst die README und dann Aufgabe 01 in `learning/`.
+
+| Version laut `template.json` | Aktive Vorlagen | Anleitung |
+| --- | --- | --- |
+| 1.1.0 | StackLab, SheetLab, InventoryLab, TerminalLab | [Einstieg und Datenaustausch](qualification-1.1.md) |
+| 1.0.0 | CommandLab, PresetLab, SandboxLab, HandoffLab | [Vom Inventar zur Übergabe](qualification-stage2.md) |
+
+Jede Vorlage enthält eine Grundaufgabe und vier Vertiefungen. Das sind insgesamt 40 Aufgaben. Ausbildende und Ausbildungsbeauftragte finden die passenden Hinweise und Musterlösungen im privaten InstructorLab über Projektname, Version und Aufgabenkennung. InstructorLab ist die Begleitbibliothek und bleibt als Vorlage deaktiviert.
+
+### Projekte auswählen
+
+[CommandLab, PresetLab, SandboxLab und HandoffLab](qualification-stage2.md) benötigen für die gemeinsame Prüfung PowerShell ab 7.4 und Spec Kit.
 
 - **InventoryLab** liest eine fiktive Geräteliste und schreibt einen Bericht über doppelte Inventarnummern. Nutze `inventory.json`.
 - **TerminalLab** zeigt solche Berichte an. Die Textoberfläche startet mit einem eigenen Beispiel. Nutze `terminal.json`.
 
-Alle acht Projekte enthalten in `learning/` eine Grundaufgabe (01) und vier Vertiefungen (02–05). Starte im erzeugten Projekt mit der README. Du brauchst keinen Zugriff auf die Lösungen.
-
-
-Diese lokalen Vorlagen richten sich ab dem ersten Ausbildungsjahr an Fachinformatiker*innen, IT-System-Elektroniker*innen, Kaufleute für IT-System-Management und Kaufleute für Digitalisierungsmanagement.
+Diese Vorlagen richten sich ab dem ersten Ausbildungsjahr an Fachinformatiker*innen, IT-System-Elektroniker*innen, Kaufleute für IT-System-Management und Kaufleute für Digitalisierungsmanagement.
 
 - **StackLab** verwendet die Zeichenarten aus TinyPl0. Ein Compiler übersetzt eine Summe in Befehle. Eine virtuelle Maschine führt sie aus. Sie legt Zahlen auf einem Stapel ab und nimmt für jede Addition die obersten beiden Zahlen herunter.
 - **SheetLab** verwendet den Ergebnistyp aus TinyCalc. Eine Formel addiert zu Zelle A1 mit dem Wert 10 eine ganze Zahl. Bei Fehlern gibt der Ergebnistyp die Position an.
@@ -37,21 +45,29 @@ Kopiere [compiler.json](compiler.json) oder [calculator.json](calculator.json) f
 
 Level 0 pflegt Generator, Regeln und Tests. Die jeweiligen Projektverantwortlichen prüfen die Herkunft. Vor einem Update den alten Stand samt lokalen Änderungen sichern, eine neue Instanz daneben erzeugen und Änderungen an Lizenz, Code, Presets und Aktionsversionen einzeln vergleichen. Wiederhole die Vollprüfung. Bei Abweichung die alte Instanz weiterverwenden. Kopiere keine Arbeitsaufträge oder alten Prüfergebnisse über den neuen Stand. Die erzeugte Statistik wird nach dem ersten lokalen Commit mit dem zentralen [Renderer](../../../scripts/render-project-statistics.sh) erstellt. Die Vollprüfung zeigt die Reihenfolge in Wegwerfkopien.
 
-Die beiden bisherigen Prüf-Instanzen der Version 1.0.1 haben die Zielprüfungen und den unabhängigen technischen Review bestanden. Der Eigentümer hat beide freigegeben. Seit dem 19.12.2026 sind StackLab und SheetLab als private GitHub-Vorlagen aktiv.
+Die [erste Abnahme von StackLab und SheetLab](acceptance.md) dokumentiert Version 1.0.1. Für neue Übungen gilt die oben genannte Version 1.1.0.
 
 ## English
 
-[CommandLab, PresetLab, SandboxLab and HandoffLab](qualification-stage2.md) require PowerShell 7.4 or later and Spec Kit for combined checks.
+### Active GitHub templates
 
-[Structure, checks and limits of version 1.1.0](qualification-1.1.md)
+A template provides starting files for your own project. On 28 December 2026 we verified on GitHub that all eight approved templates were private and active. You need access to the template you choose. Use a private copy for your exercises. In your practice copy, open the README first and then exercise 01 in `learning/`.
+
+| Version in `template.json` | Active templates | Guide |
+| --- | --- | --- |
+| 1.1.0 | StackLab, SheetLab, InventoryLab, TerminalLab | [Getting started and exchanging data](qualification-1.1.md) |
+| 1.0.0 | CommandLab, PresetLab, SandboxLab, HandoffLab | [From inventory to handoff](qualification-stage2.md) |
+
+Each template contains one core exercise and four extensions, giving 40 exercises in total. Trainers and training supervisors can find guidance and sample solutions in the private InstructorLab library by project name, version and exercise ID. Template mode stays off for this library.
+
+### Choose a project
+
+[CommandLab, PresetLab, SandboxLab and HandoffLab](qualification-stage2.md) require PowerShell 7.4 or later and Spec Kit for combined checks.
 
 - **InventoryLab** reads fictional device records and reports duplicate inventory numbers. Use `inventory.json`.
 - **TerminalLab** displays reports. Its text interface starts with its own example. Use `terminal.json`.
 
-Each project contains a core exercise (01) and four extensions (02–05) under `learning/`. Start with the generated README. You do not need access to the solutions.
-
-
-These local templates serve first-year apprentices in IT specialisation, IT systems electronics, IT systems management and digitalisation management.
+These templates serve first-year apprentices in IT specialisation, IT systems electronics, IT systems management and digitalisation management.
 
 - **StackLab** uses TinyPl0 token kinds. A compiler turns a sum into instructions. A virtual machine runs them. It puts numbers on a stack and takes the top two numbers for each addition.
 - **SheetLab** uses the TinyCalc result type. A formula adds a whole number to cell A1, which holds 10. The result type records the position of an error.
@@ -70,7 +86,7 @@ Open each generated README. Use the keyboard to try the example, enter an invali
 
 Level 0 maintains the generator, rules and tests. Project owners check provenance. Before upgrading, save the old version and local changes, create a sibling instance and compare licences, code, presets and action versions individually. Repeat full checks. Keep the old instance if results differ. Never overwrite new intake or evidence with old records. Generate statistics with the central renderer after the first local commit. The full test demonstrates this sequence in disposable copies.
 
-Both private 1.0.1 instances passed target checks and independent technical review. The owner approved both. StackLab and SheetLab have been active as private GitHub templates since 19 December 2026.
+The [initial acceptance of StackLab and SheetLab](acceptance.md) covers version 1.0.1. Use version 1.1.0 above for new exercises.
 
 ## Commands
 

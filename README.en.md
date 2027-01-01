@@ -1,5 +1,23 @@
 # home-baseline
 
+[Deutscher Einstieg](README.md) · [Getting started in English](docs/getting-started.en.md)
+
+Home Baseline provides shared tools and rules for your workspace. Edit the
+source in `home-baseline-source`. The files distributed to your home directory
+support everyday work.
+
+**New here?** Start with [the three levels and their roles](docs/getting-started.en.md).
+Choose from seven projects with their own exercises. You can practise in an
+existing project without creating another workspace.
+
+[Find documentation by task](docs/README.en.md)
+
+## Default setup
+
+The [fifteen-preset matrix](scripts/config/spec-kit-constitution-governance-presets.json)
+applies to Level 0 and registered Level 1 and 2 targets. Preset source
+repositories are excluded. The profile with sixteen presets is optional for isolated tests.
+
 ## Previous deliveries
 
 Model Routing Governance **0.2.6** and Autonomous Run Governance **0.4.10**:
