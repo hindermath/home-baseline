@@ -16,8 +16,17 @@ an den eigenen Quellcode an. Archivierte Fassungen bleiben erhalten.
 Schreibe für alle [vier IT-Ausbildungsberufe und vier Fachrichtungen](documentation-style.md#auf-welchem-rechner-beginne-ich)
 ab dem ersten Jahr. Erkläre Fachwörter beim ersten Gebrauch. Nutze etwa
 CEFR B2. Stelle Deutsch vor die gleichwertige englische Fassung. Plane
-**ein bis zwei Seiten je Sprache** für die Übung ein. In Web und Markdown
-entspricht das einem eigenen, ähnlich kurzen Kapitel.
+**ein bis zwei Kernseiten je Sprache** für die Übung ein. Verlinke
+ausführliche Editorhilfen und Vertiefungen separat. In Web und Markdown
+entspricht das einem kurzen Kapitel mit direkt erreichbaren Details.
+
+Der Einstieg muss **ab dem ersten Ausbildungsjahr** ohne Vorwissen zum
+Projekt oder zum Debugger verständlich sein. Auch erfahrene Entwicklerinnen
+und Entwickler sollen direkt zu den Startwerten, zur Fehlersuche oder zur
+Gegenprobe springen können. Nenne vor jedem Schritt Ziel, Voraussetzungen
+und genauen Ort. Zeige dann die Eingabe, das erwartete Ergebnis und was
+bei einer Abweichung zu tun ist. Sage, was eine Eingabe ist und was nur
+als Vergleich dient.
 
 1. **Einstieg.** Verlinke den Lernteil im Inhaltsverzeichnis und unter
    „Entwicklung“ im Schnellstart. Erkläre alle dort genannten Schritte auch
@@ -25,7 +34,11 @@ entspricht das einem eigenen, ähnlich kurzen Kapitel.
    mit. Eine kleine, eigenständig nutzbare Kopie genügt. Die Übung muss
    nach Entfernung des Testverzeichnisses ohne dessen Pfade funktionieren.
 2. **Erster Lauf.** Zeige vom Benutzerordner aus den Weg in einen freien
-   Übungsordner. Nenne benötigte Werkzeuge, Dateien und Versionen. Zeige,
+   Übungsordner. Verwende `Probe_<Sprachname>` mit ausgeschriebenem Namen
+   im Beispiel, etwa `Probe_CSharp`, `Probe_Go`, `Probe_Java`, `Probe_Python`,
+   `Probe_Rust` oder `Probe_Swift`. Bei belegtem Ziel vor dem Kopieren
+   anhalten. Prüfe, dass ein zweiter Versuch fremde Arbeit unverändert lässt.
+   Nenne benötigte Werkzeuge, Dateien und Versionen. Zeige,
    wie man die unveränderte Kopie übersetzt oder mit dem passenden
    Laufzeitprogramm ausführt. Gib den erwarteten Ausgangswert an.
 3. **Selbst ändern.** Stelle ein oder zwei kleine Aufgaben zum eigenen
@@ -38,6 +51,12 @@ entspricht das einem eigenen, ähnlich kurzen Kapitel.
    fortsetzt und beendet. Nutze das zur Sprache passende Werkzeug, etwa
    LLDB für Swift. Zeige denselben Zusammenhang zusätzlich mit einer
    vorübergehenden Textausgabe und deren Entfernung.
+   Zeige vor dem Start in VS Code die konkrete Konfigurationsdatei, ihre
+   Ablage, die Auswahl und jeden einzelnen Eingabewert. Trenne davon den
+   Terminalweg mit einem passenden Debugger. Erkläre, ob er am Programmstart
+   oder an der Quellzeile hält und welche Werte er zeigt. Erkläre für die
+   Diagnose Zweck, Einfügestelle, Beispielwerte, Ausgabekanal und Rückbau.
+   Nutze nur Übungsdaten. Ändere einen Wert und prüfe danach den Ausgangsstand.
 5. **Lösungen ganz am Ende.** Verlinke die Lösungen aus den Aufgaben.
    Zeige nach beiden Sprachteilen die genaue Änderung, den Grund,
    erwartete Werte, eine Gegenprobe und Hilfe bei Abweichungen. Bei
@@ -87,10 +106,17 @@ to your project code. Preserve archived editions.
 
 ### What will readers learn?
 
-Write for first-year apprentices in [all four IT occupations and all four specialisations](documentation-style.md#which-computer-do-i-start-on).
+Write for readers from their first training year onwards in [all four IT occupations and all four specialisations](documentation-style.md#which-computer-do-i-start-on).
 Explain terms on first use. Aim for CEFR B2. Put German first, followed by
-equivalent English. Allow **one or two pages per language** for practice.
-Use a similar short chapter in web and Markdown editions.
+equivalent English. Allow **one or two core pages per language** for practice.
+Link to separate editor guides and optional detail. Use a short chapter with
+direct links to these details in web and Markdown editions.
+
+Start with no assumed knowledge of the project or debugger. Experienced
+developers should be able to jump directly to launch settings, debugging
+or the second check. For each step explain the purpose, prerequisites,
+exact location, input, expected result and what to do if it differs.
+Make it clear what to type and what to compare.
 
 1. **Start.** Link to the section from the contents and the development
    section of the quick start. Explain all those steps in the handbook.
@@ -98,7 +124,10 @@ Use a similar short chapter in web and Markdown editions.
    self-contained copy is enough. The exercise must still work after
    removal of the test folder and its paths.
 2. **First run.** Show how to reach a fresh practice folder from the home
-   folder. List tools, files and versions. Show how to compile the original
+   folder. Use `Probe_<language>` and expand the name in examples, such as
+   `Probe_CSharp`, `Probe_Go`, `Probe_Java`, `Probe_Python`, `Probe_Rust` or
+   `Probe_Swift`. Stop before copying if the target exists. Verify a repeated
+   attempt leaves existing work unchanged. List tools, files and versions. Show how to compile the original
    copy or run it with its interpreter. Give the expected initial result.
 3. **Make a change.** Set one or two small tasks based on the project.
    Give the file, search text and goal. Ask readers to predict the result,
@@ -108,6 +137,12 @@ Use a similar short chapter in web and Markdown editions.
    errors, to pause at a specific point, inspect values, continue and exit.
    Choose a tool for the language, such as LLDB for Swift. Also show how
    to inspect the same values with temporary text output and remove it.
+   Before starting in VS Code, show the configuration file, where to put it,
+   how to select it and each input value. Show the separate terminal route
+   with a suitable debugger. Explain whether it stops at program entry or a
+   source line and which values are visible. Explain the purpose, insertion
+   point, sample values, output stream and removal of the diagnostic line.
+   Use practice data only. Change one value and verify the restored state.
 5. **Answers at the very end.** Link to answers from the tasks. After both
    language sections, show the exact change, reason, expected results, a
    second check and help for unexpected results. Place answers last in

@@ -1,58 +1,80 @@
 {
   "schemaVersion": "1.2",
-  "feature": "b2-40-handbook-start",
+  "feature": "b2-handbook-start-and-debugging",
   "changedPaths": [
+    "docs/programming-handbooks.md",
     "docs/project-statistics.md",
-    "docs/runbooks/preset-e2e/preset-review-candidates.md"
+    "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+    "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+    "docs/runbooks/preset-e2e/learner-review-template.md",
+    "docs/runbooks/preset-e2e/preset-review-candidates.md",
+    "scripts/templates/documentation/programming-practice.md"
   ],
-  "changeSetSha256": "1e5f3822bc1ef00d75d2511ada4d50167cb9e5831ac86a8c8465e7c18830fbf7",
+  "changeSetSha256": "8984d2a0e6a15cc5935f42065f683b7502eccf84f5a17b3847a05e48ec645328",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Clarify B2-31 evidence and propose B2-40 for independent handbook starts.",
+      "scope": "B2-06, B2-31 and B2-40 through B2-44. Cover independent starts, per-language folders and debugging from the first year of training onwards.",
       "decision": "UpdateRequired",
-      "rationale": "Redirecting HOME hid a wrong package path during acceptance preparation.",
+      "rationale": "Hidden setup and unexplained debugger inputs prevented learners from following the steps independently.",
       "documents": [
-        "docs/runbooks/preset-e2e/preset-review-candidates.md"
-      ],
-      "affectedDocuments": [
-        "docs/runbooks/preset-e2e/preset-review-candidates.md"
-      ],
-      "reviewedDocuments": [
-        "docs/runbooks/preset-e2e/README.md",
-        "docs/runbooks/preset-e2e/acceptance.md",
+        "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+        "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
         "docs/runbooks/preset-e2e/learner-review-template.md",
         "docs/runbooks/preset-e2e/preset-review-candidates.md",
-        "docs/runbooks/preset-e2e/shell-examples.md"
+        "scripts/templates/documentation/programming-practice.md"
+      ],
+      "affectedDocuments": [
+        "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+        "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+        "docs/runbooks/preset-e2e/learner-review-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "scripts/templates/documentation/programming-practice.md"
+      ],
+      "reviewedDocuments": [
+        "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/README.md",
+        "docs/runbooks/preset-e2e/acceptance.md",
+        "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+        "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+        "docs/runbooks/preset-e2e/learner-review-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/shell-examples.md",
+        "scripts/templates/documentation/programming-practice.md"
       ],
       "owner": "Level 0 maintainer",
       "audiences": [
-        "Maintainers",
+        "Apprentices from the first year",
+        "Developers",
         "Trainers",
         "Reviewers"
       ],
       "readerPaths": [
-        "E2E runbook -> preset review candidates -> B2-31 and B2-40 -> acceptance"
+        "E2E runbook -> B2 candidates -> learner review",
+        "CLI and web handbook intakes -> programming handbooks -> practice template"
       ],
       "canonicalSource": "docs/runbooks/preset-e2e/preset-review-candidates.md",
       "navigationImpact": "Existing runbook link and acceptance reference remain valid.",
       "documentClass": "ActiveSemantic",
       "languageStrategy": "German then English in the same document.",
       "languagePartners": [],
-      "platformAndExampleProof": "The macOS QuickStart runs and bilingual PDF text comparison are distinct. Standalone PDF execution and missing-folder probes are proposed.",
+      "platformAndExampleProof": "macOS arm64, PowerShell and Bash, Vim scripted keys, .NET debug launch and LLDB. Graphical VS Code, native Windows and Ubuntu, assistive technology and learner trials remain pending.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "evidence": "docs/runbooks/preset-e2e/preset-review-candidates.md",
       "criticality": "Usage",
       "risk": "A prepared test can hide a missing folder or start an unintended program.",
       "reevaluationTrigger": "Changes to package layout, start instructions or handoff checks.",
-      "planningReview": "Review navigation, acceptance, learner checks and shell examples against the C# finding.",
-      "finalReview": "B2-31 and B2-40 in both languages and the generated statistics block were reviewed. Rules, packages and historical receipts remain unchanged.",
-      "languageParity": "Compared IDs, high priority, B2-31 scope, B2-40 checks and outstanding evidence in both languages.",
-      "exampleVerification": "Checked the C# folder example and evidence limits against the B2 acceptance note and start scripts.",
+      "planningReview": "Checked both handbook intakes, editor instructions, practice template and learner review against the C# acceptance findings.",
+      "finalReview": "Reviewed the bilingual additions to the guide, template, intakes, learner review and candidate list. No preset implementation or release. The generated ledger covers the last committed source and needs refreshing with the next source commit.",
+      "languageParity": "Compared the paired requirements, 44 IDs, priorities, start and debugging scenarios.",
+      "exampleVerification": "Checked language folders, occupied destination, three arguments, single argument failure, LLDB stop and resume, two diagnostic values and restoration in isolated copies.",
       "validationResults": [
-        "PASS B2-01 through B2-40 in both tables and B2-40 high priority",
-        "PASS B2-31 and B2-40 bilingual evidence boundaries and local links"
+        "PASS 44 IDs and priorities in German and English",
+        "PASS guide, template, both intakes, learner review and local links",
+        "PASS isolated macOS exercise and terminal debugger in PowerShell and Bash"
       ],
       "exampleChecks": [
         {
@@ -66,10 +88,38 @@
           ],
           "workingDirectory": "docs/runbooks/preset-e2e",
           "file": "acceptance.md"
+        },
+        {
+          "document": "docs/runbooks/preset-e2e/preset-review-candidates.md",
+          "contains": [
+            "B2-41",
+            "B2-42",
+            "B2-43",
+            "B2-44",
+            "Probe_CSharp"
+          ],
+          "workingDirectory": "docs/runbooks/preset-e2e",
+          "file": "learner-review-template.md"
+        },
+        {
+          "document": "docs/programming-handbooks.md",
+          "contains": [
+            "Probe_CSharp",
+            "Probe_Swift",
+            "Start in VS Code",
+            "Before starting in VS Code"
+          ],
+          "workingDirectory": "scripts/templates/documentation",
+          "file": "programming-practice.md"
         }
       ],
       "changedPaths": [
-        "docs/runbooks/preset-e2e/preset-review-candidates.md"
+        "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+        "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+        "docs/runbooks/preset-e2e/learner-review-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "scripts/templates/documentation/programming-practice.md"
       ]
     },
     {

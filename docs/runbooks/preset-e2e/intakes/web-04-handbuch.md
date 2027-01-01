@@ -43,7 +43,10 @@ fertigen PDFs am Paket durch und vergleiche die beobachteten Ergebnisse.
 
 Übernimm den [verbindlichen Lernteil](../../../programming-handbooks.md)
 für macOS, Windows und Linux/Ubuntu. Führe vom Schnellstart zu einer
-eigenständigen Übungskopie. Plane je Sprache ein bis zwei Seiten mit
+eigenständigen Übungskopie in `Probe_<Sprachname>`. Erläutere jeden Schritt
+ab dem ersten Ausbildungsjahr. Zeige vor dem Debuggen die Eingaben und
+danach die beobachteten Werte. Verlinke ausführliche Editor- und
+Debuggerhilfen für die Vertiefung. Plane je Sprache ein bis zwei Kernseiten mit
 ein oder zwei kleinen Aufgaben, VS Code und Vim, Bauen oder Ausführen,
 Fehlersuche mit Haltepunkt und Textausgabe sowie einer Gegenprobe.
 Setze die Lösungen beider Sprachen ganz ans Ende.
@@ -104,7 +107,10 @@ final PDF against the package and compare observed results.
 
 Include the [required practice section](../../../programming-handbooks.md#english)
 for macOS, Windows and Linux/Ubuntu. Link from the quick start to a
-self-contained practice copy. Allow one or two pages per language with
+self-contained copy in `Probe_<language>`. Explain each step for first-year
+apprentices and beyond. Show the inputs before debugging and the observed
+values afterwards. Link to detailed editor and debugger guides for further
+study. Allow one or two core pages per language with
 one or two small tasks, VS Code and Vim, building or running, debugging
 with a breakpoint and text output, and a second check. Put the answers
 for both languages at the very end.
