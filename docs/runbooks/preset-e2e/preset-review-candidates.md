@@ -67,6 +67,7 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-31 | Hoch | **Autonomous Run und Cross-Platform · Programmstand.** Prüfe, ob das gestartete und das ausgelieferte Programm mit der geprüften Bauausgabe übereinstimmen. |
 | B2-32 | Hoch | **Autonomous Run und Parallel Autonomous Run · Bestehende Verweisfehler.** Vergleiche den Ausgangsstand mit dem aktuellen Stand. Prüfe bei jedem Fehler, ob er die Übergabe betrifft. |
 | B2-33 | Hoch | **Autonomous Run und Parallel Autonomous Run · Fortschritt während der Implementierung.** Vergleiche die Aufgabenliste mit dem gespeicherten Zähler desselben Versuchs. Zeige Abweichungen in beiden Statusberichten. |
+| B2-34 | Hoch | **Project Statistics Governance, Autonomous Run Governance und Parallel Autonomous Run Governance · Laufzeit und Autonomie.** Belege Dauer, Wartezeiten, Auslastung und Eingriffe. Kennzeichne den Vergleich mit einem seriellen Lauf als Modellrechnung. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -375,6 +376,43 @@ Versuchs. Die Übergabe des Features war zu beiden Zeitpunkten offen.
   auf 25/60. Teste eine alte Liste nach einem Neustart sowie 60/60 ohne
   bestätigte Übergabe. Die Zahl bestätigter Features darf dabei nie steigen.
 
+#### B2-34 · Laufzeit und Autonomie im Abschlussbericht
+
+In B2 lagen zwischen Stoppsignal und vollständigem Halt weitere Arbeitsschritte.
+Ein freier oder reservierter Platz belegte noch keinen Arbeitsstart. Ergänze
+die [Versuchsübersicht](run-report-template.md) und B2-19, B2-23 und B2-33.
+Dokumentiere Quelle, Start und Ende mit Zeitzone je Versuch.
+
+- **Autonomous Run Governance** erfasst die Dauer je Serie (in B2 je Sprache),
+  Feature und Spec-Kit-Phase. Weise Fehlerkorrekturen, Wiederholungen und
+  Nachprüfungen sowie Dokumentation und PDF-Erstellung getrennt aus. Zähle
+  Teilzeiten nur einmal. Wiederholungen erhöhen die Zahl fertiger Features
+  nicht. Zähle manuelle Eingriffe mit Anlass getrennt von Freigaben und
+  angeordneten Stopps oder Fortsetzungen.
+- **Parallel Autonomous Run Governance** misst, wie lange startbereite Serien
+  auf freie Plätze warten. Wartezeit auf Vorgänger bleibt getrennt. Teile
+  belegte durch verfügbare Platzzeit außerhalb vollständiger Pausen. Zähle
+  jede Minute pro Platz höchstens einmal. Beachte Änderungen der Kapazität.
+- **Project Statistics Governance** berechnet die Bruttodauer vom Startbefehl
+  bis zur letzten bestätigten technischen Übergabe aller Features (B2 30/30).
+  Zähle parallele Abschnitte einmal. Ziehe für die Nettodauer nur vollständige
+  Pausen vom Halt der letzten Serie bis zum ersten tatsächlichen Wiederanlauf
+  ab. Fasse überlappende Pausen zusammen. Vorbereitung, persönliche Abnahme
+  und Bereinigung stehen separat. Die Nettodauer enthält auch Wartezeiten.
+- Schätze den Zeitgewinn für denselben Arbeitsumfang. Addiere vergleichbare
+  Ausführungszeiten je Serie ohne Platzwartezeit und ziehe die entsprechende
+  parallele Dauer ab. Teile für den autonomen Anteil die Ausführungszeit ohne
+  menschlichen Eingriff durch die gesamte Ausführungszeit, jeweils je Serie
+  summiert und ohne Wartezeiten. Nenne die Datenabdeckung. Bei Lücken im
+  Nachweis gilt „nicht ermittelbar“. Die Zahl der Eingriffe allein genügt
+  für diesen Anteil nicht.
+
+**Rechenprobe mit Beispieldaten.** Zwei Serien arbeiten gleichzeitig je
+10 Minuten auf drei verfügbaren Plätzen. Bei 5 Minuten gemeinsamer Pause
+sind das 15 Minuten brutto, 10 Minuten netto und 20 von 30 Platzminuten
+(66,7 %). Das serielle Modell ergibt 20 Minuten, also 10 Minuten Zeitgewinn.
+Ohne Angaben zu Eingriffen bleibt der autonome Anteil offen.
+
 ### Stopp und Wiederaufnahme erneut erproben
 
 Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
@@ -485,6 +523,7 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-31 | High | **Autonomous Run and Cross-Platform · Program version.** Check that the program launched and the copy delivered both match the tested build output. |
 | B2-32 | High | **Autonomous Run and Parallel Autonomous Run · Existing broken links.** Compare the starting point with the current version. Check how each issue affects handoff. |
 | B2-33 | High | **Autonomous Run and Parallel Autonomous Run · Progress during implementation.** Compare the task list with the saved count for the same attempt. Show differences in both status reports. |
+| B2-34 | High | **Project Statistics Governance, Autonomous Run Governance and Parallel Autonomous Run Governance · Duration and autonomy.** Report evidence for elapsed time, waiting, capacity use and interventions. Label the serial comparison as an estimate. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -784,6 +823,42 @@ attempt. Feature handoff was still pending at both times.
   Test a list from an earlier attempt after a restart and 60/60 without
   a confirmed handoff. None of these cases may increase the number of
   confirmed features.
+
+#### B2-34 · Duration and autonomy in the final report
+
+In B2, work continued after a stop request until all series paused. A free
+or reserved slot did not prove that work had started. Extend the
+[attempt table](run-report-template.md) and B2-19, B2-23 and B2-33.
+Record the source, start, end and time zone for each attempt.
+
+- **Autonomous Run Governance** records the duration of each series (each
+  language in B2), feature and Spec Kit phase. List fixes, retries, rechecks,
+  documentation and PDF creation separately. Count each time interval once.
+  Retries do not increase the number of completed features. Record the count
+  and reasons for manual interventions separately from approvals and requested
+  stops or restarts.
+- **Parallel Autonomous Run Governance** measures how long ready series wait
+  for a free slot. Keep waits for earlier steps separate. Divide occupied
+  slot time by available slot time outside full pauses. Count each minute
+  once per slot and allow for changes in capacity.
+- **Project Statistics Governance** measures total elapsed time from the
+  start command to the last confirmed technical handoff of all features
+  (30/30 in B2). Count parallel intervals once. For net duration, subtract
+  only full pauses from the last series stopping to the first actual restart.
+  Merge overlapping pauses. Report preparation, personal acceptance and
+  cleanup separately. Net duration still includes waiting.
+- Estimate time saved for the same work. Add comparable execution times
+  across series without slot waits and subtract the matching parallel
+  duration. For the autonomous share, divide execution time without human
+  intervention by total execution time. Sum both across series and exclude
+  waits. Report data coverage. If evidence is incomplete, mark the value
+  as unknown. Intervention counts alone cannot determine this share.
+
+**Example calculation.** Two series run together for 10 minutes each with
+three slots available. A shared pause of 5 minutes gives 15 minutes total,
+10 minutes net and 20 of 30 slot minutes used (66.7%). The serial estimate
+is 20 minutes, so the estimated saving is 10 minutes. Without intervention
+data, the autonomous share remains unknown.
 
 ### Repeating the stop and resume exercise
 
