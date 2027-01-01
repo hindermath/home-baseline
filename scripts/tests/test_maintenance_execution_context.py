@@ -87,7 +87,13 @@ class ExecutionContextTests(unittest.TestCase):
         targets = json.loads((MODULE.parents[2] / "scripts/config/agentic-workspace-fleet.json").read_text())["targets"]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
-            data = json.loads((MODULE.parents[2] / context.EXECUTION_CONTRACT_PATH).read_text())
+            # Exercise all registered targets without depending on live owner approval.
+            data = contract()
+            data["mounts"] = [
+                {"host": host, "container": f"/fixture-{index}"}
+                for index, host in enumerate(sorted(context.PROTECTED_WORKSPACE_ROOTS))
+            ]
+            data["approvalBindingSha256"] = context.approval_binding_sha256(data)
             config = root / "contract.json"
             config.write_text(json.dumps(data))
             router = context.ExecutionContexts(config, root, targets)

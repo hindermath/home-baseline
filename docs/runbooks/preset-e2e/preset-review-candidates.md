@@ -492,8 +492,13 @@ Shellprozesses erhielt alle 638 Byte.
   keine Abweichung durch nachträgliche Textumwandlung verdecken.
 - Prüfe in beiden Shells den Abbruch mit Strg+C vor dem Absenden und einen
   weiteren Befehl in derselben Sitzung. Vergleiche die Terminaleinstellungen
-  davor und danach. Halte die offene Prüfung von `pendin` in Bash getrennt
-  fest. Konkrete Tastensequenzen gehören ins Runbook (B2-02, B2-20).
+  davor und danach mit `stty -a`. Unter macOS zeigt `pendin` das
+  Terminalflag `PENDIN` für die erneute Anzeige noch ausstehender Eingaben.
+  Bei Swift 005 wechselte es in Bash in vier von vier Fällen von `-pendin`
+  (aus) zu `pendin` (an). In PowerShell blieb der Zustand viermal gleich.
+  Wiederhole den Vergleich in frischen Sitzungen. Protokolliere je Shell
+  den Wechsel, die sichtbare Eingabe und die Verarbeitung der nächsten Zeile.
+  Die Ursache ist offen. Tastensequenzen gehören ins Runbook (B2-02, B2-20).
 
 #### B2-37 · Scanner-Treffer in mitgelieferten Laufzeiten
 
@@ -1028,8 +1033,13 @@ of 638 bytes). Capturing the whole shell process preserved all 638 bytes.
   text conversions that hide differences in a byte comparison.
 - In both shells, press Ctrl+C before submitting input and run another
   command in the same session. Compare terminal settings before and after.
-  Track the open Bash `pendin` check separately. Keep specific key
-  sequences in the runbook (B2-02, B2-20).
+  Use `stty -a` for both readings. On macOS, `pendin` reports the
+  terminal flag `PENDIN` for redisplaying pending input. In Swift 005,
+  Bash changed from `-pendin` (off) to `pendin` (on) in all four cases.
+  The setting stayed unchanged in all four PowerShell cases. Repeat the
+  comparison in fresh sessions. Record any change, visible input and how
+  the next line is processed in each shell. The cause remains open.
+  Keep specific key sequences in the runbook (B2-02, B2-20).
 
 #### B2-37 · Scanner findings in bundled runtimes
 
