@@ -1,0 +1,145 @@
+# Lernteil für Programmierhandbücher / Practice section for programming handbooks
+
+[Deutsch](#deutsch) · [English](#english)
+
+## Deutsch
+
+**Jedes neue oder neu aufgelegte Programmierhandbuch auf Level 0, 1 und 2
+enthält einen Lernteil für macOS, Windows und Linux/Ubuntu.** Das gilt für
+alle Programmiersprachen und alle angebotenen Formate, auch Markdown, PDF
+und Web. Grundlage ist der persönlich abgenommene Swift-Lernteil aus
+Feldtest B. Das Projektteam passt die [Vorlage](../scripts/templates/documentation/programming-practice.md)
+an den eigenen Quellcode an. Archivierte Fassungen bleiben erhalten.
+
+### Was lernen die Leserinnen und Leser?
+
+Schreibe für alle [vier IT-Ausbildungsberufe und vier Fachrichtungen](documentation-style.md#auf-welchem-rechner-beginne-ich)
+ab dem ersten Jahr. Erkläre Fachwörter beim ersten Gebrauch. Nutze etwa
+CEFR B2. Stelle Deutsch vor die gleichwertige englische Fassung. Plane
+**ein bis zwei Seiten je Sprache** für die Übung ein. In Web und Markdown
+entspricht das einem eigenen, ähnlich kurzen Kapitel.
+
+1. **Einstieg.** Verlinke den Lernteil im Inhaltsverzeichnis und unter
+   „Entwicklung“ im Schnellstart. Erkläre alle dort genannten Schritte auch
+   im Handbuch. Liefere den passenden Quellstand und eine lesbare Textfassung
+   mit. Eine kleine, eigenständig nutzbare Kopie genügt. Die Übung muss
+   nach Entfernung des Testverzeichnisses ohne dessen Pfade funktionieren.
+2. **Erster Lauf.** Zeige vom Benutzerordner aus den Weg in einen freien
+   Übungsordner. Nenne benötigte Werkzeuge, Dateien und Versionen. Zeige,
+   wie man die unveränderte Kopie übersetzt oder mit dem passenden
+   Laufzeitprogramm ausführt. Gib den erwarteten Ausgangswert an.
+3. **Selbst ändern.** Stelle ein oder zwei kleine Aufgaben zum eigenen
+   Projekt. Nenne Datei, Suchtext und Ziel. Lass Lernende das Ergebnis
+   vorhersagen, eine Änderung speichern, neu bauen oder starten und den
+   Istwert vergleichen. Erkläre die Rückkehr zum Ausgangsstand. Das
+   abgenommene Paket und persönliche Dateien bleiben unverändert.
+4. **Fehler untersuchen.** Zeige, wie man mit einem Debugger, einem
+   Werkzeug zur Fehlersuche, an einer Stelle anhält, Werte liest,
+   fortsetzt und beendet. Nutze das zur Sprache passende Werkzeug, etwa
+   LLDB für Swift. Zeige denselben Zusammenhang zusätzlich mit einer
+   vorübergehenden Textausgabe und deren Entfernung.
+5. **Lösungen ganz am Ende.** Verlinke die Lösungen aus den Aufgaben.
+   Zeige nach beiden Sprachteilen die genaue Änderung, den Grund,
+   erwartete Werte, eine Gegenprobe und Hilfe bei Abweichungen. Bei
+   getrennten Ausgaben stehen die Lösungen jeweils am Ende. Das Swift-Beispiel
+   zeigt die Folge `4 → 8 → 11 → 8`. Finde zuerst die falsche Rechenart,
+   prüfe die Addition, ändere eine Zahl und setze sie wieder zurück.
+
+### Welche Wege müssen funktionieren?
+
+| System | Was die Anleitung zeigen muss |
+|---|---|
+| macOS | PowerShell 7 und Bash, benötigte Systemwerkzeuge, Mac-Tasten und Startpfad |
+| Windows | PowerShell 7 unter Windows, erforderliche Entwicklungswerkzeuge, Pfade und Dateiendungen |
+| Linux/Ubuntu | PowerShell 7 und Bash, Pakete, Großschreibung und Ausführungsrechte |
+
+Zeige [PowerShell 7 zuerst mit ausgeschriebenen Cmdlets](runbooks/preset-e2e/shell-examples.md#ps-01).
+Trenne Bash, Debugger-Eingaben und Quelltext klar. Erkläre beide Editorwege
+für dieselbe Aufgabe. In **VS Code** gehören Öffnen, Zeile finden, Bearbeiten,
+Speichern und die Hilfe zur Barrierefreiheit dazu. Zeige in **Vim** im
+Terminal zusätzlich den Wechsel zwischen Eingabe und Befehlen sowie das
+Beenden. Erkläre, wie man wieder zur Shell gelangt. Trenne gleiche Schritte
+von Betriebssystemunterschieden. Wenn die Anwendung nur auf einem System
+läuft, verwende für die anderen eine ausführbare Übung mit gemeinsamer
+Logik und benenne die Grenze.
+
+### Wie wird geprüft?
+
+Prüfe die endgültigen Beispiele und Lösungen in einer frischen Kopie.
+Erfasse je System, Shell und Editor die Versionen, Soll- und Istwerte,
+Fehlersuche und Rückkehr zum Ausgangsstand. Kennzeichne fehlende native
+Tests mit „offen“ und Grund. Ein Containerlauf oder WSL belegt keinen
+nativen Windows-Lauf. Die Abnahme des didaktischen Aufbaus ist separat.
+
+Prüfe die anwendbaren Kriterien der [WCAG 2.2 AA](documentation-style.md#vor-der-übergabe-prüfen).
+Halte Tastatur, Screenreader, Braillezeile und Textfassung getrennt fest.
+Vergleiche bei Änderungen an Code, Werkzeugen oder Plattformen erneut
+Schnellstart, Handbuch, Übungsdateien, Lösungen und beide Sprachfassungen.
+
+## English
+
+**Every new or revised Level 0, 1 or 2 programming handbook must include
+a practice section for macOS, Windows and Linux/Ubuntu.** This applies to
+every programming language and format provided, including Markdown, PDF
+and web. The personally accepted Swift section from field test B is the
+model. Adapt the [template](../scripts/templates/documentation/programming-practice.md#english)
+to your project code. Preserve archived editions.
+
+### What will readers learn?
+
+Write for first-year apprentices in [all four IT occupations and all four specialisations](documentation-style.md#which-computer-do-i-start-on).
+Explain terms on first use. Aim for CEFR B2. Put German first, followed by
+equivalent English. Allow **one or two pages per language** for practice.
+Use a similar short chapter in web and Markdown editions.
+
+1. **Start.** Link to the section from the contents and the development
+   section of the quick start. Explain all those steps in the handbook.
+   Supply matching source files and a readable text edition. A small,
+   self-contained copy is enough. The exercise must still work after
+   removal of the test folder and its paths.
+2. **First run.** Show how to reach a fresh practice folder from the home
+   folder. List tools, files and versions. Show how to compile the original
+   copy or run it with its interpreter. Give the expected initial result.
+3. **Make a change.** Set one or two small tasks based on the project.
+   Give the file, search text and goal. Ask readers to predict the result,
+   save a change, rebuild or rerun and compare the actual value. Show how
+   to restore the initial state. Preserve the accepted package and personal files.
+4. **Investigate an error.** Show how to use a debugger, a tool for finding
+   errors, to pause at a specific point, inspect values, continue and exit.
+   Choose a tool for the language, such as LLDB for Swift. Also show how
+   to inspect the same values with temporary text output and remove it.
+5. **Answers at the very end.** Link to answers from the tasks. After both
+   language sections, show the exact change, reason, expected results, a
+   second check and help for unexpected results. Place answers last in
+   each separate edition. In the Swift example, `4 → 8 → 11 → 8` shows how
+   to find the wrong operation, check addition, change one number and restore it.
+
+### Which paths must work?
+
+| System | What to show |
+|---|---|
+| macOS | PowerShell 7 and Bash, required system tools, Mac keys and launch path |
+| Windows | Native PowerShell 7, required development tools, paths and file extensions |
+| Linux/Ubuntu | PowerShell 7 and Bash, packages, case sensitivity and execute permissions |
+
+Show [PowerShell 7 first with full cmdlet names](runbooks/preset-e2e/shell-examples.md#ps-01).
+Separate Bash, debugger input and source code. Cover both editors for the
+same task. In **VS Code**, show how to open the file, find a line, edit,
+save and open accessibility help. In terminal **Vim**, also show how to
+switch between entering text and giving commands, and how to quit. Explain
+how to return to the shell. Separate common steps from platform differences.
+For a platform-specific application, provide a runnable exercise using
+shared logic on other systems and state the limit of that exercise.
+
+### How do we check the result?
+
+Test the final examples and answers in a fresh copy. Record versions,
+expected and actual results, debugging and restoration per system, shell
+and editor. Mark missing native checks as pending with a reason. Containers
+and WSL cannot establish a native Windows result. Record acceptance of
+the teaching approach separately.
+
+Check applicable [WCAG 2.2 AA criteria](documentation-style.md#check-before-handoff).
+Record keyboard, screen reader, braille display and text edition checks
+separately. When code, tools or platforms change, compare the quick start,
+handbook, practice files, answers and both language editions again.

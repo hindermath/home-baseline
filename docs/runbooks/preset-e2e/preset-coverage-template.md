@@ -45,6 +45,12 @@ installed state.
 | parallel-autonomous-run-governance | — | — | — | Kampagnenzustand B/D; A/C begründet N/A | — | — | — |
 | project-statistics-governance | — | — | — | reproduzierbare Statistik | — | — | — |
 
+Bei 16 Presets diese Pflichtzeile ergänzen. / For 16 presets append this required row.
+
+| Preset-ID | Soll / Planned | Ist und Hash / Installed and hash | Aufruf / Call | Sollwirkung / Expected | Ist / Actual | Beleg / Proof | Grenze / Limit |
+|---|---|---|---|---|---|---|---|
+| security-scan-governance | — | — | speckit.security-scan-review | Aktuelles Pass je Feature / Current Pass per feature | — | — | — |
+
 **DE:** Für den Ist-Stand den Hash-Typ angeben, etwa Manifest-SHA-256, und die
 Beleg-ID oder Fundstelle des gesicherten Installationsmanifests oder Preset-Locks
 eintragen. Den Funktionsbeleg mit demselben Paketstand verbinden. Bei einem

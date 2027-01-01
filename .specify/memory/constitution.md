@@ -1,3 +1,11 @@
+<!-- 2026-12-31 1.24.4 to 1.24.5 (patch).
+DE: Alle 16 Versionsbindungen aktualisiert. Standardprofil und Prioritäten bleiben unverändert.
+EN: Aligned all 16 release pins. The default profile and priorities remain unchanged.
+Impact: both mirrors, preset matrices, source lock, guidance, templates and tests. -->
+<!-- 2026-12-29 1.24.3 to 1.24.4 (patch).
+DE: Dreizehn Versionsbindungen aktualisiert. Standard und Prioritäten bleiben unverändert.
+EN: Aligned thirteen release pins. Default profile and priorities remain unchanged.
+Impact: both mirrors, preset matrices, source and installation locks, guidance and templates. -->
 <!-- 2026-12-27 1.24.2 to 1.24.3 (patch).
 DE: Drei Versionsbindungen nachgeführt. Prinzip XX bleibt unverändert.
 EN: Aligned three release targets. Principle XX remains unchanged.
@@ -48,7 +56,7 @@ Follow-up TODOs:
 - None.
 -->
 
-# Constitution v1.24.3
+# Constitution v1.24.5
 
 # home-baseline Constitution
 
@@ -1085,13 +1093,13 @@ state. Source binding updates install no presets and sync no Home Runtime.
 Rollout and community submission require separate requests.
 
 DE: Nur für isolierte Tests mit Freigabe ist `security-scan-sixteen-governance-presets`
-verfügbar. Es ergänzt `security-scan-governance` v0.1.0 (Priorität 16).
+verfügbar. Es ergänzt `security-scan-governance` v0.2.1 (Priorität 16).
 Nach Funktionstests benötigt jedes Feature vor der Übergabe ein aktuelles
 `Pass` aus `speckit.security-scan-review`. Prüfberichte stellt das Projekt bereit.
 Installation startet keinen Cloud-Auftrag. Das 15er-Profil bleibt Standard.
 
 EN: For approved isolated tests only, `security-scan-sixteen-governance-presets`
-adds `security-scan-governance` v0.1.0 (priority 16). After functional tests
+adds `security-scan-governance` v0.2.1 (priority 16). After functional tests
 each feature needs a current `Pass` from `speckit.security-scan-review`
 before handoff. Projects supply the reports. Installation starts no cloud
 job. The fifteen-preset profile remains the default.
@@ -1100,23 +1108,23 @@ workspace family consists of:
 
 | Preset | Version | Priority | Scope |
 |---|---:|---:|---|
-| `constitution-governance` | `v0.2.0` | `5` | constitution creation, review and updates with trusted parent provenance |
-| `security-governance` | `v0.7.6` | `10` | secure development, MSL, language-specific secure coding, SSDF, ASVS, SBOM/VEX/SLSA, AI-SBOM, CRA/regulatory applicability |
-| `secure-development-assurance-governance` | `v0.1.12` | `15` | source-bound security evidence and review gates |
-| `architecture-governance` | `v0.6.6` | `20` | secure architecture, STRIDE/CAPEC, Zero Trust, SAMM, S-ADR, BSI C3A cloud autonomy, BSI C5 cloud assurance |
-| `isaqb-architecture-governance` | `v0.2.6` | `30` | general iSAQB/arc42 architecture governance |
-| `a11y-governance` | `v0.4.8` | `40` | WCAG 2.2 AA, bilingual DE/EN, CEFR B2, inclusive artefacts, didactic inline-code-comment review |
-| `cross-platform-governance` | `v0.2.7` | `50` | Bash/PowerShell parity, macOS/Linux/Windows script governance |
-| `agent-parity-governance` | `v0.5.0` | `60` | synchronized agent guidance, fleet-completion evidence, and agent-neutral Spec-Kit model routing |
-| `model-routing-governance` | `v0.3.0` | `61` | local model discovery, role mapping and separate access evidence |
-| `intake-authoring-governance` | `v0.3.15` | `64` | bounded intake creation and maintenance |
-| `intake-review-governance` | `v0.2.10` | `65` | intake review and acceptance gates |
-| `intake-sequencing-governance` | `v0.3.0` | `66` | intake ordering and dependencies |
-| `autonomous-run-governance` | `v0.6.0` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
-| `parallel-autonomous-run-governance` | `v0.4.1` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
-| `project-statistics-governance` | `v0.1.6` | `90` | reproducible project statistics and optional separate run counts |
+| `constitution-governance` | `v0.2.2` | `5` | constitution creation, review and updates with trusted parent provenance |
+| `security-governance` | `v0.7.7` | `10` | secure development, MSL, language-specific secure coding, SSDF, ASVS, SBOM/VEX/SLSA, AI-SBOM, CRA/regulatory applicability |
+| `secure-development-assurance-governance` | `v0.1.13` | `15` | source-bound security evidence and review gates |
+| `architecture-governance` | `v0.6.8` | `20` | secure architecture, STRIDE/CAPEC, Zero Trust, SAMM, S-ADR, BSI C3A cloud autonomy, BSI C5 cloud assurance |
+| `isaqb-architecture-governance` | `v0.2.7` | `30` | general iSAQB/arc42 architecture governance |
+| `a11y-governance` | `v0.4.10` | `40` | WCAG 2.2 AA, bilingual DE/EN, CEFR B2, inclusive artefacts, didactic inline-code-comment review |
+| `cross-platform-governance` | `v0.2.9` | `50` | Bash/PowerShell parity, macOS/Linux/Windows script governance |
+| `agent-parity-governance` | `v0.6.1` | `60` | synchronized agent guidance, fleet-completion evidence, and agent-neutral Spec-Kit model routing |
+| `model-routing-governance` | `v0.3.2` | `61` | local model discovery, role mapping and separate access evidence |
+| `intake-authoring-governance` | `v0.3.17` | `64` | bounded intake creation and maintenance |
+| `intake-review-governance` | `v0.2.12` | `65` | intake review and acceptance gates |
+| `intake-sequencing-governance` | `v0.4.1` | `66` | intake ordering and dependencies |
+| `autonomous-run-governance` | `v0.7.1` | `70` | permission-bounded delivery plus optional policy-driven intake gate |
+| `parallel-autonomous-run-governance` | `v0.5.1` | `80` | isolated bounded campaigns plus optional schema-1.2 campaign intake gate |
+| `project-statistics-governance` | `v0.1.8` | `90` | reproducible project statistics and optional separate run counts |
 
-Architecture v0.6.6 separates C5 Type 1 point-in-time evidence from Type 2
+Architecture v0.6.8 separates C5 Type 1 point-in-time evidence from Type 2
 period effectiveness and Unknown. Its C3A v1.0 index retains all 30 groups,
 exact selected C/AC IDs and SI interpretation; missing evidence is Open.
 It records external assurance, not an audit or certification.
@@ -1128,9 +1136,9 @@ dependencies; DirectoryStrict additionally requires an empty active inventory.
 Nested Git checkouts own their index; ordinary duplicates remain blocked.
 Historical evidence is preserved; installation grants no execution authority.
 
-`intake-authoring-governance` v0.3.15 at priority `64`,
-`intake-review-governance` v0.2.10 at priority `65`, and
-`intake-sequencing-governance` v0.3.0 at priority `66` are the target versions for canonical repositories. Model Routing discovers harness capabilities
+`intake-authoring-governance` v0.3.17 at priority `64`,
+`intake-review-governance` v0.2.12 at priority `65`, and
+`intake-sequencing-governance` v0.4.1 at priority `66` are the target versions for canonical repositories. Model Routing discovers harness capabilities
 locally and binds stable roles to an explicitly selected model without
 committing machine-specific model names. Unknown or ambiguous mappings fail
 closed. Authoring creates exactly one Markdown intake and
@@ -1266,7 +1274,7 @@ Community/catalog coordination is tracked in `github/spec-kit#2362`.
 `.github/copilot-instructions.md` for per-agent operational guidance. This
 constitution is the authoritative policy layer above all agent-specific files.
 
-**Version**: 1.24.3 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-27
+**Version**: 1.24.5 | **Ratified**: 2026-03-31 | **Last Amended**: 2026-12-31
 
 <!-- EN: constitution.md placeholder
 [DE-Zusammenfassung: constitution.md beschreibt die Prinzipien und Standards für alle home-baseline Workspaces.]

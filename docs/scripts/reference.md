@@ -991,7 +991,7 @@ python3 scripts/tests/test_linux_maintenance_hardening.py --help
 ### `scripts/tests/test_maintenance_contracts.py`
 
 - **Rolle / Role:** oeffentliches Kommando / public command
-- **Kurzbeschreibung / Summary:** Siehe Quelltext und Hilfe. / See source and help.
+- **Kurzbeschreibung / Summary:** Wartungsregeln, Profile und Handbücher prüfen. / Verify maintenance rules, profiles and handbooks.
 - **Voraussetzungen / Prerequisites:** passende Shell; weitere Anforderungen stehen in `--help` oder `Get-Help`.
 - **Nebenwirkungen / Side effects:** zuerst Check-, Dry-Run- oder WhatIf-Modus verwenden, sofern angeboten.
 
