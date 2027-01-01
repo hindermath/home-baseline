@@ -2,9 +2,10 @@
   "schemaVersion": "1.2",
   "feature": "b2-40-handbook-start",
   "changedPaths": [
+    "docs/project-statistics.md",
     "docs/runbooks/preset-e2e/preset-review-candidates.md"
   ],
-  "changeSetSha256": "ae4562d81e3a71bf872f2934def84a7ddc0ad62ad10586d650e9a030a498df18",
+  "changeSetSha256": "1e5f3822bc1ef00d75d2511ada4d50167cb9e5831ac86a8c8465e7c18830fbf7",
   "entries": [
     {
       "changeId": "CHG001",
@@ -46,7 +47,7 @@
       "risk": "A prepared test can hide a missing folder or start an unintended program.",
       "reevaluationTrigger": "Changes to package layout, start instructions or handoff checks.",
       "planningReview": "Review navigation, acceptance, learner checks and shell examples against the C# finding.",
-      "finalReview": "Only the bilingual proposal list changes. Existing rules, packages and historical receipts remain unchanged.",
+      "finalReview": "B2-31 and B2-40 in both languages and the generated statistics block were reviewed. Rules, packages and historical receipts remain unchanged.",
       "languageParity": "Compared IDs, high priority, B2-31 scope, B2-40 checks and outstanding evidence in both languages.",
       "exampleVerification": "Checked the C# folder example and evidence limits against the B2 acceptance note and start scripts.",
       "validationResults": [
@@ -66,7 +67,66 @@
           "workingDirectory": "docs/runbooks/preset-e2e",
           "file": "acceptance.md"
         }
+      ],
+      "changedPaths": [
+        "docs/runbooks/preset-e2e/preset-review-candidates.md"
       ]
+    },
+    {
+      "changeId": "CHG002",
+      "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
+      "owner": "Repository Maintainer",
+      "decision": "GeneratedUpdate",
+      "rationale": "Die Änderungen an B2-31 und B2-40 verändern den Dokumentationsumfang. / B2-31 and B2-40 change the documentation totals.",
+      "documents": [
+        "docs/project-statistics.md"
+      ],
+      "affectedDocuments": [
+        "docs/project-statistics.md"
+      ],
+      "reviewedDocuments": [
+        "docs/project-statistics.md",
+        "docs/project-statistics.config.json",
+        "scripts/render-project-statistics.sh",
+        "scripts/render-project-statistics.ps1"
+      ],
+      "audiences": [
+        "Maintainers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "constitution.md -> docs/project-statistics.md"
+      ],
+      "canonicalSource": "docs/project-statistics.config.json",
+      "navigationImpact": "Einstieg unverändert. / Entry point unchanged.",
+      "documentClass": "Generated",
+      "languageStrategy": "Deutsch vor Englisch / German before English",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS, Bash und PowerShell 7 / macOS, Bash and PowerShell 7",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/project-statistics.md",
+      "risk": "Veraltete Messwerte / Stale metrics",
+      "criticality": "Normal",
+      "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
+      "planningReview": "Statistik nach dem Abgleich mit main geprüft und Vorschau gelesen. / Checked the statistics against main and reviewed the preview.",
+      "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
+      "validationResults": [
+        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
+        "PASS pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -CheckOnly -Json (CURRENT)"
+      ],
+      "exampleVerification": "Keine geänderten Befehle. / No command changes.",
+      "languageParity": "Zweisprachige Textalternative geprüft. / Checked the bilingual text alternative.",
+      "changedPaths": [
+        "docs/project-statistics.md"
+      ],
+      "generatedSource": {
+        "path": "docs/project-statistics.config.json",
+        "renderer": "bash scripts/render-project-statistics.sh --repo .",
+        "outputs": {
+          "docs/project-statistics.md": "bc171af30a2255e76bcbf11629273ada0de33374a24afd009c3b2b1317d548b1"
+        }
+      }
     }
   ]
 }
