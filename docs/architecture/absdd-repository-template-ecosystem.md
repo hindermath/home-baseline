@@ -31,8 +31,8 @@ flowchart TD
     end
     HB --> COMMON
     subgraph CAND["Acht aktive private GitHub-Vorlagen"]
-      TPL["StackLab · TinyPl0<br/>Compilerbau – PILOT A"]
-      TC["SheetLab · TinyCalc<br/>Interpreter – PILOT B"]
+      TPL["StackLab · TinyPl0<br/>Compilerbau"]
+      TC["SheetLab · TinyCalc<br/>Interpreter"]
       INV["InventoryLab · InventarWorkerService<br/>Inventarauswertung"]
       TUI["TerminalLab · TuiVision<br/>Textoberflächen"]
       PS["CommandLab · Show-CommandTui400<br/>PowerShell-Module"]
@@ -42,8 +42,6 @@ flowchart TD
     end
     COMMON --> CAND
     CAND --> NEW["Neue ABS-DD-Projekte<br/>Passende Bausteine und einheitliche Governance"]
-    classDef pilot fill:#dbeafe,stroke:#2563eb,stroke-width:3px,color:#1e3a8a
-    class TPL,TC pilot
 ```
 
 **Textalternative zum Schaubild.** Home Baseline (Level 0) pflegt gemeinsame Regeln für die Projektplanung mit Spec Kit, die Arbeit mit Agenten, Sicherheit, Barrierefreiheit, automatische Prüfungen, Abhängigkeiten, Statistik, Architektur und Tests. Jede Vorlage nutzt die passenden Bausteine.
