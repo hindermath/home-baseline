@@ -43,6 +43,7 @@ zum Beenden. Nach dem Vergrößern muss die ganze Hilfe wieder lesbar sein.
 4. Prüfe jede angezeigte Taste in breiter und schmaler Ansicht. Vergleiche die Wirkung mit der Hilfe. Prüfe auch den Fehlerzustand und den Wechsel über die Mindestgröße hinweg. `F2` leert Zahlen, Ergebnis und Fehler, wählt Plus und setzt den Fokus auf die erste Zahl. Nach `Esc` muss das Terminal wieder Eingaben annehmen.
 5. Dokumentiere Framework, Version, Plattform, Terminal, Testfälle und Grenzen im [Laufbericht](../run-report-template.md). Prüfe anwendbare WCAG-2.2-AA-Kriterien. Gib für Screenreader und Braille jeweils die Beobachtung oder den Grund für die fehlende Prüfung an.
 6. Nur C# · Belege die Steuerelemente mit einer Quellstelle. Prüfe mit Tab und Umschalt+Tab, dass der Fokus in beiden Richtungen tatsächlich zwischen den vier Bedienelementen wechselt. Ändere die Auswahl mit den Pfeiltasten und löse die Rechnung über die Schaltfläche aus.
+7. B2 · Swift mit SwiftTUI. Führe die [Formular- und Barrierefreiheitsprüfungen](../tui-frameworks.md#swift-b2-de) durch. Belege die einzelnen Prüfwege getrennt.
 
 **Abhängigkeit** · Bindend nach CLI-Vorlage 3. Erst danach folgt [das Handbuch](cli-05-handbuch.md).
 
@@ -79,5 +80,6 @@ the size notice and the exit key. Restore the full guide when space allows.
 4. Test each displayed key at wide and narrow sizes. Compare each action with its label. Include an error state and resize across the minimum size. `F2` clears both numbers, result and error, selects addition and focuses the first number. After `Esc` the terminal must accept input again.
 5. Record framework, version, platform, terminal, cases and limits in the [run report](../run-report-template.md). Review applicable WCAG 2.2 AA criteria. Record screen reader and Braille observations separately or explain why each was untested.
 6. C# only · Cite the source location of the controls. Use Tab and Shift+Tab to check that keyboard focus moves between the four interactive controls in both directions. Change the selection with the arrow keys and activate the button to calculate.
+7. B2 · Swift with SwiftTUI. Run the [form and accessibility checks](../tui-frameworks.md#swift-b2-en). Record evidence separately for each check.
 
 **Dependency** · Binding after CLI template 3. Only then proceed to [the handbook](cli-05-handbuch.md).
