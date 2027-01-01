@@ -94,7 +94,7 @@ class ExecutionContextTests(unittest.TestCase):
             "SecureServiceHarvesterProjects": "/secure-service-harvester-projects",
         }
         # Use the documented last day, never a renewed or re-signed test manifest.
-        last_day = datetime.date(2026, 12, 31)
+        last_day = datetime.date(2027, 1, 31)
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory).resolve()
             with patch.object(context, "datetime", wraps=datetime) as clock:
@@ -118,9 +118,11 @@ class ExecutionContextTests(unittest.TestCase):
                     routed += 1
             self.assertEqual(routed, 21)
 
-        approval = source / "docs/maintenance/secure-trader-owner-approval-2026-12-22.md"
+        approval = source / "docs/maintenance/secure-trader-owner-approval-2026-12-31.md"
+        self.assertEqual(data["approvalPath"], "home-baseline-source/" + approval.relative_to(source).as_posix())
         decision = approval.read_text(encoding="utf-8")
         self.assertEqual(context.hashlib.sha256(decision.encode("utf-8")).hexdigest(), data["approvalSha256"])
+        self.assertIn(data["approvedImage"], decision)
         self.assertIn(data["sourceRevision"], decision)
         self.assertIn(data["approvedSourceSha256"], decision)
         self.assertEqual(context.source_binding_sha256(router.package_bindings(source)),
