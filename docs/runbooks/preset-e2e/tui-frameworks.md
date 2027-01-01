@@ -13,10 +13,8 @@ Für neue C#-Terminaloberflächen der Rechner in A und B ist **Terminal.Gui v2**
 | Rust | [Ratatui mit Crossterm](https://docs.rs/ratatui/latest/ratatui/) | Eingabefelder und Fokus explizit modellieren. Die App verwaltet den Zustand, Ratatui zeichnet ihn. Siehe [Texteingabe](https://ratatui.rs/examples/apps/user_input/). | Mehr Eigenarbeit bei Eingabe, Cursor und Fokus einplanen. Den Terminalmodus bei Abbruch prüfen. |
 | Swift | **[SwiftTUI](https://github.com/SwiftTUI/swift-tui) bevorzugt** | Zwei Eingabefelder, Auswahl der Rechenart, Schaltfläche und Statusanzeige. | Prüfe im Zielterminal die Fokusfolge und die Korrektur des zweiten Werts nach einer Division durch null. |
 
-SwiftTUI ist für A und B die erste Wahl, weil das Projekt macOS, Windows und Linux
-unterstützt. Halte für jede Plattform getrennt fest, was du nativ geprüft hast.
-Ein Ubuntu-Lauf unter WSL2 zählt als Linux-Test. Für Windows ist ein eigener
-nativer Lauf erforderlich.
+SwiftTUI bleibt für Swift in A und B die erste Wahl. Prüfe vor dem Lauf
+[die Paketversion auf dem Zielsystem](#swift-b2-de).
 
 Für macOS und Linux/Ubuntu kommt [TUIkit](https://tuikit.dev/) als Alternative
 infrage. Die native Windows-Unterstützung ist ungeklärt. Begründe die Wahl
@@ -27,8 +25,29 @@ SwiftTUI nicht automatisch zu TUIkit.
 
 ### B2 · Swift-Formular und Barrierefreiheit prüfen
 
-Prüfe für Feature 004 die gebundene Version. Die Quellen unten beziehen sich auf
-SwiftTUI 0.27.0. Prüfe vorab im Testziel, ob die Testschnittstelle
+**Paket für Feature 004 prüfen.** Das [Paketmanifest von SwiftTUI 0.27.0](https://github.com/SwiftTUI/swift-tui/blob/72e35cd327eaf4a17ca301a82f07cdb1e55dd1c5/Package.swift#L76-L85)
+nennt als Mindestversionen macOS 15 und iOS 18. Die folgenden Angaben beziehen
+sich auf die automatischen Prüfungen des Frameworks. Prüfe den Rechner separat
+im Projektordner mit seiner eigenen `Package.swift` und der festgelegten Abhängigkeit.
+
+- **macOS** · Verwende die Vorgaben des Manifests ohne zusätzlichen Schalter.
+- **Windows** · Der [Windows-Workflow](https://github.com/SwiftTUI/swift-tui/blob/72e35cd327eaf4a17ca301a82f07cdb1e55dd1c5/.github/workflows/windows-build.yml#L125-L145)
+  baut nativ mit Swift 6.4.3 ohne `DISABLE_EXPLICIT_PLATFORMS`. Er verwendet
+  `swift build` und für seine Testpakete `swift build --build-tests -Xlinker /STACK:16777216`.
+  Baue den Rechner in [PowerShell 7 gemäß PS-01](shell-examples.md) mit
+  `$build = Start-Process -FilePath swift -ArgumentList 'build' -NoNewWindow -Wait -PassThru -ErrorAction Stop`.
+  Prüfe `$build.ExitCode`. Fahre nur bei 0 fort.
+- **Linux/Ubuntu** · Der [Linux-Workflow](https://github.com/SwiftTUI/swift-tui/blob/72e35cd327eaf4a17ca301a82f07cdb1e55dd1c5/.github/workflows/run-tests-linux.yml#L153-L158)
+  setzt `DISABLE_EXPLICIT_PLATFORMS=1`. Dadurch lässt das Manifest die
+  Plattformliste weg. Verwende in Bash für den Projektbau
+  `DISABLE_EXPLICIT_PLATFORMS=1 swift build` und für Tests
+  `DISABLE_EXPLICIT_PLATFORMS=1 swift test`. Der Wert gilt jeweils nur für diesen Aufruf.
+
+Halte je System Swift-Version, Schalter, Ergebnis des Builds und Bedienprüfung
+im [Laufbericht](run-report-template.md) getrennt fest. Ubuntu unter WSL2 zählt
+als Linux-Test. Ohne eigenen nativen Windows-Lauf bleibt Windows ungeprüft.
+
+Prüfe vorab im Testziel, ob die Testschnittstelle
 `@_spi(Testing)` verfügbar ist. Sie kann sich zwischen Versionen ändern.
 Fehlt ein Prüfweg, dokumentiere Ursache und offene Prüfung im
 [Laufbericht](run-report-template.md). Übernimm kein Ergebnis einer anderen Version.
@@ -88,9 +107,8 @@ diese Vorgabe auch mit installiertem Terminal.Gui nicht.
 | Rust | Ratatui with Crossterm | Model input and focus explicitly. The app owns the state and Ratatui draws it. | Allow extra work for input, cursor and focus. Check terminal mode after interruption. |
 | Swift | **[SwiftTUI](https://github.com/SwiftTUI/swift-tui) preferred** | Two input fields, an operation selector, a button and a status area. | Check focus order and correction of the second value after division by zero in the target terminal. |
 
-SwiftTUI is the first choice for A and B because the project supports macOS,
-Windows and Linux. Record native test coverage separately for each platform.
-Ubuntu under WSL2 counts as a Linux test. Windows requires its own native run.
+SwiftTUI remains the first choice for Swift in A and B. Before the run,
+[check the package version on the target system](#swift-b2-en).
 
 [TUIkit](https://tuikit.dev/) is an alternative for macOS and Linux/Ubuntu.
 Native Windows support is unconfirmed. Document the reason for choosing it
@@ -101,8 +119,29 @@ automatically if SwiftTUI encounters problems.
 
 ### B2 · Check the Swift form and accessibility
 
-Check the pinned version for feature 004. The sources below apply to SwiftTUI
-0.27.0. Verify that the test target can use the `@_spi(Testing)` interface.
+**Check the package for feature 004.** The [SwiftTUI 0.27.0 package manifest](https://github.com/SwiftTUI/swift-tui/blob/72e35cd327eaf4a17ca301a82f07cdb1e55dd1c5/Package.swift#L76-L85)
+lists macOS 15 and iOS 18 as minimum versions. The following settings come from
+the framework's automated checks. Check the calculator separately in its project
+directory with its own `Package.swift` and the pinned dependency.
+
+- **macOS** · Use the manifest defaults without an extra switch.
+- **Windows** · The [Windows workflow](https://github.com/SwiftTUI/swift-tui/blob/72e35cd327eaf4a17ca301a82f07cdb1e55dd1c5/.github/workflows/windows-build.yml#L125-L145)
+  builds natively with Swift 6.4.3 without `DISABLE_EXPLICIT_PLATFORMS`. It uses
+  `swift build` and, for its test bundles, `swift build --build-tests -Xlinker /STACK:16777216`.
+  Build the calculator in [PowerShell 7 following PS-01](shell-examples.md) with
+  `$build = Start-Process -FilePath swift -ArgumentList 'build' -NoNewWindow -Wait -PassThru -ErrorAction Stop`.
+  Check `$build.ExitCode`. Continue only if it is 0.
+- **Linux/Ubuntu** · The [Linux workflow](https://github.com/SwiftTUI/swift-tui/blob/72e35cd327eaf4a17ca301a82f07cdb1e55dd1c5/.github/workflows/run-tests-linux.yml#L153-L158)
+  sets `DISABLE_EXPLICIT_PLATFORMS=1`. This makes the manifest omit the platform
+  list. In Bash use `DISABLE_EXPLICIT_PLATFORMS=1 swift build` to build the project
+  and `DISABLE_EXPLICIT_PLATFORMS=1 swift test` to test it. Each setting applies
+  only to that command.
+
+Record the Swift version, switches, build result and interaction check separately
+for each system in the [run report](run-report-template.md). Ubuntu under WSL2
+counts as a Linux test. Windows remains untested until its own native run.
+
+Verify that the test target can use the `@_spi(Testing)` interface.
 It can change between versions. If a check is unavailable, record the reason
 and outstanding check in the [run report](run-report-template.md). Do not
 reuse another version's results.
