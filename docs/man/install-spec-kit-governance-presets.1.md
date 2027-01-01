@@ -82,8 +82,9 @@ die 15 ZIPs (`<id>.zip`) anhand von Matrix und
 [Quellenliste](https://github.com/hindermath/home-baseline/blob/main/docs/maintenance/preset-source-lock.json).
 Nutze zuerst `--check-only`, bei Abweichung die Vorschau mit `--dry-run`.
 Erst nach Freigabe entfällt die Vorschau. PowerShell 7 verwendet `-CheckOnly`,
-`-OfflineDir`, `-Force` und `-WhatIf`. Prüfe danach erneut. Ein sauberer
-Git-Arbeitsbaum, Python 3 und die Spec-Kit-CLI sind erforderlich. Die Vorschau
+`-OfflineDir`, `-Force` und `-WhatIf`. Prüfe danach erneut. Erforderlich sind ein sauberer
+Git-Arbeitsbaum auf einem Branch, Python 3, die Spec-Kit-CLI und ein Dateisystem
+mit harten Links. Die Reparatur sperrt den Git-Index beim Schreiben. Die Vorschau
 prüft die Archive und zeigt die geplanten Ersetzungen. Der Schreibmodus baut
 einen separaten Kandidaten auf. Er ersetzt die verwalteten Preset-Dateien
 einschließlich der Registry und aktualisiert generierte Agentenbefehle.
@@ -94,7 +95,8 @@ In the complete Level 0 source checkout, `--offline-dir` with `--force` checks
 15 local ZIPs (`<id>.zip`) against the matrix and source lock. Start with
 `--check-only`. On drift, preview with `--dry-run`, apply only after approval,
 then check again. PowerShell 7 uses `-CheckOnly`, `-OfflineDir`, `-Force`
-and `-WhatIf`. A clean Git tree, Python 3 and the Spec Kit CLI are required.
+and `-WhatIf`. A clean Git tree on a branch, Python 3, the Spec Kit CLI and a filesystem
+with hard links are required. Repair locks the Git index while publishing.
 Preview checks archives and lists replacements. Apply builds a separate
 candidate before replacing managed preset files including the registry and
 updating generated agent commands. After interruption, review the backup in

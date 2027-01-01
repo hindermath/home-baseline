@@ -43,7 +43,7 @@ die() {
 normalize_path() {
   local path="$1"
   case "$path" in
-    ~/*) printf '%s/%s\n' "$HOME" "${path#~/}" ;;
+    "~/"*) printf '%s/%s\n' "$HOME" "${path:2}" ;;
     *) printf '%s\n' "$path" ;;
   esac
 }
@@ -318,7 +318,8 @@ while [ $# -gt 0 ]; do
       shift 2
       ;;
     --offline-dir)
-      OFFLINE_DIR="${2:?--offline-dir requires a directory}"
+      [ "$#" -ge 2 ] && [ -n "$2" ] || die "--offline-dir requires a directory"
+      OFFLINE_DIR="$(normalize_path "$2")"
       shift 2
       ;;
     --force)
@@ -366,6 +367,9 @@ for repo in "${OPT_REPOS[@]}"; do
     $OPT_FORCE || die "--offline-dir requires --force"
     args=(--repo "$repo" --config "$OPT_CONFIG" --offline-dir "$OFFLINE_DIR")
     if $OPT_DRY_RUN; then args+=(--dry-run); fi
+    if [ "${#OPT_REPOS[@]}" -eq 1 ]; then
+      exec python3 -I -B "$SCRIPT_DIR/lib/maintenance_preset_repair.py" "${args[@]}"
+    fi
     python3 -I -B "$SCRIPT_DIR/lib/maintenance_preset_repair.py" "${args[@]}"
   else
     install_for_repo "$repo"

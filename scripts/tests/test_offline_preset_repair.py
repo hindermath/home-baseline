@@ -112,8 +112,10 @@ class OfflineTests(unittest.TestCase):
         payload = dict(source=str(self.root), phase="preset-profiles", defaultPresetProfile="standard",
                        entries=[record], mode="update", repairDrift=True)
         def run(args, **kwargs):
+            output = ("a"*40 if "rev-parse" in args else "refs/heads/main" if "symbolic-ref" in args
+                      else "replace test" if "--dry-run" in args else "")
             return subprocess.CompletedProcess(args, int(args[-1] == "--check-only" and
-                                                         len(calls.call_args_list) == 3), "", "")
+                                                         len(calls.call_args_list) == 3), output, "")
         with patch.object(worker.subprocess, "run", side_effect=run) as calls:
             results = worker.execute(payload)
         self.assertTrue(results["repaired"])
@@ -121,6 +123,74 @@ class OfflineTests(unittest.TestCase):
         self.assertIn("--force", preview)
         self.assertIn("--offline-dir", preview)
         self.assertEqual(preview, write + ["--dry-run"])
+
+        with patch.object(worker.subprocess, "run", side_effect=run) as calls:
+            results = worker.execute(dict(payload, mode="dry-run", repairDrift=False))
+            self.assertEqual(results["records"][0]["repairPreview"]["output"], "replace test")
+            self.assertEqual(results["status"], "Blocked")
+            self.assertEqual(calls.call_args.args[0][-1], "--dry-run")
+        (config / "spec-kit-preset-profiles.json").write_text(json.dumps({
+            "profiles": {"standard": {"presetConfig": "scripts/config/other.json"}}}))
+        with patch.object(worker.subprocess, "run", side_effect=run) as calls:
+            results = worker.execute(payload)
+            self.assertEqual(results["records"][0]["reason"], "UnsupportedOfflineRepairProfile")
+            self.assertEqual(calls.call_count, 3)
+
+    def test_normalize_parent_preserves_link_checks(self):
+        self.assertEqual(repair.normalized(self.cache / "../repo"), self.repo)
+        try:
+            (self.root / "link").symlink_to(self.cache, target_is_directory=True)
+        except OSError:
+            self.skipTest("directory symlinks unavailable")
+        with self.assertRaises(ValueError):
+            repair.normalized(self.root / "link/../repo")
+
+    def test_keyboard_interrupt_retains_original(self):
+        name = repair.REGISTRY
+        path = self.repo / name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"old")
+        with patch.object(repair.os, "link", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                repair.publish(self.repo, repair.snapshot(self.repo), {name: (b"new", 0o644)}, lambda: None)
+        self.assertEqual((self.repo / ".specify/.preset-repair/old" / name).read_bytes(), b"old")
+
+    def test_collision_at_publication_preserves_both(self):
+        name = repair.REGISTRY
+        path = self.repo / name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"old")
+        def concurrent(source, destination):
+            destination.write_bytes(b"concurrent")
+            raise FileExistsError()
+        with patch.object(repair.os, "link", side_effect=concurrent):
+            with self.assertRaises(RuntimeError):
+                repair.publish(self.repo, repair.snapshot(self.repo), {name: (b"new", 0o644)}, lambda: None)
+        self.assertEqual(path.read_bytes(), b"concurrent")
+        self.assertEqual((self.repo / ".specify/.preset-repair/old" / name).read_bytes(), b"old")
+
+    def test_shape_transition_fails_before_publication(self):
+        name = repair.REGISTRY
+        path = self.repo / name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"old")
+        with self.assertRaisesRegex(ValueError, "transition"):
+            repair.publish(self.repo, repair.snapshot(self.repo), {name+"/child": (b"x", 0o644)}, lambda: None)
+        self.assertEqual(path.read_bytes(), b"old")
+        self.assertFalse((self.repo / ".specify/.preset-repair").exists())
+
+    def test_new_checkout_and_existing_index_lock_block(self):
+        lock = self.repo / ".git/index.lock"
+        with patch.object(repair, "revision", return_value=("new", "main")):
+            with self.assertRaisesRegex(ValueError, "Checkout"):
+                with repair.checkout_lock(self.repo, ("old", "main")):
+                    self.fail()
+        self.assertFalse(lock.exists())
+        lock.touch()
+        with self.assertRaises(FileExistsError):
+            with repair.checkout_lock(self.repo, ("new", "main")):
+                self.fail()
+        self.assertTrue(lock.exists())
 
     def test_rollback_covers_registry_skills_and_presets(self):
         names = [".specify/presets/.registry", ".agents/skills/speckit-test/SKILL.md",

@@ -6,6 +6,7 @@ EN: Only the validated candidate reaches the project. No downloads or Git writes
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import io
 import json
@@ -137,15 +138,67 @@ def store(path, content):
             tmp.unlink(missing_ok=True)
 
 
+def normalized(path):
+    # Check every supplied component before collapsing "..".
+    original = path.expanduser().absolute()
+    for component in (*reversed(original.parents), original):
+        require(not component.is_symlink(), "Symlink in input path")
+    return Path(os.path.abspath(original))
+
+
+def revision(repo):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(repo), *args],
+                                       text=True, timeout=20).strip()
+    head = git("rev-parse", "--verify", "HEAD")
+    branch = git("symbolic-ref", "--quiet", "HEAD")
+    if os.environ.get("HB_OFFLINE_HEAD"):
+        require(head == os.environ["HB_OFFLINE_HEAD"] == git("rev-parse", "origin/HEAD")
+                and branch == os.environ.get("HB_OFFLINE_BRANCH"), "Delegated revision changed")
+    return head, branch
+
+
+@contextlib.contextmanager
+def checkout_lock(repo, start):
+    lock = checked(repo, ".git/index.lock")
+    with lock.open("xb") as handle:
+        identity = os.fstat(handle.fileno())
+    try:
+        require(revision(repo) == start, "Checkout changed before repair")
+        require_clean(repo)
+        yield
+    finally:
+        if lock.exists() and os.path.samestat(identity, lock.lstat()):
+            lock.unlink()
+
+
+def move_expected(path, saved, expected):
+    # Claim the actual entry, then check it. A race never discards the displaced bytes.
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    path.rename(saved)
+    if saved.is_symlink() or read_file(saved) != expected:
+        if not saved.is_symlink() and saved.is_file():
+            os.link(saved, path)
+        raise RuntimeError("Concurrent edit preserved for review")
+
+
 def publish(repo, before, after, verify):
-    # Exclusive publication. Never overwrite a concurrent change on entry or rollback.
+    delta = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+    # Refuse file/directory changes before creating any backup or publishing any entry.
+    for name in delta:
+        path = checked(repo, name)
+        require(not path.is_dir() and not any(p.is_file() for p in path.parents),
+                "File/directory transition requires review")
     marker = checked(repo, ".specify/.preset-repair")
     marker.mkdir(mode=0o700)
     changed, made = [], set()
     try:
         if snapshot(repo) != before:
             raise RuntimeError("Project changed during preview")
-        delta = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+        (marker / "changes.json").write_text(json.dumps(delta), encoding="utf-8")
+        for name in delta:
+            if name in after:
+                store(marker / "new" / name, after[name])
         for name in delta:
             path = checked(repo, name)
             for parent in path.parents:
@@ -153,27 +206,33 @@ def publish(repo, before, after, verify):
                     break
                 made.add(parent)
             if name in before:
-                store(marker / name, before[name])
-        (marker / "changes.json").write_text(json.dumps(delta), encoding="utf-8")
-        for name in delta:
-            path = checked(repo, name)
-            if read_file(path) != before.get(name):
-                raise RuntimeError("Changed during apply: " + name)
-            store(path, after.get(name))
+                move_expected(path, marker / "old" / name, before[name])
             changed.append(name)
+            if name in after:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                os.link(marker / "new" / name, path)
         verify()
         if snapshot(repo) != after:
             raise RuntimeError("Post-install snapshot differs")
-    except BaseException:
+        for name in changed:
+            if name in before and read_file(marker / "old" / name) != before[name]:
+                raise RuntimeError("Concurrent edit to original")
+    except Exception:
         for name in reversed(changed):
             path = checked(repo, name)
-            if read_file(path) != after.get(name):
-                raise RuntimeError("Concurrent edit, retain .specify/.preset-repair for review")
-            store(path, before.get(name))
+            if name in after and path.exists():
+                staged = marker / "new" / name
+                if not path.samefile(staged):
+                    raise RuntimeError("Concurrent edit, retain .specify/.preset-repair for review")
+                move_expected(path, marker / "rollback" / name, after[name])
+            if name in before:
+                os.link(marker / "old" / name, path)
         for folder in sorted(made, key=lambda p: len(p.parts), reverse=True):
             if folder.exists() and not any(folder.iterdir()):
                 folder.rmdir()
-        shutil.rmtree(marker)
+        # With asynchronous interruption or a displaced conflict, retain the evidence.
+        if snapshot(repo) == before or not (marker / "changes.json").exists():
+            shutil.rmtree(marker)
         raise
     shutil.rmtree(marker)
 
@@ -256,8 +315,6 @@ def finalize(candidate, before, old):
                     after[name] = before[name]
                 else:
                     after[name] = (data.rstrip() + b"\n", mode)
-        if name in before and name in after and before[name][0] == after[name][0]:
-            after[name] = before[name]
     return after
 
 
@@ -275,6 +332,7 @@ def repair(repo, config, cache, preview):
     require(not checked(repo, ".specify/.preset-repair").exists(), "Interrupted repair requires review")
     matrix = json.loads(MATRIX.read_bytes())["presets"]
     require(len(matrix) == 15, "Unexpected profile")
+    start = revision(repo)
     require_clean(repo)
     before = snapshot(repo)
     with tempfile.TemporaryDirectory(prefix="offline-preset-") as directory:
@@ -312,8 +370,11 @@ def repair(repo, config, cache, preview):
                 path.write_bytes(normalized)
         validate(candidate, matrix)
         after = finalize(candidate, before, old)
-        require_clean(repo)
-        publish(repo, before, after, lambda: validate(repo, matrix))
+        def verify():
+            validate(repo, matrix)
+            require(revision(repo) == start, "Checkout changed during repair")
+        with checkout_lock(repo, start):
+            publish(repo, before, after, verify)
 
 
 if __name__ == "__main__":
@@ -323,4 +384,4 @@ if __name__ == "__main__":
     parser.add_argument("--offline-dir", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    repair(args.repo.absolute(), args.config, args.offline_dir.absolute(), args.dry_run)
+    repair(normalized(args.repo), args.config, normalized(args.offline_dir), args.dry_run)

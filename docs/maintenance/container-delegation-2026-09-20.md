@@ -356,8 +356,11 @@ zusätzlich die Sauberkeit des Arbeitsbaums. Ohne Netz prüft er Quelle,
 Tag, Commit, SHA-256 und Manifest vor der Installation. Nur im Update mit
 `--repair-drift` darf er eine Abweichung nach Vorschau lokal beheben.
 Die [Installationsanleitung](../man/install-spec-kit-governance-presets.1.md)
-beschreibt die Optionen. Bei Fehlern stellt er den vorherigen Inhalt wieder
-her. Bei Unterbrechung oder konkurrierenden Änderungen die Sicherung und
+beschreibt die Optionen. Die schreibfreie Vorschau zeigt `repairPreview` im Phasenbericht.
+Vor dem Schreiben sperrt der Worker den Git-Index und prüft Branch sowie Commit
+erneut. Bei regulären Fehlern versucht er die Rücknahme. Bei Abbruch zuerst
+prüfen, ob ein Prozess die Sperre noch hält. Sicherungen liegen unter
+`old/`, neue Kandidaten unter `new/`. Bei Unterbrechung oder konkurrierenden Änderungen die Sicherung und
 `changes.json` unter `.specify/.preset-repair` mit Git und dem Arbeitsbaum
 vergleichen. Fremde Änderungen erhalten und vor erneutem Start den Zustand
 klären. Keine automatische Löschung einer verbliebenen Sicherung.
@@ -368,7 +371,11 @@ The worker checks the Git revision in the approved container and requires
 a clean tree for repair. Before installing offline it verifies source, tag,
 commit, SHA-256 and manifest. Only update with `--repair-drift` can repair
 drift locally after preview. See the [installer guide](../man/install-spec-kit-governance-presets.1.md).
-On failure it restores prior content. After interruption or concurrent edits,
+Read-only preview exposes `repairPreview` in the phase report.
+Before publication the worker locks the Git index and checks the branch and
+commit again. On ordinary failure it attempts rollback. After interruption
+first check whether a process still holds the lock. Backups are under
+`old/`, candidates under `new/`. After interruption or concurrent edits,
 compare the backup and `changes.json` in `.specify/.preset-repair` with Git and
 the working tree. Preserve concurrent edits and reconcile before retrying.
 Never automatically delete a retained backup. Existing image approval covers
