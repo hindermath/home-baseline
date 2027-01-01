@@ -3,13 +3,14 @@
   "feature": "b2-handbook-start-and-debugging",
   "changedPaths": [
     "docs/programming-handbooks.md",
+    "docs/project-statistics.md",
     "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
     "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
     "docs/runbooks/preset-e2e/learner-review-template.md",
     "docs/runbooks/preset-e2e/preset-review-candidates.md",
     "scripts/templates/documentation/programming-practice.md"
   ],
-  "changeSetSha256": "f28732803c29595dcb177e927e7be61ab720aeb472133954f17a5fff4099bf51",
+  "changeSetSha256": "f365cb914c2c53931370f159a32e75f8a6c25d9b7fac48ec1c7431ef814aa7cf",
   "entries": [
     {
       "changeId": "CHG001",
@@ -120,6 +121,62 @@
         "docs/runbooks/preset-e2e/preset-review-candidates.md",
         "scripts/templates/documentation/programming-practice.md"
       ]
+    },
+    {
+      "changeId": "CHG002",
+      "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
+      "owner": "Repository Maintainer",
+      "decision": "GeneratedUpdate",
+      "rationale": "Aktualisierte Handbuchvorlagen und B2-Merkliste verändern die Statistik. / The updated handbook templates and B2 review list change the totals.",
+      "documents": [
+        "docs/project-statistics.md"
+      ],
+      "affectedDocuments": [
+        "docs/project-statistics.md"
+      ],
+      "reviewedDocuments": [
+        "docs/project-statistics.md",
+        "docs/project-statistics.config.json",
+        "scripts/render-project-statistics.sh",
+        "scripts/render-project-statistics.ps1"
+      ],
+      "audiences": [
+        "Maintainers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "constitution.md -> docs/project-statistics.md"
+      ],
+      "canonicalSource": "docs/project-statistics.config.json",
+      "navigationImpact": "Einstieg unverändert. / Entry point unchanged.",
+      "documentClass": "Generated",
+      "languageStrategy": "Deutsch vor Englisch / German before English",
+      "languagePartners": [],
+      "platformAndExampleProof": "macOS, Bash und PowerShell 7 / macOS, Bash and PowerShell 7",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/project-statistics.md",
+      "risk": "Veraltete Messwerte / Stale metrics",
+      "criticality": "Normal",
+      "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
+      "planningReview": "Vorschau nach Abgleich mit main geprüft. / Checked the preview after integrating main.",
+      "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
+      "validationResults": [
+        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
+        "PASS pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -CheckOnly -Json (CURRENT)"
+      ],
+      "exampleVerification": "Keine geänderten Befehle. / No command changes.",
+      "languageParity": "Zweisprachige Textalternative geprüft. / Checked the bilingual text alternative.",
+      "changedPaths": [
+        "docs/project-statistics.md"
+      ],
+      "generatedSource": {
+        "path": "docs/project-statistics.config.json",
+        "renderer": "bash scripts/render-project-statistics.sh --repo .",
+        "outputs": {
+          "docs/project-statistics.md": "ec922d942758d423790f87aa3927610eecfbe9ecd9175d47fc56964c8bbe0fa9"
+        }
+      }
     }
   ]
 }
