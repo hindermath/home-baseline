@@ -1,95 +1,181 @@
 {
   "schemaVersion": "1.2",
-  "feature": "eight-active-private-learning-templates",
-  "changedPaths": [
-    "docs/architecture/absdd-repository-template-ecosystem.md",
-    "docs/architecture/absdd-template-lab.md",
-    "docs/examples/repository-templates/README.md",
-    "docs/examples/repository-templates/qualification-1.1.md",
-    "docs/examples/repository-templates/qualification-stage2.md",
-    "docs/project-statistics.md"
-  ],
-  "changeSetSha256": "c2f4ec691197c8c84b7cb04ea1789f934f5dad5e87fdfb83d9e87c62ac89fa15",
+  "feature": "preset-learner-documentation",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Record activation of the eight private GitHub learning templates and refresh the generated statistics block.",
+      "scope": "Align cross-platform learner rules, templates and entry paths to seven projects",
       "decision": "UpdateRequired",
-      "rationale": "The earlier pilot and qualification notes predate approval of the two groups. Readers need the active versions and the boundary of the private instructor library.",
+      "rationale": "Learners need the same starting conditions, instructions and limits across languages and projects.",
       "documents": [
-        "docs/architecture/absdd-repository-template-ecosystem.md",
-        "docs/architecture/absdd-template-lab.md",
-        "docs/examples/repository-templates/README.md",
-        "docs/examples/repository-templates/qualification-1.1.md",
-        "docs/examples/repository-templates/qualification-stage2.md",
-        "docs/project-statistics.md"
+        ".github/agents/copilot-instructions.md",
+        ".github/copilot-instructions.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "docs/README.en.md",
+        "docs/README.md",
+        "docs/documentation-governance.md",
+        "docs/getting-started.en.md",
+        "docs/getting-started.md",
+        "docs/project-statistics.md",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        "scripts/templates/project-readme-template.md"
       ],
-      "affectedDocuments": [
-        "docs/architecture/absdd-repository-template-ecosystem.md",
-        "docs/architecture/absdd-template-lab.md",
-        "docs/examples/repository-templates/README.md",
-        "docs/examples/repository-templates/qualification-1.1.md",
-        "docs/examples/repository-templates/qualification-stage2.md",
-        "docs/project-statistics.md"
-      ],
-      "reviewedDocuments": [
-        "docs/architecture/absdd-repository-template-ecosystem.md",
-        "docs/architecture/absdd-template-lab.md",
-        "docs/examples/repository-templates/README.md",
-        "docs/examples/repository-templates/acceptance.md",
-        "docs/examples/repository-templates/powershell.md",
-        "docs/examples/repository-templates/qualification-1.1.md",
-        "docs/examples/repository-templates/qualification-stage2.md",
-        "docs/project-statistics.md"
-      ],
-      "owner": "Level 0 maintainer",
+      "owner": "Maintainer",
       "audiences": [
         "Apprentices",
-        "Trainers and training supervisors",
-        "Maintainers"
+        "Trainers",
+        "Contributors"
       ],
       "readerPaths": [
-        "Template overview -> version guide -> exercise 01 in a private copy",
-        "Architecture or early lab -> activation overview -> version-specific evidence"
+        "AGENTS.md -> docs/documentation-governance.md",
+        "README.md -> docs/getting-started.md",
+        "README.en.md -> docs/getting-started.en.md"
       ],
-      "canonicalSource": "docs/examples/repository-templates/README.md",
-      "navigationImpact": "Both qualification guides, the model and the historical lab link to the current bilingual overview.",
+      "canonicalSource": "docs/documentation-governance.md",
+      "navigationImpact": "Entry links from source README and documentation portal to the project chooser in both languages.",
       "documentClass": "ActiveSemantic",
-      "languageStrategy": "German first, then English in the same documents.",
-      "languagePartners": [],
-      "platformAndExampleProof": "macOS ARM64, 2026-12-28. Checked GitHub privacy, template mode and main:template.json for each starter. Matched learning IDs to InstructorLab paths by project and version.",
-      "distributionClass": "sourceOnly",
-      "homeSyncRequired": false,
-      "evidence": "docs/examples/repository-templates/README.md",
-      "criticality": "Usage",
-      "risk": "Confusing historical pilot restrictions with the current template status or giving learners access to instructor materials.",
-      "reevaluationTrigger": "A template version, visibility, activation, task ID or instructor library mapping changes.",
-      "planningReview": "Follow the architecture and lab links to the starter README, both version guides, historical acceptance and PowerShell examples. Keep historical evidence scoped to its original tests. Reconcile documentation with main after the preceding PR and check the renderer preview.",
-      "finalReview": "Reviewed the five bilingual pages and the rendered statistics delta. Historical acceptance, commands, generator inputs, project code and runtime distribution remain unchanged. Verified the PR-only paths against 3e5eacf1478c and refreshed project statistics from the combined history. The eight current diagram nodes use the same style. Both language alternatives retain the pilot origins.",
-      "languageParity": "Compared both version tables, status links, text alternatives and limits of the original pilot.",
-      "exampleVerification": "The local qualifier reproduced all eight payloads twice. Verified both overview anchors and table headers with Pandoc.",
-      "validationResults": [
-        "PASS GitHub metadata and 40 instructor mappings",
-        "PASS python3 -B docs/examples/repository-templates/qualify.py",
-        "PASS bilingual activation links and rendered overview headings",
-        "PASS git diff --check",
-        "PASS rendered statistics match the current combined history (Bash --check-only)",
-        "PASS eight template payloads repeated twice and both activation headings verified with Pandoc",
-        "PASS eight active nodes, no pilot label or pilot-only styling, historical origins in both text alternatives."
+      "languageStrategy": "German first, English in linked partner files and bilingual shared guidance.",
+      "languagePartners": [
+        "README.en.md",
+        "docs/README.en.md",
+        "docs/getting-started.en.md"
       ],
+      "platformAndExampleProof": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Native Windows and Linux execution and assistive technology acceptance remain unverified locally. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
+      "distributionClass": "homeRuntime",
+      "homeSyncRequired": true,
+      "evidence": "docs/documentation-governance.md",
+      "risk": "Outdated instructions can cause users to work in the wrong project or apply the wrong version.",
+      "criticality": "Usage",
+      "reevaluationTrigger": "A command, version, learner requirement or supported platform changes.",
+      "planningReview": "Compare the audience, learning goals and accessibility rules with the templates and agent instructions. Reconcile documentation with main after the preceding PR and check the renderer preview.",
+      "finalReview": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS. Refreshed the tracked statistics block from the reviewed source commit and compared it with the renderer preview. Verified the PR-only paths against 8187b60e408a and refreshed project statistics from the combined history. Beide Sprachfassungen ordnen die Verteilung Level 0 und die Übung Level 2 zu. / Both guides assign distribution to Level 0 and the exercise to Level 2.",
+      "affectedDocuments": [
+        ".github/agents/copilot-instructions.md",
+        ".github/copilot-instructions.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "docs/README.en.md",
+        "docs/README.md",
+        "docs/documentation-governance.md",
+        "docs/getting-started.en.md",
+        "docs/getting-started.md",
+        "docs/project-statistics.md",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        "scripts/templates/project-readme-template.md"
+      ],
+      "reviewedDocuments": [
+        ".github/agents/copilot-instructions.md",
+        ".github/copilot-instructions.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "README.en.md",
+        "README.md",
+        "docs/README.en.md",
+        "docs/README.md",
+        "docs/documentation-governance.md",
+        "docs/getting-started.en.md",
+        "docs/getting-started.md",
+        "docs/project-statistics.md",
+        "scripts/templates/AGENTS.md.tmpl",
+        "scripts/templates/CLAUDE.md.tmpl",
+        "scripts/templates/GEMINI.md.tmpl",
+        "scripts/templates/copilot-instructions.tmpl",
+        "scripts/templates/project-readme-template.md"
+      ],
+      "validationResults": [
+        "PASS macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template.",
+        "PASS Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
+        "PASS rendered statistics match the current combined history (Bash --check-only)",
+        "PASS nine matching learner guidance blocks, both seven-project guides, 22 documentation, bootstrap and size checks",
+        "PASS bilingual review correction checked against the three workspace levels and TinyCalc, documentation architecture and bootstrap tests rerun."
+      ],
+      "exampleVerification": "macOS: compared the learner section across five agent files and four templates, checked relative links and reviewed the project README template. Compared paired READMEs and start guides with the project inventory, checked local links and anchors. Migration and architecture tests passed on macOS.",
+      "languageParity": "German and English cover the same audience and steps. Manual accessibility verification remains open.",
       "exampleChecks": [
         {
-          "document": "docs/examples/repository-templates/README.md",
+          "document": "docs/documentation-governance.md",
           "contains": [
-            "1.1.0 | StackLab, SheetLab, InventoryLab, TerminalLab",
-            "1.0.0 | CommandLab, PresetLab, SandboxLab, HandoffLab",
-            "40 Aufgaben",
-            "40 exercises"
+            "CEFR B2",
+            "WCAG 2.2 Level AA",
+            "Digitale Vernetzung"
           ],
-          "workingDirectory": "docs/examples/repository-templates",
-          "file": "qualification-stage2.md"
+          "workingDirectory": ".",
+          "file": "scripts/templates/AGENTS.md.tmpl"
+        },
+        {
+          "document": "docs/getting-started.md",
+          "contains": [
+            "git rev-parse --show-toplevel",
+            "--dry-run Ausbildung",
+            "-WorkspaceName Ausbildung -WhatIf",
+            "TinyCalc",
+            "TinyPl0",
+            "Show-CommandTui400",
+            "TuiVision",
+            "agent-operations-cockpit",
+            "InventarWorkerService",
+            "absdd-image-sandbox",
+            "Level 0 liefert die gemeinsamen Werkzeuge und legt fest, wie Skripte",
+            "Auf Level 2 löst du eine konkrete Aufgabe."
+          ],
+          "workingDirectory": ".",
+          "file": "scripts/bootstrap-workspace.sh"
+        },
+        {
+          "document": "docs/getting-started.en.md",
+          "contains": [
+            "git rev-parse --show-toplevel",
+            "--dry-run Ausbildung",
+            "-WorkspaceName Ausbildung -WhatIf",
+            "TinyCalc",
+            "TinyPl0",
+            "Show-CommandTui400",
+            "TuiVision",
+            "agent-operations-cockpit",
+            "InventarWorkerService",
+            "absdd-image-sandbox",
+            "Level 0 provides shared tools and sets the rules for distributing scripts.",
+            "At Level 2,"
+          ],
+          "workingDirectory": ".",
+          "file": "scripts/bootstrap-workspace.sh"
         }
       ]
     }
-  ]
+  ],
+  "changedPaths": [
+    ".github/agents/copilot-instructions.md",
+    ".github/copilot-instructions.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "README.en.md",
+    "README.md",
+    "docs/README.en.md",
+    "docs/README.md",
+    "docs/documentation-governance.md",
+    "docs/getting-started.en.md",
+    "docs/getting-started.md",
+    "docs/project-statistics.md",
+    "scripts/templates/AGENTS.md.tmpl",
+    "scripts/templates/CLAUDE.md.tmpl",
+    "scripts/templates/GEMINI.md.tmpl",
+    "scripts/templates/copilot-instructions.tmpl",
+    "scripts/templates/project-readme-template.md"
+  ],
+  "changeSetSha256": "bb14eb475902fcbb95cb70a27532877717f9618882cb22025bbd4ebe7368743d"
 }
