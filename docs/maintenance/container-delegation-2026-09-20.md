@@ -450,7 +450,42 @@ operations. A full maintenance run may stop at other phases. Updates, repairs
 and fast-forward merges stay blocked. The host can download temporary Git
 snapshots. The sandbox checks them without importing into target projects.
 
-### Git-Abgleich auf Mac C / Git synchronization on Mac C
+### Git-Abgleich auf allen freigegebenen Geräten / Git synchronization on all enrolled devices
+
+Die [Owner-Entscheidung](secure-trader-owner-approval-2027-01-02.md)
+gilt für alle kompatiblen Workspace-Geräte. Mac C nutzt den ersten Vertrag.
+Der gemeinsame Einstieg für macOS in Bash und PowerShell 7 ist
+`python3 -B scripts/secure-trader-git-sync.py --check-only` im Level-0-Quellklon.
+Nach erfolgreicher Prüfung startet `python3 -B scripts/secure-trader-git-sync.py --update`
+den Abgleich. Bei unbekannter Gerätebindung anhalten.
+
+Für ein weiteres Gerät einen eigenen privaten Schlüssel wie oben verwenden.
+`python3 -B scripts/secure-trader-git-sync.py --device-contract` gibt nur
+einen Entwurf aus. Im Level-0-PR die Ausgabe als JSON unter
+`scripts/config/secure-trader-git-sync-devices/<deviceBinding>.json` vorlegen.
+Den Platzhalter durch den ausgegebenen Bindungswert ersetzen. Nur
+`deviceBinding` und `approvalBindingSha256` dürfen vom ersten Vertrag
+abweichen. Erst ein geprüfter Eintrag im Standardzweig wird verwendet.
+Keine Gerätekennung und keinen Schlüssel kopieren. Für dieses unveränderte
+Image gilt die gemeinsame Freigabe. Die Vorschau bleibt separat.
+
+The [owner decision](secure-trader-owner-approval-2027-01-02.md)
+covers all compatible workspace devices. Mac C uses the first contract.
+On macOS in Bash or PowerShell 7, run
+`python3 -B scripts/secure-trader-git-sync.py --check-only` from the Level 0 source.
+After verification run `python3 -B scripts/secure-trader-git-sync.py --update`.
+Stop if the device is unknown.
+
+Use a separate private key as described above on each additional device.
+`python3 -B scripts/secure-trader-git-sync.py --device-contract` prints a draft only.
+Submit its JSON in a Level 0 PR at
+`scripts/config/secure-trader-git-sync-devices/<deviceBinding>.json`.
+Replace the placeholder with the reported binding. Only `deviceBinding` and
+`approvalBindingSha256` may differ from the first contract. Only reviewed
+records on the default branch are used. Never copy a device ID or key.
+The same image approval applies. Preview remains separate.
+
+#### Erster Gerätevertrag / First device contract
 
 `GitSyncOnly` benötigt eine eigene Owner-Entscheidung im Level-0-Standardzweig
 unter `scripts/config/secure-trader-git-sync.json`. Ohne sie stoppt der Befehl.

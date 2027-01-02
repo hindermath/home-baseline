@@ -1,11 +1,11 @@
 {
-  "approvalBindingSha256": "70625eafee2937b4959ef3c733f7237e1e20dc6693332f5394ec032d48947f15",
+  "approvalBindingSha256": "5f809946979e23762ac4f47e1890d8a445bf486b0007a86b1236808e1f3ef374",
   "approvalPath": "home-baseline-source/docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
-  "approvalSha256": "e4a2a6e885b7e3880d06542182b25084611e9c397e9ae3182cc4148bddbd7482",
+  "approvalSha256": "06c95bd926191f41a47b90b94ed90159faac5227c55f224a720ddbe5cb87d411",
   "approvalTrustState": "OwnerApproved",
   "approvedImage": "sha256:6359e285ab5637bfb21cb9fdf973a15b0e4a5dc2be0fc37857cab2c08d044130",
   "approvedSourceSha256": "ea2dd112aab42486b23cfec38b941c5257de7f0d39864b45f530d81b195150ab",
-  "container": "absdd-git-sync-mac-c",
+  "container": "absdd-git-sync",
   "deviceBinding": "343df2e061f846cc77248f74896a864796d637745e1e66592d43ec5c961e1684",
   "expiresOn": "2027-01-31",
   "mounts": [
