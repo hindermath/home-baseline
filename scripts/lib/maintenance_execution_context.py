@@ -8,6 +8,7 @@ back to the host. Container IDs are bound per run, not configured.
 from __future__ import annotations
 
 import datetime
+from contextlib import contextmanager
 import json
 import pathlib
 import re
@@ -856,8 +857,7 @@ class GitSyncContext(ExecutionContexts):
 def sync_git_fleet(update):
     """Source-only. Both modes download and validate the same complete fleet."""
     import uuid
-    from concurrent.futures import ThreadPoolExecutor
-    from maintenance_git_bundle import download, transport_workspace, canonical_url
+    from maintenance_git_bundle import download, canonical_url
 
     home = pathlib.Path.home()
     source = pathlib.Path(__file__).resolve().parents[2]
@@ -892,18 +892,44 @@ def sync_git_fleet(update):
             != bindings[manifest.relative_to(source).as_posix()]):
         raise ExecutionContextError("Local maintenance package differs from the approved revision")
     run_id = str(uuid.uuid4())
-    with transport_workspace() as workspace:
-        def collect(t):
-            folder = workspace / t["id"]
-            folder.mkdir(mode=0o700)
-            return t, *download(t, run_id, folder)
-
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            inputs = list(pool.map(collect, targets))
-        if sum(bundle.stat().st_size for _, bundle, _ in inputs) > 2 * 1024 ** 3:
-            raise ExecutionContextError("Bundle run exceeds 2 GiB limit")
+    with git_inputs(targets, run_id, download) as inputs:
         rows = sync_stages(router, inputs, bindings, run_id, update)
     return dict(runId=run_id, evidence=evidence, results=rows)
+
+
+@contextmanager
+def git_inputs(targets, run_id, download):
+    """Bound in-flight work and always remove private transport data, including on failure."""
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+    unit = 1024 ** 3  # maximum accepted bytes per bundle
+    remaining = 2 * unit
+    with tempfile.TemporaryDirectory(prefix="hb-sync-") as directory:
+        workspace = pathlib.Path(directory).resolve()
+        pending, collected = {}, {}
+        # Reserve one full bundle per concurrent download. Below one unit
+        # only one download may run, and an oversized result stops the run.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            offset = 0
+            while offset < len(targets) or pending:
+                while offset < len(targets) and (not pending or (len(pending) + 1) * unit <= remaining):
+                    if remaining <= 0:
+                        raise ExecutionContextError("Bundle run exceeds 2 GiB limit")
+                    target = targets[offset]
+                    folder = workspace / target["id"]
+                    folder.mkdir(mode=0o700)
+                    pending[pool.submit(download, target, run_id, folder)] = offset
+                    offset += 1
+                done, _ = wait(pending, return_when=FIRST_COMPLETED)
+                for future in done:
+                    index = pending.pop(future)
+                    bundle, snapshot = future.result()
+                    size = bundle.stat().st_size
+                    if size > min(unit, remaining):
+                        raise ExecutionContextError("Bundle run exceeds 2 GiB limit")
+                    remaining -= size
+                    collected[index] = (targets[index], bundle, snapshot)
+        yield [collected[index] for index in range(len(targets))]
 
 
 def sync_stages(router, inputs, bindings, run_id, update):

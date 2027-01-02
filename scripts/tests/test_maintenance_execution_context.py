@@ -444,6 +444,24 @@ class ExecutionContextTests(unittest.TestCase):
                     with self.assertRaisesRegex(context.ExecutionContextError, "offline"):
                         router.inspect()
 
+    def test_git_sync_stops_at_budget_and_removes_transport_files(self):
+        targets = [{"id": str(i)} for i in range(21)]
+        folders = []
+        def download(target, run_id, folder):
+            folders.append(folder)
+            (folder / "private").write_bytes(b"fixture")
+            return SimpleNamespace(stat=lambda: SimpleNamespace(st_size=800*1024**2)), {}
+        with self.assertRaisesRegex(context.ExecutionContextError, "2 GiB"):
+            with context.git_inputs(targets, "run", download):
+                self.fail("over-budget transport reached worker")
+        self.assertEqual(len(folders), 3)
+        self.assertFalse(folders[0].parent.exists())
+        folders.clear()
+        with context.git_inputs(targets[:2], "run", download) as rows:
+            self.assertEqual([row[0] for row in rows], targets[:2])
+            self.assertTrue(all(folder.exists() for folder in folders))
+        self.assertFalse(folders[0].parent.exists())
+
     def test_git_sync_verifies_every_target_before_applying(self):
         from unittest.mock import Mock
         inputs = [({"id": str(i)}, None, {}) for i in range(21)]

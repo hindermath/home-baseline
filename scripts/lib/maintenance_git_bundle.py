@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 import time
@@ -395,6 +396,31 @@ def _sync_apply(repository, bundle, payload, head, before):
         raise BundleError("Git synchronization postcondition failed")
 
 
+def _check_incoming_paths(repository, bare, before, head):
+    """Ignored files can obstruct an incoming path at any depth."""
+    changes = git_command(bare, ["diff-tree", "-r", "--no-renames", "--diff-filter=AD",
+                                 "--name-status", "-z", before, head]).split("\0")
+    deleted = {name for status, name in zip(changes[::2], changes[1::2]) if status == "D"}
+    for status, name in zip(changes[::2], changes[1::2]):
+        if status != "A":
+            continue
+        path = repository
+        for part in name.split("/"):
+            path /= part
+            try:
+                mode = path.lstat().st_mode
+            except FileNotFoundError:
+                break
+            if path != repository / name:
+                if stat.S_ISDIR(mode):
+                    continue
+                # Git can replace a clean tracked file removed by the same
+                # fast-forward with a directory. Never follow a symlink.
+                if stat.S_ISREG(mode) and path.relative_to(repository).as_posix() in deleted:
+                    break
+            raise BundleError("Incoming file overlaps existing or linked path")
+
+
 def receive_git_sync(payload, stream):
     """GitSyncOnly worker. The caller verifies the entire fleet before applying any target."""
     stage = payload.get("stage")
@@ -415,13 +441,7 @@ def receive_git_sync(payload, stream):
         before, tracking = _sync_state(repository, target, refs)
         if before is not None and before != head:
             git_command(bare, ["merge-base", "--is-ancestor", before, head])
-            # Ignored files are invisible to 'status'. Catch collisions before
-            # the first repository in the fleet is allowed to advance.
-            additions = git_command(bare, ["diff-tree", "-r", "--no-renames", "--diff-filter=A",
-                                           "--name-only", "-z", before, head])
-            for name in additions.split("\0"):
-                if name and (os.path.lexists(repository / name) or (repository / name).resolve() != repository / name):
-                    raise BundleError("Incoming file overlaps existing or linked path")
+            _check_incoming_paths(repository, bare, before, head)
         if children:
             for oid in {before, head} - {None}:
                 paths = git_command(bare, ["ls-tree", "-z", "--name-only", oid]).split("\0")

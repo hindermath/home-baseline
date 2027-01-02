@@ -340,6 +340,38 @@ class BundleTests(unittest.TestCase):
             self.assertEqual(self.git(repo, "rev-parse", "origin/main"), old)
             self.assertEqual((repo / "notes.txt").read_text(), "mine")
 
+    def test_sync_distinguishes_ignored_ancestor_from_tracked_file_to_directory(self):
+        for tracked in (False, True):
+            with self.subTest(tracked=tracked), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                repo, artifact, payload, old = self.sync_fixture(root)
+                upstream = root / "upstream"
+                name = "README.md" if tracked else "vendor"
+                if tracked:
+                    (upstream / name).unlink()
+                else:
+                    (repo / ".git/info/exclude").write_text("vendor\n")
+                    (repo / name).write_text("personal")
+                (upstream / name).mkdir()
+                (upstream / name / "lib.c").write_text("incoming")
+                self.git(upstream, "add", "-A")
+                self.git(upstream, "commit", "-m", "nested file")
+                self.git(upstream, "bundle", "create", str(artifact), "refs/heads/main", "refs/heads/release")
+                payload["snapshot"].update(
+                    refs=bundle.parse_refs(self.git(upstream, "bundle", "list-heads", str(artifact))),
+                    bundleSha256=hashlib.sha256(artifact.read_bytes()).hexdigest())
+                apply = dict(stage="apply", dryRun=False, expectedBefore=old)
+                if tracked:
+                    self.assertEqual(self.sync(artifact, payload)["status"], "Verified")
+                    self.assertEqual(self.sync(artifact, payload, **apply)["status"], "Synced")
+                    self.assertEqual((repo / name / "lib.c").read_text(), "incoming")
+                else:
+                    for changes in ({}, apply):
+                        with self.assertRaisesRegex(bundle.BundleError, "overlaps"):
+                            self.sync(artifact, payload, **changes)
+                    self.assertEqual((repo / name).read_text(), "personal")
+                    self.assertEqual(self.git(repo, "rev-parse", "origin/main"), old)
+
     def test_roundtrip_tracks_heads_prunes_only_tracking_and_fast_forwards(self):
         with tempfile.TemporaryDirectory() as tmp:
             target, artifact, snapshot, info, run, old = self.fixture(Path(tmp).resolve())
