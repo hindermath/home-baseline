@@ -408,6 +408,60 @@ class ExecutionContextTests(unittest.TestCase):
                         self.fail("Unsafe target accepted")
                 self.assertEqual(dict(os.environ), before)
 
+    def test_git_sync_is_an_independent_narrow_scope(self):
+        data = dict(contract(), operationScope="GitSyncOnly", sourceRevision="a"*40,
+                    source="/opt/home-baseline", user="adedev", deviceBinding="d"*64,
+                    approvalPath="home-baseline-source/docs/maintenance/test.md",
+                    mounts=[dict(host=h, container=c) for h, c in context.GIT_MOUNTS.items()])
+        data["approvalBindingSha256"] = context.approval_binding_sha256(data)
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            path = home / "fixture.json"
+            path.write_text(json.dumps(data))
+            router = context.GitSyncContext(path, home, [])
+            with self.assertRaises(context.ExecutionContextError):
+                context.ExecutionContexts(path, home, [])
+            with self.assertRaises(context.ExecutionContextError):
+                router.authorize("update", "preset-profiles", True)
+            with self.assertRaises(context.ExecutionContextError):
+                router.request(home, "git", ("push",))
+            with self.assertRaisesRegex(context.ExecutionContextError, "pending"):
+                router.preflight()
+            with patch.object(context, "device_digest", return_value="b"*64):
+                with self.assertRaisesRegex(context.ExecutionContextError, "device"):
+                    context.verify_device(data, home)
+            for args in (dict(user="root"), dict(mounts=data["mounts"][:2]), dict(source="/tmp"),
+                         dict(operationScope="GitSyncAndRepair")):
+                invalid = dict(data, **args)
+                invalid["approvalBindingSha256"] = context.approval_binding_sha256(invalid)
+                with self.assertRaises(context.ExecutionContextError):
+                    context.validate_contract(invalid)
+            for network, readonly in [("bridge", True), ("none", False)]:
+                info = {"State": {"Running": True}, "Config": {"User": data["user"]},
+                        "HostConfig": {"NetworkMode": network, "ReadonlyRootfs": readonly},
+                        "Mounts": [{}, {}, {}]}
+                with patch.object(context.subprocess, "run", return_value=SimpleNamespace(stdout=json.dumps([info]))):
+                    with self.assertRaisesRegex(context.ExecutionContextError, "offline"):
+                        router.inspect()
+
+    def test_git_sync_verifies_every_target_before_applying(self):
+        from unittest.mock import Mock
+        inputs = [({"id": str(i)}, None, {}) for i in range(21)]
+        router = Mock()
+        router.transfer.return_value = {"before": "a"*40}
+        context.sync_stages(router, inputs, {}, "run", False)
+        self.assertEqual([c.args[5] for c in router.transfer.call_args_list], ["verify"]*21)
+        router.reset_mock()
+        context.sync_stages(router, inputs, {}, "run", True)
+        calls = router.transfer.call_args_list
+        self.assertEqual([c.args[5] for c in calls], ["verify"]*21 + ["apply"]*21)
+        self.assertTrue(all(c.args[6] == "a"*40 for c in calls[21:]))
+        router.reset_mock()
+        router.transfer.side_effect = [{}]*20 + [context.ExecutionContextError("last blocked")]
+        with self.assertRaisesRegex(context.ExecutionContextError, "last blocked"):
+            context.sync_stages(router, inputs, {}, "run", True)
+        self.assertEqual([c.args[5] for c in router.transfer.call_args_list], ["verify"]*21)
+
     def test_bound_device_and_preview_scope(self):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory).resolve()

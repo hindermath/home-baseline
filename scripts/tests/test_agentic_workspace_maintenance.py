@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -1061,6 +1062,72 @@ class AgenticWorkspaceMaintenanceTests(unittest.TestCase):
             )
             self.assertEqual(completed.returncode, 2, completed.stdout)
             self.assertIn("SecureOrderDeskProjects", completed.stdout)
+
+    def test_protected_fleet_paths_are_only_probed_by_the_worker(self) -> None:
+        spec = importlib.util.spec_from_file_location("fleet_protected_test", ENGINE)
+        assert spec is not None and spec.loader is not None
+        engine = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(engine)
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            workspace = "SecureOrderDeskProjects"
+            manifest = home / "manifest.json"
+            rows = [
+                {"id": f"example-{level}", "kind": "git-repository", "level": level,
+                 "path": name, "active": True, "maintenanceClass": "canonical-fleet",
+                 "remote": f"https://example.invalid/{level}.git", "forge": "generic-git",
+                 "defaultBranch": "main"}
+                for level, name in enumerate((workspace, workspace + "/App"), 1)
+            ]
+            manifest.write_text(json.dumps({"schemaVersion": "1.0", "targets": rows}), encoding="utf-8")
+            args = engine.build_parser().parse_args([
+                "fleet", "--manifest", str(manifest), "--home-dir", str(home),
+                "--mode", "dry-run", "--report", str(home / "report.json"), "--log", str(home / "run.log"),
+            ])
+            context = mock.Mock(ExecutionContextError=ValueError)
+            router = context.ExecutionContexts.return_value
+            router.preflight.return_value = {}
+            router.bundle_snapshots = {}
+            router.request.return_value = {"exists": False, "directory": False, "git": False}
+
+            def guard(method):
+                def guarded(path, *args, **kwargs):
+                    if workspace in path.parts:
+                        raise AssertionError(f"host inspected {path}")
+                    return method(path, *args, **kwargs)
+                return guarded
+
+            with mock.patch.dict(sys.modules, {"maintenance_execution_context": context}), \
+                    mock.patch.object(Path, "resolve", guard(Path.resolve)), \
+                    mock.patch.object(Path, "stat", guard(Path.stat)), \
+                    mock.patch.object(Path, "is_symlink", guard(Path.is_symlink)), \
+                    mock.patch.object(engine.subprocess, "run", side_effect=AssertionError("host Git")):
+                self.assertEqual(engine.execute_fleet(args), 2)
+                args.execution_contract = home / "contract.json"
+                router.mapping.return_value = None
+                self.assertEqual(engine.execute_fleet(args), 2)
+                router.preflight.assert_not_called()
+                router.mapping.return_value = ("/workspace", "/workspace/App")
+                self.assertEqual(engine.execute_fleet(args), 1)
+                report = json.loads(args.report.read_text())
+                self.assertEqual([(t["executionContext"], t["findingCode"]) for t in report["targets"]],
+                                 [("container", "MissingSandboxTarget")] * 2)
+                self.assertEqual(router.request.call_args_list,
+                                 [mock.call(home / row["path"], "probe") for row in rows])
+                router.request.return_value = None
+                with self.assertRaisesRegex(engine.ContractError, "Invalid sandbox probe"):
+                    engine.classify_repository(rows[0], home / workspace, "dry-run")
+                with self.assertRaisesRegex(engine.ContractError, "sandbox delegation"):
+                    engine._stage_b_local_repository_root(home, rows[1])
+                args.existing_only = True
+                self.assertEqual(engine.list_canonical_repositories(args), 2)
+                args.exclude_execution_contract = args.execution_contract
+                self.assertEqual(engine.list_canonical_repositories(args), 0)
+            for alias in (workspace.lower(), workspace + ".", "./" + workspace):
+                with self.subTest(alias=alias), self.assertRaisesRegex(engine.ContractError, "non-canonical"):
+                    manifest.write_text(json.dumps({"schemaVersion": "1.0",
+                        "targets": [{**rows[0], "path": alias}]}), encoding="utf-8")
+                    engine.load_manifest(manifest)
 
     def test_propagation_includes_every_advertised_preset_matrix(self) -> None:
         # DE: Ein verteilter Profilkatalog darf keine fehlenden Matrizen anbieten.

@@ -3,6 +3,7 @@ import copy
 import datetime
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -197,6 +198,131 @@ class BundleTests(unittest.TestCase):
                     "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                     "bundleSha256": hashlib.sha256(artifact.read_bytes()).hexdigest()}
         return target, artifact, snapshot, target_info, run_id, old
+
+    def sync_fixture(self, root):
+        repo, artifact, snapshot, target, run, old = self.fixture(root)
+        target.update(path="Projects/target", active=True, kind="git-repository")
+        config = root / "scripts/config"
+        config.mkdir(parents=True)
+        (config / "agentic-workspace-fleet.json").write_text(json.dumps({"targets": [target]}))
+        payload = dict(source=str(root), root=str(root), repository=str(repo), target=target,
+                       snapshot=snapshot, runId=run, stage="verify", dryRun=True)
+        return repo, artifact, payload, old
+
+    def sync(self, artifact, payload, **changes):
+        return bundle.receive_git_sync({**payload, **changes}, io.BytesIO(artifact.read_bytes()))
+
+    def test_sync_quarantine_fast_forward_and_repeat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, artifact, payload, old = self.sync_fixture(Path(tmp).resolve())
+            head = payload["snapshot"]["refs"]["refs/heads/main"]
+            self.git(repo, "branch", "keep")
+            self.git(repo, "tag", "keep")
+            self.git(repo, "update-ref", "refs/remotes/origin/stale", old)
+            before = self.git(repo, "show-ref"), (repo / ".git/index").read_bytes()
+            self.assertEqual(self.sync(artifact, payload),
+                             dict(status="Verified", before=old, head=head, tracking=old))
+            self.assertEqual(before, (self.git(repo, "show-ref"), (repo / ".git/index").read_bytes()))
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.git(repo, "cat-file", "-e", head)
+            for previous in (old, head):
+                result = self.sync(artifact, payload, stage="apply", dryRun=False, expectedBefore=previous)
+                self.assertEqual(result, dict(status="Synced", before=previous, head=head, tracking=head))
+                self.assertEqual(self.git(repo, "rev-list", "--left-right", "--count", "HEAD...origin/main"), "0\t0")
+                self.assertEqual((repo / "README.md").read_text(), "updated\n")
+                for ref in ("refs/remotes/origin/stale", "refs/heads/keep", "refs/tags/keep"):
+                    self.assertEqual(self.git(repo, "rev-parse", ref), old)
+
+    def test_sync_clone_only_into_free_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, artifact, payload, _ = self.sync_fixture(Path(tmp).resolve())
+            repo.rename(repo.parent / "other")
+            self.assertIsNone(self.sync(artifact, payload)["before"])
+            self.assertFalse(repo.exists())
+            repo.mkdir()
+            (repo / "mine").write_text("keep")
+            with self.assertRaises(bundle.BundleError):
+                self.sync(artifact, payload, stage="apply", dryRun=False, expectedBefore=None)
+            self.assertEqual((repo / "mine").read_text(), "keep")
+            (repo / "mine").unlink()
+            result = self.sync(artifact, payload, stage="apply", dryRun=False, expectedBefore=None)
+            self.assertIsNone(result["before"])
+            self.assertEqual(self.git(repo, "rev-parse", "HEAD"), result["head"])
+            self.assertEqual(self.git(repo, "rev-parse", "--abbrev-ref", "@{upstream}"), "origin/main")
+            self.assertEqual(self.git(repo, "remote", "get-url", "origin"), payload["target"]["remote"])
+            self.assertEqual((repo / "README.md").read_text(), "updated\n")
+
+    def test_sync_rejects_bad_stage_identity_and_changed_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, artifact, payload, old = self.sync_fixture(Path(tmp).resolve())
+            before = self.git(repo, "show-ref")
+            for changes in (dict(stage="apply"), dict(stage="other"), dict(dryRun=False),
+                            dict(stage="apply", dryRun=False), dict(stage="apply", dryRun=False, expectedBefore=None),
+                            dict(repository=str(repo.parent)), dict(target={**payload["target"], "path": "Other/target"})):
+                with self.subTest(changes=changes), self.assertRaises(bundle.BundleError):
+                    self.sync(artifact, payload, **changes)
+            (repo / "README.md").write_text("user work")
+            with self.assertRaisesRegex(bundle.BundleError, "Unclean"):
+                self.sync(artifact, payload, stage="apply", dryRun=False, expectedBefore=old)
+            self.assertEqual(self.git(repo, "show-ref"), before)
+            self.assertEqual((repo / "README.md").read_text(), "user work")
+            self.git(repo, "commit", "-am", "local")
+            with self.assertRaisesRegex(bundle.BundleError, "merge-base"):
+                self.sync(artifact, payload)
+            self.assertEqual(self.git(repo, "rev-parse", "origin/main"), old)
+
+    def test_sync_rejects_unsafe_checkout_before_import(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, artifact, payload, old = self.sync_fixture(Path(tmp).resolve())
+            self.git(repo, "switch", "-c", "feature", "--track", "origin/main")
+            with self.assertRaisesRegex(bundle.BundleError, "branch"):
+                self.sync(artifact, payload)
+            self.git(repo, "switch", "main")
+            self.git(repo, "config", "filter.untrusted.smudge", "false")
+            with self.assertRaisesRegex(bundle.BundleError, "configuration"):
+                self.sync(artifact, payload)
+            self.git(repo, "config", "--unset", "filter.untrusted.smudge")
+            self.git(repo, "remote", "set-url", "origin", "https://github.com/hindermath/other.git")
+            with self.assertRaisesRegex(bundle.BundleError, "origin"):
+                self.sync(artifact, payload)
+            self.assertEqual(self.git(repo, "rev-parse", "HEAD"), old)
+            other = repo.rename(repo.parent / "other")
+            repo.symlink_to(other, target_is_directory=True)
+            with self.assertRaisesRegex(bundle.BundleError, "path"):
+                self.sync(artifact, payload)
+
+    def test_sync_l1_cannot_write_into_l2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, artifact, payload, _ = self.sync_fixture(Path(tmp).resolve())
+            payload["root"] = str(repo)
+            payload["target"]["path"] = "Projects"
+            entries = [payload["target"], dict(payload["target"], path="Projects/Readme.md", id="child")]
+            (repo.parent / "scripts/config/agentic-workspace-fleet.json").write_text(json.dumps({"targets": entries}))
+            with self.assertRaisesRegex(bundle.BundleError, "nested"):
+                self.sync(artifact, payload)
+
+    def test_sync_blocks_symbolic_local_branch_and_ignored_collisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            repo, artifact, payload, old = self.sync_fixture(root)
+            self.git(repo, "branch", "keep")
+            self.git(repo, "symbolic-ref", "refs/heads/main", "refs/heads/keep")
+            with self.assertRaisesRegex(bundle.BundleError, "branch"):
+                self.sync(artifact, payload)
+            self.git(repo, "update-ref", "--no-deref", "refs/heads/main", old)
+            (repo / ".git/info/exclude").write_text("notes.txt\n")
+            (repo / "notes.txt").write_text("mine")
+            upstream = root / "upstream"
+            (upstream / "notes.txt").write_text("theirs")
+            self.git(upstream, "add", "notes.txt")
+            self.git(upstream, "commit", "-m", "additional file")
+            self.git(upstream, "bundle", "create", str(artifact), "refs/heads/main", "refs/heads/release")
+            payload["snapshot"].update(refs=bundle.parse_refs(self.git(upstream, "bundle", "list-heads", str(artifact))),
+                                       bundleSha256=hashlib.sha256(artifact.read_bytes()).hexdigest())
+            with self.assertRaisesRegex(bundle.BundleError, "overlaps"):
+                self.sync(artifact, payload)
+            self.assertEqual(self.git(repo, "rev-parse", "origin/main"), old)
+            self.assertEqual((repo / "notes.txt").read_text(), "mine")
 
     def test_roundtrip_tracks_heads_prunes_only_tracking_and_fast_forwards(self):
         with tempfile.TemporaryDirectory() as tmp:
