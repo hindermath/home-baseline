@@ -1,7 +1,7 @@
 {
   "$schema": "./script-catalog.schema.json",
   "schemaVersion": 1,
-  "updated": "2026-12-13",
+  "updated": "2027-01-02",
   "canonicalRoot": "scripts",
   "categories": [
     {
@@ -23,6 +23,7 @@
       "titleEn": "Maintenance and toolchain",
       "patterns": [
         "maintain-*",
+        "secure-trader-git-sync.py",
         "propagate-agentic-toolchain-maintenance.*",
         "invoke-psscriptanalyzer.ps1"
       ],

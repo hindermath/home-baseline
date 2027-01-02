@@ -4,8 +4,8 @@
 >
 > Generated from `scripts/config/script-catalog.json` and the Git index. Do not edit manually.
 
-Stand / Updated: 2026-12-13
-Kanonische Skriptdateien / Canonical script files: 184
+Stand / Updated: 2027-01-02
+Kanonische Skriptdateien / Canonical script files: 186
 
 ## Workspace-Lebenszyklus / Workspace lifecycle
 
@@ -257,6 +257,17 @@ pwsh -NoProfile -File scripts/propagate-agentic-toolchain-maintenance.ps1 -WhatI
 ```text
 bash scripts/propagate-agentic-toolchain-maintenance.sh --help
 bash scripts/propagate-agentic-toolchain-maintenance.sh --dry-run  # falls angeboten / when supported
+```
+
+### `scripts/secure-trader-git-sync.py`
+
+- **Rolle / Role:** oeffentliches Kommando / public command
+- **Kurzbeschreibung / Summary:** Gerätevertrag für den Git-Abgleich auswählen / Select the device contract for Git synchronization.
+- **Voraussetzungen / Prerequisites:** passende Shell; weitere Anforderungen stehen in `--help` oder `Get-Help`.
+- **Nebenwirkungen / Side effects:** zuerst Check-, Dry-Run- oder WhatIf-Modus verwenden, sofern angeboten.
+
+```text
+python3 scripts/secure-trader-git-sync.py --help
 ```
 
 ## Governance und Spec Kit / Governance and Spec Kit
@@ -1085,6 +1096,17 @@ python3 scripts/tests/test_offline_preset_repair.py --help
 
 ```text
 python3 scripts/tests/test_platform_test_launchers_security.py --help
+```
+
+### `scripts/tests/test_secure_trader_git_sync.py`
+
+- **Rolle / Role:** oeffentliches Kommando / public command
+- **Kurzbeschreibung / Summary:** Geräteauswahl ohne Projektzugriff prüfen / Verify device routing without project access.
+- **Voraussetzungen / Prerequisites:** passende Shell; weitere Anforderungen stehen in `--help` oder `Get-Help`.
+- **Nebenwirkungen / Side effects:** zuerst Check-, Dry-Run- oder WhatIf-Modus verwenden, sofern angeboten.
+
+```text
+python3 scripts/tests/test_secure_trader_git_sync.py --help
 ```
 
 ### `scripts/tests/test_security_guidance_propagation_security.py`

@@ -1,52 +1,57 @@
 {
   "changedPaths": [
     "docs/maintenance/container-delegation-2026-09-20.md",
+    "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
     "docs/project-statistics.md",
-    "scripts/lib/agentic_workspace_fleet.py",
-    "scripts/lib/maintenance_execution_context.py",
-    "scripts/lib/maintenance_git_bundle.py",
-    "scripts/tests/test_agentic_workspace_maintenance.py",
-    "scripts/tests/test_maintenance_execution_context.py",
-    "scripts/tests/test_maintenance_git_bundle.py"
+    "docs/scripts/reference.md",
+    "scripts/config/script-catalog.json",
+    "scripts/config/secure-trader-git-sync.json",
+    "scripts/secure-trader-git-sync.py",
+    "scripts/tests/test_secure_trader_git_sync.py"
   ],
-  "changeSetSha256": "2f63fcd39e52aecc362ae6235df7853906241821b99a53e8cb7c1e4b3183ff8c",
+  "changeSetSha256": "5f5c70f188e9dcb59fce952b1ed43df3362a83b43713cfcd8c8bf4c5160abcce",
   "schemaVersion": "1.2",
-  "feature": "git-sync-only",
+  "feature": "approve-secure-trader-git-sync",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Git-Abgleich der 21 geschützten Ziele / Sync 21 protected Git targets",
+      "scope": "Geräteübergreifende Git-Freigabe / Cross-device Git approval",
       "owner": "Repository Maintainer",
       "decision": "UpdateRequired",
       "documents": [
-        "docs/maintenance/container-delegation-2026-09-20.md"
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
+        "scripts/config/script-catalog.json"
       ],
       "affectedDocuments": [
-        "docs/maintenance/container-delegation-2026-09-20.md"
+        "docs/maintenance/container-delegation-2026-09-20.md",
+        "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
+        "scripts/config/script-catalog.json"
       ],
       "reviewedDocuments": [
         "docs/learning-units/Secure-Trader-Sandbox-Preflight.md",
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
+        "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
+        "scripts/config/script-catalog.json"
       ],
       "changedPaths": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "scripts/lib/agentic_workspace_fleet.py",
-        "scripts/lib/maintenance_execution_context.py",
-        "scripts/lib/maintenance_git_bundle.py",
-        "scripts/tests/test_agentic_workspace_maintenance.py",
-        "scripts/tests/test_maintenance_execution_context.py",
-        "scripts/tests/test_maintenance_git_bundle.py"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
+        "scripts/config/script-catalog.json",
+        "scripts/config/secure-trader-git-sync.json",
+        "scripts/secure-trader-git-sync.py",
+        "scripts/tests/test_secure_trader_git_sync.py"
       ],
-      "canonicalSource": "scripts/lib/maintenance_execution_context.py",
-      "evidence": "docs/maintenance/container-delegation-2026-09-20.md",
+      "canonicalSource": "scripts/config/secure-trader-git-sync.json",
+      "evidence": "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
       "rationale": "Eigene Geräte- und Git-Freigabe, vollständige Prüfung vor dem Import. / Separate device and Git approval, full checks before import.",
       "criticality": "Security",
       "risk": "Ein fehlerhafter Abgleich könnte lokale Arbeit überschreiben. / Incorrect synchronization could overwrite local work.",
       "reevaluationTrigger": "Neues Gerät, Image, Paket, Mounts oder Ablaufdatum / Device, image, package, mount or expiry change",
       "validationResults": [
-        "PASS GitSyncOnly scope and full verification barrier",
-        "PASS local Git bundle and path fixtures"
+        "PASS isolated ARM64 worker and SBOM",
+        "PASS GitSyncOnly contract, package and evidence digests"
       ],
       "documentClass": "ActiveSemantic",
       "audiences": [
@@ -54,7 +59,7 @@
         "Agents"
       ],
       "readerPaths": [
-        "docs/maintenance/container-delegation-2026-09-20.md -> scripts/lib/maintenance_execution_context.py"
+        "docs/maintenance/container-delegation-2026-09-20.md -> docs/maintenance/secure-trader-owner-approval-2027-01-02.md -> scripts/config/secure-trader-git-sync.json"
       ],
       "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
       "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
@@ -64,8 +69,8 @@
       "homeSyncRequired": true,
       "platformAndExampleProof": "macOS ARM64, Python, isolated Git fixtures, Bash and PowerShell share the Python entry.",
       "planningReview": "Bisherigen Vertrag und Gerätebindung prüfen. / Check previous contract and device scope.",
-      "finalReview": "Vorschau und Git getrennt, kein Host-Zugriff auf lokale Ziele. / Separate preview and Git, no host access to local targets.",
-      "exampleVerification": "CLI-Hilfe und Sperrfall geprüft. / Checked CLI help and blocked operation.",
+      "finalReview": "Gemeinsame Image-Freigabe und getrennte Gerätebindung für 21 Ziele. / Shared image approval with separate device bindings for 21 targets.",
+      "exampleVerification": "ARM64-Kandidat isoliert geprüft. / Verified isolated ARM64 candidate.",
       "exampleChecks": [
         {
           "document": "docs/maintenance/container-delegation-2026-09-20.md",
@@ -128,7 +133,60 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "5b43d1af837fbfc882bdd022fcb9beb581fcb8d2789998a976b989e90d1c29c5"
+          "docs/project-statistics.md": "63110355178f0020d776b3afe96977efa5e2f0e0a64065b104e80f5feb481d50"
+        }
+      }
+    },
+    {
+      "changeId": "CHG003",
+      "scope": "Skriptreferenz / Script reference",
+      "owner": "Repository Maintainer",
+      "decision": "GeneratedUpdate",
+      "documents": [
+        "docs/scripts/reference.md"
+      ],
+      "affectedDocuments": [
+        "docs/scripts/reference.md"
+      ],
+      "reviewedDocuments": [
+        "docs/scripts/reference.md",
+        "scripts/config/script-catalog.json"
+      ],
+      "changedPaths": [
+        "docs/scripts/reference.md"
+      ],
+      "canonicalSource": "scripts/config/script-catalog.json",
+      "evidence": "docs/scripts/reference.md",
+      "rationale": "Neue Einträge im Katalog / New catalog entries",
+      "criticality": "Normal",
+      "risk": "Veraltete Messwerte / Stale metrics",
+      "reevaluationTrigger": "Neue gezählte Revision / New counted revision",
+      "validationResults": [
+        "PASS bash scripts/render-script-reference.sh --repo . --check-only"
+      ],
+      "documentClass": "Generated",
+      "audiences": [
+        "Maintainers",
+        "Agents"
+      ],
+      "readerPaths": [
+        "docs/scripts/README.md -> docs/scripts/reference.md"
+      ],
+      "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
+      "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
+      "languagePartners": [],
+      "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "platformAndExampleProof": "macOS ARM64, Bash",
+      "planningReview": "Git-Stand aktualisieren. / Refresh counted Git revision.",
+      "finalReview": "Nur generierter Block / Generated block only",
+      "exampleVerification": "Keine Änderung der Befehlssyntax. / No command syntax change.",
+      "generatedSource": {
+        "path": "scripts/config/script-catalog.json",
+        "renderer": "bash scripts/render-script-reference.sh --repo .",
+        "outputs": {
+          "docs/scripts/reference.md": "9b0612ccc2f10e7aff08eea5602f2835bd4447c85d0fc7679ca6a88604a5cc37"
         }
       }
     }
