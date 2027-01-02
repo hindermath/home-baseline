@@ -211,7 +211,7 @@ def import_bundle(repository, bundle, snapshot, target, run_id, *, dry_run=False
         raise BundleError("Unsafe target Git directory")
     if git_command(repository, ["remote", "get-url", "origin"]).strip() != canonical_url(target):
         raise BundleError("Target origin does not match canonical remote")
-    for name in ("objects", "refs", "refs/remotes", "refs/remotes/origin"):
+    for name in ("objects", "objects/pack", "objects/info", "refs", "refs/remotes", "refs/remotes/origin"):
         path = repository / ".git" / name
         if path.resolve() != path:
             raise BundleError("Linked Git metadata directory is not allowed")
@@ -328,7 +328,8 @@ def _check_local_git(repository, branch, refs):
             raise BundleError("Unsafe metadata or operation in progress")
     written = ["HEAD", "refs/heads/" + branch,
                *(ref.replace("refs/heads/", "refs/remotes/origin/", 1) for ref in refs)]
-    for name in ("index", "config", "config.worktree", "objects", "packed-refs", "ORIG_HEAD",
+    for name in ("index", "config", "config.worktree", "objects", "objects/pack", "objects/info",
+                 "packed-refs", "ORIG_HEAD", "logs/ORIG_HEAD",
                  *written, *("logs/" + ref for ref in written)):
         if (git_dir / name).resolve() != git_dir / name:
             raise BundleError("Linked Git metadata")

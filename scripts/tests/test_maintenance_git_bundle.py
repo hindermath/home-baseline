@@ -233,6 +233,22 @@ class BundleTests(unittest.TestCase):
                 for ref in ("refs/remotes/origin/stale", "refs/heads/keep", "refs/tags/keep"):
                     self.assertEqual(self.git(repo, "rev-parse", ref), old)
 
+    @unittest.skipUnless(os.name == "posix", "POSIX symlink fixture")
+    def test_sync_refuses_linked_pack_directory_before_import(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            repo, artifact, payload, old = self.sync_fixture(root)
+            pack = repo / ".git/objects/pack"
+            destination = root / "outside"
+            pack.rename(destination)
+            pack.symlink_to(destination, target_is_directory=True)
+            initial = list(destination.iterdir())
+            for stage in ("verify", "apply"):
+                with self.assertRaisesRegex(bundle.BundleError, "Linked Git metadata"):
+                    self.sync(artifact, payload, stage=stage, dryRun=stage == "verify", expectedBefore=old)
+            self.assertEqual(list(destination.iterdir()), initial)
+            self.assertEqual(self.git(repo, "rev-parse", "HEAD"), old)
+
     def test_sync_clone_only_into_free_path(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo, artifact, payload, _ = self.sync_fixture(Path(tmp).resolve())
