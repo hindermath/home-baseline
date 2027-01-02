@@ -1,49 +1,52 @@
 {
   "changedPaths": [
     "docs/maintenance/container-delegation-2026-09-20.md",
-    "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
     "docs/project-statistics.md",
-    "scripts/config/maintenance-execution-contexts.json"
+    "scripts/lib/agentic_workspace_fleet.py",
+    "scripts/lib/maintenance_execution_context.py",
+    "scripts/lib/maintenance_git_bundle.py",
+    "scripts/tests/test_agentic_workspace_maintenance.py",
+    "scripts/tests/test_maintenance_execution_context.py",
+    "scripts/tests/test_maintenance_git_bundle.py"
   ],
-  "changeSetSha256": "15b16f16810b0cd6d3f64b2bdd40d6b7625d66920be69a041d80c698190604a6",
+  "changeSetSha256": "24bf83740739f27436707e492c072847c4a07d60fe6568796702688c8ab1278d",
   "schemaVersion": "1.2",
-  "feature": "approve-offline-preset-worker",
+  "feature": "git-sync-only",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Freigabe für das ARM64-Wartungsimage / ARM64 maintenance image approval",
+      "scope": "Git-Abgleich der 21 geschützten Ziele / Sync 21 protected Git targets",
       "owner": "Repository Maintainer",
       "decision": "UpdateRequired",
       "documents": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
+        "docs/maintenance/container-delegation-2026-09-20.md"
       ],
       "affectedDocuments": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
+        "docs/maintenance/container-delegation-2026-09-20.md"
       ],
       "reviewedDocuments": [
         "docs/learning-units/Secure-Trader-Sandbox-Preflight.md",
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-22.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
         "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
       ],
       "changedPaths": [
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
-        "scripts/config/maintenance-execution-contexts.json"
+        "scripts/lib/agentic_workspace_fleet.py",
+        "scripts/lib/maintenance_execution_context.py",
+        "scripts/lib/maintenance_git_bundle.py",
+        "scripts/tests/test_agentic_workspace_maintenance.py",
+        "scripts/tests/test_maintenance_execution_context.py",
+        "scripts/tests/test_maintenance_git_bundle.py"
       ],
-      "canonicalSource": "scripts/config/maintenance-execution-contexts.json",
-      "evidence": "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
-      "rationale": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together.",
+      "canonicalSource": "scripts/lib/maintenance_execution_context.py",
+      "evidence": "docs/maintenance/container-delegation-2026-09-20.md",
+      "rationale": "Eigene Geräte- und Git-Freigabe, vollständige Prüfung vor dem Import. / Separate device and Git approval, full checks before import.",
       "criticality": "Security",
-      "risk": "Eine veraltete Freigabe sperrt die Wartung. / An outdated approval blocks maintenance.",
+      "risk": "Ein fehlerhafter Abgleich könnte lokale Arbeit überschreiben. / Incorrect synchronization could overwrite local work.",
       "reevaluationTrigger": "Neues Gerät, Image, Paket, Mounts oder Ablaufdatum / Device, image, package, mount or expiry change",
       "validationResults": [
-        "PASS 126 tests, one skipped",
-        "PASS document, package and approval binding, matrix and expiry boundary",
-        "PASS isolated ARM64 fixture, CLI checks, agent and mode parity, SBOM digest"
+        "PASS GitSyncOnly scope and full verification barrier",
+        "PASS local Git bundle and path fixtures"
       ],
       "documentClass": "ActiveSemantic",
       "audiences": [
@@ -51,8 +54,7 @@
         "Agents"
       ],
       "readerPaths": [
-        "scripts/config/maintenance-execution-contexts.json -> docs/maintenance/secure-trader-owner-approval-2027-01-01.md -> docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
-        "docs/man/maintain-agentic-workspace.1.md -> docs/maintenance/container-delegation-2026-09-20.md -> scripts/config/maintenance-execution-contexts.json"
+        "docs/maintenance/container-delegation-2026-09-20.md -> scripts/lib/maintenance_execution_context.py"
       ],
       "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
       "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
@@ -60,31 +62,19 @@
       "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
       "distributionClass": "homeRuntime",
       "homeSyncRequired": true,
-      "platformAndExampleProof": "macOS ARM64, isolated Linux ARM64 approval and offline repair fixture. Operational checks follow after activation.",
+      "platformAndExampleProof": "macOS ARM64, Python, isolated Git fixtures, Bash and PowerShell share the Python entry.",
       "planningReview": "Bisherigen Vertrag und Gerätebindung prüfen. / Check previous contract and device scope.",
-      "finalReview": "Nur Wechsel, Prüfung und Vorschau. Gerätebindung, Paket, Freigabe und Frist geprüft. / Only switch, checks and preview. Device, package, approval and expiry verified.",
-      "exampleVerification": "Quellcommit und Paket geprüft. / Source revision and package checked.",
+      "finalReview": "Vorschau und Git getrennt, kein Host-Zugriff auf lokale Ziele. / Separate preview and Git, no host access to local targets.",
+      "exampleVerification": "CLI-Hilfe und Sperrfall geprüft. / Checked CLI help and blocked operation.",
       "exampleChecks": [
-        {
-          "document": "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
-          "workingDirectory": ".",
-          "file": "scripts/config/maintenance-execution-contexts.json",
-          "contains": [
-            "e42fee34718898334092d3fd244c8682d2acdb8df4cf2f766e9760a553ede019",
-            "31. Januar 2027",
-            "January 31, 2027",
-            "4e82a9c29ccd0075b49626303c4b95c6ce7005f8",
-            "a1b6e82c7be22b75d20ff92088a079450b087110e9bb3070e58fc2d1f9cc79ee"
-          ]
-        },
         {
           "document": "docs/maintenance/container-delegation-2026-09-20.md",
           "workingDirectory": ".",
-          "file": "scripts/config/maintenance-execution-contexts.json",
+          "file": "scripts/lib/maintenance_execution_context.py",
           "contains": [
-            "expiresOn",
-            "approvalPath",
-            "PresetMatrixDrift"
+            "GitSyncOnly",
+            "git-sync --check-only",
+            "git-sync --update"
           ]
         }
       ]
@@ -138,7 +128,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "ad0bf8a9118970d281dfd9708c349cf45b6c6b10672e3cab64af600263390ee6"
+          "docs/project-statistics.md": "210e63c890d3ba701b5372b93706f1da05cd38b8dbdbfc7a2abef0ca6a67be91"
         }
       }
     }
