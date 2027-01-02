@@ -9,7 +9,7 @@
     "scripts/tests/test_maintenance_execution_context.py",
     "scripts/tests/test_maintenance_git_bundle.py"
   ],
-  "changeSetSha256": "24bf83740739f27436707e492c072847c4a07d60fe6568796702688c8ab1278d",
+  "changeSetSha256": "909fde48e6182417f49e24c5592e7bcb63a63ae11cbfaf384bf1377d9c51b649",
   "schemaVersion": "1.2",
   "feature": "git-sync-only",
   "entries": [
@@ -128,7 +128,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "210e63c890d3ba701b5372b93706f1da05cd38b8dbdbfc7a2abef0ca6a67be91"
+          "docs/project-statistics.md": "dcdfaecb6c4d2f3a7acdfec1ede69217c8d3c47ca71cfeca303bd54b0a8b877a"
         }
       }
     }
