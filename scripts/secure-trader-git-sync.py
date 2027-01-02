@@ -1,6 +1,7 @@
 # Gerätevertrag für den Git-Abgleich auswählen / Select the device contract for Git synchronization.
 """Host only. No project paths, keys or contract overrides are accepted from the CLI."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -23,6 +24,20 @@ def committed(relative):
     if path.read_bytes() != raw:
         raise ValueError("A committed main contract is required")
     return context.validate_contract(json.loads(raw))
+
+
+def verify_host(primary, home):
+    """The host selector has a separate pin in the bound owner record."""
+    approval = home / primary["approvalPath"]
+    if approval.resolve() != approval or not approval.is_file():
+        raise ValueError("Missing or linked owner decision")
+    record = approval.read_bytes()
+    if hashlib.sha256(record).hexdigest() != primary["approvalSha256"]:
+        raise ValueError("Owner decision does not match the Git contract")
+    pins = re.findall(rb"^Host-CLI SHA-256: ([0-9a-f]{64})$", record, flags=re.MULTILINE)
+    script = ROOT / "scripts/secure-trader-git-sync.py"
+    if script.resolve() != script or pins != [hashlib.sha256(script.read_bytes()).hexdigest().encode()]:
+        raise ValueError("Host CLI differs from the approved selector")
 
 
 def for_device(primary, digest):
@@ -58,6 +73,7 @@ def main():
     if ROOT != home / "home-baseline-source":
         raise ValueError("Use the Level 0 source checkout")
     primary = committed(PRIMARY)
+    verify_host(primary, home)
     digest = context.device_digest(home)
     if args.device_contract:
         print(json.dumps(for_device(primary, digest), indent=2, sort_keys=True))

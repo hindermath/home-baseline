@@ -50,6 +50,26 @@ devices under this decision. The same image needs no repeat approval.
 A change of image, package, scope or expiry requires a new decision.
 The current device check supports macOS.
 
+## Host und Image / Host and image
+
+Die feste Git-Revision gilt für die Quelle im Image. Die Prüfung läuft
+dort unter `/opt/home-baseline`. Der Host verwendet den aktuellen geprüften
+Level-0-Standardzweig mit dieser Entscheidung. Alle 183 Paketdateien müssen
+denselben Prüfwert ergeben. Die Geräteauswahl läuft nur auf dem Host.
+Vor Verwendung die Datei `scripts/secure-trader-git-sync.py` mit dem
+Standardzweig und dem folgenden SHA-256-Wert vergleichen.
+
+The fixed revision applies to the source inside the image. The check runs
+there under `/opt/home-baseline`. The host uses the current reviewed Level 0
+default branch with this decision. The 183 files must produce the same package
+digest. Device selection runs only on the host. Before use, compare
+`scripts/secure-trader-git-sync.py` with the default branch and the SHA-256
+digest below.
+
+```text
+Host-CLI SHA-256: 79f3a865a374b6bb2229aeb1b02bfde1bc7783f50e5ede168ffd2bca119322d7
+```
+
 ## Bindung / Binding
 
 - [Vertrag / Contract](../../scripts/config/secure-trader-git-sync.json) `GitSyncOnly`, `OwnerApproved`, `2027-01-31` UTC

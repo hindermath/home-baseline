@@ -1,5 +1,6 @@
 # Geräteauswahl ohne Projektzugriff prüfen / Verify device routing without project access.
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -20,6 +21,26 @@ class DeviceRouting(unittest.TestCase):
         self.base["approvalBindingSha256"] = context.approval_binding_sha256(self.base)
         self.digest = "a" * 64
         self.extra = sync.for_device(self.base, self.digest)
+
+    def test_host_selector_is_bound_separately_from_the_container(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            root = home / "home-baseline-source"
+            script = root / "scripts/secure-trader-git-sync.py"
+            script.parent.mkdir(parents=True)
+            script.write_bytes(b"fixture")
+            approval = home / self.base["approvalPath"]
+            approval.parent.mkdir(parents=True)
+            approval.write_bytes(b"Host-CLI SHA-256: " + hashlib.sha256(script.read_bytes()).hexdigest().encode())
+            data = dict(self.base, approvalSha256=hashlib.sha256(approval.read_bytes()).hexdigest())
+            with patch.object(sync, "ROOT", root):
+                sync.verify_host(data, home)
+                script.write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "selector"):
+                    sync.verify_host(data, home)
+                approval.write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "decision"):
+                    sync.verify_host(data, home)
 
     def test_select_independent_enrollments(self):
         self.assertEqual(sync.select_contract(self.base, self.base["deviceBinding"]), sync.PRIMARY)

@@ -1,7 +1,7 @@
 {
-  "approvalBindingSha256": "5f809946979e23762ac4f47e1890d8a445bf486b0007a86b1236808e1f3ef374",
+  "approvalBindingSha256": "18d2efe7ba4cb31c0c442a88ce0aff0cc06ae6883c5fa83ebb3b2596f6ee0a85",
   "approvalPath": "home-baseline-source/docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
-  "approvalSha256": "06c95bd926191f41a47b90b94ed90159faac5227c55f224a720ddbe5cb87d411",
+  "approvalSha256": "e2b2a66118a6ba6388deb1346c53e613d874a049e5b88f10e295a61460cd92e2",
   "approvalTrustState": "OwnerApproved",
   "approvedImage": "sha256:6359e285ab5637bfb21cb9fdf973a15b0e4a5dc2be0fc37857cab2c08d044130",
   "approvedSourceSha256": "ea2dd112aab42486b23cfec38b941c5257de7f0d39864b45f530d81b195150ab",
