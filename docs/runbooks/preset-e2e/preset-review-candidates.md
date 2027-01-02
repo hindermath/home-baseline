@@ -39,7 +39,7 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-03 | Mittel | **A11Y und Runbook A–D.** Verknüpfe über dieselbe Fall-ID die semantische Prüfung mit den getrennten Beobachtungen zu Tastatur, Screenreader und Braille. Fehlende Prüfungen bleiben offen. Automatische Ergebnisse allein belegen keine Konformität. Swift 005 zeigt, warum wir sichtbare Seitenränder und die Textauswahl auf der Titelseite getrennt prüfen. Die Auswahl mit PDFKit sowie Praxistests mit VoiceOver und Braille bleiben offen. |
 | B2-04 | Mittel | **Cross-Platform und CI/CD.** Trenne Testergebnis und Herkunft. Zähle ausgeführte, übersprungene und wiederverwendete Prüfungen getrennt. Prüfe, ob ein Paket pro exakter Build-Konfiguration genügt. Vor Wiederverwendung Quellstand, Plattform, Architektur, Toolchain, Abhängigkeiten, Optionen und Paketprüfsumme abgleichen. Pflichtprüfungen bleiben verbindlich. Kennzeichne Ersatzprüfungen mit Fall-ID, Grund und verbleibender Lücke. Bei Swift waren 112 von 120 Fällen direkt und acht über die Befehlszeile abgedeckt. Prüfe, welche Anforderungen an die Oberfläche dabei offenbleiben. |
 | B2-05 | Niedrig | **Agent Parity.** Prüfe zuerst, ob unabhängiger Sollbestand und Paritätsprüfung eine veraltete Kopie erkennen. Gemeinsame Quellen beobachten und Windows-Portabilität beachten. Keine Umstellung auf symbolische Links vorgesehen. |
-| B2-06 | Niedrig | **Level 0 und Programmierhandbücher.** Prüfe anhand einer passenden Übung, ob Lernende das Ergebnis vorhersagen, eine Änderung durchführen und das Ergebnis selbst nachprüfen können. Den [bestehenden Lernteil](../../programming-handbooks.md) nutzen und nur bei einer belegten Lücke ergänzen. Teste die Anleitung in frischen Übungskopien. Prüfe im Debugger Start, Halt, Variablen, Fortsetzung und Ergebnis einzeln. Bei Swift 005 gelang die Nachprüfung mit LLDB in vier Kopien. Die Warnung zur Auswertung von Ausdrücken bleibt dokumentiert. |
+| B2-06 | Niedrig | **Level 0 und Programmierhandbücher.** Prüfe anhand einer passenden Übung, ob Lernende das Ergebnis vorhersagen, eine Änderung durchführen und das Ergebnis selbst nachprüfen können. Den [bestehenden Lernteil](../../programming-handbooks.md) nutzen und nur bei einer belegten Lücke ergänzen. Teste die Anleitung in frischen Übungskopien. Prüfe ab dem ersten Ausbildungsjahr jeden Schritt mit Ziel, Eingabe, Sollwert und Fehlerhilfe. Verlinke die Vertiefung für erfahrene Entwicklerinnen und Entwickler (B2-41 bis B2-44). Prüfe im Debugger Start, Halt, Variablen, Fortsetzung und Ergebnis einzeln. Bei Swift 005 gelang die Nachprüfung mit LLDB in vier Kopien. Die Warnung zur Auswertung von Ausdrücken bleibt dokumentiert. |
 | B2-07 | Hoch | **Autonomous Run Governance und Parallel Autonomous Run Governance.** Prüfe, wie sich eine erneut ausgestellte Übergabe auf abhängige Nachweise auswirkt. Siehe Gegenprobe unten. |
 | B2-08 | Hoch | **Autonomous Run und Cross-Platform.** Bei Rust 003 fehlte das ursprüngliche Build-Artefakt für den Bytevergleich. Prüfe vor der Übergabe, welche Dateien der Folgeschritt braucht. Stelle sie mit Herkunft und Prüfsummen in einer leeren Arbeitskopie wieder her. Fehlt das Original, muss die Prüfung das vor dem Build melden. Ein neuer Build belegt keine Identität mit dem Original. |
 | B2-09 | Hoch | **Secure Development Assurance und Security Scan.** Bei C# 004 meldete die Prüfung eine fehlende .NET-Lockdatei, bei Java 004 scheiterte die Compilerprüfung. Prüfe Abhängigkeiten und Compileroptionen früh im tatsächlichen Prüfverzeichnis. Vergleiche vollständige und unvollständige Pakete. Kann die Diagnose einen Paketierungsfehler von einem Produktfehler unterscheiden? |
@@ -73,6 +73,16 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-37 | Hoch | **Security Scan und Secure Development Assurance · Treffer in Laufzeitdateien.** Prüfe jeden Fund gegen die vertrauenswürdige Originalfassung. |
 | B2-38 | Hoch | **Cross-Platform, Security Scan und Autonomous Run (seriell und parallel) · Paketpfad der Nachprüfung.** Prüfe, welchen Offline-Bestand der unabhängige Prüfprozess tatsächlich nutzt. |
 | B2-39 | Hoch | **Security Scan und Secure Development Assurance · Aussagekraft der Stückliste.** Kläre leere Binärscans und binde ergänzende Nachweise an die konkreten Programmdateien. |
+| B2-40 | Hoch | **Autonomous Run, Parallel Autonomous Run und Cross-Platform · Handbuchstart.** Prüfe PDF und QuickStart einzeln aus dem echten Benutzerordner und einem fremden Ordner. Fehlt das Ziel, darf kein Programm starten. |
+| B2-41 | Hoch | **Level 0 · Sprachordner.** Ergänze B2-06 und B2-40. `Probe` war bereits belegt. Verwende je Sprache einen eigenen Namen wie `Probe_CSharp`. Prüfe bei erneutem Kopieren den Abbruch ohne Überschreiben. |
+| B2-42 | Hoch | **Programmierhandbücher · Startwerte in VS Code.** In C# fehlte der Weg zu den drei Argumenten vor F5. Zeige Datei, Ordner, Auswahl und Eingaben einzeln. Prüfe einen gemeinsamen statt drei getrennter Werte als Fehlerfall. Eine geprüfte Konfiguration belegt noch keinen Halt im Editor. |
+| B2-43 | Hoch | **Cross-Platform · Debugger im Terminal.** In C# fehlte der LLDB-Weg. Prüfe Argumente, Halt, Aufrufliste, Fortsetzung, Ergebnis und Rückkehr. Der Halt am nativen .NET-Einstieg auf dem Mac ist unabhängig vom C#-Haltepunkt im Editor. Prüfe mit der konkreten Build-Option und dem tatsächlichen Quellstand, ob am Halt bereits ein Wert sichtbar ist. Unterscheide Startargumente und lokale Variablen. |
+| B2-44 | Hoch | **Level 0 · Aussagekräftige Diagnose.** Die feste Marke `Probe / Check` zeigte keine Werte. Erkläre Zweck und Einfügestelle. Vergleiche Diagnose und Ergebnis mit zwei synthetischen Eingaben und prüfe nach Entfernen und Neubau den Ausgangsstand. |
+| B2-45 | Hoch | **Level 0 · Prüfweg vor dem Start.** In C# folgte der Prüfweg erst nach den Selbsttests. Prüfe je Sprache in PDF, QuickStart und Web den Weg von der Sprachwahl über Voraussetzungen, Sollwerte und Abbruch bis zum ersten Aufruf. Auch `--help` startet das Programm. Verschiebe in einer Testkopie eine Pflichtprüfung hinter den Aufruf. Die Lernprüfung muss dies erkennen. |
+| B2-46 | Hoch | **Level 0 · Ein Befehlsblock je Shell.** Bei Rückgabecode, Dialog und Formular standen PowerShell und Bash zusammen. Kopiere in jeder Ausgabe jeden beschrifteten Block einzeln in die passende Shell. Prüfe auch Folgeseiten. Halte die Eingaben im Programm getrennt. Erkenne als Gegenprobe eine Bash-Zeile im PowerShell-Block. |
+| B2-47 | Hoch | **Level 0 · Rückgabecode erklären.** Ein unkommentierter Zahlenwert nach einem Fehler wirkte wie ein Ergebnis. Vergleiche bei Fehler und Korrektur Ergebnis, Fehlermeldung und Programmstatus getrennt. Prüfe nach [PS-01](shell-examples.md#ps-01) den Zahlenwert des Prozesses und in Bash die unmittelbare Abfrage. Erkenne eine zwischenzeitlich überschriebene Rückgabe. |
+| B2-48 | Hoch | **Level 0 · Tastaturübungen nach Lernziel benennen.** „Die 28 Tasten“ zählte Eingaben einschließlich Wiederholungen und Tastenkombinationen. Benenne die Aufgabe. Erkläre vor der ersten Folge den Ausgangszustand, die sichtbaren Feldnamen, den Fokus und die Tasten. Prüfe an PDF und QuickStart, ob sich einzelne Schritte, Wiederholungen und gleichzeitig gedrückte Tasten eindeutig unterscheiden lassen. Spiele die Folge am Paket bis zur Fehlerkorrektur und zum Beenden nach. |
+| B2-49 | Hoch | **Level 0 · Warnungen beim Debuggen einordnen.** Ergänze B2-43. Bei C# meldete LLDB vor dem Start `no locations (pending)`. Nach `run` war zunächst nur `launched` sichtbar. Zeige die Warnung beim auslösenden Befehl, getrennt von Eingaben. Prüfe den Haltegrund und die Zielfunktion. Vergleiche mit einem manuellen Halt und einem Lauf ohne Treffer. Dokumentiere den sicheren nächsten Schritt je Zustand. Die persönliche Nachprüfung von C# gelang in VS Code und anschließend mit LLDB. Die Ursache des früheren Stillstands bleibt ungeklärt. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -367,10 +377,12 @@ ausgeliefertes veraltetes Programm ist damit nicht belegt.
   erwarteten Dateien Pfad, Inhalt und erforderliche Zugriffsrechte.
   Entferne in einer Testkopie ein Ausführungsrecht oder eine benötigte
   Datei. Der Fehler muss vor dem Start sichtbar sein. In B2 stimmten
-  318 Dateien überein. Aus dem Benutzerordner gelangen in frischen
-  Sitzungen mit PowerShell 7 und Bash 36/36 Aufrufe (sechs Pakete,
-  zwei Shells, drei Fälle). Dokumentiere lokale Werkzeugabhängigkeiten
-  und prüfe Dialog und Formular gesondert (siehe [Abnahme](acceptance.md)).
+  318 Dateien überein. Die 36/36 Aufrufe mit PowerShell 7 und Bash
+  (sechs Pakete, zwei Shells, drei Fälle) liefen mit umgeleitetem `HOME`.
+  Damit war die Funktion im vorbereiteten Test belegt. Ob die Anleitung
+  allein zum richtigen Paket führt, prüft B2-40 gesondert. Dokumentiere
+  lokale Werkzeugabhängigkeiten und prüfe Dialog und Formular getrennt
+  (siehe [Abnahme](acceptance.md)).
 
 #### B2-32 · Bereits vorhandene Verweisfehler einordnen
 
@@ -569,6 +581,56 @@ und Abnahmepaket bytegenau überein. Rust 004 und 005 bestanden danach.
   Programmdatei aus. Die frühere Zuordnung darf nicht mehr gelten. Prüfe
   auch einen belegten Fall ohne externe Abhängigkeiten.
 
+#### B2-40 · Handbuchstart ohne vorbereitete Testumgebung
+
+Bei der Abnahme von B2 suchte die PowerShell-Anleitung für C# unter
+`$HOME/CalcCSharp`. Das Paket lag im Berichtsordner unter `Abnahme/CalcCSharp`.
+`Set-Location` scheiterte vor der ersten Rechnung. Die Vorbereitung in
+B2-31 hatte den falschen Pfad verdeckt.
+
+- Prüfe das fertige PDF und `QuickStart.md` jeweils allein, auf Deutsch
+  und Englisch. Beginne für jeden Weg in einer frischen Sitzung ohne
+  Profil, einmal im echten Benutzerordner und einmal in einem fremden
+  Ordner. Lass `HOME` unverändert. Verwende nur die sichtbaren Schritte
+  des jeweiligen Dokuments, zuerst in PowerShell 7, getrennt davon in Bash.
+  Keine vorab gesetzten Variablen, zusätzlichen Startdateien oder
+  stillschweigenden Ordnerwechsel durch das Prüfskript.
+- Nenne Zielgerät, Voraussetzungen, Zielordner und erwartete Ausgabe.
+  Persönliche Pfade gehören nur in private lokale Fassungen. Protokolliere
+  je Versuch Dokumentfassung, Sprache, Plattform, Shell, Ausgangsordner,
+  erreichten Ordner, gestartete Datei, Ausgabe und Rückgabecode.
+  Gleiche die Datei mit dem geprüften Paket ab (B2-31).
+- Lass in einer isolierten Testkopie den Zielordner fehlen. Lege im
+  Ausgangsordner ein gleichnamiges Testprogramm ab, das einen Start
+  protokolliert. Die Anleitung muss den fehlenden Ordner klar melden
+  und vor dem Programmstart anhalten. Prüfe, dass kein Start erfolgte.
+  Sperre bei Abweichungen die betroffene Übergabe bis zur Gegenprobe.
+
+Bei den korrigierten B2-Fassungen gelangen auf macOS 24/24 Starts aus
+den QuickStarts (sechs Pakete, zwei Shells, zwei Ausgangsordner).
+`1 divide 2` ergab `0.5`. Bei Java ergänzte der Test die Rechnung nach
+dem Startblock. Die Startzeilen beider Sprachen wurden mit
+dem PDF-Text verglichen. Diese Messung prüfte weder eigenständige
+PDF-Starts noch einen fehlenden Zielordner.
+
+**Nachprüfung für C# zu B2-40 und B2-45 bis B2-47.** Auf macOS gelangen
+16/16 Starts mit Hilfe und `1 divide 2` aus dem Text von PDF und QuickStart
+(Deutsch und Englisch, PowerShell 7 und Bash 5, je zwei Ausgangsordner).
+Beide Ausgaben enthalten die 53 geprüften Dateipfade und SHA-256-Werte.
+In acht isolierten Versuchen mit fehlendem Ziel startete kein Ersatzprogramm.
+Bei `6 divide 0` kam `zero` auf dem Fehlerkanal und Code 2 ohne Ergebnis,
+bei `6 divide 2` das Ergebnis `3` und Code 0. Die Codes gelten für dieses
+Paket.
+
+**Nachprüfung für Java, Rust, Go, Python und Swift.** Auf macOS gelangen
+80/80 Starts einschließlich Fehler und Korrektur mit derselben Kombination
+aus Format, Sprache, Shell und Ausgangsordner. In 40 zusätzlichen Proben
+fehlte der Zielordner. Geprüft wurde nur der erste Block. Bash erklärt den
+Stopp und führt bei fehlendem Ziel die Python-Prüfung nicht aus. PowerShell
+meldet den fehlenden Pfad. Erst nach dem geprüften Ordner und dem
+ausdrücklichen `OK` darf der nächste Programmblock folgen. Das Kopieren
+aus einem PDF-Betrachter und die Bedienung mit Assistenztechnik bleiben offen.
+
 ### Stopp und Wiederaufnahme erneut erproben
 
 Beim ersten Halt erfasste die Steuerung den Wunsch binnen 92 ms. Swift
@@ -651,7 +713,7 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-03 | Medium | **A11Y and A–D runbook.** Use the same case ID to link semantic checks to separate keyboard, screen reader and Braille observations. Keep missing checks open. Automated results alone cannot establish conformance. Swift 005 shows why visible page margins and text selection on the cover need separate checks. PDFKit selection, VoiceOver and braille tests remain open. |
 | B2-04 | Medium | **Cross-Platform and CI/CD.** Separate test outcome from origin. Count executed, skipped and reused checks separately. Assess building one package per exact build configuration. Before reuse, match source state, platform, architecture, toolchain, dependencies, options and package digest. Required checks remain mandatory. Label substitute checks with the case ID, reason and remaining gap. Swift covered 112 of 120 cases directly and eight through the command line. Check which interface requirements remain open. |
 | B2-05 | Low | **Agent Parity.** First check whether the independent inventory and parity checker detect a stale copy. Monitor shared source approaches and Windows portability. No switch to symbolic links is planned. |
-| B2-06 | Low | **Level 0 and programming handbooks.** Use a relevant exercise to check whether learners can predict an outcome, make a change and verify the result themselves. Expand the [existing practice section](../../programming-handbooks.md) only for a demonstrated gap. Test the instructions in fresh practice copies. Check debugger launch, breakpoint, variables, resume and result separately. Swift 005 passed the LLDB recheck in four copies. Keep the warning about expression evaluation visible. |
+| B2-06 | Low | **Level 0 and programming handbooks.** Use a relevant exercise to check whether learners can predict an outcome, make a change and verify the result themselves. Expand the [existing practice section](../../programming-handbooks.md) only for a demonstrated gap. Test the instructions in fresh practice copies. For readers from their first training year onwards, check the goal, input, expected result and recovery for each step. Link to further detail for experienced developers (B2-41 to B2-44). Check debugger launch, breakpoint, variables, resume and result separately. Swift 005 passed the LLDB recheck in four copies. Keep the warning about expression evaluation visible. |
 | B2-07 | High | **Autonomous Run Governance and Parallel Autonomous Run Governance.** Check how reissuing a handoff affects dependent evidence. See the test below. |
 | B2-08 | High | **Autonomous Run and Cross-Platform.** Rust 003 lacked the original build artifact for a byte comparison. Identify files needed by the next step before handoff. Restore them with provenance and digests in an empty working copy. A missing original should be reported before building. A fresh build cannot establish identity with a missing original. |
 | B2-09 | High | **Secure Development Assurance and Security Scan.** C# 004 reported a missing .NET lockfile and Java 004 failed the compiler check. Check dependencies and compiler options early in the actual verification directory. Compare complete and incomplete packages. Can the diagnostic distinguish packaging errors from product defects? |
@@ -685,6 +747,16 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-37 | High | **Security Scan and Secure Development Assurance · Runtime file findings.** Check each finding against a trusted original. |
 | B2-38 | High | **Cross-Platform, Security Scan and Autonomous Run (serial and parallel) · Package path during rechecks.** Verify which offline cache the independent checking process actually uses. |
 | B2-39 | High | **Security Scan and Secure Development Assurance · Inventory coverage.** Investigate empty binary scans and tie supplementary evidence to the exact executables. |
+| B2-40 | High | **Autonomous Run, Parallel Autonomous Run and Cross-Platform · Starting from the handbook.** Test the PDF and QuickStart separately from the real home folder and an unrelated folder. If the target is missing, no program may start. |
+| B2-41 | High | **Level 0 · Language folders.** Extend B2-06 and B2-40. The `Probe` folder was occupied. Use a distinct name per language such as `Probe_CSharp`. Verify a repeated copy stops without overwriting work. |
+| B2-42 | High | **Programming handbooks · VS Code arguments.** C# lacked instructions for setting three arguments before F5. Show the file, folder, selection and separate inputs. Test a single combined argument as a failure case. Checking a configuration does not prove a stop in the editor. |
+| B2-43 | High | **Cross-Platform · Terminal debugger.** C# lacked an LLDB walkthrough. Check arguments, stop, call stack, resume, result and return. A stop at native .NET entry on a Mac is independent of the C# source breakpoint in the editor. Use the actual build options and source revision to check whether a value is available at the stop. Distinguish launch arguments from local variables. |
+| B2-44 | High | **Level 0 · Useful diagnostics.** The fixed `Probe / Check` marker showed no values. Explain purpose and location. Compare diagnostic and result for two synthetic inputs. Verify the starting state after removal and rebuild. |
+| B2-45 | High | **Level 0 · Checks before starting.** In C# the checks followed the self-tests. For each language in the PDF, QuickStart and web guide, follow the path from language selection through prerequisites, expected values and stop conditions to the first call. Even `--help` launches the program. Move a required check after launch in a test copy. The learner review must catch this. |
+| B2-46 | High | **Level 0 · One command block per shell.** PowerShell and Bash shared blocks for the exit code, dialogue and form. Copy each labelled block separately into its own shell in each format, including later pages. Keep input to the program separate. As a negative test, detect a Bash line in a PowerShell block. |
+| B2-47 | High | **Level 0 · Explain the exit code.** An unexplained number after an error looked like a result. Compare the result, diagnostic and process status separately after a failure and a correction. Follow [PS-01](shell-examples.md#ps-01) to read the numeric process code and check it immediately in Bash. Detect a status overwritten by another command. |
+| B2-48 | High | **Level 0 · Name keyboard exercises by learning goal.** “The 28 form keys” counted inputs including repeats and combinations. Name the task. Before the first sequence, explain the initial state, visible field labels, focus and keys. In the PDF and QuickStart, check that single steps, repeated presses and keys held together are easy to tell apart. Replay the sequence with the delivered package through error recovery and exit. |
+| B2-49 | High | **Level 0 · Explain debugger warnings in context.** Extend B2-43. For C#, LLDB reported `no locations (pending)` before launch. Initially only `launched` appeared after `run`. Show the warning next to the command that triggers it, separate from input. Check the stop reason and target function. Compare with a manual interruption and a run that misses the breakpoint. Document a safe next step for each state. The personal C# recheck succeeded in VS Code and then in LLDB. The cause of the earlier stall remains unknown. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -966,9 +1038,11 @@ verified version. This finding does not show that an old copy was delivered.
 - Check the delivered acceptance package too. Compare each expected
   file's path, content and required permissions. In a test copy, remove
   execute permission or a required file. Detect this before launch. In B2,
-  318 files matched. From the home directory, 36/36 calls passed in fresh
-  PowerShell 7 and Bash sessions (six packages, two shells, three cases).
-  List local tool dependencies. Test the dialogue and form separately
+  318 files matched. The 36/36 calls in PowerShell 7 and Bash (six
+  packages, two shells, three cases) used a redirected `HOME`. They
+  showed that the programs worked in that setup. B2-40 checks separately
+  whether each guide alone leads to the correct package. List local tool
+  dependencies. Test the dialogue and form separately
   (see [acceptance](acceptance.md)).
 
 #### B2-32 · Assess existing broken links
@@ -1161,6 +1235,52 @@ output, archive and acceptance package. Rust 004 and 005 then passed.
   the empty scan alongside the supplement. Replace one executable in a
   test copy. The previous mapping must no longer apply. Also test a
   verified case with no external dependencies.
+
+#### B2-40 · Starting from the handbook without a prepared test environment
+
+During B2 acceptance, the C# PowerShell instructions looked for
+`$HOME/CalcCSharp`. The package was under `Abnahme/CalcCSharp` in the
+report folder. `Set-Location` failed before the first calculation.
+The setup in B2-31 had hidden the wrong path.
+
+- Test the final PDF and `QuickStart.md` independently in German and
+  English. Use a fresh session without a profile for each test, once
+  from the real home folder and once from an unrelated folder. Leave
+  `HOME` unchanged. Follow only the steps visible in that document,
+  first in PowerShell 7 and separately in Bash. The test script must
+  not preset variables, use extra startup files or silently change folders.
+- Give the target device, prerequisites, target folder and expected output.
+  Keep personal paths in private local editions only. For each attempt,
+  record document version, language, platform, shell, starting folder,
+  actual folder, file launched, output and exit code. Compare the file
+  with the tested package (B2-31).
+- In an isolated test copy, leave the target folder missing. Put a test
+  program with the same name in the starting folder that logs any launch.
+  The instructions must clearly report the missing folder and stop before
+  launch. Verify that no program ran. Block the affected handoff on any
+  mismatch until a recheck passes.
+
+The corrected B2 QuickStarts passed 24/24 launches on macOS (six
+packages, two shells, two starting folders). `1 divide 2` returned `0.5`.
+For Java the test added the calculation after the startup block.
+The startup lines in both languages were compared with the PDF text.
+That measurement did not cover standalone PDF launches or a missing folder.
+
+**C# recheck for B2-40 and B2-45 through B2-47.** On macOS, 16/16 starts
+with help and `1 divide 2` passed using text from the PDF and QuickStart
+(German and English, PowerShell 7 and Bash 5, two starting folders each).
+Both formats include all 53 verified file paths and SHA-256 checksums.
+No substitute program launched in eight isolated trials with a missing target.
+`6 divide 0` produced `zero` on the error stream and code 2 with no result.
+`6 divide 2` gave `3` and code 0. These codes apply to this package.
+
+**Recheck for Java, Rust, Go, Python and Swift.** All 80 macOS starts,
+including errors and recovery, passed for the same combinations of format,
+language, shell and starting folder. Another 40 trials tested only the first
+block with a missing target. Bash explains the stop and skips the Python
+check if the target is missing. PowerShell reports the missing path. Run
+the program block only after confirming the folder and seeing an explicit
+`OK`. Copying from a PDF viewer and assistive technology remain untested.
 
 ### Repeating the stop and resume exercise
 

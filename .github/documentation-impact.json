@@ -1,92 +1,165 @@
 {
-  "changedPaths": [
-    "docs/maintenance/container-delegation-2026-09-20.md",
-    "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
-    "docs/project-statistics.md",
-    "scripts/config/maintenance-execution-contexts.json"
-  ],
-  "changeSetSha256": "15b16f16810b0cd6d3f64b2bdd40d6b7625d66920be69a041d80c698190604a6",
   "schemaVersion": "1.2",
-  "feature": "approve-offline-preset-worker",
+  "feature": "b2-handbook-start-and-debugging",
+  "changedPaths": [
+    "docs/programming-handbooks.md",
+    "docs/project-statistics.md",
+    "docs/runbooks/preset-e2e/README.md",
+    "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+    "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+    "docs/runbooks/preset-e2e/learner-review-template.md",
+    "docs/runbooks/preset-e2e/preset-review-candidates.md",
+    "docs/runbooks/preset-e2e/shell-examples.md",
+    "scripts/templates/documentation/programming-practice.md"
+  ],
+  "changeSetSha256": "b847a060b3749c9357600015c4b65978ae930f6fab005c9d7393215631e2f5b8",
   "entries": [
     {
       "changeId": "CHG001",
-      "scope": "Freigabe für das ARM64-Wartungsimage / ARM64 maintenance image approval",
-      "owner": "Repository Maintainer",
+      "scope": "B2-06, B2-31 and B2-40 through B2-49. Independent starts, practice and debugging from the first year of training onwards, checks before launch, shell-specific examples, exit codes, goal-based keyboard exercises and debugger warnings.",
       "decision": "UpdateRequired",
+      "rationale": "Implicit setup, late checks, mixed commands, ambiguous keys and unexplained debugger warnings can mislead readers.",
       "documents": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
+        "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/README.md",
+        "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+        "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+        "docs/runbooks/preset-e2e/learner-review-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/shell-examples.md",
+        "scripts/templates/documentation/programming-practice.md"
       ],
       "affectedDocuments": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
+        "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/README.md",
+        "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+        "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+        "docs/runbooks/preset-e2e/learner-review-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/shell-examples.md",
+        "scripts/templates/documentation/programming-practice.md"
       ],
       "reviewedDocuments": [
-        "docs/learning-units/Secure-Trader-Sandbox-Preflight.md",
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-22.md",
-        "docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
+        "docs/documentation-style.md",
+        "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/README.md",
+        "docs/runbooks/preset-e2e/acceptance.md",
+        "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+        "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+        "docs/runbooks/preset-e2e/learner-review-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/shell-examples.md",
+        "scripts/templates/documentation/programming-practice.md"
       ],
-      "changedPaths": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
-        "scripts/config/maintenance-execution-contexts.json"
-      ],
-      "canonicalSource": "scripts/config/maintenance-execution-contexts.json",
-      "evidence": "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
-      "rationale": "Gerät, Image, drei Mounts und Ablaufdatum gemeinsam prüfen. / Verify device, image, three mounts and expiry together.",
-      "criticality": "Security",
-      "risk": "Eine veraltete Freigabe sperrt die Wartung. / An outdated approval blocks maintenance.",
-      "reevaluationTrigger": "Neues Gerät, Image, Paket, Mounts oder Ablaufdatum / Device, image, package, mount or expiry change",
-      "validationResults": [
-        "PASS 126 tests, one skipped",
-        "PASS document, package and approval binding, matrix and expiry boundary",
-        "PASS isolated ARM64 fixture, CLI checks, agent and mode parity, SBOM digest"
-      ],
-      "documentClass": "ActiveSemantic",
+      "owner": "Level 0 maintainer",
       "audiences": [
-        "Maintainers",
-        "Agents"
+        "Apprentices from the first year",
+        "Developers",
+        "Trainers",
+        "Reviewers"
       ],
       "readerPaths": [
-        "scripts/config/maintenance-execution-contexts.json -> docs/maintenance/secure-trader-owner-approval-2027-01-01.md -> docs/maintenance/secure-trader-owner-approval-2026-12-31.md",
-        "docs/man/maintain-agentic-workspace.1.md -> docs/maintenance/container-delegation-2026-09-20.md -> scripts/config/maintenance-execution-contexts.json"
+        "E2E runbook -> B2 candidates -> learner review",
+        "CLI and web handbook intakes -> programming handbooks -> practice template"
       ],
-      "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
-      "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
+      "canonicalSource": "docs/programming-handbooks.md",
+      "navigationImpact": "E2E entry points link to the new checks before starting in both languages. Existing handbook and learner links remain valid.",
+      "documentClass": "ActiveSemantic",
+      "languageStrategy": "German then English in the same document.",
       "languagePartners": [],
-      "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
-      "distributionClass": "homeRuntime",
-      "homeSyncRequired": true,
-      "platformAndExampleProof": "macOS ARM64, isolated Linux ARM64 approval and offline repair fixture. Operational checks follow after activation.",
-      "planningReview": "Bisherigen Vertrag und Gerätebindung prüfen. / Check previous contract and device scope.",
-      "finalReview": "Nur Wechsel, Prüfung und Vorschau. Gerätebindung, Paket, Freigabe und Frist geprüft. / Only switch, checks and preview. Device, package, approval and expiry verified.",
-      "exampleVerification": "Quellcommit und Paket geprüft. / Source revision and package checked.",
+      "platformAndExampleProof": "macOS arm64, PowerShell and Bash, Vim scripted keys, .NET debug launch and LLDB. VS Code F5 worked per personal feedback. Native Windows and Ubuntu, assistive technology and learner trials remain pending. Personal C# acceptance includes VS Code and LLDB. Five other macOS paths checked with both shells and terminal debuggers. Their graphical tests and personal acceptance remain open.",
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
+      "evidence": "docs/runbooks/preset-e2e/preset-review-candidates.md",
+      "criticality": "Usage",
+      "risk": "Implicit setup, late checks, mixed commands, ambiguous keys and unexplained debugger warnings can mislead readers.",
+      "reevaluationTrigger": "Changes to the launch path, debugger, practice structure or example inputs.",
+      "planningReview": "Checked prerequisites and order from E2E entry through both intakes, handbook and practice guides, shell examples and learner review. Included the earlier debugger and folder findings and checked keyboard input and debugger warning guidance.",
+      "finalReview": "Compared German and English, the two intake templates, the practice template, startup examples and the C# recheck. Verified links, keyboard exercises, LLDB stop conditions, navigation and scope limits.",
+      "languageParity": "Compared 49 IDs, priorities, prerequisites, shell choices, errors, corrections, practice and debugging in both languages.",
+      "exampleVerification": "Checked language folders, occupied destination, debugger inputs, LLDB and diagnostics. Rechecked C# in both languages from PDF and QuickStart with two shells and two starting folders, including missing targets and exit codes. Compared both language versions of each key sequence with the shipped C# form in a pseudo-terminal. Replayed LLDB with both shells and checked manual interruption using a separate waiting program.",
+      "validationResults": [
+        "PASS 49 IDs and priorities in German and English",
+        "PASS guide, template, both intakes, learner review and local links",
+        "PASS isolated macOS exercise and terminal debugger in PowerShell and Bash",
+        "PASS C# macOS 16/16 starts, 8 missing-folder cases, 8 error and recovery pairs, 53 checksums and 135 internal PDF link destinations",
+        "PASS six C# form steps, 80x24 and 40x24 pseudo-terminal, error recovery and exit 0. Physical keyboard and assistive technology remain open.",
+        "PASS LLDB in both shells, breakpoint, result 4 and exit 0. Misspelled symbol yielded 4 without stopping in both shells. Manual interruption checked separately. Cause of original stall remains open.",
+        "PASS Java, Rust, Go, Python and Swift on macOS, 80/80 launches from PDF text and Markdown, 40 setup-only missing-target checks, 292 matching blocks, 620 internal PDF links. No PDF viewer or assistive technology test."
+      ],
       "exampleChecks": [
         {
-          "document": "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
-          "workingDirectory": ".",
-          "file": "scripts/config/maintenance-execution-contexts.json",
+          "document": "docs/runbooks/preset-e2e/preset-review-candidates.md",
           "contains": [
-            "e42fee34718898334092d3fd244c8682d2acdb8df4cf2f766e9760a553ede019",
-            "31. Januar 2027",
-            "January 31, 2027",
-            "4e82a9c29ccd0075b49626303c4b95c6ce7005f8",
-            "a1b6e82c7be22b75d20ff92088a079450b087110e9bb3070e58fc2d1f9cc79ee"
-          ]
+            "B2-40 · Handbuchstart ohne vorbereitete Testumgebung",
+            "B2-40 · Starting from the handbook without a prepared test environment",
+            "24/24",
+            "36/36",
+            "Abnahme/CalcCSharp"
+          ],
+          "workingDirectory": "docs/runbooks/preset-e2e",
+          "file": "acceptance.md"
         },
         {
-          "document": "docs/maintenance/container-delegation-2026-09-20.md",
-          "workingDirectory": ".",
-          "file": "scripts/config/maintenance-execution-contexts.json",
+          "document": "docs/runbooks/preset-e2e/preset-review-candidates.md",
           "contains": [
-            "expiresOn",
-            "approvalPath",
-            "PresetMatrixDrift"
-          ]
+            "B2-41",
+            "B2-42",
+            "B2-43",
+            "B2-44",
+            "B2-45",
+            "B2-46",
+            "B2-47",
+            "B2-48",
+            "B2-49",
+            "no locations (pending)",
+            "Probe_CSharp",
+            "16/16",
+            "80/80",
+            "Startargumente",
+            "launch arguments"
+          ],
+          "workingDirectory": "docs/runbooks/preset-e2e",
+          "file": "learner-review-template.md"
+        },
+        {
+          "document": "docs/programming-handbooks.md",
+          "contains": [
+            "Probe_CSharp",
+            "Probe_Swift",
+            "Start in VS Code",
+            "Before starting in VS Code",
+            "Prüfweg vor dem Start",
+            "Checks before starting",
+            "Tastaturübungen Schritt für Schritt",
+            "Keyboard exercises step by step",
+            "Warnungen im Debugger erklären",
+            "Explain debugger warnings"
+          ],
+          "workingDirectory": "scripts/templates/documentation",
+          "file": "programming-practice.md"
+        },
+        {
+          "document": "docs/runbooks/preset-e2e/shell-examples.md",
+          "contains": [
+            "$run.ExitCode",
+            "printf",
+            "Prüfweg vor dem Start",
+            "Checks before starting"
+          ],
+          "workingDirectory": "docs/runbooks/preset-e2e",
+          "file": "README.md"
         }
+      ],
+      "changedPaths": [
+        "docs/programming-handbooks.md",
+        "docs/runbooks/preset-e2e/README.md",
+        "docs/runbooks/preset-e2e/intakes/cli-05-handbuch.md",
+        "docs/runbooks/preset-e2e/intakes/web-04-handbuch.md",
+        "docs/runbooks/preset-e2e/learner-review-template.md",
+        "docs/runbooks/preset-e2e/preset-review-candidates.md",
+        "docs/runbooks/preset-e2e/shell-examples.md",
+        "scripts/templates/documentation/programming-practice.md"
       ]
     },
     {
@@ -94,6 +167,7 @@
       "scope": "Projektstatistik Profil 2 / Profile 2 project statistics",
       "owner": "Repository Maintainer",
       "decision": "GeneratedUpdate",
+      "rationale": "Aktualisierte Handbuchvorlagen und B2-Merkliste verändern die Statistik. / The updated handbook templates and B2 review list change the totals.",
       "documents": [
         "docs/project-statistics.md"
       ],
@@ -102,21 +176,10 @@
       ],
       "reviewedDocuments": [
         "docs/project-statistics.md",
-        "docs/project-statistics.config.json"
+        "docs/project-statistics.config.json",
+        "scripts/render-project-statistics.sh",
+        "scripts/render-project-statistics.ps1"
       ],
-      "changedPaths": [
-        "docs/project-statistics.md"
-      ],
-      "canonicalSource": "docs/project-statistics.config.json",
-      "evidence": "docs/project-statistics.md",
-      "rationale": "Git-Stand aktualisieren. / Refresh counted Git revision.",
-      "criticality": "Normal",
-      "risk": "Veraltete Messwerte / Stale metrics",
-      "reevaluationTrigger": "Neue gezählte Revision / New counted revision",
-      "validationResults": [
-        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)"
-      ],
-      "documentClass": "Generated",
       "audiences": [
         "Maintainers",
         "Agents"
@@ -124,21 +187,34 @@
       "readerPaths": [
         "constitution.md -> docs/project-statistics.md"
       ],
-      "navigationImpact": "Bestehende Einstiege beibehalten. / Kept existing entry points.",
-      "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
+      "canonicalSource": "docs/project-statistics.config.json",
+      "navigationImpact": "Einstieg unverändert. / Entry point unchanged.",
+      "documentClass": "Generated",
+      "languageStrategy": "Deutsch vor Englisch / German before English",
       "languagePartners": [],
-      "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
+      "platformAndExampleProof": "macOS, Bash und PowerShell 7 / macOS, Bash and PowerShell 7",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
-      "platformAndExampleProof": "macOS ARM64, Bash",
-      "planningReview": "Git-Stand aktualisieren. / Refresh counted Git revision.",
-      "finalReview": "Nur generierter Block / Generated block only",
-      "exampleVerification": "Keine Änderung der Befehlssyntax. / No command syntax change.",
+      "evidence": "docs/project-statistics.md",
+      "risk": "Veraltete Messwerte / Stale metrics",
+      "criticality": "Normal",
+      "reevaluationTrigger": "Neue gezählte Revision oder neue Methode / New counted revision or method",
+      "planningReview": "Vorschau nach Abgleich mit main geprüft. / Checked the preview after integrating main.",
+      "finalReview": "Nur den generierten Block aktualisiert. / Updated only the generated block.",
+      "validationResults": [
+        "PASS bash scripts/render-project-statistics.sh --check-only (CURRENT)",
+        "PASS pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -CheckOnly -Json (CURRENT)"
+      ],
+      "exampleVerification": "Keine geänderten Befehle. / No command changes.",
+      "languageParity": "Zweisprachige Textalternative geprüft. / Checked the bilingual text alternative.",
+      "changedPaths": [
+        "docs/project-statistics.md"
+      ],
       "generatedSource": {
         "path": "docs/project-statistics.config.json",
-        "renderer": "bash scripts/render-project-statistics.sh",
+        "renderer": "bash scripts/render-project-statistics.sh --repo .",
         "outputs": {
-          "docs/project-statistics.md": "ad0bf8a9118970d281dfd9708c349cf45b6c6b10672e3cab64af600263390ee6"
+          "docs/project-statistics.md": "23728876463ae0711e5851b875bb39c97a64289b69552d3afed1d57e1bbe3108"
         }
       }
     }
