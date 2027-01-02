@@ -26,6 +26,10 @@ from urllib.parse import urlsplit
 
 VALID_KINDS = {"git-repository", "collection"}
 EXECUTION_CONTEXTS = None
+PROTECTED_ROOTS = {
+    name.casefold(): name
+    for name in ("SecureCaseTrackerProjects", "SecureOrderDeskProjects", "SecureServiceHarvesterProjects")
+}
 VALID_CLASSES = {"canonical-fleet", "preset"}
 VALID_FORGES = {"github", "gitlab", "codeberg", "forgejo", "generic-git"}
 KNOWN_MSL_LANGUAGES = {
@@ -215,9 +219,15 @@ def validate_relative_path(raw: object) -> pathlib.PurePosixPath:
     if not isinstance(raw, str) or not raw or "\\" in raw or ":" in raw or raw.startswith("/"):
         raise ContractError(f"unsafe HOME-relative path: {raw!r}")
     value = pathlib.PurePosixPath(raw)
-    if any(part in {"", ".", ".."} for part in value.parts):
+    if not value.parts or any(part in {"", ".", ".."} for part in value.parts):
         raise ContractError(f"unsafe HOME-relative path: {raw!r}")
     return value
+
+
+def protected_root(path: str) -> str | None:
+    """Classify without stat or realpath, including case-insensitive host aliases."""
+    parts = pathlib.PurePosixPath(path).parts
+    return PROTECTED_ROOTS.get(parts[0].rstrip(" .").casefold()) if parts else None
 
 
 # CI budget governance deliberately uses a small, dependency-free validator.
@@ -1071,6 +1081,8 @@ def _stage_b_local_repository_root(
 ) -> pathlib.Path:
     if manifest_target is None:
         return repository_root
+    if protected_root(manifest_target["path"]):
+        raise ContractError("Stage-B workspace inspection requires separate sandbox delegation")
     fleet_root = pathlib.Path(os.environ.get("HB_STAGE_B_FLEET_ROOT", str(pathlib.Path.home())))
     return resolve_ci_contained_path(fleet_root, validate_relative_path(manifest_target["path"]))
 
@@ -2915,6 +2927,9 @@ def load_manifest(path: pathlib.Path) -> dict:
         if not isinstance(target.get("active"), bool):
             raise ContractError(f"active must be boolean: {target_id}")
         relative = validate_relative_path(target.get("path"))
+        protected = protected_root(target["path"])
+        if protected and (relative.parts[0] != protected or relative.as_posix() != target["path"]):
+            raise ContractError(f"non-canonical protected path: {target_id}")
         path_key = relative.as_posix().casefold()
         if path_key in paths:
             raise ContractError(f"duplicate target path: {relative}")
@@ -3051,7 +3066,13 @@ def classify_repository(
     target: dict, path: pathlib.Path, mode: str, allowed_dirty_paths: set[str] | None = None
 ) -> dict:
     delegated = EXECUTION_CONTEXTS is not None and EXECUTION_CONTEXTS.mapping(path)
+    if protected_root(target["path"]) and not delegated:
+        raise ContractError("Protected target requires a sandbox mapping")
     probe = EXECUTION_CONTEXTS.request(path, "probe") if delegated else None
+    if delegated and (not isinstance(probe, dict) or any(
+        type(probe.get(key)) is not bool for key in ("exists", "directory", "git")
+    )):
+        raise ContractError("Invalid sandbox probe")
     exists = probe["exists"] if probe is not None else path.exists()
     directory = probe["directory"] if probe is not None else path.is_dir()
     git_directory = probe["git"] if probe is not None else (path / ".git").exists()
@@ -3615,10 +3636,17 @@ def execute_fleet(args: argparse.Namespace) -> int:
     try:
         manifest = load_manifest(args.manifest)
         context_evidence = None
+        home = args.home_dir.resolve()
+        protected = [item for item in manifest["targets"] if item["active"] and protected_root(item["path"])]
+        if protected and not getattr(args, "execution_contract", None):
+            raise ContractError("SandboxPreflightBlocked: protected targets require an execution contract")
         if getattr(args, "execution_contract", None):
             from maintenance_execution_context import ExecutionContexts, ExecutionContextError
             try:
-                EXECUTION_CONTEXTS = ExecutionContexts(args.execution_contract, args.home_dir, manifest["targets"])
+                EXECUTION_CONTEXTS = ExecutionContexts(args.execution_contract, home, manifest["targets"])
+                if any(item["kind"] != "git-repository" or not EXECUTION_CONTEXTS.mapping(home / item["path"])
+                       for item in protected):
+                    raise ExecutionContextError("Protected target requires a sandbox repository mapping")
                 context_evidence = EXECUTION_CONTEXTS.preflight()
                 EXECUTION_CONTEXTS.prepare_bundles(manifest["targets"], run_id, args.mode)
                 context_evidence["bundleSnapshots"] = [
@@ -3647,7 +3675,6 @@ def execute_fleet(args: argparse.Namespace) -> int:
         print(f"ERROR\tmanifest\tFAILED\t{exc}")
         return 2
 
-    home = args.home_dir.resolve()
     allowed_dirty_paths = {item.replace("\\", "/") for item in args.allowed_dirty_path}
     blocked_collection_paths: list[pathlib.Path] = []
     for target in manifest["targets"]:
@@ -3729,7 +3756,10 @@ def execute_fleet(args: argparse.Namespace) -> int:
             results.append(result)
             print(f"TARGET\t{target['id']}\t{result['status']}\t{result['action']}\t{result['nextAction']}")
             continue
-        if target_path_crosses_boundary(home, target_path):
+        # The worker checks links and physical containment inside the mount.
+        delegated = (target["kind"] == "git-repository" and EXECUTION_CONTEXTS is not None
+                     and EXECUTION_CONTEXTS.mapping(target_path) is not None)
+        if not delegated and target_path_crosses_boundary(home, target_path):
             result = target_result(
                 target,
                 status="PATH_CONFLICT",
@@ -3754,8 +3784,7 @@ def execute_fleet(args: argparse.Namespace) -> int:
             result = target_result(target, status="UNAVAILABLE", result="Failed",
                                    findingCode="ExecutionContextLost", mutationAllowed=False,
                                    nextAction="Sandbox prüfen; kein Host-Fallback / inspect sandbox; no host fallback.")
-        result["executionContext"] = "container" if (target["kind"] == "git-repository" and
-            EXECUTION_CONTEXTS and EXECUTION_CONTEXTS.mapping(target_path)) else "host"
+        result["executionContext"] = "container" if delegated else "host"
         results.append(result)
         print(f"TARGET\t{target['id']}\t{result['status']}\t{result['action']}\t{result['nextAction']}")
 
@@ -4271,6 +4300,12 @@ def list_canonical_repositories(args: argparse.Namespace) -> int:
         relative = validate_relative_path(target["path"])
         if router and router.mapping(home.joinpath(*relative.parts)):
             continue
+        if protected_root(target["path"]):
+            if args.existing_only or router:
+                print("REPOSITORIES\tFAILED\tprotected target requires sandbox exclusion", file=sys.stderr)
+                return 2
+            repositories.append((target["level"], home.joinpath(*relative.parts)))
+            continue
         repository = home.joinpath(*relative.parts).resolve()
         try:
             repository.relative_to(home)
@@ -4297,8 +4332,7 @@ def execution_required(args):
         item["path"].split("/", 1)[0]
         for item in manifest["targets"]
         if item["active"]
-        and item["path"].split("/", 1)[0]
-        in {"SecureCaseTrackerProjects", "SecureOrderDeskProjects", "SecureServiceHarvesterProjects"}
+        and protected_root(item["path"])
     }
     roots = {item["host"] for item in contract["mounts"]}
     missing = protected - roots

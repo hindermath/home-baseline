@@ -8,6 +8,7 @@ back to the host. Container IDs are bound per run, not configured.
 from __future__ import annotations
 
 import datetime
+from contextlib import contextmanager
 import json
 import pathlib
 import re
@@ -38,6 +39,13 @@ LOCAL_APPROVAL_FIELDS = {"approvedImage", "approvalPath", "approvalSha256", "app
 
 DEVICE_KEY = ".home-baseline/evidence/maintenance-device.key"
 PREVIEW_SCOPE = "PresetPreviewOnly"
+GIT_SCOPE = "GitSyncOnly"
+GIT_CONTRACT = "scripts/config/secure-trader-git-sync.json"
+GIT_MOUNTS = {
+    "SecureCaseTrackerProjects": "/secure-case-tracker-projects",
+    "SecureOrderDeskProjects": "/secure-order-desk-projects",
+    "SecureServiceHarvesterProjects": "/secure-service-harvester-projects",
+}
 
 
 def mac_identity() -> str:
@@ -70,7 +78,7 @@ def device_digest(home: pathlib.Path) -> str:
 
 def verify_device(data: dict, home: pathlib.Path) -> None:
     protected = any(m["host"] in PROTECTED_WORKSPACE_ROOTS for m in data["mounts"])
-    if protected and data.get("operationScope") != PREVIEW_SCOPE:
+    if protected and data.get("operationScope") not in (PREVIEW_SCOPE, GIT_SCOPE):
         raise ExecutionContextError("Missing device and operation scope for protected workspaces")
     if "operationScope" in data and not hmac.compare_digest(device_digest(home), data["deviceBinding"]):
         raise ExecutionContextError("Unapproved device")
@@ -112,7 +120,7 @@ def validate_contract(data: dict, today: datetime.date | None = None, *, check_e
     if not isinstance(data, dict) or set(data) - {"sourceRevision", "operationScope", "deviceBinding"} != expected or type(data["schemaVersion"]) is not int or data["schemaVersion"] != 3:
         raise ExecutionContextError("Invalid execution context contract")
     if "operationScope" in data or "deviceBinding" in data:
-        if (data.get("operationScope") != PREVIEW_SCOPE or not isinstance(data.get("deviceBinding"), str)
+        if (data.get("operationScope") not in (PREVIEW_SCOPE, GIT_SCOPE) or not isinstance(data.get("deviceBinding"), str)
                 or not re.fullmatch(r"[a-f0-9]{64}", data["deviceBinding"])):
             raise ExecutionContextError("Invalid operation scope or device binding")
     if "sourceRevision" in data and (
@@ -161,6 +169,13 @@ def validate_contract(data: dict, today: datetime.date | None = None, *, check_e
     if not isinstance(data["source"], str) or not data["source"].startswith("/"):
         raise ExecutionContextError("Invalid source path")
     relative_path(data["source"][1:])
+    if data.get("operationScope") == GIT_SCOPE and (
+        "sourceRevision" not in data or data["user"] != "adedev"
+        or data["source"] != "/opt/home-baseline"
+        or {m["host"]: m["container"] for m in mounts} != GIT_MOUNTS
+        or not data["approvalPath"].startswith("home-baseline-source/docs/maintenance/")
+    ):
+        raise ExecutionContextError("Git sync requires the pinned offline worker and all three roots")
     if data["approvalBindingSha256"] != approval_binding_sha256(data):
         raise ExecutionContextError("Owner approval binding does not match the execution contract")
     return data
@@ -292,7 +307,7 @@ result["log"] = log.getvalue()
 print(json.dumps(result))
 '''
 
-BUNDLE_PROGRAM = r'''
+BUNDLE_BOOTSTRAP = r'''
 import hashlib, json, pathlib, sys
 p = json.loads(sys.stdin.buffer.readline(1048576))
 root, repository = pathlib.Path(p["root"]), pathlib.Path(p["repository"])
@@ -307,9 +322,17 @@ for relative, expected in p["bindings"].items():
     if path.resolve() != path or hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != expected:
         raise SystemExit("Bundle worker source binding mismatch")
 sys.path.insert(0, str(source / "scripts/lib"))
+'''
+
+
+BUNDLE_PROGRAM = BUNDLE_BOOTSTRAP + """
 from maintenance_git_bundle import receive
 print(json.dumps(receive(p, sys.stdin.buffer)))
-'''
+"""
+GIT_PROGRAM = BUNDLE_BOOTSTRAP + """
+from maintenance_git_bundle import receive_git_sync
+print(json.dumps(receive_git_sync(p, sys.stdin.buffer)))
+"""
 
 
 SOURCE_PROGRAM = r'''
@@ -501,6 +524,19 @@ def run_phase(args):
 
 
 def main():
+    if sys.argv[1:2] == ["git-sync"]:
+        parser = argparse.ArgumentParser(description="21 Git-Ziele synchronisieren / Sync 21 Git targets",
+                                         allow_abbrev=False)
+        mode = parser.add_mutually_exclusive_group(required=True)
+        mode.add_argument("--check-only", action="store_true")
+        mode.add_argument("--update", action="store_true")
+        args = parser.parse_args(sys.argv[2:])
+        try:
+            print(json.dumps(sync_git_fleet(args.update), sort_keys=True))
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+            print(f"GitSyncOnly BLOCKED: {exc}", file=sys.stderr)
+            return 2
+        return 0
     if sys.argv[1:2] == ["prepare-local-approval"]:
         local = argparse.ArgumentParser(description="Prepare bounded local sandbox approval / lokale Sandbox-Freigabe prüfen")
         for option in ("canonical", "candidate", "home-dir"):
@@ -556,6 +592,8 @@ def mount_source_matches(source: str, expected: pathlib.PurePath) -> bool:
 class ExecutionContexts:
     def __init__(self, contract: pathlib.Path, home: pathlib.Path, targets: list[dict]):
         self.data = validate_contract(json.loads(contract.read_text(encoding="utf-8")))
+        if (self.data.get("operationScope") == GIT_SCOPE) != isinstance(self, GitSyncContext):
+            raise ExecutionContextError("GitSyncOnly requires its separate entry point and contract")
         self.home = home.absolute()
         active_targets = {item["path"] for item in targets if item.get("active")}
         self.targets = {
@@ -672,11 +710,11 @@ class ExecutionContexts:
         if self.data["user"] in ("root", "0") or self.data["user"].split(":", 1)[0] in ("root", "0"):
             raise ExecutionContextError("Sandbox user must be non-root")
         host_config = info.get("HostConfig", {})
-        if self.data.get("operationScope") == PREVIEW_SCOPE and (
+        if self.data.get("operationScope") in (PREVIEW_SCOPE, GIT_SCOPE) and (
             host_config.get("NetworkMode") != "none" or host_config.get("ReadonlyRootfs") is not True
             or len(info.get("Mounts", [])) != len(self.data["mounts"])
         ):
-            raise ExecutionContextError("Preview requires offline, read-only root and exact mount set")
+            raise ExecutionContextError("Scoped sandbox requires offline, read-only root and exact mount set")
         options = host_config.get("SecurityOpt") or []
         dropped = set(host_config.get("CapDrop") or [])
         # Accept ALL or the complete Podman default capability drop set, but
@@ -780,6 +818,130 @@ class ExecutionContexts:
         result = self.request(repository, "git", arguments)
         return subprocess.CompletedProcess(["podman", "exec", "git", *arguments],
                                            result["returncode"], result["stdout"], result["stderr"])
+
+
+class GitSyncContext(ExecutionContexts):
+    """No generic fleet, presets, repair or arbitrary Git operations."""
+
+    def authorize(self, mode, phase, repair):
+        raise ExecutionContextError("General maintenance is forbidden in GitSyncOnly")
+
+    def request(self, repository, action, arguments=()):
+        raise ExecutionContextError("Generic requests are forbidden in GitSyncOnly")
+
+    def transfer(self, target, bundle, snapshot, bindings, run_id, stage, expected=None):
+        if stage not in ("verify", "apply"):
+            raise ExecutionContextError("Invalid Git sync stage")
+        if not self.container_id or self.data["approvalTrustState"] != OWNER_APPROVAL_TRUST_STATE_ACTIVE:
+            raise ExecutionContextError("Missing Git sync preflight")
+        self.inspect()
+        root, repository = self.mapping(self.home / target["path"])
+        payload = dict(source=self.data["source"], bindings=bindings, root=root,
+                       repository=repository, target=target, snapshot=snapshot,
+                       runId=run_id, dryRun=stage == "verify", stage=stage, expectedBefore=expected)
+        body = json.dumps(payload).encode() + b"\n" + bundle.read_bytes()
+        result = subprocess.run(
+            ["podman", "exec", "-i", self.container_id, "python3", "-I", "-B", "-c", GIT_PROGRAM],
+            input=body, capture_output=True, timeout=600)
+        if result.returncode:
+            raise ExecutionContextError(f"{target['id']}: Git sync {stage} failed")
+        row = json.loads(result.stdout)
+        head = snapshot["refs"]["refs/heads/" + target["defaultBranch"]]
+        if (row["status"] != ("Verified" if stage == "verify" else "Synced")
+                or row["head"] != head or (stage == "apply" and
+                (row["before"] != expected or row["tracking"] != head))):
+            raise ExecutionContextError("Inconsistent Git response for " + target["id"])
+        return row
+
+
+def sync_git_fleet(update):
+    """Source-only. Both modes download and validate the same complete fleet."""
+    import uuid
+    from maintenance_git_bundle import download, canonical_url
+
+    home = pathlib.Path.home()
+    source = pathlib.Path(__file__).resolve().parents[2]
+    contract = source / GIT_CONTRACT
+    if source != home / "home-baseline-source" or contract.resolve() != contract or not contract.is_file():
+        raise ExecutionContextError("Missing canonical Git sync decision in the Level-0 source")
+    committed = subprocess.check_output(
+        ["git", "-C", str(source), "show", "refs/heads/main:" + GIT_CONTRACT], timeout=10)
+    if contract.read_bytes() != committed:
+        raise ExecutionContextError("Git sync requires the committed main decision")
+    manifest = source / "scripts/config/agentic-workspace-fleet.json"
+    manifest_bytes = manifest.read_bytes()
+    targets = [t for t in json.loads(manifest_bytes)["targets"]
+               if t.get("active") and t.get("kind") == "git-repository"
+               and relative_path(t["path"]).parts[0] in PROTECTED_WORKSPACE_ROOTS]
+    targets.sort(key=lambda t: (t["level"], t["path"]))
+    if (len(targets) != 21 or any(len({t[k] for t in targets}) != 21 for k in ("path", "id", "remote"))
+            or any(sum(t["path"].split("/")[0] == root for t in targets) != 7
+                   or root not in {t["path"] for t in targets} for root in GIT_MOUNTS)):
+        raise ExecutionContextError("Git sync requires 21 distinct canonical repositories")
+    for t in targets:
+        canonical_url(t)
+        if t["level"] not in (1, 2) or t["level"] != len(relative_path(t["path"]).parts):
+            raise ExecutionContextError("Invalid Git sync target level")
+    router = GitSyncContext(contract, home, targets)
+    if router.data != json.loads(committed):
+        raise ExecutionContextError("Git sync decision changed")
+    evidence = router.preflight(source)
+    bindings = source_bindings(source)
+    if (source_binding_sha256(bindings) != evidence["sourceSha256"]
+            or hashlib.sha256(manifest_bytes.replace(b"\r\n", b"\n")).hexdigest()
+            != bindings[manifest.relative_to(source).as_posix()]):
+        raise ExecutionContextError("Local maintenance package differs from the approved revision")
+    run_id = str(uuid.uuid4())
+    with git_inputs(targets, run_id, download) as inputs:
+        rows = sync_stages(router, inputs, bindings, run_id, update)
+    return dict(runId=run_id, evidence=evidence, results=rows)
+
+
+@contextmanager
+def git_inputs(targets, run_id, download):
+    """Bound in-flight work and always remove private transport data, including on failure."""
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+    unit = 1024 ** 3  # maximum accepted bytes per bundle
+    remaining = 2 * unit
+    with tempfile.TemporaryDirectory(prefix="hb-sync-") as directory:
+        workspace = pathlib.Path(directory).resolve()
+        pending, collected = {}, {}
+        # Reserve one full bundle per concurrent download. Below one unit
+        # only one download may run, and an oversized result stops the run.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            offset = 0
+            while offset < len(targets) or pending:
+                while offset < len(targets) and (not pending or (len(pending) + 1) * unit <= remaining):
+                    if remaining <= 0:
+                        raise ExecutionContextError("Bundle run exceeds 2 GiB limit")
+                    target = targets[offset]
+                    folder = workspace / target["id"]
+                    folder.mkdir(mode=0o700)
+                    pending[pool.submit(download, target, run_id, folder)] = offset
+                    offset += 1
+                done, _ = wait(pending, return_when=FIRST_COMPLETED)
+                for future in done:
+                    index = pending.pop(future)
+                    bundle, snapshot = future.result()
+                    size = bundle.stat().st_size
+                    if size > min(unit, remaining):
+                        raise ExecutionContextError("Bundle run exceeds 2 GiB limit")
+                    remaining -= size
+                    collected[index] = (targets[index], bundle, snapshot)
+        yield [collected[index] for index in range(len(targets))]
+
+
+def sync_stages(router, inputs, bindings, run_id, update):
+    rows = {}
+    for stage in (("verify", "apply") if update else ("verify",)):
+        router.preflight()
+        for target, bundle, snapshot in inputs:
+            key = target["id"]
+            before = rows[key]["before"] if stage == "apply" else None
+            rows[key] = router.transfer(target, bundle, snapshot, bindings, run_id, stage, before)
+    router.inspect()
+    return rows
 
 
 if __name__ == "__main__":

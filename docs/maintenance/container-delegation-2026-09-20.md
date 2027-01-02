@@ -449,3 +449,48 @@ This scope allows only delegated preset checks, preview and supporting read
 operations. A full maintenance run may stop at other phases. Updates, repairs
 and fast-forward merges stay blocked. The host can download temporary Git
 snapshots. The sandbox checks them without importing into target projects.
+
+### Git-Abgleich auf Mac C / Git synchronization on Mac C
+
+`GitSyncOnly` benötigt eine eigene Owner-Entscheidung im Level-0-Standardzweig
+unter `scripts/config/secure-trader-git-sync.json`. Ohne sie stoppt der Befehl.
+Der Vertrag für `PresetPreviewOnly` bleibt getrennt. Es gibt keine lokale
+Erweiterung der Freigabe. Die Bindung umfasst Gerät, Ablauf, Image, Revision,
+Paket, Benutzer und genau drei Projektverzeichnisse. Der Container arbeitet
+offline als `adedev` mit schreibgeschütztem System. Der Host ruft GitHub über
+die eigene Anmeldung ab und übergibt nur geprüfte Git-Pakete (Bundles).
+Nur der Container öffnet die lokalen Projekte. Die Live-Inventur von Stage B
+braucht dafür eine eigene Delegation.
+
+Im sauberen Level-0-Quellklon unter macOS in Bash oder PowerShell 7 zuerst
+`python3 -B scripts/lib/maintenance_execution_context.py git-sync --check-only`
+ausführen. Erst nach gültiger Freigabe und Prüfung aller 21 Ziele
+`python3 -B scripts/lib/maintenance_execution_context.py git-sync --update`
+verwenden. Der zweite Befehl prüft die ganze Gruppe erneut. Er aktualisiert
+zuerst die drei übergeordneten Repos. Ein fehlendes Repo darf nur in einem
+freien Ziel entstehen. Ein vorhandener Standardzweig muss sauber sein und
+darf nur ohne Zusammenführung eigener Änderungen vorrücken (Fast-Forward).
+Keine automatischen Löschungen alter Remote-Verweise, Pushes, Reparaturen
+oder Installationen. Bei Fehler anhalten. Bereits aktualisierte Repos bleiben
+erhalten. Erneut prüfen und für jedes Ziel `before`, `head` und `tracking`
+mit dem aktuellen GitHub-Stand vergleichen. Gleiche Commit-IDs bedeuten 0/0.
+
+`GitSyncOnly` requires a separate owner decision on the Level 0 default branch
+at `scripts/config/secure-trader-git-sync.json`. The command stops without it.
+The `PresetPreviewOnly` contract stays separate. Local overrides cannot extend
+approval. Approval binds the device, expiry date, image, revision, package,
+user and exactly three project directories. The container runs offline as
+`adedev` with a read-only system. The host uses its own GitHub credentials
+and passes verified Git bundles only. Only the container opens local projects.
+Stage B live inventory requires its own delegation.
+
+In the clean Level 0 source clone on macOS, use Bash or PowerShell 7 to run
+`python3 -B scripts/lib/maintenance_execution_context.py git-sync --check-only`
+first. After approval and verification of all 21 targets, use
+`python3 -B scripts/lib/maintenance_execution_context.py git-sync --update`.
+This repeats the full check before updating the three parent repositories
+first. Create a missing checkout only in a free location. Existing default
+branches must be clean and allow fast-forward only. No pruning, pushes,
+repairs or installations. Stop on failure. Earlier updates remain in place.
+Repeat the check and compare each target's `before`, `head` and `tracking`
+with GitHub. Equal commit IDs mean 0/0.
