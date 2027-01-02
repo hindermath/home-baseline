@@ -59,6 +59,12 @@ ein oder zwei kleinen Aufgaben, VS Code und Vim, Bauen oder Ausführen,
 Fehlersuche mit Haltepunkt und Textausgabe sowie einer Gegenprobe.
 Setze die Lösungen beider Sprachen ganz ans Ende.
 
+Erkläre [Warnungen im Debugger](../../../programming-handbooks.md#warnungen-im-debugger-erklären)
+beim zugehörigen Befehl. Kennzeichne die Ausgabe zum Lesen. Zeige, wie
+man Start, bestätigten Haltepunkt, manuelle Unterbrechung und Programmende
+unterscheidet. Nenne für jeden Fall den nächsten Schritt. Prüfe den Ablauf
+in beiden Sprachfassungen am gewählten Werkzeug.
+
 ### Navigation und Satz
 
 Beginne auf Seite 1 mit Titel, Sprachwahl und [verlinktem Inhaltsverzeichnis](../../../documentation-style.md#navigation-im-pdf).
@@ -130,6 +136,12 @@ study. Allow one or two core pages per language with
 one or two small tasks, VS Code and Vim, building or running, debugging
 with a breakpoint and text output, and a second check. Put the answers
 for both languages at the very end.
+
+Explain [debugger warnings](../../../programming-handbooks.md#explain-debugger-warnings)
+next to the relevant command. Label sample output for reading. Show how
+to distinguish launch, a confirmed breakpoint hit, manual interruption
+and program exit. Give the next step for each case. Test both language
+versions with the selected tool.
 
 ### Navigation and layout
 

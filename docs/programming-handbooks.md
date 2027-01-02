@@ -96,6 +96,26 @@ als Vergleich dient.
    zeigt die Folge `4 → 8 → 11 → 8`. Finde zuerst die falsche Rechenart,
    prüfe die Addition, ändere eine Zahl und setze sie wieder zurück.
 
+### Warnungen im Debugger erklären
+
+Kündige eine erwartbare Warnung vor dem Befehl an. Zeige die Meldung direkt
+danach als **Beispielausgabe zum Lesen**. Erkläre, wann sie auftreten kann,
+was zu prüfen ist und wann man fortfahren darf. Trenne Shell, Eingaben im
+Debugger und Ausgaben. Zeige pro Schritt nur die jetzt nötigen Befehle.
+
+Bei LLDB kann `no locations (pending)` erscheinen, solange die Bibliothek
+mit der gewünschten Funktion noch fehlt. Prüfe den Funktionsnamen.
+`launched` bestätigt den Start. Für einen Treffer müssen der Haltegrund
+`stop reason = breakpoint` und die erwartete Funktion oder Quellzeile
+zusammenpassen. Erst dann die geplanten Werte prüfen und fortsetzen.
+
+Erkläre die Hilfe bei ausbleibendem Halt direkt daneben. Beschreibe, wie
+man die Eingabeaufforderung erkennt, einen laufenden Prozess bei Bedarf
+einmal unterbricht und dessen Zustand prüft. Trenne manuellen Halt,
+anderen Haltegrund und ein bereits beendetes Programm. Zeige, wann man
+Hilfe holt und einen zweiten Start vermeidet. Prüfe den Treffer und die
+Gegenfälle getrennt mit passenden Werkzeugen in einer Übungskopie.
+
 ### Welche Wege müssen funktionieren?
 
 | System | Was die Anleitung zeigen muss |
@@ -210,6 +230,26 @@ Make it clear what to type and what to compare.
    second check and help for unexpected results. Place answers last in
    each separate edition. In the Swift example, `4 → 8 → 11 → 8` shows how
    to find the wrong operation, check addition, change one number and restore it.
+
+### Explain debugger warnings
+
+Introduce an expected warning before the command. Show the message immediately
+after it as **sample output to read**. Explain when it can occur, what to
+check and when to proceed. Separate shell commands, debugger input and
+output. Show only the commands needed at the current step.
+
+LLDB can report `no locations (pending)` while the library that contains
+the target function has yet to load. Check the function name.
+`launched` confirms startup. To confirm a hit, check that the stop reason
+`stop reason = breakpoint` and the expected function or source line match.
+Only then inspect the planned values and continue.
+
+Put troubleshooting next to the step where a stop might be missed. Explain
+how to recognise the prompt, interrupt a running process once if needed
+and check its state. Distinguish manual interruption, other stop reasons
+and a process that has already exited. Show when to ask for help and
+avoid a second launch. Test a hit and the other cases separately with
+appropriate tools in a practice copy.
 
 ### Which paths must work?
 

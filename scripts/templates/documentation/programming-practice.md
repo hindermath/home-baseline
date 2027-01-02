@@ -49,6 +49,12 @@ in VS Code ein? Zeige die Auswahl. Trenne davon die Befehle in der Shell
 und im Debugger. Wo hält das Programm jeweils an? Welche Werte siehst du?
 Wie setzt du fort, beendest und korrigierst du einen Fehler?_
 
+**Warnung im Debugger** · _Welche Meldung kann hier erscheinen? Kündige sie
+vor dem Befehl an und zeige sie danach als Ausgabe zum Lesen. Wie erkennst
+du am Haltegrund und an der Stelle im Code den erwarteten Treffer?
+Was tust du, wenn nur der Start sichtbar ist, du selbst unterbrochen hast
+oder das Programm schon beendet ist? Wann holst du Hilfe?_
+
 **Diagnose** · _Wo fügst du welche Zeile ein und warum? Zeige den Unterschied
 zwischen Hinweis und Ergebnis an zwei Eingaben. Entferne die Zeile,
 baue neu und prüfe den Ausgangswert._
@@ -100,6 +106,12 @@ Rebuild or rerun and compare. Check with a second value._
 Show how to select the configuration. Separate shell and debugger commands.
 Where does each route stop? Which values can you see? How do you continue,
 quit and correct a mistake?_
+
+**Debugger warning** · _Which message might appear here? Introduce it before
+the command and show it afterwards as output to read. Which stop reason
+and code location confirm the intended hit? What do you do if you only
+see a launch message, you interrupted the program yourself or it has
+already exited? When should you ask for help?_
 
 **Diagnostics** · _Which line goes where and why? Show the difference
 between a diagnostic and the result for two inputs. Remove the line,
