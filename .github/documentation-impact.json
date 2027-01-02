@@ -9,7 +9,7 @@
     "scripts/secure-trader-git-sync.py",
     "scripts/tests/test_secure_trader_git_sync.py"
   ],
-  "changeSetSha256": "219870b2fb8e7833e4d428e9ccb75ed13e9a04413522cba60a11a5f56a0ccc05",
+  "changeSetSha256": "5f5c70f188e9dcb59fce952b1ed43df3362a83b43713cfcd8c8bf4c5160abcce",
   "schemaVersion": "1.2",
   "feature": "approve-secure-trader-git-sync",
   "entries": [
@@ -133,7 +133,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "1513d70ce71934d02d4192e3e06da11d03cd2b9fc3d655b4b497013db3d5763f"
+          "docs/project-statistics.md": "63110355178f0020d776b3afe96977efa5e2f0e0a64065b104e80f5feb481d50"
         }
       }
     },
