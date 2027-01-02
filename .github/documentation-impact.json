@@ -12,7 +12,7 @@
     "docs/runbooks/preset-e2e/shell-examples.md",
     "scripts/templates/documentation/programming-practice.md"
   ],
-  "changeSetSha256": "1668a7a078a2851c009c279a86550adef8bcae801e990cc88b005056e4076372",
+  "changeSetSha256": "ef2019fd0cc825667208b0990dabdbd901b68ae39acaa046651ef4db65c9b9ca",
   "entries": [
     {
       "changeId": "CHG001",
@@ -67,7 +67,7 @@
       "documentClass": "ActiveSemantic",
       "languageStrategy": "German then English in the same document.",
       "languagePartners": [],
-      "platformAndExampleProof": "macOS arm64, PowerShell and Bash, Vim scripted keys, .NET debug launch and LLDB. VS Code F5 worked per personal feedback. Native Windows and Ubuntu, assistive technology and learner trials remain pending.",
+      "platformAndExampleProof": "macOS arm64, PowerShell and Bash, Vim scripted keys, .NET debug launch and LLDB. VS Code F5 worked per personal feedback. Native Windows and Ubuntu, assistive technology and learner trials remain pending. Personal C# acceptance includes VS Code and LLDB. Five other macOS paths checked with both shells and terminal debuggers. Their graphical tests and personal acceptance remain open.",
       "distributionClass": "sourceOnly",
       "homeSyncRequired": false,
       "evidence": "docs/runbooks/preset-e2e/preset-review-candidates.md",
@@ -84,7 +84,8 @@
         "PASS isolated macOS exercise and terminal debugger in PowerShell and Bash",
         "PASS C# macOS 16/16 starts, 8 missing-folder cases, 8 error and recovery pairs, 53 checksums and 135 internal PDF link destinations",
         "PASS six C# form steps, 80x24 and 40x24 pseudo-terminal, error recovery and exit 0. Physical keyboard and assistive technology remain open.",
-        "PASS LLDB in both shells, breakpoint, result 4 and exit 0. Misspelled symbol yielded 4 without stopping in both shells. Manual interruption checked separately. Cause of original stall remains open."
+        "PASS LLDB in both shells, breakpoint, result 4 and exit 0. Misspelled symbol yielded 4 without stopping in both shells. Manual interruption checked separately. Cause of original stall remains open.",
+        "PASS Java, Rust, Go, Python and Swift on macOS, 80/80 launches from PDF text and Markdown, 40 setup-only missing-target checks, 292 matching blocks, 620 internal PDF links. No PDF viewer or assistive technology test."
       ],
       "exampleChecks": [
         {
@@ -113,7 +114,10 @@
             "B2-49",
             "no locations (pending)",
             "Probe_CSharp",
-            "16/16"
+            "16/16",
+            "80/80",
+            "Startargumente",
+            "launch arguments"
           ],
           "workingDirectory": "docs/runbooks/preset-e2e",
           "file": "learner-review-template.md"
@@ -210,7 +214,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh --repo .",
         "outputs": {
-          "docs/project-statistics.md": "6424aeeb5314021f2a116514e5bd423575d3352b9e55144068a6c15e0f46579a"
+          "docs/project-statistics.md": "06e21b493d9c2e7e38573907302582a90dbf8f9f29cafa238f70deb2484b2c47"
         }
       }
     }

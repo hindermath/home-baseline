@@ -76,13 +76,13 @@ trennen und die Entscheidungen mit Thorsten abstimmen. Umsetzung und
 | B2-40 | Hoch | **Autonomous Run, Parallel Autonomous Run und Cross-Platform · Handbuchstart.** Prüfe PDF und QuickStart einzeln aus dem echten Benutzerordner und einem fremden Ordner. Fehlt das Ziel, darf kein Programm starten. |
 | B2-41 | Hoch | **Level 0 · Sprachordner.** Ergänze B2-06 und B2-40. `Probe` war bereits belegt. Verwende je Sprache einen eigenen Namen wie `Probe_CSharp`. Prüfe bei erneutem Kopieren den Abbruch ohne Überschreiben. |
 | B2-42 | Hoch | **Programmierhandbücher · Startwerte in VS Code.** In C# fehlte der Weg zu den drei Argumenten vor F5. Zeige Datei, Ordner, Auswahl und Eingaben einzeln. Prüfe einen gemeinsamen statt drei getrennter Werte als Fehlerfall. Eine geprüfte Konfiguration belegt noch keinen Halt im Editor. |
-| B2-43 | Hoch | **Cross-Platform · Debugger im Terminal.** In C# fehlte der LLDB-Weg. Prüfe Argumente, Halt, Aufrufliste, Fortsetzung, Ergebnis und Rückkehr. Der Halt am nativen .NET-Einstieg auf dem Mac ist unabhängig vom C#-Haltepunkt im Editor. |
+| B2-43 | Hoch | **Cross-Platform · Debugger im Terminal.** In C# fehlte der LLDB-Weg. Prüfe Argumente, Halt, Aufrufliste, Fortsetzung, Ergebnis und Rückkehr. Der Halt am nativen .NET-Einstieg auf dem Mac ist unabhängig vom C#-Haltepunkt im Editor. Prüfe mit der konkreten Build-Option und dem tatsächlichen Quellstand, ob am Halt bereits ein Wert sichtbar ist. Unterscheide Startargumente und lokale Variablen. |
 | B2-44 | Hoch | **Level 0 · Aussagekräftige Diagnose.** Die feste Marke `Probe / Check` zeigte keine Werte. Erkläre Zweck und Einfügestelle. Vergleiche Diagnose und Ergebnis mit zwei synthetischen Eingaben und prüfe nach Entfernen und Neubau den Ausgangsstand. |
 | B2-45 | Hoch | **Level 0 · Prüfweg vor dem Start.** In C# folgte der Prüfweg erst nach den Selbsttests. Prüfe je Sprache in PDF, QuickStart und Web den Weg von der Sprachwahl über Voraussetzungen, Sollwerte und Abbruch bis zum ersten Aufruf. Auch `--help` startet das Programm. Verschiebe in einer Testkopie eine Pflichtprüfung hinter den Aufruf. Die Lernprüfung muss dies erkennen. |
 | B2-46 | Hoch | **Level 0 · Ein Befehlsblock je Shell.** Bei Rückgabecode, Dialog und Formular standen PowerShell und Bash zusammen. Kopiere in jeder Ausgabe jeden beschrifteten Block einzeln in die passende Shell. Prüfe auch Folgeseiten. Halte die Eingaben im Programm getrennt. Erkenne als Gegenprobe eine Bash-Zeile im PowerShell-Block. |
 | B2-47 | Hoch | **Level 0 · Rückgabecode erklären.** Ein unkommentierter Zahlenwert nach einem Fehler wirkte wie ein Ergebnis. Vergleiche bei Fehler und Korrektur Ergebnis, Fehlermeldung und Programmstatus getrennt. Prüfe nach [PS-01](shell-examples.md#ps-01) den Zahlenwert des Prozesses und in Bash die unmittelbare Abfrage. Erkenne eine zwischenzeitlich überschriebene Rückgabe. |
 | B2-48 | Hoch | **Level 0 · Tastaturübungen nach Lernziel benennen.** „Die 28 Tasten“ zählte Eingaben einschließlich Wiederholungen und Tastenkombinationen. Benenne die Aufgabe. Erkläre vor der ersten Folge den Ausgangszustand, die sichtbaren Feldnamen, den Fokus und die Tasten. Prüfe an PDF und QuickStart, ob sich einzelne Schritte, Wiederholungen und gleichzeitig gedrückte Tasten eindeutig unterscheiden lassen. Spiele die Folge am Paket bis zur Fehlerkorrektur und zum Beenden nach. |
-| B2-49 | Hoch | **Level 0 · Warnungen beim Debuggen einordnen.** Ergänze B2-43. Bei C# meldete LLDB vor dem Start `no locations (pending)`. Nach `run` war zunächst nur `launched` sichtbar. Zeige die Warnung beim auslösenden Befehl, getrennt von Eingaben. Prüfe den Haltegrund und die Zielfunktion. Vergleiche mit einem manuellen Halt und einem Lauf ohne Treffer. Dokumentiere den sicheren nächsten Schritt je Zustand. |
+| B2-49 | Hoch | **Level 0 · Warnungen beim Debuggen einordnen.** Ergänze B2-43. Bei C# meldete LLDB vor dem Start `no locations (pending)`. Nach `run` war zunächst nur `launched` sichtbar. Zeige die Warnung beim auslösenden Befehl, getrennt von Eingaben. Prüfe den Haltegrund und die Zielfunktion. Vergleiche mit einem manuellen Halt und einem Lauf ohne Treffer. Dokumentiere den sicheren nächsten Schritt je Zustand. Die persönliche Nachprüfung von C# gelang in VS Code und anschließend mit LLDB. Die Ursache des früheren Stillstands bleibt ungeklärt. |
 
 #### B2-07 · Wiederaufnahme nach erneuerter Übergabe
 
@@ -620,8 +620,16 @@ Beide Ausgaben enthalten die 53 geprüften Dateipfade und SHA-256-Werte.
 In acht isolierten Versuchen mit fehlendem Ziel startete kein Ersatzprogramm.
 Bei `6 divide 0` kam `zero` auf dem Fehlerkanal und Code 2 ohne Ergebnis,
 bei `6 divide 2` das Ergebnis `3` und Code 0. Die Codes gelten für dieses
-Paket. Die fünf anderen Sprachen und die praktische Bedienung im PDF-Betrachter
-bleiben für diese Nachprüfung offen.
+Paket.
+
+**Nachprüfung für Java, Rust, Go, Python und Swift.** Auf macOS gelangen
+80/80 Starts einschließlich Fehler und Korrektur mit derselben Kombination
+aus Format, Sprache, Shell und Ausgangsordner. In 40 zusätzlichen Proben
+fehlte der Zielordner. Geprüft wurde nur der erste Block. Bash erklärt den
+Stopp und führt bei fehlendem Ziel die Python-Prüfung nicht aus. PowerShell
+meldet den fehlenden Pfad. Erst nach dem geprüften Ordner und dem
+ausdrücklichen `OK` darf der nächste Programmblock folgen. Das Kopieren
+aus einem PDF-Betrachter und die Bedienung mit Assistenztechnik bleiben offen.
 
 ### Stopp und Wiederaufnahme erneut erproben
 
@@ -742,13 +750,13 @@ Thorsten. Implementation and [cleanup](acceptance.md) each need a separate reque
 | B2-40 | High | **Autonomous Run, Parallel Autonomous Run and Cross-Platform · Starting from the handbook.** Test the PDF and QuickStart separately from the real home folder and an unrelated folder. If the target is missing, no program may start. |
 | B2-41 | High | **Level 0 · Language folders.** Extend B2-06 and B2-40. The `Probe` folder was occupied. Use a distinct name per language such as `Probe_CSharp`. Verify a repeated copy stops without overwriting work. |
 | B2-42 | High | **Programming handbooks · VS Code arguments.** C# lacked instructions for setting three arguments before F5. Show the file, folder, selection and separate inputs. Test a single combined argument as a failure case. Checking a configuration does not prove a stop in the editor. |
-| B2-43 | High | **Cross-Platform · Terminal debugger.** C# lacked an LLDB walkthrough. Check arguments, stop, call stack, resume, result and return. A stop at native .NET entry on a Mac is independent of the C# source breakpoint in the editor. |
+| B2-43 | High | **Cross-Platform · Terminal debugger.** C# lacked an LLDB walkthrough. Check arguments, stop, call stack, resume, result and return. A stop at native .NET entry on a Mac is independent of the C# source breakpoint in the editor. Use the actual build options and source revision to check whether a value is available at the stop. Distinguish launch arguments from local variables. |
 | B2-44 | High | **Level 0 · Useful diagnostics.** The fixed `Probe / Check` marker showed no values. Explain purpose and location. Compare diagnostic and result for two synthetic inputs. Verify the starting state after removal and rebuild. |
 | B2-45 | High | **Level 0 · Checks before starting.** In C# the checks followed the self-tests. For each language in the PDF, QuickStart and web guide, follow the path from language selection through prerequisites, expected values and stop conditions to the first call. Even `--help` launches the program. Move a required check after launch in a test copy. The learner review must catch this. |
 | B2-46 | High | **Level 0 · One command block per shell.** PowerShell and Bash shared blocks for the exit code, dialogue and form. Copy each labelled block separately into its own shell in each format, including later pages. Keep input to the program separate. As a negative test, detect a Bash line in a PowerShell block. |
 | B2-47 | High | **Level 0 · Explain the exit code.** An unexplained number after an error looked like a result. Compare the result, diagnostic and process status separately after a failure and a correction. Follow [PS-01](shell-examples.md#ps-01) to read the numeric process code and check it immediately in Bash. Detect a status overwritten by another command. |
 | B2-48 | High | **Level 0 · Name keyboard exercises by learning goal.** “The 28 form keys” counted inputs including repeats and combinations. Name the task. Before the first sequence, explain the initial state, visible field labels, focus and keys. In the PDF and QuickStart, check that single steps, repeated presses and keys held together are easy to tell apart. Replay the sequence with the delivered package through error recovery and exit. |
-| B2-49 | High | **Level 0 · Explain debugger warnings in context.** Extend B2-43. For C#, LLDB reported `no locations (pending)` before launch. Initially only `launched` appeared after `run`. Show the warning next to the command that triggers it, separate from input. Check the stop reason and target function. Compare with a manual interruption and a run that misses the breakpoint. Document a safe next step for each state. |
+| B2-49 | High | **Level 0 · Explain debugger warnings in context.** Extend B2-43. For C#, LLDB reported `no locations (pending)` before launch. Initially only `launched` appeared after `run`. Show the warning next to the command that triggers it, separate from input. Check the stop reason and target function. Compare with a manual interruption and a run that misses the breakpoint. Document a safe next step for each state. The personal C# recheck succeeded in VS Code and then in LLDB. The cause of the earlier stall remains unknown. |
 
 #### B2-07 · Resuming after a reissued handoff
 
@@ -1265,8 +1273,14 @@ Both formats include all 53 verified file paths and SHA-256 checksums.
 No substitute program launched in eight isolated trials with a missing target.
 `6 divide 0` produced `zero` on the error stream and code 2 with no result.
 `6 divide 2` gave `3` and code 0. These codes apply to this package.
-The other five languages and hands-on PDF viewer use remain untested
-in this recheck.
+
+**Recheck for Java, Rust, Go, Python and Swift.** All 80 macOS starts,
+including errors and recovery, passed for the same combinations of format,
+language, shell and starting folder. Another 40 trials tested only the first
+block with a missing target. Bash explains the stop and skips the Python
+check if the target is missing. PowerShell reports the missing path. Run
+the program block only after confirming the folder and seeing an explicit
+`OK`. Copying from a PDF viewer and assistive technology remain untested.
 
 ### Repeating the stop and resume exercise
 

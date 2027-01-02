@@ -1909,12 +1909,12 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 848650 lines |
+| Textbasis / Text base | 848664 lines |
 | Textdateien / Text files | 4476 |
 | Beobachtbarer Zeitraum / Observable period | 2026-01-04..2027-01-02 |
 | Aktivtage / Active days | 169 |
 | Relevante Commits / Relevant commits | 1218 |
-| Zeilen je Aktivtag / Lines per active day | 5021.6 |
+| Zeilen je Aktivtag / Lines per active day | 5021.7 |
 | Peak-Tag im Fenster / Peak day in window | 2026-08-01 / 161357 |
 | Peak-Woche im Fenster / Peak week in window | 2026-07-26 / 284516 |
 | Laengste Serie / Longest streak | 38 days |
@@ -1927,7 +1927,7 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 ```text
 Produktiv / Production          [#...................]   0.3% | 2314
 Tests                           [#...................]   4.4% | 37760
-Dokumentation / Documentation   [###########.........]  56.1% | 475824
+Dokumentation / Documentation   [###########.........]  56.1% | 475838
 Skripte / Scripts               [##..................]   8.1% | 68530
 Konfiguration / Configuration   [######..............]  31.1% | 263522
 Daten und Medien / Data and media [....................]   0.0% | 0
@@ -2208,7 +2208,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..10000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 100
-Visible repository [##########..........] 5021.6
+Visible repository [##########..........] 5021.7
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
