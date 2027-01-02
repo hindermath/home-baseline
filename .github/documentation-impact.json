@@ -1,17 +1,12 @@
 {
   "changedPaths": [
-    "docs/maintenance/container-delegation-2026-09-20.md",
+    "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
     "docs/project-statistics.md",
-    "scripts/lib/agentic_workspace_fleet.py",
-    "scripts/lib/maintenance_execution_context.py",
-    "scripts/lib/maintenance_git_bundle.py",
-    "scripts/tests/test_agentic_workspace_maintenance.py",
-    "scripts/tests/test_maintenance_execution_context.py",
-    "scripts/tests/test_maintenance_git_bundle.py"
+    "scripts/config/secure-trader-git-sync.json"
   ],
-  "changeSetSha256": "2f63fcd39e52aecc362ae6235df7853906241821b99a53e8cb7c1e4b3183ff8c",
+  "changeSetSha256": "c1c1f07cd94a0f4ec67fb723746918494fdd511cf9270f9e23369a9e015cc1a2",
   "schemaVersion": "1.2",
-  "feature": "git-sync-only",
+  "feature": "approve-mac-c-git-sync",
   "entries": [
     {
       "changeId": "CHG001",
@@ -19,34 +14,30 @@
       "owner": "Repository Maintainer",
       "decision": "UpdateRequired",
       "documents": [
-        "docs/maintenance/container-delegation-2026-09-20.md"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-02.md"
       ],
       "affectedDocuments": [
-        "docs/maintenance/container-delegation-2026-09-20.md"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-02.md"
       ],
       "reviewedDocuments": [
         "docs/learning-units/Secure-Trader-Sandbox-Preflight.md",
         "docs/maintenance/container-delegation-2026-09-20.md",
-        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-01.md",
+        "docs/maintenance/secure-trader-owner-approval-2027-01-02.md"
       ],
       "changedPaths": [
-        "docs/maintenance/container-delegation-2026-09-20.md",
-        "scripts/lib/agentic_workspace_fleet.py",
-        "scripts/lib/maintenance_execution_context.py",
-        "scripts/lib/maintenance_git_bundle.py",
-        "scripts/tests/test_agentic_workspace_maintenance.py",
-        "scripts/tests/test_maintenance_execution_context.py",
-        "scripts/tests/test_maintenance_git_bundle.py"
+        "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
+        "scripts/config/secure-trader-git-sync.json"
       ],
-      "canonicalSource": "scripts/lib/maintenance_execution_context.py",
-      "evidence": "docs/maintenance/container-delegation-2026-09-20.md",
+      "canonicalSource": "scripts/config/secure-trader-git-sync.json",
+      "evidence": "docs/maintenance/secure-trader-owner-approval-2027-01-02.md",
       "rationale": "Eigene Geräte- und Git-Freigabe, vollständige Prüfung vor dem Import. / Separate device and Git approval, full checks before import.",
       "criticality": "Security",
       "risk": "Ein fehlerhafter Abgleich könnte lokale Arbeit überschreiben. / Incorrect synchronization could overwrite local work.",
       "reevaluationTrigger": "Neues Gerät, Image, Paket, Mounts oder Ablaufdatum / Device, image, package, mount or expiry change",
       "validationResults": [
-        "PASS GitSyncOnly scope and full verification barrier",
-        "PASS local Git bundle and path fixtures"
+        "PASS isolated ARM64 worker and SBOM",
+        "PASS GitSyncOnly contract, package and evidence digests"
       ],
       "documentClass": "ActiveSemantic",
       "audiences": [
@@ -60,12 +51,12 @@
       "languageStrategy": "Deutsch zuerst, Englisch danach. / German first, English second.",
       "languagePartners": [],
       "languageParity": "Beide Sprachfassungen zeigen dieselben Grenzen. / Both languages state the same limits.",
-      "distributionClass": "homeRuntime",
-      "homeSyncRequired": true,
+      "distributionClass": "sourceOnly",
+      "homeSyncRequired": false,
       "platformAndExampleProof": "macOS ARM64, Python, isolated Git fixtures, Bash and PowerShell share the Python entry.",
       "planningReview": "Bisherigen Vertrag und Gerätebindung prüfen. / Check previous contract and device scope.",
       "finalReview": "Vorschau und Git getrennt, kein Host-Zugriff auf lokale Ziele. / Separate preview and Git, no host access to local targets.",
-      "exampleVerification": "CLI-Hilfe und Sperrfall geprüft. / Checked CLI help and blocked operation.",
+      "exampleVerification": "ARM64-Kandidat isoliert geprüft. / Verified isolated ARM64 candidate.",
       "exampleChecks": [
         {
           "document": "docs/maintenance/container-delegation-2026-09-20.md",
@@ -128,7 +119,7 @@
         "path": "docs/project-statistics.config.json",
         "renderer": "bash scripts/render-project-statistics.sh",
         "outputs": {
-          "docs/project-statistics.md": "5b43d1af837fbfc882bdd022fcb9beb581fcb8d2789998a976b989e90d1c29c5"
+          "docs/project-statistics.md": "202a6ac6f2437d319d7470bf768a70bb482d32f42d733d885807137f8a0ba048"
         }
       }
     }
